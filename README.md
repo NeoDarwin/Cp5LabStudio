@@ -57,9 +57,9 @@ Seule l’étiquette 3.1 est visée. Le script ne modifie pas latest. La réussi
 
 Verifier-Docker.cmd contrôle l’absence de volume, la lecture seule et le rejet des requêtes d’écriture sur un conteneur temporaire. Le test et les lanceurs Windows doivent être exécutés sur un poste pilote Docker Desktop. Les tests de la version fournie ont été réalisés sur les composants extraits, dont le serveur, et sur un document simulé pour l’interface.
 
-Le Dockerfile permet de reconstruire l’image avec `docker build --pull -t neodarwin/cp5labstudio:3.1 .`. Le compose.yaml est une autre méthode de lancement une fois l’image chargée. Les questions de l’image sont dans Web/src/bank.js. Pour adapter les séries, éditez questions.py puis exécutez `python3 -B regenerer.py` et reconstruisez. Le lanceur de publication utilise exclusivement le TAR fourni avec son empreinte. Pour une image modifiée, choisissez une nouvelle étiquette et publiez votre propre construction.
+Le Dockerfile permet de reconstruire l’image avec `docker build --pull -t neodarwin/cp5labstudio:3.1 .`. Le compose.yaml est une autre méthode de lancement une fois l’image chargée. Les questions de l’image sont dans Web/src/bank.js. Pour adapter les séries, éditez questions.py puis exécutez `python -B regenerer.py` (Windows) ou `python3 -B regenerer.py` (Linux) et reconstruisez. Le lanceur de publication utilise exclusivement le TAR fourni avec son empreinte. Pour une image modifiée, choisissez une nouvelle étiquette et publiez votre propre construction.
 
-Commandes de contrôle disponibles avec Python 3.12+ et Node 22+. Le dernier test nécessite aussi @napi-rs/canvas.
+Commandes de contrôle disponibles avec Python 3.12+ et Node 22+. Le dernier test nécessite aussi @napi-rs/canvas (`npm install`). Sous Windows, remplacez `python3` par `python`, ou par `py -3` si le lanceur Python est installé.
 
 ```text
 python3 -B tests/check.py

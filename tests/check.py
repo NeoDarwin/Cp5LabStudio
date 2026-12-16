@@ -2,6 +2,7 @@
 import subprocess,os,json,sys,socket,time
 from pathlib import Path
 from http.client import HTTPConnection
+if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
 root=Path(__file__).resolve().parents[1]
 def run(cmd=None):
     s=socket.socket();s.bind(('127.0.0.1',0));port=s.getsockname()[1];s.close()

@@ -31,11 +31,11 @@ Les fichiers d’édition, Blender et Unity proviennent de la version 2.1. Les m
 
 ## Modifier les ressources
 
-- Après modification de questions.py, exécutez `py -3 -B regenerer.py` depuis la racine.
-- Pour éditer les cours, travaillez dans Edition/cours.txt. Les scripts build.py et printbook.py sont conçus pour Linux ou WSL avec Python, Pandoc, Node.js, Inkscape, ReportLab, PyMuPDF, Matplotlib et DejaVu Sans. Exécutez `python3 Edition/build.py` puis `python3 Edition/printbook.py`. Vérifiez les liens de chapitre et numéros de page si vous modifiez la pagination.
+- Après modification de questions.py, exécutez `python -B regenerer.py` depuis la racine. Selon l’installation de Python, la commande peut être `py -3` au lieu de `python`.
+- Pour éditer les cours, travaillez dans Edition/cours.txt. Les scripts build.py et printbook.py lisent et écrivent en UTF-8 ; ils restent conçus pour Linux ou WSL avec Python, Pandoc, Node.js, Inkscape, ReportLab, PyMuPDF, Matplotlib et DejaVu Sans. Exécutez `python3 Edition/build.py` puis `python3 Edition/printbook.py`. Vérifiez les liens de chapitre et numéros de page si vous modifiez la pagination.
 - Ouvrez directement les fichiers .blend dans Blender. Le générateur studio.py recrée les six scènes et écrase les retouches manuelles. Utilisez-le seulement sur une copie de travail. Après régénération, `node tests/sync_unity.cjs` synchronise les modèles du catalogue et les vignettes Unity.
 - Dans Unity Hub, ajoutez le sous-dossier Unity, ouvrez-le avec 6000.3.2f1, puis chargez Assets/CP5LabStudio.unity. Le menu CP5LabStudio / Compiler Windows et Compiler-Unity.ps1 permettent de préparer le lecteur. La compilation et le rendu Unity restent à vérifier sur le poste cible.
 
 ## Contrôler et construire
 
-Depuis la racine, `py -3 -B tests/check.py` teste le serveur. Avec Node.js 22 ou supérieur et npm, exécutez `npm install` puis `npm test`. La dépendance Canvas sert aux tests de rendu. Pour tester une nouvelle image sans modifier l’étiquette de référence, utilisez `docker build -t cp5labstudio:dev .`. Docker télécharge l’image Python de base si nécessaire. Pour l’utilisation en classe, consultez README.md et CP5LabStudio_Guide_3.1.pdf.
+Depuis la racine, `python -B tests/check.py` teste le serveur. Avec Node.js 22 ou supérieur et npm, exécutez `npm install` puis `npm test`. La dépendance Canvas sert aux tests de rendu. Pour tester une nouvelle image sans modifier l’étiquette de référence, utilisez `docker build -t cp5labstudio:dev .`. Docker télécharge l’image Python de base si nécessaire. Pour l’utilisation en classe, consultez README.md et CP5LabStudio_Guide_3.1.pdf.

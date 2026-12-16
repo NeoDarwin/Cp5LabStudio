@@ -4,8 +4,8 @@ root=Path(__file__).resolve().parent
 os.chdir(root)
 web=Path(os.environ.get('SITE','../Web'))
 courses={};maths=[]
-missions={a['id']:a for a in json.load(open('missions.json'))}
-for line in Path('cours.txt').read_text().splitlines():
+missions={a['id']:a for a in json.load(open('missions.json',encoding='utf-8'))}
+for line in Path('cours.txt').read_text(encoding='utf-8').splitlines():
  if not line:continue
  if line.startswith('#') and not line.startswith('##'):
   id,title=line[1:].split('|'); blocks=[];courses.setdefault(id,[]).append(dict(title=title,blocks=blocks));continue
@@ -21,11 +21,11 @@ for line in Path('cours.txt').read_text().splitlines():
  else:blocks.append(['p',line])
 def setup():
  md='\n\n'.join('$$'+a+'$$' for a in maths)
- s=subprocess.run(['pandoc','-f','markdown','-t','html','--mathml','--wrap=none'],input=md,text=True,capture_output=True,check=True)
+ s=subprocess.run(['pandoc','-f','markdown','-t','html','--mathml','--wrap=none'],input=md,text=True,capture_output=True,check=True,encoding='utf-8')
  if s.stderr:print(s.stderr)
  equations=re.findall(r'<math .*?</math>',s.stdout,re.S)
  equations=[re.sub(r'<mn>(\d+)</mn><mo>,</mo><mn>(\d+)</mn>',r'<mn>\1,\2</mn>',eq) for eq in equations]
  assert len(equations)==len(maths)
- (web/'src/lessons.js').write_text('const lessons='+json.dumps(courses,ensure_ascii=False)+';\nconst mathML='+json.dumps(equations,ensure_ascii=False)+';\n')
+ (web/'src/lessons.js').write_text('const lessons='+json.dumps(courses,ensure_ascii=False)+';\nconst mathML='+json.dumps(equations,ensure_ascii=False)+';\n',encoding='utf-8')
  print(len(maths),'distinct formulas',len(equations),'MathML')
 if __name__=='__main__':setup()
