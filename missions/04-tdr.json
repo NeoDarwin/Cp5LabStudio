@@ -1,0 +1,39 @@
+{
+  "id": "tdr",
+  "ordre": 4,
+  "name": "Salle serveurs",
+  "topic": "Réflectométrie temporelle",
+  "role": "Technicien de maintenance",
+  "job": "Une prise de la salle serveurs ne répond plus. Le responsable souhaite localiser le défaut sur la paire torsadée et distinguer une coupure d’un court-circuit avant le remplacement du câble.",
+  "deliver": "Lancez la mission mystère. Ajustez la base de temps et les curseurs. Notez le signe de l’écho, le PVF, Δt et la distance avant de révéler le défaut.",
+  "reference": "CIEL · Transporter l’information · Support guidé · E4 2025 IR Q60–Q64 · SN 2021 Q46–Q50",
+  "reperes": [
+    {
+      "nom": "Baie de départ",
+      "detail": "Prenez le front de départ comme origine des temps. Le curseur A matérialise cette référence."
+    },
+    {
+      "nom": "Panneau de brassage",
+      "detail": "Une variation d’impédance produit un écho. Son signe dépend de la charge vue par la ligne."
+    },
+    {
+      "nom": "Réflectomètre",
+      "detail": "Placez B sur le premier front de l’écho. La durée inclut le trajet aller et le retour."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "Estimer la vitesse",
+      "texte": "La vitesse de propagation est le produit du facteur de vélocité PVF et de la vitesse de la lumière. Une erreur sur le PVF se reporte directement sur la distance calculée."
+    },
+    {
+      "titre": "Lire l’écho",
+      "texte": "Pour une ligne d’impédance Z₀, le coefficient de réflexion vaut (ZL−Z₀)/(ZL+Z₀). Une coupure renvoie un écho de même signe. Un court-circuit l’inverse. À charge adaptée, l’écho disparaît."
+    },
+    {
+      "titre": "Localiser le défaut",
+      "texte": "Mesurez l’écart entre les fronts correspondants, en secondes. Multipliez par v puis divisez par deux. Une impulsion trop large peut masquer un défaut proche."
+    }
+  ],
+  "exemple": "Avec un PVF de 0,67 et un écart de 80 ns, le défaut se situe à 0,67 × 3·10⁸ × 80·10⁻⁹ / 2 = 8,04 m."
+}

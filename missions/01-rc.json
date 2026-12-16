@@ -1,0 +1,39 @@
+{
+  "id": "rc",
+  "ordre": 1,
+  "name": "Laboratoire d’électronique",
+  "topic": "Circuit RC du premier ordre",
+  "role": "Technicien en électronique",
+  "job": "Un bouton de commande déclenche plusieurs acquisitions. Le responsable du banc veut savoir si le filtre atteint 95 % de sa tension finale en moins de 5 ms.",
+  "deliver": "Comparez 10 kΩ et 20 kΩ avec 100 nF. Indiquez la valeur qui satisfait le délai de 5 ms. Ce seul critère ne garantit pas la suppression de tous les rebonds.",
+  "reference": "CIEL · Traiter l’information · Lois de l’électricité, filtrage analogique",
+  "reperes": [
+    {
+      "nom": "Oscilloscope",
+      "detail": "Repérez la montée de la tension du condensateur. La pente diminue à mesure que le courant décroît."
+    },
+    {
+      "nom": "Carte RC",
+      "detail": "Le condensateur se charge à travers R. Doublez R pour observer le retard supplémentaire."
+    },
+    {
+      "nom": "Alimentation",
+      "detail": "Appliquez un échelon de 0 à 5 V, puis étudiez le cas où le condensateur est déjà chargé."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "Passer du montage à l’équation",
+      "texte": "Dans le montage série, la sortie est prise aux bornes de C. La loi des mailles donne e = Ri + uC. Avec i = C·duC/dt, il vient RC·duC/dt + uC = e. La tension du condensateur reste continue à la commutation."
+    },
+    {
+      "titre": "Prévoir la réponse",
+      "texte": "Pour une entrée constante U, l’écart entre uC et U décroît exponentiellement. À τ, on a parcouru 63,2 % de la variation. À 3τ, on atteint environ 95 %. Si la tension initiale est supérieure à U, la même loi décrit une décharge."
+    },
+    {
+      "titre": "Lire le diagramme de Bode",
+      "texte": "Le gain vaut 1/√(1 + (f/fc)²). À la coupure, il vaut 0,707, soit −3,01 dB. Au-delà, la pente tend vers −20 dB par décade. Augmenter R renforce le filtrage mais retarde la commande."
+    }
+  ],
+  "exemple": "Avec 4,7 kΩ et 100 nF, τ vaut 0,47 ms et fc vaut environ 339 Hz. La sortie parcourt 95 % de la variation en 1,41 ms."
+}

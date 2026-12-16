@@ -1,0 +1,39 @@
+{
+  "id": "campus",
+  "ordre": 6,
+  "name": "Campus connecté",
+  "topic": "Mission de synthèse",
+  "role": "Chargé de recette",
+  "job": "Le campus ouvre demain. Vous devez émettre un avis de mise en service pour cinq équipements à partir des mesures simulées. Une réserve doit identifier le problème et proposer un nouveau réglage.",
+  "deliver": "Complétez les cinq contrôles, indiquez vos réserves dans le carnet puis imprimez le compte rendu.",
+  "reference": "CIEL · Synthèse · Rédiger un avis de mise en service",
+  "reperes": [
+    {
+      "nom": "Laboratoire",
+      "detail": "Contrôlez le temps de réponse de la carte RC puis l’atténuation de la sonde."
+    },
+    {
+      "nom": "Local technique",
+      "detail": "Contrôlez la paire torsadée et le décodage de la commande d’éclairage."
+    },
+    {
+      "nom": "Zone logistique",
+      "detail": "Vérifiez la marge Wi-Fi dans la zone de livraison."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "Préparer la recette",
+      "texte": "Associez à chaque exigence un instrument, une grandeur, une unité et une limite. Relevez les conditions de l’essai avant de modifier un réglage."
+    },
+    {
+      "titre": "Comparer les données",
+      "texte": "Une lecture graphique est une estimation. Quand la valeur est proche d’un seuil, comparez avec la valeur numérique non arrondie et indiquez les limites du modèle."
+    },
+    {
+      "titre": "Rendre un avis",
+      "texte": "Distinguez un défaut observé d’une hypothèse sur sa cause. Pour chaque réserve, proposez une correction et un essai permettant de la lever."
+    }
+  ],
+  "exemple": "Une portée suffisante au seuil de réception peut rester insuffisante si le client exige 6 dB de marge."
+}

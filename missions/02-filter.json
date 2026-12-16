@@ -1,0 +1,39 @@
+{
+  "id": "filter",
+  "ordre": 2,
+  "name": "Ligne de production",
+  "topic": "Filtrage numérique",
+  "role": "Automaticien",
+  "job": "Sur la ligne robotisée, une sonde de température transmet une mesure bruitée. L’automaticien demande de diviser par dix l’amplitude des parasites entre 2 et 2,5 kHz tout en conservant la valeur moyenne.",
+  "deliver": "À 10 kHz, comparez les couples (0,112, 0,888) et (0,110, 0,890). Justifiez le choix par le gain à 2 kHz et le gain continu.",
+  "reference": "CIEL · Traiter l’information · Filtrage numérique · SN 2021 Q35–Q41",
+  "reperes": [
+    {
+      "nom": "Robot",
+      "detail": "Les mouvements coïncident avec les perturbations. Cette corrélation ne prouve pas leur origine."
+    },
+    {
+      "nom": "Sonde",
+      "detail": "Distinguez le signal utile lent du parasite rapide dans le signal échantillonné."
+    },
+    {
+      "nom": "Automate",
+      "detail": "L’automate mémorise la sortie précédente et applique la récurrence à chaque échantillon."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "Échantillonner le signal",
+      "texte": "À 10 kHz, deux mesures successives sont espacées de 100 µs. Une fréquence de 2 kHz correspond à une fréquence réduite de 0,20, soit cinq échantillons par période."
+    },
+    {
+      "titre": "Identifier le pôle",
+      "texte": "Un retard d’un échantillon correspond à z⁻¹. En supposant les conditions initiales nulles, Y = aX + bz⁻¹Y. Le pôle est b. Pour |b| < 1, l’influence d’une ancienne valeur s’atténue au fil des calculs."
+    },
+    {
+      "titre": "Vérifier le cahier des charges",
+      "texte": "En continu, le gain est a/(1−b). Poser a = 1−b conserve la moyenne. Pour b positif et inférieur à 1, le gain décroît jusqu’à fE/2. Vérifiez le bord inférieur de la bande avec le calcul exact avant de conclure."
+    }
+  ],
+  "exemple": "Avec a = 0,2, b = 0,8 et une entrée constante égale à 10, les deux premières sorties valent 2 puis 3,6 si la mémoire démarre à zéro."
+}

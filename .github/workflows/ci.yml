@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - name: Cohérence de la version (VERSION, package.json, compose, titre)
         run: python -B outils/version.py --check
+      - name: Missions synchronisées (Web, Édition, Unity)
+        run: python -B outils/missions.py --check
       - name: Serveur statique
         run: python -B tests/check.py
       - name: Dépendances de test

@@ -70,7 +70,9 @@ jobs:
           cache: npm
       - name: Cohérence de version
         if: steps.v.outputs.skip != 'true'
-        run: python -B outils/version.py --check
+        run: |
+          python -B outils/version.py --check
+          python -B outils/missions.py --check
       - name: Tests
         if: steps.v.outputs.skip != 'true'
         run: |

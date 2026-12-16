@@ -1,0 +1,39 @@
+{
+  "id": "eib",
+  "ordre": 5,
+  "name": "Bâtiment intelligent",
+  "topic": "Décodage EIB / KNX",
+  "role": "Intégrateur domotique",
+  "job": "Une commande d’éclairage ne répond pas comme prévu. Le bureau d’études demande de contrôler le débit, l’ordre des bits et la parité d’un octet de la capture.",
+  "deliver": "Examinez l’octet 188 puis inversez b5. Consignez les deux valeurs hexadécimales et les deux parités. Précisez la limite de ce diagnostic.",
+  "reference": "CIEL · Transporter l’information · Trame et débit · E4 2025 IR Q54–Q59 · SN 2021 Q51–Q54",
+  "reperes": [
+    {
+      "nom": "Luminaires",
+      "detail": "Le luminaire est la charge commandée. Un contrôle d’octet ne suffit pas à prouver son bon fonctionnement."
+    },
+    {
+      "nom": "Actionneur",
+      "detail": "Dans le tableau, le module reçoit les ordres du bus et agit sur le circuit d’éclairage."
+    },
+    {
+      "nom": "Commande murale",
+      "detail": "Étudiez le caractère émis, du bit de départ au bit d’arrêt, en isolant les huit bits utiles."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "Lire la tension du bus",
+      "texte": "Dans la représentation simplifiée du banc, une impulsion descendante code 0. Le maintien de la tension de repos code 1. La durée d’une cellule est l’inverse du débit."
+    },
+    {
+      "titre": "Reconstituer l’octet",
+      "texte": "Après le bit de départ, les données arrivent de b0 à b7. Pour écrire l’octet en notation binaire usuelle, lisez-les de b7 à b0. Regroupez ensuite les bits par quatre pour passer en hexadécimal."
+    },
+    {
+      "titre": "Contrôler la parité",
+      "texte": "La parité paire complète les bits utiles pour obtenir un nombre pair de 1. Elle détecte une erreur simple mais peut laisser passer deux inversions. Le contrôle de b5 demandé ici est propre au sujet d’examen."
+    }
+  ],
+  "exemple": "Pour 0x13, l’écriture usuelle est 00010011. La suite transmise est 11001000. Les trois bits à 1 nécessitent un bit de parité à 1."
+}

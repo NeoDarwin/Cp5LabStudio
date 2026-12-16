@@ -2,6 +2,13 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.4.0 — Étape 2 · Source unique des missions
+
+- Nouveau dossier `missions/` : un fichier JSON par mission (textes, rôle, repères 3D, résumé de cours, référence au programme CIEL).
+- `outils/missions.py` génère `Web/src/catalog.js`, `Edition/missions.json` et le catalogue Unity avec ses vignettes ; `--check` vérifie la synchronisation dans la CI et avant chaque Release.
+- Les références au programme affichées sur les bancs viennent de cette source unique (retirées de `app.js`).
+- `tests/sync_unity.cjs` est remplacé par le générateur. Contenus affichés identiques à la 3.3 ; fichiers Édition et Unity régénérés à l'octet près.
+
 ## 3.3.0 — Étape 1 · Recalage sur le BTS CIEL
 
 - Chaque banc indique son thème du programme CIEL (traiter ou transporter l'information) et les questions correspondantes des sujets E4 2025 option IR ; le sujet BTS SN 2021 reste cité comme entraînement complémentaire.
