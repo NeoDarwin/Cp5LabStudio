@@ -2,6 +2,20 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.3.0 — Étape 11 · Fiabilisation : navigateur réel, croquis compilés, diagramme d’antenne
+
+- Tests de bout en bout dans Chromium (`npm run test:e2e`, Playwright 1.63, 67 contrôles), lancés par la CI à chaque push. Ils couvrent :
+  - le diagnostic sur 14 domaines et la page Progression, avec un contrôle de mise en page qui aurait détecté le défaut corrigé en 4.2 ;
+  - le bilan imprimable ;
+  - les 13 missions (scène 3D WebGL, cours, TP avec instruments réellement dessinés) ;
+  - la carte simulée Web Serial ;
+  - l’absence de débordement sur téléphone ;
+  - l’absence de toute erreur JavaScript ou violation de la politique de sécurité.
+- La CI compile les croquis de `Materiel/` avec `arduino/compile-sketches` : `rc_charge` pour Arduino Uno et ESP32, `temperature` et `ventilation` pour ESP32.
+- Mission « Capteurs connectés » : diagramme de rayonnement du monopôle λ/4 dans le plan vertical, F(θ) = cos(π/2·cos θ)/sin θ. Un nouveau réglage, l’inclinaison de l’antenne du capteur, entre dans le bilan de liaison : une antenne couchée perd jusqu’à 20 dB vers la passerelle. Ce point était reporté depuis la 3.7.
+- ROADMAP : conception de l’étape 12 (générateur de sujets d’entraînement E4, IR ou ER, avec corrigé et barème) et de l’étape 13 (outils enseignant).
+- Moteur physique : `dipole`, `antennaTilt` (161 contrôles) ; 174 contrôles de rendu.
+
 ## 4.2.0 — Étape 10 · QCM de positionnement complet et mesures réelles par Web Serial
 
 - QCM de positionnement : 14 domaines au lieu de 7, soit un domaine par mission plus les bases de calcul (56 questions, séries A et B). Les sept nouveaux domaines couvrent la boucle inductive LC, le bus RS485, LoRaWAN et les antennes, les capteurs et le CAN, l’énergie et le PoE, la fibre optique, et la commande MLI avec l’électronique. Chaque question renvoie au chapitre et à la page du livret, calculée depuis `Edition/cours.txt`. Toutes les tuiles affichent désormais un anneau de positionnement, et la mention « Nouveau » disparaît.

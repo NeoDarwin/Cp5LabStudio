@@ -27,4 +27,4 @@ Sans carte, « Simuler une carte » rejoue des lignes identiques à celles du cr
 
 Le navigateur demande à l'utilisateur de choisir le port : la page ne peut ouvrir aucune carte d'elle-même. Les points restent dans la mémoire de l'onglet, rien n'est enregistré ni transmis, et « Fin de séance » les efface. Le serveur Docker ne voit jamais la carte.
 
-Les croquis n'ont pas été compilés par la CI : vérifiez-les dans l'IDE Arduino avant la séance.
+La CI compile les croquis à chaque push : `rc_charge` pour Arduino Uno et ESP32, `temperature` et `ventilation` pour ESP32 (cœur Espressif). Le câblage reste à vérifier sur table avant la séance.

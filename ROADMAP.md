@@ -16,6 +16,34 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 8 | 4.0.0 | 3D glTF et three.js embarqué, jumeau numérique Unity WebGL (build à lancer dans Unity) | Livrée |
 | 9 | 4.1.0 | Fibre optique, boucle fermée (MLI, ventilation), fonctions ER (AOP, alimentation) | Livrée |
 | 10 | 4.2.0 | Mesures réelles par Web Serial (ESP32 ou Arduino) et QCM de positionnement étendu aux 14 domaines | Livrée |
+| 11 | 4.3.0 | Fiabilisation : tests en navigateur réel (Playwright) et compilation des croquis Arduino/ESP32 dans la CI, diagramme de rayonnement d’antenne | Livrée |
+| 12 | 4.4.0 | Générateur de sujets d’entraînement E4, option IR ou ER, avec corrigé et barème (voir ci-dessous) | À faire |
+| 13 | 4.5.0 | Outils enseignant : fiche de séance par mission, vue « classe » sans conservation à partir des codes PRONOTE | À faire |
+
+## Étape 12 · Générateur de sujets E4 (conception)
+
+**But.** Produire à la demande un sujet d’entraînement de physique au format de l’épreuve E4 : option IR en 1 h 30 ou option ER en 2 h. Chaque sujet est accompagné de son corrigé et de son barème sur 20.
+
+**Principe.** Un sujet est un assemblage reproductible d’items paramétrés.
+- **Items.** Chaque mission fournit des items : énoncé à trous, plage de valeurs pour chaque donnée, calcul de la réponse par `physics.js` (le moteur des bancs), tolérance, compétence CIEL visée et points. Exemple : « La boucle de 4,3 m × 1,5 m compte N spires… » avec N tiré entre 2 et 4.
+- **Contexte.** Un sujet raconte un seul site industriel (parking d’usine, plateforme logistique, salle serveurs…). Ses parties indépendantes reprennent les missions qui s’y rattachent. Chaque partie s’ouvre sur une mise en situation, s’appuie sur des documents techniques (DT) et demande certaines réponses sur des documents réponses (DR) : chronogramme, trame à décoder, tableau de bilan.
+- **Options.**
+  - IR : liaisons et réseaux (RS485, Wi-Fi, LoRaWAN, réflectométrie, fibre, EIB, boucle LC).
+  - ER : électronique et commande (RC, filtrage, capteurs et CAN, MLI, AOP, alimentation, énergie).
+  - Le générateur respecte la durée par un budget de temps estimé par item.
+- **Graine.** Chaque sujet porte un code, par exemple `IR-7F3A`. Le même code régénère exactement le même sujet : l’enseignant le distribue, puis retrouve le corrigé sans rien stocker. Les élèves peuvent aussi tirer des sujets d’entraînement libres.
+- **Sorties.**
+  - Une vue « Sujet » imprimable (format A4, en-tête BTS, numérotation Q1…Qn, DT et DR en annexe).
+  - Une vue « Corrigé et barème » réservée à l’enseignant, avec le détail des calculs.
+  - Un PDF produit par le navigateur, sans réseau et sans stockage, comme le reste de l’application.
+- **Contrôles.** Pour chaque item, les tests tirent des centaines de graines et vérifient trois points : des valeurs réalistes (pas de saturation absurde), une réponse unique, des distracteurs QCM distincts. Ils vérifient aussi que le barème totalise 20 et que le temps estimé respecte la durée.
+
+**Découpage prévu.**
+1. Format des items et moteur de tirage avec graine.
+2. Items IR, au moins 3 par mission IR.
+3. Items ER, au moins 3 par mission ER.
+4. Vues sujet et corrigé imprimables.
+5. Tests.
 
 ## Procédure de livraison d'une étape
 

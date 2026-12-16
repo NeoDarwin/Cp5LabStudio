@@ -49,4 +49,4 @@ Les fichiers d’édition, Blender et Unity proviennent de la version 2.1. Les m
 
 ## Contrôler et construire
 
-Depuis la racine, `python -B tests/check.py` teste le serveur. Avec Node.js 22 ou supérieur et npm, exécutez `npm install` puis `npm test`. La dépendance Canvas sert aux tests de rendu. Pour tester une nouvelle image sans modifier l’étiquette de référence, utilisez `docker build -t cp5labstudio:dev .`. Docker télécharge l’image Python de base si nécessaire. Pour l’utilisation en classe, consultez README.md et CP5LabStudio_Guide_3.1.pdf.
+Depuis la racine, `python -B tests/check.py` teste le serveur. Avec Node.js 22 ou supérieur et npm, exécutez `npm install` puis `npm test`. La dépendance Canvas sert aux tests de rendu. `npx playwright install chromium` puis `npm run test:e2e` lance les tests dans un vrai navigateur (mise en page, CSP, WebGL). Pour tester une nouvelle image sans modifier l’étiquette de référence, utilisez `docker build -t cp5labstudio:dev .`. Docker télécharge l’image Python de base si nécessaire. Pour l’utilisation en classe, consultez README.md et CP5LabStudio_Guide_3.1.pdf.
