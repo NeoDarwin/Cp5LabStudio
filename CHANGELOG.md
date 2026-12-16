@@ -2,6 +2,10 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.9.1 — Docker Hub via l'environnement Cp4labstudio
+
+- Les workflows Release et « Docker Hub · rattrapage » s'exécutent dans l'environnement GitHub `Cp4labstudio`, qui porte les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` : chaque version est désormais publiée sur Docker Hub (`neodarwin/cp5labstudio:X.Y` et `:X.Y.Z`).
+
 ## 3.9.0 — Étape 7 · Mission « Salle serveurs » (énergie) et Docker Hub obligatoire
 
 - Nouvelle mission, thème « utiliser l'information », au service informatique d'un site de production qui doit réduire sa facture : PUE de la salle serveurs (onduleur, COP de la climatisation), énergie et coût annuels, budget d'un switch PoE (classes 3 et 4, pertes Joule dans 100 m de câble), autonomie d'un capteur LoRaWAN sur pile selon l'intervalle et le facteur d'étalement.
