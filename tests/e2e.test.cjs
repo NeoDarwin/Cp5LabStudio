@@ -71,16 +71,26 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   ok(await page.evaluate(()=>'serial' in navigator),'Web Serial disponible sur localhost');
   ok(!(await page.locator('#realConnect').isDisabled()),'Bouton « Connecter la carte » actif');
 
-  // 5. Téléphone : pas de débordement horizontal.
+  // 5. Sujets E4 : génération, saisie, correction.
+  await page.evaluate(()=>{location.hash='#sujets'});await page.waitForTimeout(200);
+  await page.selectOption('#examOpt','ER');await page.click('#examNew');await page.waitForFunction(()=>/^#sujets\/ER-[0-9A-F]{4}$/.test(location.hash));await page.waitForSelector('.exampart');
+  ok(await page.locator('.exampart').count()===4,'Sujet ER : 4 parties');
+  const first=await page.evaluate(()=>{const q=SJ.build(location.hash.split('/')[1]).parts[0].qs[0];return q.type==='num'?SJ.fr(q.ans,q.dig+1):q.expect});
+  await page.locator('[data-exam="1"]').fill(first);await page.click('#examGrade');
+  ok(await page.locator('.examans.good').count()===1,'Correction de la première réponse');
+  await page.click('#examKeyBtn');ok(await page.locator('.examkey').count()===1,'Corrigé affiché');
+  const paper=await page.locator('.exampaper').first().boundingBox();ok(paper.width>900,'Sujet en pleine largeur');
+
+  // 6. Téléphone : pas de débordement horizontal.
   const phone=await open({width:390,height:844});
   await phone.evaluate(()=>{const r=session.draft;r.answers=r.keys.slice();submitAttempt();location.hash='#progression'});await phone.waitForTimeout(300);
-  for(const h of ['#progression','#missions','#tp/cooling','#cours/fiber']){
+  for(const h of ['#progression','#missions','#tp/cooling','#cours/fiber','#sujets/IR-7F3A']){
    await phone.evaluate(h=>{location.hash=h},h);await phone.waitForTimeout(250);
    const over=await phone.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
    ok(over<=1,'Mobile sans débordement '+h+' ('+over+' px)');
   }
 
-  // 6. Aucune erreur JavaScript ni violation de la politique de sécurité.
+  // 7. Aucune erreur JavaScript ni violation de la politique de sécurité.
   ok(errors.length===0,'Erreurs navigateur :\n'+errors.join('\n'));
   console.log(checks+' contrôles en navigateur réel (Chromium) PASS');
  }finally{if(browser)await browser.close();srv.kill()}

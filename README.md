@@ -1,4 +1,4 @@
-# CP5LabStudio 4.3 · Séance temporaire
+# CP5LabStudio 4.4 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -36,6 +36,10 @@ La version 3.0 utilise habituellement le port 8085. Le nouveau conteneur utilise
 
 5. Lors d’une autre séance, ouvrez « J’ai déjà mes scores de départ dans PRONOTE ». Recopiez les quatorze chiffres, par exemple 31131222222222. Le nouveau QCM sera comparé à cette référence déclarée. Un ancien code à sept chiffres (versions antérieures à 4.2, ordre : bases, RC, filtrage, Wi-Fi, réflectométrie, EIB, synthèse) reste accepté : les sept domaines ajoutés apparaissent alors « non mesurés » et l’évolution est calculée sur les seuls domaines communs. Une note globale seule ne permet pas de reconstituer les scores.
 6. Après report par l’enseignant, cliquez sur « Fin de séance » et fermez tous les onglets du laboratoire. Le rechargement et la fermeture font perdre les réponses, les notes et les réglages. Ne rechargez pas avant d’avoir présenté le bilan.
+
+## Sujets d’entraînement E4
+
+Le menu « Sujets E4 » génère un sujet d’entraînement au format de l’épreuve : option IR (1 h 30, 3 parties) ou ER (2 h, 4 parties). Un site industriel fictif sert de fil conducteur, avec des documents techniques et un barème sur 20. Le code du sujet, par exemple `IR-7F3A`, redonne exactement le même sujet : distribuez le code ou imprimez le sujet, puis retrouvez le corrigé détaillé avec ce code. L’élève peut saisir ses réponses et obtenir une note indicative ; les justifications restent à évaluer. Les sujets sont générés et ne reproduisent aucun sujet officiel.
 
 ## Mesures réelles avec une carte ESP32 ou Arduino
 

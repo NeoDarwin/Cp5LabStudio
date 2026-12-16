@@ -17,10 +17,10 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 9 | 4.1.0 | Fibre optique, boucle fermée (MLI, ventilation), fonctions ER (AOP, alimentation) | Livrée |
 | 10 | 4.2.0 | Mesures réelles par Web Serial (ESP32 ou Arduino) et QCM de positionnement étendu aux 14 domaines | Livrée |
 | 11 | 4.3.0 | Fiabilisation : tests en navigateur réel (Playwright) et compilation des croquis Arduino/ESP32 dans la CI, diagramme de rayonnement d’antenne | Livrée |
-| 12 | 4.4.0 | Générateur de sujets d’entraînement E4, option IR ou ER, avec corrigé et barème (voir ci-dessous) | À faire |
+| 12 | 4.4.0 | Générateur de sujets d’entraînement E4, option IR ou ER, avec corrigé et barème (voir ci-dessous) | Livrée |
 | 13 | 4.5.0 | Outils enseignant : fiche de séance par mission, vue « classe » sans conservation à partir des codes PRONOTE | À faire |
 
-## Étape 12 · Générateur de sujets E4 (conception)
+## Étape 12 · Générateur de sujets E4 (livré en 4.4.0 : `Web/src/sujets.js`, page « Sujets E4 »)
 
 **But.** Produire à la demande un sujet d’entraînement de physique au format de l’épreuve E4 : option IR en 1 h 30 ou option ER en 2 h. Chaque sujet est accompagné de son corrigé et de son barème sur 20.
 

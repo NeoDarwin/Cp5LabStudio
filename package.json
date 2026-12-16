@@ -1,9 +1,9 @@
 {
   "name": "cp5labstudio",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "private": true,
   "scripts": {
-    "test": "node tests/physics.test.cjs && node tests/lessons.test.cjs && node tests/session.test.cjs && node tests/render.test.cjs && node tests/gltf.test.cjs",
+    "test": "node tests/physics.test.cjs && node tests/lessons.test.cjs && node tests/session.test.cjs && node tests/sujets.test.cjs && node tests/render.test.cjs && node tests/gltf.test.cjs",
     "missions": "python3 -B outils/missions.py",
     "build:3d": "node outils/three/build.mjs",
     "test:e2e": "node tests/e2e.test.cjs"

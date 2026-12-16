@@ -9,7 +9,7 @@ function quizDraft(v=0){
  return {version:v,form:'AB'[v],keys,questions,pos:0,answers:Array(pool.length).fill(null)}
 }
 function clearSession(){
- session={groups:domains,attempts:[],review:[],draft:quizDraft(),reference:null};realReset();
+ session={groups:domains,attempts:[],review:[],draft:quizDraft(),reference:null};realReset();examReset();
  practice={};resume='';freshState()
 }
 function submitAttempt(){

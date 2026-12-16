@@ -22,6 +22,7 @@ Le port 8085 correspond à la version 3.0 avec stockage local. Cette installatio
 | Web | Version étudiante, treize missions, QCM, anneaux, exercices, carnet et support de cours |
 | missions | Source unique des missions, un fichier JSON par mission |
 | questions.py et regenerer.py | Séries A et B et génération du fichier Web/src/bank.js |
+| Web/src/sujets.js | Générateur de sujets E4 : une partie par mission (`PARTS`), sites industriels (`SITES`), graine, barème ; testé par `tests/sujets.test.cjs` sur 3 000 sujets |
 | Materiel | Croquis Arduino et ESP32 des mesures réelles (Web Serial), voir Materiel/README.md |
 | server.py | Serveur statique sans API de collecte |
 | Edition | Sources du cours, génération des équations, des figures et du PDF |

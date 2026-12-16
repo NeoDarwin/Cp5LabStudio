@@ -11,7 +11,7 @@ const paths={
  reset:'M4 11a8 8 0 1 1 2 7M4 5v6h6',eye:'M2 12Q12-4 22 12 12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z'
 };
 function icon(k,n=19){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
-const nav=[['missions','grid','Missions'],['cours','book','Cours'],['tp','flask','TP'],['carnet','journal','Carnet'],['progression','bars','Progression']];
+const nav=[['missions','grid','Missions'],['cours','book','Cours'],['tp','flask','TP'],['carnet','journal','Carnet'],['sujets','print','Sujets E4'],['progression','bars','Progression']];
 const tabs=[['scene','cube','Scène 3D'],['cours','book','Cours'],['tp','flask','TP']];
 let page,lab,mod,leave=()=>{};
 const link=(href,label,c='')=>'<a class="'+c+'" href="#'+href+'">'+label+'</a>';
@@ -52,6 +52,7 @@ function render(){
  leave();leave=()=>{};
  if(!session.attempts.length||location.hash==='#diagnostic'){survey();return}
  if(location.hash==='#progression'){page='progression';header();dashboard();return}
+ if(location.hash.startsWith('#sujets')){page='sujets';header();drawExam();return}
 
  const [raw,id]=location.hash.slice(1).split('?')[0].split('/');page=['scene','cours','tp','carnet'].includes(raw)?raw:'missions';lab=catalog.find(c=>c.id===id);if(!lab&&page==='scene')page='missions';mod=modules.find(m=>m.id===id);state.active=page==='tp'&&mod?id:'home';header();
  const body=page==='carnet'?notebook():!lab?home():subnav()+(page==='scene'?scene():page==='cours'?course():!mod?synthesis():'<div class="brief">'+(location.hash.endsWith('?audit')?link('tp/campus','Retour à la recette','button secondary'):'')+'<b>'+lab.name+' · </b>'+lab.job+'<details><summary>Compte rendu attendu</summary>'+lab.deliver+'</details></div><div id="screen">'+bench(mod)+'</div>');

@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.4.0 — Étape 12 · Générateur de sujets d’entraînement E4 (IR et ER)
+
+- Nouveau menu « Sujets E4 » : sujet d’entraînement au format de l’épreuve, option IR (1 h 30, 3 parties) ou ER (2 h, 4 parties), barème sur 20 réparti selon le temps estimé de chaque question (demi-points).
+- Chaque sujet se déroule dans un site industriel fictif (plateforme logistique, usine agroalimentaire, station de traitement des eaux, centre de données). Ses parties indépendantes, avec mise en situation et documents techniques, sont tirées de 12 missions :
+  - IR : boucle LC, RS485, LoRaWAN, Wi-Fi, réflectométrie, fibre, KNX, énergie et PoE ;
+  - ER : RC, filtre numérique, capteurs et CAN, MLI, AOP et alimentation, LoRaWAN, boucle LC, énergie.
+  Toutes les valeurs sont calculées par le moteur physique des bancs.
+- Code de sujet (ex. `IR-7F3A`, 65 536 sujets par option) : le même code redonne exactement le même sujet, sans rien stocker. Saisie des réponses, note indicative, corrigé détaillé avec calculs, impression du sujet (avec espaces de réponse) et du corrigé.
+- Tests : `tests/sujets.test.cjs` vérifie 3 000 sujets. Il contrôle la reproductibilité, le barème à 20, la durée, la compatibilité des parties, des réponses finies et acceptées, le refus des réponses fausses et des grandeurs réalistes. S’y ajoutent 180 contrôles de rendu et 72 en navigateur réel.
+
 ## 4.3.0 — Étape 11 · Fiabilisation : navigateur réel, croquis compilés, diagramme d’antenne
 
 - Tests de bout en bout dans Chromium (`npm run test:e2e`, Playwright 1.63, 67 contrôles), lancés par la CI à chaque push. Ils couvrent :
