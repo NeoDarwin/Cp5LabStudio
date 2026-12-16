@@ -58,7 +58,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -195,6 +195,10 @@ namespace CP5LabStudio {
     case "cooling":
      value=Mathf.Round(Slider("Rapport cyclique MLI (%) · ventilateur 12 V",0,100));
      GUILayout.Label($"α = {value} %\nTension moyenne = {value/100f*12:F2} V\nValeur efficace = {Math.Sqrt(value/100.0)*12:F2} V",text);break;
+    case "antenna":
+     value=Mathf.Round(Slider("Angle d’ouverture horizontal θH (°) · θV = 14°, capteur à 30° de l’axe, 1,5 km en ville",30,360));
+     double gA=10*Math.Log10(.7*41253/(value*14)),offA=value>=360?0:Math.Min(20,12*Math.Pow(30/value,2)),lA=31.2+35*Math.Log10(1500),prA=14+gA-offA-1.9-lA;
+     GUILayout.Label($"θH = {value}°\nGain ≈ {gA:F1} dBi · hors axe {offA:F1} dB\nAffaiblissement = {lA:F1} dB · reçu {prA:F1} dBm\nMarge SF9 = {prA+129:F1} dB ({(prA+129>=10?"conforme":"insuffisante")})",text);break;
     case "modulation":
      value=Mathf.Round(Slider("Bits par symbole n · canal de 25 kHz, β = 0,25, S/B mesuré 22 dB",1,10));
      int states=1<<(int)value;double rateM=value*20,snrNeed=value<=1?7:value<=2?10:3*value+5;

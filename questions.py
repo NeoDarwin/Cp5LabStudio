@@ -8,12 +8,13 @@ for _l in (Path(__file__).resolve().parent/'Edition/cours.txt').read_text(encodi
 def _page(k):return _order.index(k)+1
 names=[('base','Bases de calcul'),('rc','Circuit RC'),('filter','Filtrage numérique'),('wifi','Liaison Wi-Fi'),('tdr','Réflectométrie'),('eib','Bus EIB / KNX'),
  ('parking','Boucle inductive LC'),('rs485','Bus RS485'),('lora','LoRaWAN et antennes'),('coldroom','Capteurs, CAN et incertitudes'),('energy','Énergie et PoE'),
- ('fiber','Fibre optique'),('cooling','Commande MLI et électronique'),('modulation','Modulations numériques'),('campus','Synthèse et décision')]
+ ('fiber','Fibre optique'),('cooling','Commande MLI et électronique'),('modulation','Modulations numériques'),('antenna','Antennes et propagation urbaine'),('campus','Synthèse et décision')]
 groups=[(k,t,_page(k)) for k,t in names]
 # Anciens codes PRONOTE : pour chaque ancienne longueur, position dans `names` de chaque chiffre du code.
 # Ajouter ici la liste complète des domaines de la version précédente à chaque nouveau domaine.
 _layouts=[['base','rc','filter','wifi','tdr','eib','campus'],
- ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','campus']]
+ ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','campus'],
+ ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','campus']]
 _keys=[k for k,_ in names]
 legacy={str(len(l)):[_keys.index(k) for k in l] for l in _layouts}
 # Ligne = étape | objectif | énoncé A | choix 1/2/3 | explication | énoncé B | choix 1/2/3 | explication
@@ -73,6 +74,10 @@ rows = """2|Convertir les préfixes|Combien de secondes représentent 3 ms ?|0,0
 2|Calculer un débit binaire|Un modem 64-QAM fonctionne à 10 kBd. Quel est son débit ?|60 kbit·s⁻¹/640 kbit·s⁻¹/10 kbit·s⁻¹|n = log2 64 = 6 ; D = 6 × 10 kBd.|Combien de bits transporte un symbole 256-QAM ?|8/256/16|n = log2 256 = 8.
 3|Appliquer la formule de Shannon|Canal de 10 kHz, S/B de 30 dB. Quelle capacité maximale ?|Environ 100 kbit·s⁻¹/300 kbit·s⁻¹/30 kbit·s⁻¹|S/B = 1 000 ; C = 10 × log2(1 001) ≈ 10 × 10.|Quel rapport de puissances correspond à 20 dB ?|100/20/1 000|10^(20/10) = 100.
 4|Choisir une modulation|Le S/B mesuré vaut 20 dB. 16-QAM exige 17 dB, 64-QAM 24 dB. Que choisir ?|16-QAM/64-QAM/Les deux conviennent|Seule la 16-QAM a un S/B exigé inférieur au S/B mesuré.|Un canal de 25 kHz avec β = 0,25 : quelle rapidité maximale ?|20 kBd/25 kBd/31,25 kBd|R = B ÷ (1 + β) = 25 ÷ 1,25.
+1|Définir l’angle d’ouverture|L’angle d’ouverture à −3 dB est délimité par les directions où la puissance rayonnée vaut…|la moitié du maximum/le quart du maximum/zéro|−3 dB correspond à un rapport de puissance de 1/2.|Diviser par deux l’angle d’ouverture horizontal fait gagner environ…|3 dB/6 dB/1 dB|Le gain est inversement proportionnel au produit des angles : ×2, soit +3 dB.
+2|Utiliser le modèle urbain|En ville (n = 3,5), de combien augmente l’affaiblissement quand la distance est multipliée par 10 ?|35 dB/20 dB/3,5 dB|10 × n × log 10 = 10 × 3,5.|En espace libre, doubler la distance ajoute…|6 dB/3 dB/20 dB|20 × log 2 ≈ 6 dB.
+3|Calculer un ROS|Antenne de 75 Ω sur une ligne de 50 Ω. Coefficient de réflexion Γ ?|0,2/0,5/1,5|Γ = (75 − 50) ÷ (75 + 50) = 25 ÷ 125.|Γ = 0,2. Que vaut le ROS ?|1,5/1,2/0,8|ROS = (1 + 0,2) ÷ (1 − 0,2).
+4|Choisir un câble|15 m de câble à 50 dB pour 100 m. Quelles pertes ?|7,5 dB/0,75 dB/50 dB|50 × 15 ÷ 100.|Pour réduire les pertes d’un câble de 15 m, que faire ?|Choisir un câble à plus faible affaiblissement linéique/Allonger le câble/Utiliser une antenne de 75 Ω|Les pertes valent affaiblissement linéique × longueur.
 1|Appliquer une limite stricte|Le délai doit être inférieur à 5 ms. On mesure exactement 5 ms. Quel avis donner ?|Non conforme/Conforme/Il faut arrondir|La limite stricte exclut l’égalité.|La marge doit être au moins égale à 6 dB. On mesure 6 dB. Quel avis donner ?|Conforme/Non conforme/Il faut arrondir|La borne est incluse lorsque la consigne dit « au moins ».
 2|Comparer sans arrondir|Le gain maximal vaut 0,1. Le calcul donne 0,10059. Quelle décision prendre ?|Refuser ce réglage/Accepter car on affiche 0,10/Comparer uniquement le gain continu|La valeur avant arrondi dépasse la limite.|Le gain maximal vaut 0,1. On trouve 0,0997. Que conclure pour cette mesure ?|Le seuil est respecté/Le gain est trop élevé/Il faut arrondir à l’entier|La valeur complète est inférieure à la limite.
 3|Justifier un résultat|Quel relevé justifie que la marge respecte une exigence de 6 dB minimum ?|7 dB mesurés, soit 1 dB de réserve/Le voyant est allumé/Le signal semble bon|La mesure avec son unité permet une comparaison chiffrée.|Que présenter pour prouver qu’un délai est inférieur à 5 ms ?|4,7 ms mesurées, soit 0,3 ms de réserve/Le montage semble rapide/Le composant est neuf|Une décision défendable associe mesure, unité et écart à l’exigence.

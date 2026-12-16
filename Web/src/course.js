@@ -13,6 +13,7 @@ const checks={
  fiber:["Un pic de cassure revient 40 µs après l’impulsion dans une fibre d’indice 1,468. À quelle distance, en km ?","km",4.09,0.03,"d = c·Δt/(2n) avec c = 3 × 10⁸ m/s."],
  cooling:["Un ventilateur 12 V est commandé en MLI avec α = 0,35. Quelle est la tension moyenne, en V ?","V",4.2,0.05,"Umoy = α·U."],
  modulation:["Un modem 16-QAM fonctionne à 20 kBd. Quel est son débit binaire, en kbit/s ?","kbit/s",80,0.5,"n = log2 16 = 4 bits par symbole ; D = n·R."],
+ antenna:["Une antenne d’impédance 75 Ω est reliée à un câble de 50 Ω. Quel est le ROS ?","",1.5,0.01,"Γ = (75 − 50)/(75 + 50) = 0,2 ; ROS = (1 + Γ)/(1 − Γ)."],
  campus:["Un équipement doit garder au moins 8 dB de marge. La mesure donne 7,7 dB. Quel est l’écart signé à l’exigence ?","dB",-.3,.001,"Pour une limite basse, retranchez la limite de la mesure. Une valeur négative indique un manque."]
 };
 function equation(i,primary){
@@ -45,6 +46,7 @@ const objectives={
  fiber:['CIEL · Transporter l’information · Support optique','Justifier une liaison optique par un bilan chiffré et localiser un défaut.','Une liaison de 2,5 km en multimode OM3 à 850 nm (3 dB/km) compte 4 connecteurs et 1 soudure. Le SFP émet −6 dBm, sa sensibilité vaut −17 dBm. La liaison fonctionne-t-elle avec 3 dB de marge ? Quelle fibre proposer ?','A = 7,5 + 2 + 0,1 = 9,6 dB, PR = −15,6 dBm, marge = −15,6 + 17 − 3 = −1,6 dB : la liaison n’est pas garantie. En monomode à 1 310 nm, A = 0,875 + 2,1 ≈ 3 dB et la marge vaut 5 dB.'],
  cooling:['CIEL · Utiliser l’information · Commande et régulation · Option ER','Régler une commande MLI en boucle fermée et dimensionner l’électronique associée.','Une sonde de 10 mV/°C doit couvrir 0 à 60 °C sur un CAN 0–3,3 V. Quel gain maximal pour l’AOP ? Avec R1 = 10 kΩ, quelle R2 normalisée ? La carte consomme 0,3 A sous 5 V à partir de 24 V : puissance dissipée par un régulateur linéaire ?','À 60 °C, la sonde donne 0,6 V ; G ≤ 3,3/0,6 = 5,5. R2 ≤ 45 kΩ : on choisit 39 kΩ (G = 4,9). Pd = (24 − 5) × 0,3 = 5,7 W : il faut un convertisseur à découpage.'],
  modulation:['CIEL · Transporter l’information · Modulations numériques','Choisir une modulation à partir du débit demandé, de la bande disponible et du rapport signal sur bruit.','Un canal radio de 12,5 kHz (β = 0,25) doit écouler 30 kbit/s. Le S/B mesuré vaut 20 dB. Quelle rapidité maximale ? Quelle modulation choisir parmi QPSK (10 dB), 16-QAM (17 dB) et 64-QAM (24 dB) ? Quelle est la capacité de Shannon du canal ?','Rmax = 12,5/1,25 = 10 kBd. QPSK donne 20 kbit/s, insuffisant ; 16-QAM donne 40 kbit/s avec 3 dB de marge de S/B : on la retient (64-QAM exigerait 24 dB). C = 12,5 × log2(1 + 100) ≈ 83 kbit/s : 40 kbit/s restent sous la limite.'],
+ antenna:['CIEL 2025 ER · bilan de liaison et antennes · Transporter l’information','Choisir une antenne et son câble à partir d’un bilan de liaison en milieu urbain.','Une passerelle doit couvrir un capteur à 1 km en ville dense (n = 4, 31,2 dB à 1 m). Le capteur émet 14 dBm avec 0 dBi ; la sensibilité vaut −129 dBm. L’antenne de 60° × 12° (η = 0,7) est alimentée par 10 m de RG213 (22 dB/100 m) ; son impédance vaut 60 Ω. Calculez le gain, le ROS, puis la marge.','G = 10·log(0,7 × 41 253/720) ≈ 16,0 dBi. Γ = 10/110 ≈ 0,091, ROS ≈ 1,2, pertes de désadaptation ≈ 0,04 dB. Câble : 2,2 dB. L = 31,2 + 40 × 3 = 151,2 dB. PR = 14 + 16 − 0,04 − 2,2 − 151,2 ≈ −123,4 dBm, marge ≈ 5,6 dB : insuffisante pour 10 dB, il faut un SF plus élevé ou un meilleur emplacement.'],
  campus:['Synthèse · SN 2021 Q35 à Q54','Relier chaque décision à une mesure et rédiger un avis justifié.','Le délai maximal doit rester strictement inférieur à 5 ms. Le banc affiche 5,00 ms et le relevé non arrondi indique 5,003 ms. Quel avis écrivez-vous ?','Le relevé dépasse la limite de 0,003 ms, soit 3 µs. Émettez une réserve, proposez une résistance plus faible à capacité identique, puis demandez une nouvelle mesure du délai et un contrôle des rebonds.']
 };
 function reader(l){
@@ -151,6 +153,11 @@ modulation:[
  ["Combien d’états compte une modulation qui transporte 4 bits par symbole ?","16","4","8",0,"M = 2^n = 2⁴ = 16."],
  ["Que modifie une modulation PSK ?","La phase de la porteuse","L’amplitude seulement","La fréquence",0,"Chaque symbole correspond à une phase ; l’amplitude reste constante."],
  ["Pourquoi la 256-QAM exige-t-elle un meilleur S/B que la 16-QAM ?","Ses points sont plus serrés","Elle occupe plus de bande","Elle utilise une porteuse plus haute",0,"À puissance égale, 256 points sont bien plus proches : un bruit plus faible suffit à confondre deux symboles."]
+],
+antenna:[
+ ["Réduire de moitié l’angle d’ouverture horizontal d’une antenne…","augmente son gain d’environ 3 dB","divise son gain par deux","ne change pas son gain",0,"G est inversement proportionnel au produit θH·θV : diviser θH par 2 double G, soit +3 dB."],
+ ["Que vaut le ROS d’une antenne parfaitement adaptée ?","1","0","∞",0,"Γ = 0 : aucune onde réfléchie, ROS = 1."],
+ ["En ville (n = 3,5), doubler la distance ajoute…","environ 10,5 dB d’affaiblissement","6 dB","3 dB",0,"10 × 3,5 × log 2 ≈ 10,5 dB, contre 6 dB en espace libre."]
 ],
 campus:[
  ["Un délai de 4 ms satisfait-il « moins de 4 ms » ?","Oui","Non","Toujours après arrondi",1,"La condition est stricte. Une valeur égale à la limite est refusée."],

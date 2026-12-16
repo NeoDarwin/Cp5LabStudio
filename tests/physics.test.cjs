@@ -37,6 +37,11 @@ let ml=P.modLink({type:"qam16",rs:20e3,bw:25e3,snr:22});eq(ml.bits,4);close(ml.r
 close(P.shannon(25e3,20)/1e3,166.455,1e-3);close(P.snrLin(30),1000,1e-9);close(P.ofdmRate({bits:10}).rate/1e6,143.382,1e-3);close(P.ofdmRate({width:"80",bits:10}).rate/1e6,600.49,1e-2);close(P.modBandwidth("fsk",10e3),22.5e3);
 for(const k of Object.keys(P.modTypes)){const c=P.constellation(k);if(c.length){eq(c.length,k==="ask"?2:2**P.modTypes[k].bits);close(c.reduce((a,[i,q])=>a+i*i+q*q,0)/c.length,1,1e-9)}}
 eq(P.modSymbols("qpsk",[1,0,1,1,0,0]).map(x=>x.v),[2,3,0]);close(P.modWave("bpsk",[1,0],0),P.constellation("bpsk")[1][0]);eq(P.noisyConstellation("fsk",20).length,0);ok(Math.abs(P.noisyConstellation("qpsk",40,4)[0][0]-Math.SQRT1_2)<.05,"Nuage serré à 40 dB");
+close(P.beamGain(90,14),13.6018,1e-4);close(P.beamGain(360,20),6.032,1e-3);close(P.offAxis(45,90),3);eq(P.offAxis(80,360),0);eq(P.offAxis(300,90),20);
+let mm=P.mismatch(75);close(mm.gamma,.2);close(mm.vswr,1.5);close(mm.ml,.17729,1e-5);close(mm.rl,13.9794,1e-4);eq(P.mismatch(50).vswr,1);
+close(P.pathLoss(1500,868e6,3.5),142.37,1e-2);close(P.pathLoss(2000,868e6,2)-P.pathLoss(1000,868e6,2),6.0206,1e-4);
+let ul=P.urbanLink({thH:90,thV:14,phi:30,dKm:1.5,n:3.5,zl:50,coax:"lmr400",len:15,sf:9});close(ul.margin,11.0,.05);eq(ul.ok,true);close(P.urbanLink({thH:90,thV:14,phi:30,dKm:ul.dmax,n:3.5,zl:50,coax:"lmr400",len:15,sf:9}).margin,10,1e-6);
+eq(P.urbanLink({thH:360,thV:20,phi:30,dKm:1.5,n:3.5,zl:80,coax:"rg58",len:15,sf:9}).ok,false);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);

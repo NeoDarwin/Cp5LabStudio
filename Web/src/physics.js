@@ -104,5 +104,16 @@
   // Débit OFDM (Wi-Fi 6, 802.11ax) : sous-porteuses de données × bits × rendement du code / durée de symbole (12,8 µs + 0,8 µs de garde).
   const ofdmCarriers={"20":234,"40":468,"80":980};
   const ofdmRate=({width="20",bits,code=5/6,ts=13.6e-6,streams=1})=>({nsc:ofdmCarriers[width],rate:ofdmCarriers[width]*bits*code*streams/ts});
-  return {modTypes,snrLin,shannon,modBandwidth,modLink,constellation,noisyConstellation,modSymbols,modWave,ofdmCarriers,ofdmRate,dipole,antennaTilt,serialLine,rcTauFit,fiberTypes,fiberBudget,numAperture,otdr,pwm,nonInverting,linearReg,fanLoop,dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  // Antenne directive : gain estimé depuis les angles d'ouverture à −3 dB (rendement η), atténuation hors axe (modèle parabolique plafonné).
+  const beamGain=(thH,thV,eta=.7)=>10*Math.log10(eta*41253/(Math.min(thH,360)*thV));
+  const offAxis=(phi,thH,floor=20)=>thH>=360?0:Math.min(floor,12*(phi/thH)**2);
+  // Propagation : modèle log-distance, référence 1 m en espace libre ; n = 2 en espace libre, 3 à 4 en ville.
+  const pathLoss=(dM,fHz,n=2)=>freeLoss(fHz,1)+10*n*Math.log10(Math.max(dM,1));
+  const coaxTypes={rg58:{label:"RG58",att:50},rg213:{label:"RG213",att:22},lmr400:{label:"LMR-400",att:12.8}};
+  // Adaptation d'impédance (charge résistive) : coefficient de réflexion, ROS, affaiblissement de réflexion, pertes de désadaptation.
+  const mismatch=(zl,z0=50)=>{const g=Math.abs((zl-z0)/(zl+z0));return {gamma:g,vswr:(1+g)/(1-g),rl:g<1e-9?Infinity:-20*Math.log10(g),ml:g<1e-9?0:-10*Math.log10(1-g*g),reflected:g*g}};
+  const urbanLink=({pe=14,ge=0,thH,thV,phi=0,dKm,f=868e6,n=3.5,zl=50,coax="lmr400",len=10,sf=7,margin=10})=>{const gr=beamGain(thH,thV),off=offAxis(phi,thH),mm=mismatch(zl),cable=coaxTypes[coax].att*len/100,
+   pl=pathLoss(dKm*1e3,f,n),pr=pe+ge+gr-off-mm.ml-cable-pl,sens=loraSens[sf],m=pr-sens,budget=pe+ge+gr-off-mm.ml-cable-sens-margin,dmax=10**((budget-freeLoss(f,1))/(10*n))/1e3;
+   return {gr,off,mm,cable,pl,pr,sens,margin:m,ok:m>=margin,dmax,fsl1:freeLoss(f,1)}};
+  return {beamGain,offAxis,pathLoss,coaxTypes,mismatch,urbanLink,modTypes,snrLin,shannon,modBandwidth,modLink,constellation,noisyConstellation,modSymbols,modWave,ofdmCarriers,ofdmRate,dipole,antennaTilt,serialLine,rcTauFit,fiberTypes,fiberBudget,numAperture,otdr,pwm,nonInverting,linearReg,fanLoop,dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

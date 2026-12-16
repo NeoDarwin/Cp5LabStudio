@@ -1,4 +1,4 @@
-# CP5LabStudio 4.5 · Séance temporaire
+# CP5LabStudio 4.6 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -21,10 +21,10 @@ La version 3.0 utilise habituellement le port 8085. Le nouveau conteneur utilise
 
 Le bouton « Passer le diagnostic » permet d’accéder directement aux missions et aux sujets (démonstration, séance ciblée) ; le diagnostic reste disponible depuis la page Progression.
 
-1. Au premier diagnostic, répondez aux 60 questions. Quinze domaines, un par mission plus les bases de calcul, ont chacun quatre questions. Une bonne réponse vaut un point. Une erreur ou une réponse inconnue vaut zéro.
+1. Au premier diagnostic, répondez aux 64 questions. Seize domaines, un par mission plus les bases de calcul, ont chacun quatre questions. Une bonne réponse vaut un point. Une erreur ou une réponse inconnue vaut zéro.
 2. Sur les tuiles, un anneau indique la proportion à acquérir au dernier QCM validé. Trois bonnes réponses sur quatre donnent 25 % restants. Les exercices et les étapes de TP sont distingués du questionnaire.
 3. Dans Progression, révisez les chapitres recommandés. « Me réévaluer » alterne les deux séries. L’autoévaluation reste à confirmer par le professeur. Le score sur 20 vaut 20 × bonnes réponses / 56.
-4. Cliquez sur « Présenter le bilan ». Le professeur peut saisir dans PRONOTE les quinze scores de départ puis les résultats ultérieurs. Gardez cet ordre précis.
+4. Cliquez sur « Présenter le bilan ». Le professeur peut saisir dans PRONOTE les seize scores de départ puis les résultats ultérieurs. Gardez cet ordre précis.
    
    | Position | Domaine | Position | Domaine |
    |---|---|---|---|
@@ -35,9 +35,10 @@ Le bouton « Passer le diagnostic » permet d’accéder directement aux mission
    | 5 | Réflectométrie | 12 | Fibre optique |
    | 6 | Bus EIB / KNX | 13 | Commande MLI et électronique |
    | 7 | Boucle inductive LC | 14 | Modulations numériques |
-   |   |   | 15 | Synthèse et décision |
+   |   |   | 15 | Antennes et propagation urbaine |
+   |   |   | 16 | Synthèse et décision |
 
-5. Lors d’une autre séance, ouvrez « J’ai déjà mes scores de départ dans PRONOTE ». Recopiez les quinze chiffres, par exemple 311312222222222. Les anciens codes à 7 et 14 chiffres restent acceptés. Le nouveau QCM sera comparé à cette référence déclarée. Un ancien code à sept chiffres (versions antérieures à 4.2, ordre : bases, RC, filtrage, Wi-Fi, réflectométrie, EIB, synthèse) reste accepté : les sept domaines ajoutés apparaissent alors « non mesurés » et l’évolution est calculée sur les seuls domaines communs. Une note globale seule ne permet pas de reconstituer les scores.
+5. Lors d’une autre séance, ouvrez « J’ai déjà mes scores de départ dans PRONOTE ». Recopiez les seize chiffres, par exemple 3113122222222222. Les anciens codes à 7, 14 et 15 chiffres restent acceptés. Le nouveau QCM sera comparé à cette référence déclarée. Un ancien code à sept chiffres (versions antérieures à 4.2, ordre : bases, RC, filtrage, Wi-Fi, réflectométrie, EIB, synthèse) reste accepté : les sept domaines ajoutés apparaissent alors « non mesurés » et l’évolution est calculée sur les seuls domaines communs. Une note globale seule ne permet pas de reconstituer les scores.
 6. Après report par l’enseignant, cliquez sur « Fin de séance » et fermez tous les onglets du laboratoire. Le rechargement et la fermeture font perdre les réponses, les notes et les réglages. Ne rechargez pas avant d’avoir présenté le bilan.
 
 ## Sujets d’entraînement E4

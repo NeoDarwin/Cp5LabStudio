@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.6.0 — Étape 14 · Mission « Passerelle urbaine » (antennes, propagation urbaine, ROS)
+
+- Nouvelle mission, contextualisée dans une métropole : des capteurs de stationnement LoRaWAN, à 1,5 km de l’hôtel de ville, doivent être couverts par une passerelle installée sur le toit. Le premier essai échoue (antenne omnidirectionnelle, 15 m de RG58, antenne de 80 Ω).
+- Le banc estime le gain d’après les angles d’ouverture à −3 dB, G ≈ 10·log(0,7 × 41 253/(θH·θV)), et l’atténuation hors axe 12·(φ/θH)². Il applique le modèle log-distance (n = 2 à 4) et calcule Γ, le ROS, les pertes de désadaptation, les pertes du câble (RG58, RG213, LMR-400), le bilan complet et la portée.
+- Instruments : diagramme de rayonnement horizontal en dB, affaiblissement selon la distance comparé aux pertes admissibles, ROS en fonction de l’impédance de l’antenne.
+- Cours en 4 chapitres (gain et angle d’ouverture, propagation urbaine et lecture d’un modèle de sujet A = 40 log d + k, adaptation et ROS, bilan complet), avec exemple résolu. Le PDF compte 76 pages.
+- QCM de positionnement : domaine « Antennes et propagation urbaine » (16 domaines, 64 questions). Les anciens codes à 7, 14 et 15 chiffres restent acceptés.
+- Sujets E4 : nouvelle partie « Antenne et bilan de liaison en milieu urbain » (IR et ER) dans trois sites.
+
 ## 4.5.0 — Étape 13 · Mission « Télérelève radio » (modulations numériques)
 
 - Nouvelle mission, contextualisée dans un syndicat des eaux : 12 000 compteurs relevés à distance, des concentrateurs de quartier reliés au poste central par un modem radio UHF dans un canal de 25 kHz, et un magasin équipé en Wi-Fi 6.

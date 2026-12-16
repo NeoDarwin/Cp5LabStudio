@@ -91,6 +91,13 @@
     "deliver": "Choisissez la modulation et la rapidité du modem : nombre de bits par symbole, débit binaire, bande occupée par rapport au canal de 25 kHz, et S/B exigé par rapport au S/B mesuré. Comparez à la capacité de Shannon du canal, puis calculez le débit d’un point d’accès Wi-Fi 6 avec la même modulation."
   },
   {
+    "id": "antenna",
+    "name": "Passerelle urbaine",
+    "topic": "Antennes directives, propagation urbaine et adaptation 50 Ω",
+    "job": "La métropole équipe le quartier de la gare de capteurs de stationnement LoRaWAN, à 1,5 km de l’hôtel de ville. La passerelle est installée dans les combles, son antenne sur le toit. Le premier essai échoue : antenne omnidirectionnelle, 15 m de câble RG58 et une antenne mal adaptée. Le cahier des charges exige un ROS d’au plus 1,5 et 10 dB de marge en SF9.",
+    "deliver": "Estimez le gain de l’antenne à partir de ses angles d’ouverture à −3 dB et l’atténuation hors axe vers le quartier. Calculez l’affaiblissement en ville avec le modèle log-distance, le coefficient de réflexion, le ROS et les pertes de désadaptation, puis les pertes du câble. Établissez le bilan de liaison et proposez une installation conforme."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",
