@@ -1,0 +1,620 @@
+#base|Lire une formule et une courbe
+##Identifier les lettres et les unités
+Une grandeur est ce que l’on cherche à mesurer ou à calculer. Son symbole est une lettre. Dans U = 3 V, U désigne la tension et V est le symbole de l’unité, le volt. Une même lettre peut changer de sens d’un chapitre à l’autre. Lisez toujours sa définition locale.
+##Isoler une inconnue
+Une égalité reste vraie si l’on effectue la même opération des deux côtés. Pour retrouver le courant dans la loi d’Ohm, divisez les deux membres par R. Une résistance de 2 kΩ sous 6 V laisse passer 3 mA.
+=U=RI\qquad \frac{U}{R}=\frac{RI}{R}=I
+=I=\frac{6}{2000}=0{,}003\,\mathrm{A}=3\,\mathrm{mA}
+##Comprendre une fonction
+Une fonction associe à chaque valeur d’entrée une valeur de sortie. La notation u(t) signifie « tension à l’instant t ». Pour lire u(2 ms), partez de 2 ms sur l’axe horizontal, montez jusqu’à la courbe puis lisez la tension sur l’axe vertical.
+##Passer d’une variation à une pente
+La lettre Δ indique une différence, valeur finale moins valeur initiale. La pente compare la variation verticale à l’intervalle horizontal. Une tension qui passe de 1 à 4 V en 2 ms augmente en moyenne de 1,5 V par milliseconde.
+=\frac{\Delta u}{\Delta t}=\frac{4-1}{0{,}002}=1500\,\mathrm{V/s}
+##Calculer une proportion
+Un pourcentage est une fraction dont le dénominateur est 100. Pour parcourir 80 % du chemin entre 2 et 7 V, calculez le chemin total, multipliez par 0,80 puis ajoutez la valeur de départ.
+=2+0{,}80\times(7-2)=6\,\mathrm{V}
+!Masquez la dernière ligne. Quelle tension correspond à la moitié du même parcours ? Le milieu entre 2 et 7 V est 4,5 V. Une division de 7 par deux aurait oublié la condition initiale.
+#base|Calculer avec les bonnes unités
+##Écrire la relation avant de saisir les nombres
+Repérez la grandeur demandée et son unité. Écrivez la formule littérale, isolez l’inconnue, puis remplacez les lettres par les grandeurs converties. Gardez les décimales jusqu’à la comparaison avec le seuil.
+@Préfixe|Multiplicateur|Exemple de conversion
+@giga · G|10⁹|5 GHz = 5 × 10⁹ Hz
+@méga · M|10⁶|180 Mm/s = 1,80 × 10⁸ m/s
+@kilo · k|10³|4,7 kΩ = 4 700 Ω
+@milli · m|10⁻³|3 ms = 0,003 s
+@micro · µ|10⁻⁶|80 µs = 0,000 080 s
+@nano · n|10⁻⁹|33 nF = 33 × 10⁻⁹ F
+##Manipuler les puissances de dix
+Dans un produit, additionnez les exposants. Dans un quotient, soustrayez-les. La touche EXP ou EE de la calculatrice saisit la puissance de dix. Pour 33 nF, entrez 33 EXP (−) 9.
+=10^a\,10^b=10^{a+b}\qquad \frac{10^a}{10^b}=10^{a-b}
+##Choisir la bonne fonction
+Le logarithme népérien ln inverse l’exponentielle de base e. Le logarithme décimal log inverse une puissance de dix. Le filtre numérique emploie des angles en radians. La fonction arccos donne l’angle dont on connaît le cosinus.
+=\ln(e^x)=x\qquad \log_{10}(10^x)=x
+##Vérifier la dimension et l’ordre de grandeur
+Une fréquence est l’inverse d’une période. Une vitesse multipliée par un temps donne une longueur. Un gain linéaire est un rapport sans unité. Vérifiez le signe d’une différence lorsque les deux valeurs sont négatives.
+!Pour les seuils, « au moins » signifie ≥, « au plus » signifie ≤ et « moins de » signifie <. Une valeur de 0,1004 affichée à deux décimales semble égale à 0,10 alors qu’elle dépasse 0,1.
+#rc|Pourquoi la tension monte-t-elle lentement ?
+##Un courant transporte des charges
+La tension, en volts, est une différence de potentiel entre deux points. L’intensité, en ampères, mesure la quantité de charge qui passe chaque seconde. La résistance limite cette intensité. À tension identique, doubler la résistance divise le courant par deux.
+=I=\frac{U_R}{R}\qquad 1\,\mathrm{A}=1\,\mathrm{C/s}
+##Que fait le condensateur ?
+Deux armatures séparées par un isolant accumulent des charges opposées. La capacité C indique la charge nécessaire pour augmenter la tension de 1 V. Avec une grande capacité, un même courant fait monter la tension plus lentement.
+=Q=C\,u_C\qquad \frac{\Delta u_C}{\Delta t}=\frac{I_{\mathrm{moy}}}{C}
+##Lire la pente d’une courbe
+Pour un échelon de 0 à 5 V, toute la tension est d’abord aux bornes de la résistance. À mesure que le condensateur se charge, la tension restante aux bornes de R diminue. Le courant diminue aussi. La courbe devient de moins en moins pentue.
+~rc
+La pente moyenne est la variation de tension divisée par la durée. La dérivée donne cette pente à un instant précis en réduisant l’intervalle autour de cet instant. Si la courbe est horizontale, la dérivée est nulle.
+!Imaginez que vous doubliez R. Au même instant, quelle courbe est la plus haute ? La plus petite résistance laisse passer davantage de courant au départ. La tension finale reste la même.
+#rc|Prévoir le temps de charge avec Kirchhoff
+##Lire le circuit avant de calculer
+Un nœud regroupe les points reliés par des fils idéaux, donc au même potentiel. Une branche relie deux nœuds. Une maille est un chemin fermé. Ici, le générateur impose e(t) entre A et M. La sortie est la tension du condensateur entre B et M. M sert de référence à 0 V.
+~circuit
+##Loi des nœuds · Conserver la charge
+Au nœud B, le courant de la résistance arrive par la gauche. Le courant du condensateur repart vers M. Une éventuelle sonde prélève un courant de mesure. La somme des courants entrants égale la somme des courants sortants.
+=i_R=i_C+i_{\mathrm{sonde}}
+Dans le TP, l’oscilloscope est supposé idéal. Son courant est nul. On a donc un seul courant i dans R et dans C. La flèche de courant est un sens de référence. Une valeur négative indique un courant dans l’autre sens.
+##Loi des mailles · Additionner les tensions
+Une tension est une différence de potentiels. Parcourez la boucle de M vers A, puis B et enfin M. Le potentiel monte de e, baisse de la tension de R puis baisse de celle de C. Le retour au point initial impose une somme nulle.
+=e=V_A-V_M\qquad u_R=V_A-V_B\qquad u_C=V_B-V_M
+*e(t)-u_R(t)-u_C(t)=0
+!À l’instant où le générateur impose 5 V et où le condensateur vaut 2 V, la résistance porte 3 V. Avec 10 kΩ, le courant vaut 0,30 mA. Contrôlez toujours la somme des tensions.
+#rc|Établir l’équation différentielle
+##Choisir l’inconnue
+Nous cherchons la tension de sortie à chaque instant. Une équation différentielle relie une fonction inconnue à une ou plusieurs de ses dérivées. Ici, la fonction est la tension du condensateur. Sa dérivée est la vitesse de variation de cette tension en V/s.
+##Écrire les lois des deux composants
+La loi d’Ohm relie la tension de la résistance au courant qui la traverse. Pour le condensateur, la charge de l’armature reliée à B vaut C fois la tension. Le courant entrant est la variation de cette charge par unité de temps.
+=u_R(t)=R\,i_R(t)\qquad q(t)=C\,u_C(t)
+=i_C(t)=\frac{\mathrm{d}q}{\mathrm{d}t}=C\,\frac{\mathrm{d}u_C}{\mathrm{d}t}
+La capacité est constante. C’est pourquoi elle reste devant la dérivée. Si la tension est constante, sa dérivée et le courant du condensateur idéal sont nuls.
+##Éliminer le courant par substitution
+Repartez de la maille. Remplacez la tension de la résistance par Ri. Utilisez ensuite l’égalité des courants obtenue au nœud B, puis la loi du condensateur.
+=e(t)=u_R(t)+u_C(t)
+=e(t)=R\,i_R(t)+u_C(t)=R\,i_C(t)+u_C(t)
+*RC\,\frac{\mathrm{d}u_C(t)}{\mathrm{d}t}+u_C(t)=e(t)
+##Interpréter l’équation
+C’est une équation du premier ordre car la dérivée la plus élevée est la dérivée première. Le produit RC est une durée, notée τ. En isolant la dérivée, on retrouve la pente de la courbe.
+=\tau=RC\qquad \frac{\mathrm{d}u_C}{\mathrm{d}t}=\frac{e(t)-u_C(t)}{\tau}
+!Si l’entrée est au-dessus de la sortie, la pente est positive. Si elle est en dessous, la pente est négative. À égalité, la pente instantanée vaut zéro.
+#rc|Résoudre l’équation pas à pas
+##Distinguer ce qui est imposé et ce qui décroît
+Un échelon passe brusquement d’une valeur à une autre. Dès l’instant zéro, le générateur maintient une tension constante U. On note u′ la dérivée temporelle de la sortie. L’équation devient alors τu′ + u = U.
+##Chercher la solution homogène
+Pour obtenir l’équation homogène associée, remplacez le second membre par zéro. On cherche une fonction dont la dérivée est proportionnelle à elle-même. L’exponentielle a précisément cette propriété.
+=\tau u_h'+u_h=0\qquad u_h(t)=K e^{rt}
+=u_h'(t)=Kr e^{rt}\qquad K e^{rt}(\tau r+1)=0
+Pour une solution non nulle, le facteur entre parenthèses doit s’annuler. Le coefficient r est négatif pour R et C positifs. Le terme homogène disparaît donc progressivement.
+=r=-\frac{1}{\tau}\qquad u_h(t)=K e^{-t/\tau}
+##Chercher une solution particulière
+Comme le second membre U est constant, essayez une fonction constante A. Sa pente est nulle. C’est uniquement pour cet essai que le terme dérivé s’annule. Il reste présent dans l’équation de départ.
+=u_p(t)=A\qquad u_p'(t)=0
+=\tau\times 0+A=U\qquad u_p(t)=U
+##Additionner les deux solutions
+La somme fonctionne car le circuit est linéaire. En substituant cette somme dans l’équation, la partie homogène donne zéro et la partie particulière donne U. La constante K reste à déterminer.
+*u_C(t)=u_h(t)+u_p(t)=K e^{-t/\tau}+U
+!La solution particulière constante convient à l’échelon pour t positif. Pour une entrée qui varie, par exemple une rampe, la solution particulière peut avoir une dérivée non nulle.
+#rc|Passer de la solution à la courbe de charge
+##Utiliser la condition initiale
+Avec une résistance non nulle et un courant fini, la tension du condensateur ne saute pas. Sa valeur juste après la commutation reste sa valeur juste avant. Notons-la U₀. À l’instant zéro, l’exponentielle vaut 1.
+=u_C(0^+)=u_C(0^-)=U_0=K+U\qquad K=U_0-U
+*u_C(t)=U+(U_0-U)e^{-t/\tau}
+~initial
+##Lire les deux régimes
+Dans le domaine temporel, on observe la tension en fonction du temps. Le régime transitoire correspond au terme exponentiel. Le régime permanent est la valeur vers laquelle tend la sortie. Pour U = 0, le condensateur se décharge. Pour U₀ = U, aucune variation n’a lieu.
+=i(t)=\frac{U-U_0}{R}\,e^{-t/\tau}
+##Calculer le temps pour atteindre un pourcentage
+Pour une variation non nulle, p est la fraction parcourue entre la tension initiale et la tension finale. Isolez l’exponentielle puis appliquez le logarithme népérien.
+=p=\frac{u_C(t)-U_0}{U-U_0}=1-e^{-t/\tau}
+=\ln(1-p)=-\frac{t}{\tau}\qquad t_p=-\tau\ln(1-p)
+*t_{95}=-\tau\ln(0{,}05)\approx2{,}996\,\tau
+!À une constante de temps, 63,2 % de la variation est parcourue. À trois constantes de temps, on atteint 95,02 %. À cinq, environ 99,33 %. L’exponentielle n’atteint pas exactement zéro en un temps fini.
+#rc|À quoi sert la transformée de Laplace ?
+##Changer de représentation
+Dans le temps, une fonction indique ce que fait le circuit à chaque instant. La transformée de Laplace associe à cette fonction une nouvelle expression dépendant de s. Elle transforme une équation différentielle linéaire à coefficients constants en équation algébrique.
+##Comprendre la définition
+L’intégrale additionne des contributions élémentaires. Pour chaque valeur admissible de s, on multiplie le signal par une exponentielle de pondération puis on additionne sur le temps positif. La variable s, aussi notée p dans certains cours, est complexe et s’exprime en inverse de seconde.
+*F(s)=\mathcal{L}\{f(t)\}=\int_0^{\infty}f(t)e^{-st}\,\mathrm{d}t
+Pour un échelon de hauteur 1, l’intégration donne 1/s lorsque la partie réelle de s est positive. Multiplier la hauteur par U multiplie sa transformée par U.
+=\int_0^\infty e^{-st}\,\mathrm{d}t=\left[-\frac{e^{-st}}{s}\right]_0^\infty=\frac{1}{s}
+##Constituer une petite table de correspondance
+Les lignes suivantes concernent le temps positif. On lit de gauche à droite pour transformer et de droite à gauche pour revenir au temps. La lettre a représente ici une constante positive.
+@Dans le temps|Dans Laplace|Interprétation
+@Constante U|U / s|Échelon de hauteur U
+@Exponentielle exp(−at)|1 / (s + a)|Décroissance vers zéro
+@Dérivée de f|sF(s) − f(0⁻)|Garder la condition initiale
+##Pourquoi la dérivée devient-elle un produit ?
+L’intégration par parties reporte la dérivée sur l’exponentielle. La borne initiale apporte la valeur de départ. Le terme en l’infini s’annule dans le domaine de convergence.
+*\mathcal{L}\{u_C'\}=sU_C(s)-u_C(0^-)
+!Dans s = σ + jω, σ règle la pondération et ω la pulsation. La transformée peut conserver l’énergie initialement stockée grâce au terme de départ. Omettre ce terme revient ici à supposer le condensateur déchargé.
+#rc|Retrouver la charge avec Laplace
+##Transformer chaque terme
+Notons E(s) la transformée de l’entrée et Uc(s) celle de la sortie. Par linéarité, on peut transformer séparément la dérivée et la tension. La condition initiale vaut U₀.
+=\tau\left[sU_C(s)-U_0\right]+U_C(s)=E(s)
+=(1+\tau s)U_C(s)=E(s)+\tau U_0
+##Distinguer la fonction de transfert et la réponse totale
+La fonction de transfert H est le rapport sortie sur entrée lorsque l’état initial est nul. Elle décrit le comportement du circuit. À état initial non nul, il faut ajouter la contribution de la tension déjà présente sur C.
+*H(s)=\frac{U_C(s)}{E(s)}\vert_{U_0=0}=\frac{1}{1+\tau s}
+=U_C(s)=H(s)E(s)+\frac{\tau U_0}{1+\tau s}
+##Décomposer pour revenir au temps
+L’entrée constante U à partir de zéro donne E(s) = U/s. On cherche à faire apparaître les deux formes de la table. Pour vérifier la décomposition, mettez les deux fractions du membre de droite au même dénominateur.
+=\frac{1}{s(1+\tau s)}=\frac{1}{s}-\frac{1}{s+1/\tau}
+=U_C(s)=\frac{U}{s}+\frac{U_0-U}{s+1/\tau}
+##Appliquer la transformée inverse
+La première fraction redonne la constante U. La deuxième redonne une exponentielle décroissante. Le résultat coïncide avec celui de la résolution directe.
+=u_C(t)=U+(U_0-U)e^{-t/\tau}
+!Contrôle rapide. Pour un départ à 2 V et une entrée de 5 V, on obtient 5 − 3 exp(−t/τ). À t = 0, on retrouve bien 2 V. À long terme, la tension tend vers 5 V.
+#rc|Passer du temps aux fréquences
+##Poser une autre question au même circuit
+La réponse à l’échelon renseigne sur la rapidité. Pour savoir si le montage atténue une perturbation répétitive, appliquez une sinusoïde de fréquence f. Après disparition du transitoire, la sortie est une sinusoïde de même fréquence. Son amplitude et son décalage temporel changent.
+~bode
+##Représenter un sinus par un nombre complexe
+Dans le plan, A + jB se place au point (A, B). Son module est la distance à l’origine et son argument est l’angle mesuré depuis l’axe réel positif. L’unité imaginaire j vérifie j² = −1. Une sinusoïde peut être décrite par la partie réelle d’une exponentielle complexe. Sa dérivée multiplie l’exponentielle par jω. La pulsation ω se mesure en radians par seconde.
+=\omega=2\pi f\qquad e^{j\omega t}=\cos(\omega t)+j\sin(\omega t)
+Pour ce circuit stable, évaluez la fonction de transfert en s = jω. Le module est le rapport des amplitudes. L’argument est le déphasage de la sortie par rapport à l’entrée.
+*H(j\omega)=\frac{1}{1+j\omega\tau}
+=|H|=\frac{1}{\sqrt{1+(\omega\tau)^2}}\qquad \varphi=-\arctan(\omega\tau)
+##Relier le déphasage au retard observé
+Une phase négative signifie que la sinusoïde de sortie est en retard. Pour cette seule fréquence, convertissez la phase en radians en décalage temporel.
+=\Delta t=\frac{-\varphi}{2\pi f}
+!Un quart de période correspond à 90°. À la coupure, la phase vaut −45°. La sortie atteint donc son maximum un huitième de période après l’entrée. Le retard dépend de la fréquence.
+#rc|Pourquoi décomposer un signal en sinus ?
+##Reconnaître un signal périodique
+Un signal périodique se répète après une durée T. Sa fréquence fondamentale est l’inverse de la plus petite période positive. Un signal carré ressemble peu à un sinus, mais on peut le reconstruire en additionnant des sinusoïdes.
+~fourier
+##Lire une série de Fourier réelle
+La valeur moyenne est la composante continue. La fondamentale oscille à la fréquence de base. Les harmoniques oscillent à des multiples entiers de cette fréquence. L’indice n indique le rang de l’harmonique.
+=f_0=\frac{1}{T}\qquad \omega_0=2\pi f_0
+*x(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\left[a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)\right]
+##Que représentent les coefficients ?
+Pour isoler une composante, multipliez le signal par le cosinus ou le sinus recherché et intégrez sur une période. Les produits entre harmoniques de rangs différents ont une moyenne nulle. C’est le principe d’orthogonalité.
+=a_n=\frac{2}{T}\int_0^T x(t)\cos(n\omega_0t)\,\mathrm{d}t
+=b_n=\frac{2}{T}\int_0^T x(t)\sin(n\omega_0t)\,\mathrm{d}t
+Pour n = 0, le cosinus vaut 1. Le terme a₀/2 est donc bien la moyenne. La série décrit une somme de raies pour un signal périodique. Une transformée de Fourier permet aussi d’étudier le spectre de nombreux signaux non périodiques.
+!Les hautes fréquences contribuent aux variations rapides. Près d’une discontinuité, une somme finie peut dépasser le niveau du créneau. Ce dépassement est lié à la troncature de la série.
+#rc|Filtrer les harmoniques d’un créneau
+##Partir d’un créneau symétrique
+Considérons un signal qui vaut +A pendant la première demi-période et −A pendant la seconde. Sa moyenne est nulle. Avec cette origine des temps, les termes en cosinus disparaissent. Les contributions paires s’annulent et les rangs impairs restent.
+=x(t)=\frac{4A}{\pi}\left[\sin(\omega_0t)+\frac{\sin(3\omega_0t)}{3}+\frac{\sin(5\omega_0t)}{5}+\cdots\right]
+Un signal logique qui alterne entre 0 et 5 V à parts égales contient en plus une valeur moyenne de 2,5 V. Sa composante alternative est un créneau symétrique d’amplitude 2,5 V.
+##Appliquer le filtre à chaque composante
+Un circuit linéaire permet de traiter chaque harmonique séparément puis d’additionner les sorties. Multipliez l’amplitude d’entrée de chaque raie par le module du filtre à sa fréquence. Ajoutez la phase du filtre à sa phase initiale.
+*A_{n,\mathrm{out}}=A_{n,\mathrm{in}}\,|H(jn\omega_0)|
+##Exemple résolu · Coupure à 100 Hz
+Prenez un créneau symétrique de 1 V d’amplitude et de fréquence fondamentale 50 Hz. La troisième harmonique se trouve déjà au-dessus de la coupure. On étudie ici les amplitudes crêtes des composantes.
+@Fréquence|Gain du RC|Amplitude avant et après
+@50 Hz|0,894|1,273 V devient 1,139 V
+@150 Hz|0,555|0,424 V devient 0,235 V
+@250 Hz|0,371|0,255 V devient 0,095 V
+~spectrum
+!Les harmoniques les plus rapides sont les plus atténuées. Les fronts s’arrondissent. Le même phénomène explique la montée progressive du condensateur dans le domaine temporel.
+#rc|Lire la coupure et choisir R
+##Relier le condensateur à la fréquence
+En régime sinusoïdal, la dérivée multiplie par jω. On obtient le rapport sortie sur entrée H.
+=H(j\omega)=\frac{1}{1+j\omega\tau}\qquad \omega=2\pi f
+*f_c=\frac{1}{2\pi\tau}\qquad |H|=\frac{1}{\sqrt{1+(f/f_c)^2}}
+##Lire le diagramme de Bode
+Sur l’axe horizontal, chaque graduation principale multiplie la fréquence par dix. À la coupure, lisez −3 dB et −45°. Loin au-dessus, le gain baisse de 20 dB par décennie.
+=G_{\mathrm{dB}}=20\log_{10}|H|\qquad \varphi=-\arctan(f/f_c)
+~response
+##Exemple résolu · Une entrée de 1 à 5 V
+Prenez 4,7 kΩ et 220 nF. À 95 %, on doit lire 1 + 0,95 × (5 − 1) = 4,8 V.
+=\tau=4700\times220\times10^{-9}\,\mathrm{s}=1{,}034\,\mathrm{ms}
+=t_{95}\approx3{,}098\,\mathrm{ms}\qquad f_c\approx153{,}9\,\mathrm{Hz}
+##Appliquer la limite au banc
+Avec une limite stricte, remplacez τ par RC dans la formule de temps à 95 % et isolez R.
+=R<\frac{t_{\mathrm{lim}}}{-C\ln(0{,}05)}
+!Comparez les deux résistances du TP et vérifiez le gain à la coupure. Respecter le délai ne garantit pas la suppression de tous les rebonds.
+#filter|Qu’est-ce qu’une récurrence ?
+##Une règle, un point de départ et une mémoire
+Imaginez un compteur qui affiche 2 au départ. À chaque appui, il ajoute 3 au nombre affiché. Pour obtenir la prochaine valeur, vous avez besoin de la valeur actuelle et de la règle « ajouter 3 ». Une relation de récurrence décrit ce type de calcul, où une valeur dépend d’une ou plusieurs valeurs précédentes.
+~filter
+##Lire les crochets
+Une suite est une liste ordonnée de nombres. Le rang n indique la position dans cette liste. Nous commençons au rang 0. La notation u[n] se lit « valeur de u au rang n ». Les crochets repèrent une position. Ils ne signifient pas une multiplication.
+=u[0]=2\qquad u[n]=u[n-1]+3\quad(n\geq1)
+@Rang n|Valeur mémorisée|Calcul effectué
+@0|Aucune|On impose u[0] = 2
+@1|u[0] = 2|u[1] = 2 + 3 = 5
+@2|u[1] = 5|u[2] = 5 + 3 = 8
+@3|u[2] = 8|u[3] = 8 + 3 = 11
+##Pourquoi préciser la première valeur ?
+Avec la même règle et un départ à 7, on obtiendrait 7, 10, 13, 16. La règle seule ne détermine donc pas la suite. Ici, on peut aussi calculer directement u[n] = 2 + 3n. La forme directe utilise le rang. La forme récurrente utilise le résultat précédent.
+!Cachez les deux dernières lignes et refaites-les. Puis cherchez u[4]. Vous devez obtenir 14. Dans l’automate, la mémoire conserve le résultat entre deux acquisitions.
+#filter|Comment la mémoire réduit-elle le bruit ?
+##D’une mesure continue à une liste de valeurs
+La température varie au cours du temps. Le capteur la traduit en un signal électrique. L’automate relève ce signal à intervalles réguliers. Chaque lecture est un échantillon. Le bruit est la variation indésirable qui se superpose à la mesure.
+##Combiner deux informations
+Appelons x[n] la nouvelle mesure et y[n − 1] la dernière sortie calculée. Pour éviter qu’une mesure isolée ne fasse bondir la sortie, le filtre peut prendre 20 % de la mesure et 80 % de la mémoire. On additionne les deux contributions puis on mémorise le résultat.
+~memo
+=y[n]=0{,}2\,x[n]+0{,}8\,y[n-1]
+##Faire tourner le calcul à la main
+La sonde fournit 10 à chaque lecture. Avant la première mesure, la mémoire y[−1] contient 0. Le rang −1 désigne ici l’état juste avant le début du relevé. On met la mémoire à jour seulement après avoir terminé le calcul.
+@Rang n|Ancienne sortie|Nouvelle sortie mémorisée
+@0|0|0,2 × 10 + 0,8 × 0 = 2
+@1|2|0,2 × 10 + 0,8 × 2 = 3,6
+@2|3,6|0,2 × 10 + 0,8 × 3,6 = 4,88
+@3|4,88|0,2 × 10 + 0,8 × 4,88 = 5,904
+!Si la sortie est stabilisée à 10 et qu’une seule mesure vaut 20, la sortie passe à 12. À la mesure suivante, revenue à 10, elle vaut 11,6. La perturbation est atténuée mais laisse une trace. C’est le compromis entre lissage et rapidité.
+#filter|Comprendre les échantillons et le retard
+##Lire une horloge numérique
+Une horloge à 4 000 Hz déclenche 4 000 acquisitions régulièrement espacées par seconde. Chaque période d’horloge dure 0,25 ms. L’indice n compte les acquisitions, alors que le temps physique avance en secondes.
+=t_n=nT_e\qquad T_e=\frac{1}{4000}\,\mathrm{s}=0{,}25\,\mathrm{ms}
+##Que signifie « un retard » ?
+Retarder une liste d’un rang consiste à déplacer chaque nombre d’une colonne vers la droite. Une mémoire initialisée à zéro fournit le premier nombre de la ligne retardée. L’automate lit cette mémoire, calcule la sortie et remplace l’ancienne valeur à la fin du cycle.
+@Rang|0|1|2|3|4
+@Temps en ms|0|0,25|0,50|0,75|1
+@Sortie y[n]|2|3,6|4,88|5,904|6,7232
+@Retard y[n − 1]|0|2|3,6|4,88|5,904
+##Combien de points pour décrire une oscillation ?
+Le nombre moyen de mesures par période est le quotient de la fréquence d’échantillonnage par la fréquence du signal. Si l’on relève toujours une sinusoïde au même endroit du cycle, elle peut sembler constante. C’est un exemple de repliement.
+=N=\frac{f_e}{f}\qquad r=\frac{1}{N}=\frac{f}{f_e}
+~samples
+!Prédisez le nombre de points sur une période à 500 Hz avec une horloge à 4 kHz. Une période dure 2 ms. Huit intervalles de 0,25 ms tiennent dans cette durée.
+#filter|Du retard à la transformée en Z
+##Pourquoi introduire une nouvelle écriture ?
+La récurrence sert à calculer les sorties une à une. Pour connaître l’effet du filtre sur une fréquence, on veut une expression du rapport entre sortie et entrée. La transformée en Z permet de remplacer un décalage temporel par une multiplication.
+##Conserver la position de chaque échantillon
+Pensez à une expression dans laquelle le coefficient de chaque puissance indique une valeur de la suite. La variable z sert de repère de calcul. Sa puissance négative indique le rang de l’échantillon, sans changer le signe du nombre.
+=Y(z)=y[0]+y[1]z^{-1}+y[2]z^{-2}+\cdots
+Pour la suite 2, 3,6, 4,88, on place 2 au rang 0 et 3,6 au rang 1. Multiplier toute la ligne par z⁻¹ décale chaque coefficient d’une place et laisse une case vide au départ.
+=Y(z)=2+3{,}6z^{-1}+4{,}88z^{-2}+\cdots
+=z^{-1}Y(z)=0+2z^{-1}+3{,}6z^{-2}+4{,}88z^{-3}+\cdots
+##Transformer la récurrence ligne par ligne
+Supposons la mémoire initialement nulle. Remplacez x[n] par X(z), y[n] par Y(z) et le terme retardé par la ligne décalée. Les coefficients a et b restent de simples multiplicateurs.
+=y[n]=a\,x[n]+b\,y[n-1]
+=Y(z)=aX(z)+bz^{-1}Y(z)
+=Y(z)-bz^{-1}Y(z)=aX(z)
+Il reste à mettre Y(z) en facteur puis à diviser par X(z) et par le facteur entre parenthèses. Cela donne la fonction de transfert du chapitre suivant.
+!Une mémoire initiale non nulle ajoute une contribution au départ. C’est la raison de l’hypothèse « mémoire nulle » pour établir la fonction de transfert.
+#filter|Du signal échantillonné au filtre
+##Repérer la fréquence utile et la perturbation
+La sonde fournit un signal lent auquel s’ajoute un parasite rapide. Le filtre doit conserver la composante continue, c’est-à-dire la moyenne, et atténuer les variations rapides. Une mesure est prise toutes les Tₑ secondes.
+=T_e=\frac{1}{f_e}\qquad r=\frac{f}{f_e}\qquad \theta=2\pi r
+La fréquence réduite r est en cycles par échantillon et θ en radians par échantillon. Pour éviter le repliement d’un signal limité en fréquence, choisissez une fréquence d’échantillonnage strictement supérieure au double de sa plus haute fréquence et filtrez avant l’échantillonnage si nécessaire.
+##Calculer les sorties successives
+À l’instant n, x est la mesure et y la sortie. Le coefficient a pondère la nouvelle mesure et b la valeur en mémoire. La sortie est réutilisée au pas suivant. C’est un filtre récursif à réponse impulsionnelle infinie.
+*y[n]=a\,x[n]+b\,y[n-1]
+Pour une entrée constante de 10, une mémoire initialement nulle, a = 0,2 et b = 0,8, les deux premières sorties valent 2 puis 3,6. La troisième vaut 4,88. La sortie s’approche progressivement de 10.
+##Obtenir le rapport sortie sur entrée
+Après transformation, la mise en facteur de Y(z) donne la première ligne. Divisez par X(z) et par le facteur entre parenthèses. Pour la dernière écriture, multipliez le numérateur et le dénominateur par z.
+=Y(z)(1-bz^{-1})=aX(z)
+*T(z)=\frac{Y(z)}{X(z)}=\frac{a}{1-bz^{-1}}=\frac{az}{z-b}
+##Tester la stabilité et la moyenne
+Un pôle est une valeur qui annule le dénominateur sans annuler le numérateur. Ici, pour a et b positifs, le pôle est b. La mémoire d’une perturbation décroît si sa valeur absolue est inférieure à 1. Pour le continu, remplacez z par 1.
+*|b|<1\qquad G(0)=\frac{a}{1-b}
+!Pour conserver la moyenne, imposez a = 1 − b. Plus b se rapproche de 1 par valeurs inférieures, plus la sortie réagit lentement.
+#filter|Comprendre un gain complexe
+##Utiliser deux coordonnées
+Sur le plan complexe, l’axe horizontal porte la partie réelle et l’axe vertical la partie imaginaire. Le nombre j vérifie j² = −1. Un nombre A + jB se représente par le point de coordonnées (A, B). Son module est la distance à l’origine, obtenue par le théorème de Pythagore.
+=|A+jB|=\sqrt{A^2+B^2}\qquad |3+4j|=5
+##Associer un angle à une fréquence
+Un tour vaut 360° ou 2π radians. Une fréquence réduite de 0,25 représente un quart de tour par échantillon. À chaque pas, le déphasage correspondant à un retard est l’opposé de cet angle.
+=\theta=2\pi\,\frac{f}{f_e}\qquad z^{-1}=\cos\theta-j\sin\theta
+~circle
+##Calculer le dénominateur du filtre
+Multipliez la ligne précédente par b et soustrayez-la de 1. Les deux coordonnées deviennent 1 − b cos θ et b sin θ. Leur carré total contient un terme commun b² car le carré du sinus plus le carré du cosinus vaut 1.
+=1-bz^{-1}=(1-b\cos\theta)+j\,b\sin\theta
+=(1-b\cos\theta)^2+(b\sin\theta)^2
+=1-2b\cos\theta+b^2(\cos^2\theta+\sin^2\theta)
+=1-2b\cos\theta+b^2
+##Interpréter le rapport
+Le module d’un quotient est le quotient des modules. Si une perturbation d’amplitude 0,8 V traverse un filtre de gain 0,25, son amplitude de sortie vaut 0,2 V. Son amplitude est divisée par quatre.
+!Pour les questions Q35 à Q41, montrez d’abord la récurrence et le retard, puis la fonction de transfert, la stabilité et le gain. Terminez par une comparaison numérique au seuil exigé.
+#filter|Vérifier une bande de fréquences
+##Calculer le module avec la calculatrice
+Posez z = cos θ + j sin θ, avec j² = −1. Son inverse est cos θ − j sin θ. Le carré du module du dénominateur est la somme des carrés de ses parties réelle et imaginaire. Réglez la calculatrice en radians.
+=|1-be^{-j\theta}|^2=(1-b\cos\theta)^2+(b\sin\theta)^2
+*G(f)=\frac{|a|}{\sqrt{1+b^2-2b\cos(2\pi f/f_e)}}
+Diviser l’amplitude par dix impose un gain au plus égal à 0,1, soit −20 dB. Entre 0 et la moitié de la fréquence d’échantillonnage, le gain décroît pour 0 < b < 1. Il suffit donc de tester le bord inférieur pour garantir le seuil sur toute la bande.
+##Retrouver la fréquence seuil
+Posez G = g, élevez au carré et isolez le cosinus. Pour un seuil positif et b strictement positif, utilisez la fonction inverse du cosinus.
+=q=\frac{1+b^2-(a/g)^2}{2b}\qquad f_s=\frac{f_e}{2\pi}\arccos(q)
+Si q dépasse 1, la limite est satisfaite dès le continu. Si q est inférieur à −1, elle reste inaccessible. Pour b = 0, le gain est constant et vaut |a|.
+##Exemple résolu · Un parasite à 1 kHz
+Avec une fréquence d’échantillonnage de 8 kHz, a = 0,2 et b = 0,8, commencez par calculer la fréquence réduite et l’angle.
+=r=\frac{1000}{8000}=0{,}125\qquad\theta=\frac{\pi}{4}
+=G=\frac{0{,}2}{\sqrt{1+0{,}8^2-1{,}6\cos(\pi/4)}}\approx0{,}28043
+Pour une limite de 0,2, le parasite reste trop présent. La formule inverse donne un seuil voisin de 1 476 Hz. La bande acceptable commence donc au-dessus de 1 kHz.
+!Sur le banc, calculez le gain des deux réglages aux deux bornes de la bande. Distinguez la lecture approximative de la courbe et la comparaison numérique avec la limite exacte.
+#wifi|Comment un récepteur capte-t-il une onde ?
+##Partir de l’onde
+Le point d’accès convertit un signal électrique en onde électromagnétique. L’antenne du terminal capte une partie de l’énergie reçue. Le signal oscille. La période T est la durée d’un cycle. La fréquence f indique le nombre de cycles en une seconde.
+=f=\frac{1}{T}\qquad 1\,\mathrm{Hz}=1\,\mathrm{s}^{-1}
+La longueur d’onde est la distance parcourue pendant une période. Si la vitesse est constante, doubler la fréquence divise par deux la durée d’un cycle et donc la longueur d’onde.
+##Pourquoi la puissance diminue-t-elle ?
+Dans le modèle d’une source qui rayonne également dans toutes les directions, une même puissance se répartit sur une sphère de plus en plus grande. La surface de cette sphère est proportionnelle au carré de la distance. À deux fois la distance, la densité de puissance est divisée par quatre.
+~wifi
+##Pourquoi utiliser les logarithmes ?
+Le logarithme décimal répond à la question « À quelle puissance faut-il élever 10 pour obtenir ce nombre ? ». Comme 10² = 100, le logarithme de 100 vaut 2. Comme 10⁻¹ = 0,1, celui de 0,1 vaut −1.
+=\log_{10}(AB)=\log_{10}(A)+\log_{10}(B)
+Les gains et pertes successifs se multiplient en valeur linéaire. Les logarithmes permettent de les additionner. Une division de la puissance par quatre produit une variation de 10 log₁₀(1/4), soit environ −6 dB.
+!La sensibilité est la puissance minimale requise par le récepteur dans le modèle. Plus la puissance reçue dépasse cette limite, plus le terminal peut supporter de pertes supplémentaires.
+#wifi|De la puissance à l’atténuation
+##Relier énergie et puissance
+L’énergie se mesure en joules. La puissance moyenne est la quantité d’énergie transférée par unité de temps. Un watt correspond à un joule par seconde. Une antenne ne transmet au récepteur qu’une partie de la puissance émise.
+=P_{\mathrm{moy}}=\frac{\Delta E}{\Delta t}\qquad 1\,\mathrm{W}=1000\,\mathrm{mW}
+##Lire une échelle en dBm
+Le zéro de cette échelle correspond à 1 mW. Une valeur négative indique une puissance positive inférieure à cette référence. Deux puissances exprimées en dBm se comparent en les soustrayant. L’écart obtenu s’exprime en dB.
+@Puissance en mW|Puissance en dBm|Comparaison à 1 mW
+@0,01|−20|Cent fois plus faible
+@0,1|−10|Dix fois plus faible
+@1|0|Valeur de référence
+@10|10|Dix fois plus forte
+@50|Environ 17|Cinquante fois plus forte
+##Comprendre le facteur 20
+Pour deux antennes isotropes en espace libre et en champ lointain, le modèle de Friis donne le rapport des puissances suivant. On isole ici la propagation. Les obstacles et le gain réel du terminal seront ajoutés ensuite.
+=\frac{P_R}{P_E}=\left(\frac{\lambda}{4\pi d}\right)^2
+La perte est le logarithme du rapport inverse. Comme le logarithme d’un carré vaut deux fois le logarithme du nombre positif, le facteur 10 devient 20.
+=\alpha=10\log_{10}\left[\left(\frac{4\pi d}{\lambda}\right)^2\right]
+!Les puissances dans le rapport de Friis sont des valeurs linéaires de même unité. Ne divisez jamais deux nombres en dBm pour obtenir une perte.
+#wifi|Construire le bilan radio
+##Passer des milliwatts aux dBm
+Le dBm exprime une puissance par rapport à 1 mW. Le dB exprime un rapport. Le dBi indique le gain d’une antenne par rapport à une antenne isotrope. Pour convertir une puissance, utilisez le logarithme décimal.
+*P_{\mathrm{dBm}}=10\log_{10}\left(\frac{P}{1\,\mathrm{mW}}\right)
+=P=10^{P_{\mathrm{dBm}}/10}\,\mathrm{mW}
+Un doublement de puissance ajoute environ 3 dB. Un rapport de dix ajoute 10 dB. Une puissance de −60 dBm est supérieure à −70 dBm. Le facteur 20 s’utilise pour des rapports d’amplitudes à impédance identique.
+##Calculer la longueur d’onde et la perte
+Avec c = 3 × 10⁸ m/s dans le modèle, convertissez f en hertz. La distance d et la longueur d’onde λ doivent avoir la même unité pour former un rapport sans dimension.
+*\lambda=\frac{c}{f}\qquad \alpha=20\log_{10}\left(\frac{4\pi d}{\lambda}\right)
+La perte en espace libre augmente d’environ 6,02 dB si l’on double la distance à fréquence constante. Doubler la fréquence à distance constante produit la même variation dans ce modèle.
+##Additionner les gains et soustraire les pertes
+Le banc note Pₑ la puissance émise en dBm, p les pertes supplémentaires en dB et Gᵣ le gain de réception en dBi. Le gain de l’antenne d’émission est supposé nul en dBi. S est la sensibilité du terminal en dBm.
+*P_R=P_E-\alpha-p+G_R\qquad M=P_R-S
+La puissance reçue est en dBm et la marge M en dB. Si la sensibilité est négative, entourez-la de parenthèses avant de la soustraire.
+!Une marge nulle place le récepteur juste au seuil. Pour garantir une réserve de fonctionnement, comparez M à la marge minimale exigée par l’exploitant.
+#wifi|Déterminer la portée utile
+##Isoler la distance
+Pour disposer d’une marge minimale requise, la puissance reçue doit atteindre la sensibilité augmentée de cette marge. Isolez la perte admissible, puis élevez dix à la puissance obtenue en divisant cette perte par vingt.
+=\alpha_{\max}=P_E-p+G_R-S-M_{\min}
+*d_{\max}=\frac{\lambda}{4\pi}\,10^{\alpha_{\max}/20}
+Si le banc affiche déjà la portée au seuil, appliquez directement le facteur de réduction associé à la marge demandée.
+=d_{\max}(M_{\min})=d_{\max}(0)\,10^{-M_{\min}/20}
+##Exemple résolu · Relier un quai à 20 m
+Prenez 5 GHz, une puissance de 17 dBm, des pertes fixes de 12 dB, un gain de 3 dBi et une sensibilité de −72 dBm. L’objectif est une marge de 8 dB.
+=\lambda=\frac{3\times10^8}{5\times10^9}=0{,}06\,\mathrm{m}
+=\alpha=20\log_{10}\left(\frac{4\pi\times20}{0{,}06}\right)\approx72{,}44\,\mathrm{dB}
+=P_R=17-72{,}44-12+3=-64{,}44\,\mathrm{dBm}
+=M=-64{,}44-(-72)=7{,}56\,\mathrm{dB}
+La liaison est possible dans le modèle, mais il manque 0,44 dB. La perte admissible vaut 72 dB. La portée pour 8 dB de marge est d’environ 19,01 m.
+##Préparer la décision
+Conservez les paramètres de référence et modifiez seulement la distance. Pour chaque position, relevez la puissance reçue, le seuil et la marge. Comparez ensuite les bandes en conservant la même distance.
+!Les pertes fixes simplifient les effets des rayonnages. Les trajets multiples, les variations dues aux déplacements et les interférences nécessitent des mesures sur site.
+#wifi|Rédiger un bilan de liaison au BTS
+##Construire une ligne de calcul vérifiable
+Le terminal est à 25 m de la borne. La puissance de départ vaut 50 mW, la fréquence 2,4 GHz, les autres pertes 15 dB, le gain de réception 2 dBi et la sensibilité −70 dBm. La marge attendue est de 5 dB. Cachez le tableau et essayez de résoudre le problème. Gardez toutes les décimales en mémoire. Seuls les résultats affichés sont arrondis.
+@Grandeur|Opération|Résultat intermédiaire
+@Émission|10 log₁₀(50)|16,99 dBm
+@Longueur d’onde|c / f|0,125 m
+@Perte de trajet|20 log₁₀(4πd/λ)|68,00 dB
+@Réception|Émission − perte − 15 + 2|−64,02 dBm
+@Marge|Réception − (−70)|5,98 dB
+##Interpréter la réponse
+La condition est satisfaite avec environ 0,98 dB de réserve supplémentaire. Si un obstacle ajoute 3 dB, la marge tombe à environ 2,98 dB. La réception peut rester possible tout en étant insuffisante pour satisfaire le cahier des charges.
+##Justifier une nouvelle position
+Avec 3 dB de pertes supplémentaires, la perte maximale en espace libre est de 65,99 dB pour conserver 5 dB de marge. Le calcul de distance donne une valeur voisine de 19,8 m.
+=d_{\max}=\frac{0{,}125}{4\pi}\,10^{65{,}99/20}\approx19{,}8\,\mathrm{m}
+##À vous de mener l’essai
+Sur le banc, modifiez la distance et relevez la marge au voisinage de cette limite. Si le curseur avance par mètres entiers, choisissez une distance qui garde une réserve suffisante. Expliquez le sens de votre arrondi.
+!Pour Q42 à Q45, écrivez les conversions, la perte admissible, la longueur d’onde et la portée. Distinguez la portée au seuil de celle qui conserve une marge imposée.
+#tdr|Pourquoi le câble renvoie-t-il un écho ?
+##Un signal met du temps à se propager
+À notre échelle, une lampe semble s’allumer aussitôt qu’on actionne l’interrupteur. À l’échelle de la nanoseconde, une variation électrique met un temps mesurable à parcourir un câble. On peut exploiter ce retard pour localiser un défaut.
+##Reconnaître le départ et le retour
+Le générateur envoie une courte variation de tension appelée impulsion. Une partie de cette perturbation revient si les propriétés électriques changent sur le trajet. Le générateur et l’instrument de mesure sont placés du même côté du câble.
+~tdr
+##Comprendre le facteur deux
+Pour atteindre un défaut à 8 m, l’impulsion parcourt 8 m à l’aller. L’écho parcourt les mêmes 8 m pour revenir. La distance parcourue est de 16 m. La vitesse multipliée par le temps entre le départ et le retour donne le trajet complet.
+=L_{\mathrm{trajet}}=v\,\Delta t=2d
+##Lire un oscilloscope
+L’axe horizontal indique le temps et l’axe vertical la tension. Le début d’une variation brusque s’appelle un front. Mesurez l’écart horizontal entre le premier front de départ et le premier front de retour. La largeur d’une seule impulsion décrit sa durée d’émission.
+!Si le défaut s’éloigne, l’écho se décale vers la droite. Si vous changez seulement une coupure en court-circuit au même endroit, l’écho change de signe et reste au même instant.
+#tdr|Distinguer résistance et impédance
+##Pourquoi parler d’une ligne de transmission ?
+Une paire de conducteurs présente une capacité entre fils et une inductance le long des fils. Le champ électrique emmagasine de l’énergie autour des conducteurs chargés. Le champ magnétique en emmagasine autour des conducteurs parcourus par un courant. Ces effets sont répartis le long du câble.
+##Qu’indique la valeur de 100 Ω ?
+Une ligne de 100 Ω parcourue par une onde incidente de 2 V présente, pour cette onde, un courant de 20 mA. Cette valeur décrit le rapport entre tension et courant de l’onde progressive. Un ohmmètre en courant continu mesure une autre propriété.
+=Z_0=\frac{U_i}{I_i}\qquad I_i=\frac{2}{100}=0{,}02\,\mathrm{A}
+##Pourquoi le signe de l’écho change-t-il ?
+À une extrémité court-circuitée, la tension totale doit être nulle. La tension réfléchie doit donc compenser la tension incidente. À une extrémité ouverte, c’est le courant total qui doit être nul. Le sens de propagation inverse le signe du courant associé à l’onde réfléchie.
+=U_L=U_i+U_r\qquad I_L=\frac{U_i-U_r}{Z_0}
+##Retrouver la formule de réflexion
+À l’extrémité, imposez la relation de charge U = ZI pour la charge résistive. Multipliez par Z₀, puis regroupez les termes réfléchis d’un côté et les termes incidents de l’autre.
+=Z_0(U_i+U_r)=Z_L(U_i-U_r)
+=(Z_0+Z_L)U_r=(Z_L-Z_0)U_i
+En divisant par la tension incidente puis par la somme des impédances, vous retrouvez le coefficient de réflexion. Pour une charge de même impédance que le câble, le numérateur est nul.
+!Dans ce modèle, une ligne adaptée transmet l’énergie incidente à la charge. L’absence d’écho observable sur un instrument réel peut aussi provenir d’un mauvais réglage ou de pertes.
+#tdr|Interpréter le signe d’un écho
+##Suivre une impulsion sur le câble
+Le réflectomètre injecte une brève impulsion. Une variation d’impédance renvoie une partie de l’onde vers le générateur. L’oscilloscope montre le départ et le retour. Le signe de l’écho renseigne sur la nature du défaut et son retard sur sa position.
+##Définir l’impédance de la ligne
+L’impédance caractéristique Z₀, en ohms, relie tension et courant d’une onde progressive. Elle dépend de la géométrie du câble et de son isolant. La charge ZL représente ici la terminaison résistive rencontrée par l’onde.
+Le coefficient de réflexion en tension est le rapport signé de l’amplitude réfléchie à l’amplitude incidente au niveau de la charge. On note ces amplitudes respectivement Ur et Ui. Le banc suppose que le câble est sans pertes.
+*\Gamma=\frac{U_r}{U_i}=\frac{Z_L-Z_0}{Z_L+Z_0}
+@Terminaison|Coefficient|Écho pour un départ positif
+@Court-circuit|−1|Négatif, même amplitude absolue
+@Charge inférieure à Z₀ et positive|Entre −1 et 0|Négatif et plus faible
+@Charge adaptée à Z₀|0|Aucun écho dans ce modèle
+@Charge supérieure à Z₀ et finie|Entre 0 et 1|Positif et plus faible
+@Circuit ouvert|+1|Positif, même amplitude
+##Exemple résolu · Une charge intermédiaire
+Une impulsion de 3 V arrive sur une ligne de 100 Ω chargée par 50 Ω. Le calcul confirme une désadaptation partielle.
+=\Gamma=\frac{50-100}{50+100}=-\frac{1}{3}\qquad U_r=-1\,\mathrm{V}
+!Un écho négatif indique une baisse d’impédance. Il suffit à choisir le court-circuit dans le tirage à deux défauts francs du TP. Pour une charge quelconque, examinez aussi son amplitude.
+#tdr|Mesurer le trajet aller-retour
+##Convertir la base de temps
+Repérez le début de l’impulsion incidente et le début de l’écho. Si l’écho est inversé, son premier front descend. Placez les curseurs sur ces deux fronts homologues. Multipliez le nombre de divisions N par la durée d’une division.
+*\Delta t=|t_B-t_A|=N\,t_{\mathrm{div}}
+Si le retour sort de l’écran, augmentez le nombre de ns par division. Si les impulsions se recouvrent, réduisez leur largeur. Affinez ensuite la base de temps pour mieux positionner les curseurs.
+##Calculer la vitesse et la distance
+Le facteur de vélocité PVF est le rapport entre la vitesse dans le câble et la vitesse de la lumière. Une valeur de 67 % se saisit 0,67. Le signal parcourt la distance au défaut deux fois.
+*v=\mathrm{PVF}\,c\qquad 2d=v\,\Delta t
+*d=\frac{\mathrm{PVF}\,c\,\Delta t}{2}
+Avec c = 3 × 10⁸ m/s, un temps exprimé en nanosecondes permet un contrôle rapide du résultat en mètres.
+=d_{\mathrm{m}}=0{,}15\times\mathrm{PVF}\times\Delta t_{\mathrm{ns}}
+##Exemple résolu · Quatre divisions
+La base vaut 20 ns par division et le facteur de vélocité vaut 0,67. Les quatre divisions entre les deux fronts donnent un temps de 80 ns.
+=v=0{,}67\times3\times10^8=201\times10^6\,\mathrm{m/s}
+=d=\frac{201\times10^6\times80\times10^{-9}}{2}=8{,}04\,\mathrm{m}
+!Dans cet exemple, un décalage de 1 ns sur l’écart mesuré déplace le résultat d’environ 10 cm. Relevez les temps, la polarité et le PVF avant de révéler le défaut. La distance suit le chemin du câble.
+#tdr|Mener un diagnostic sans connaître la panne
+##Préparer le relevé
+Vérifiez le point de départ du câble, le facteur de vélocité et la base de temps. Commencez avec une fenêtre assez longue pour voir le retour. Le signe se compare à celui du départ, en prenant comme référence le niveau de repos.
+##Exemple guidé · Un départ décalé
+Le premier front apparaît à 20 ns. L’écho positif commence à 160 ns. La vitesse vaut 180 millions de mètres par seconde. Le départ n’étant pas à zéro, il faut retrancher le temps initial avant tout calcul.
+=\Delta t=(160-20)\times10^{-9}=140\times10^{-9}\,\mathrm{s}
+=d=\frac{180\times10^6\times140\times10^{-9}}{2}=12{,}6\,\mathrm{m}
+Si la ligne ne peut présenter qu’une coupure ou un court-circuit, l’écho de même signe conduit à retenir la coupure. Sur une ligne quelconque, il faudrait mesurer aussi le rapport des amplitudes.
+##Contrôler le résultat à l’envers
+Recalculez la durée attendue à partir de la distance trouvée. Vous devez retrouver 140 ns. En ajoutant le temps du départ, vérifiez que le retour tombe bien à 160 ns.
+=\Delta t=\frac{2d}{v}
+##Éviter trois erreurs fréquentes
+@Observation|Cause possible|Vérification
+@Distance doublée|Aller-retour oublié|Diviser le trajet par deux
+@Écho hors écran|Fenêtre trop courte|Augmenter les ns par division
+@Décalage constant|Origine incorrecte|Soustraire le temps de départ
+!Pour Q46 à Q50, rendez un relevé avec les deux instants, la vitesse, le signe, le calcul et l’unité. Terminez par une phrase qui situe le défaut depuis le point de mesure.
+#eib|Comment une tension devient-elle un nombre ?
+##Distinguer le signal et le code
+Un fil transporte un signal électrique. Pour que deux appareils se comprennent, ils doivent partager une convention. Cette convention précise comment repérer le début du message, combien de temps dure un symbole et quelle forme de tension représente un 0 ou un 1.
+##Compter avec seulement deux chiffres
+Un bit ne peut prendre que deux valeurs. Un octet regroupe huit bits. En écriture décimale, les positions pèsent 1, 10, 100… En écriture binaire, elles pèsent 1, 2, 4, 8… En allant vers la gauche dans l’écriture habituelle, chaque poids double.
+~eib
+Le bit de poids faible contribue pour une unité quand il vaut 1. On l’appelle b0. Le plus fort de l’octet, b7, pèse 128. Avec huit positions, on dispose de 256 combinaisons, de 0 à 255.
+=2^8=256\qquad 2^7+2^6+\cdots+2^0=255
+##Pourquoi changer l’ordre de lecture ?
+Un bus série envoie les bits l’un après l’autre. Dans notre caractère, le plus faible poids arrive en premier. La gauche du chronogramme correspond au début dans le temps. La gauche d’un nombre écrit en binaire correspond au poids le plus fort.
+##Contrôler la transmission
+La parité ajoute un bit de contrôle pour rendre pair le nombre total de 1. Par exemple, deux données à 1 imposent une parité de 0. Si un seul bit change pendant le transport, le total devient impair et le récepteur peut signaler une erreur.
+!Dans la suite reçue 10000000, seul le premier bit transmis vaut 1. Puisqu’il s’agit de b0, la valeur est 1. Écrire directement la suite comme un nombre usuel donnerait à tort 128.
+#eib|Lire un caractère sur le bus
+##Séparer le niveau électrique et l’information
+Sur le banc EIB / KNX à paire torsadée, la tension de repos est proche de 29 V. Une impulsion négative au début d’une cellule représente 0. Le retour au repos peut comporter un dépassement. Pour un 1, le signal reste au repos. Ce modèle est volontairement simplifié.
+##Mesurer une durée de bit
+La durée d’un bit est la largeur d’une cellule complète. Ne prenez pas la seule durée de l’impulsion négative. Entre deux repères espacés de N cellules, divisez la durée totale par N. Le débit D s’exprime en bit/s si le temps est en secondes.
+*T_b=\frac{\Delta t}{N}\qquad D=\frac{1}{T_b}=\frac{N}{\Delta t}
+##Exemple résolu · Mesurer sur huit cellules
+Une durée de 1 000 µs pour huit cellules permet de réduire l’effet d’une petite erreur de lecture. Comptez bien les intervalles entre les repères.
+=T_b=\frac{1000\,\mathrm{\mu s}}{8}=125\,\mathrm{\mu s}
+=D=\frac{1}{125\times10^{-6}}=8000\,\mathrm{bit/s}
+##Isoler les données
+Le caractère simplifié comprend onze cellules. Le bit de départ indique l’origine de la lecture. Les huit bits utiles sont transmis du poids faible au poids fort. Le bit de parité et le bit d’arrêt terminent le caractère.
+@Champ|Position sur le tracé|Rôle
+@Départ|Cellule 1|Synchroniser la lecture sur un 0
+@Données|Cellules 2 à 9|Lire b0, b1, …, b7
+@Parité|Cellule 10|Contrôler le nombre de 1
+@Arrêt|Cellule 11|Terminer par un 1
+!Le sixième bit utile b5 se trouve dans la septième cellule si vous comptez le départ. La durée du caractère affiché vaut 11 fois la durée d’un bit, hors intervalles entre caractères.
+#eib|Passer du binaire à l’hexadécimal
+##Pourquoi une troisième écriture ?
+Écrire huit bits à chaque relevé favorise les inversions. Une écriture hexadécimale rassemble chaque groupe de quatre bits en un seul chiffre. Il faut seize symboles car quatre bits donnent seize combinaisons différentes.
+@Binaire et chiffre|Binaire et chiffre|Binaire et chiffre|Binaire et chiffre
+@0000 = 0|0100 = 4|1000 = 8|1100 = C
+@0001 = 1|0101 = 5|1001 = 9|1101 = D
+@0010 = 2|0110 = 6|1010 = A|1110 = E
+@0011 = 3|0111 = 7|1011 = B|1111 = F
+##Exemple guidé · Retrouver la valeur de 0xA6
+Le préfixe 0x signale une écriture en base seize. Le chiffre de gauche vaut dix groupes de seize et le chiffre de droite vaut six unités. Remplacez chaque chiffre par son groupe de quatre bits.
+=10\times16+6=166\qquad (1010\,0110)_2=(166)_{10}
+Pour transmettre le poids faible en premier, lisez les huit bits de droite à gauche. On obtient 01100101. Le nombre de 1 reste égal à quatre. La parité paire vaut donc 0.
+##Revenir au binaire depuis le décimal
+Vous pouvez aussi retirer successivement les puissances de deux possibles. Pour 166, prenez 128. Il reste 38. Prenez 32, puis 4 puis 2. Les quatre positions correspondantes valent 1. Les autres valent 0.
+=166=128+32+4+2=2^7+2^5+2^2+2^1
+!En inversant l’ordre deux fois, on doit retrouver la valeur initiale. Ne permutez pas seulement les deux groupes de quatre bits. Le bit de départ et la parité restent à part.
+#eib|Reconstituer et vérifier l’octet
+##Donner un poids à chaque bit
+Numérotez les huit données de 0 à 7 selon l’ordre reçu. Chaque bit de valeur 1 ajoute son poids. En lecture usuelle, le poids fort se place à gauche. Inversez uniquement l’ordre des huit données pour écrire le nombre binaire.
+*V=\sum_{i=0}^{7}b_i\,2^i
+@Indice reçu|0|1|2|3|4|5|6|7
+@Poids|1|2|4|8|16|32|64|128
+@Exemple|1|0|1|0|1|1|0|0
+##Exemple résolu · Du fil à l’hexadécimal
+La suite reçue 10101100 devient 0011 0101 dans l’ordre usuel. Chaque groupe de quatre bits utilise les poids 8, 4, 2 et 1. Les chiffres 10 à 15 s’écrivent A à F en hexadécimal.
+=V=1+4+16+32=53=3\times16+5
+La valeur obtenue est 0x35. Pour retrouver un bit à partir d’un entier, effectuez la division entière par son poids et prenez le reste de la division du quotient par deux.
+=b_i=\left\lfloor\frac{V}{2^i}\right\rfloor\ \mathrm{mod}\ 2
+##Vérifier la parité paire
+Additionnez les huit bits utiles et prenez le reste modulo deux. Si le nombre de 1 est impair, ajoutez un bit de parité égal à 1. Le total, parité incluse, est ainsi pair.
+*p=\left(\sum_{i=0}^{7}b_i\right)\ \mathrm{mod}\ 2
+Dans l’exemple, les quatre bits à 1 imposent p = 0. Inverser le bit de poids 32 retire 32 à la valeur puisque ce bit valait 1. Le nouvel octet vaut 21 et sa parité recalculée vaut 1.
+!Le banc recalcule la parité à chaque modification. Sur une liaison réelle, comparez la parité reçue à celle attendue. Une erreur sur deux bits peut passer inaperçue. L’exigence b5 = 1 appartient à l’exercice.
+#eib|Décoder une capture sans aide
+##Observer le chronogramme
+L’exemple ci-dessous représente un caractère pédagogique complet. Chaque colonne a la même durée. Le trait descendant en début de cellule marque un 0. Une cellule au niveau de repos représente un 1.
+~frame
+##Décomposer le caractère
+Isolez les cellules de départ, de parité et d’arrêt. Les huit bits utiles dans l’ordre du temps sont 01100101. Numérotez les positions de b0 à b7. Relisez dans l’autre sens pour retrouver 10100110, soit 0xA6.
+##Contrôler durée et débit
+Un intervalle de 625 µs est mesuré sur six cellules. Divisez la durée par six pour obtenir la durée d’un bit. Pour le débit, divisez six par la durée convertie en secondes. Ces deux calculs sont réciproques.
+=T_b=\frac{625}{6}\,\mathrm{\mu s}\approx104{,}17\,\mathrm{\mu s}
+=D=\frac{6}{625\times10^{-6}}=9600\,\mathrm{bit/s}
+##Formuler une conclusion limitée à la capture
+Dans cet exemple, b5 vaut 1 et la parité attendue est 0. La durée et le codage sont cohérents avec les hypothèses du banc. On ne peut pas en déduire que le luminaire reçoit le bon ordre ni que le circuit de puissance fonctionne.
+!Pour Q51 à Q54, rendez le débit, l’octet dans les deux ordres, la valeur hexadécimale et le contrôle demandé. Sur le banc, générez ensuite un autre octet et recommencez sans regarder le décodeur.
+#campus|Quand peut-on déclarer un essai conforme ?
+##Identifier la décision à prendre
+Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.
+##Séparer la grandeur, sa valeur et son unité
+Dans « le délai vaut 3,7 ms », la grandeur est le délai, la valeur numérique est 3,7 et l’unité est la milliseconde. Une mesure et sa limite ne peuvent être comparées qu’après conversion dans la même unité.
+=0{,}0037\,\mathrm{s}=3{,}7\,\mathrm{ms}
+##Lire les limites sur un axe
+Pour un délai maximal, plus la valeur est faible, mieux c’est. Pour une marge radio minimale, c’est l’inverse. Placez la valeur sur un axe et identifiez de quel côté de la limite elle doit se trouver.
+~campus
+@Consigne|Test à faire|À la limite exacte
+@Moins de 4 ms|t < 4 ms|Refusé
+@Au plus 4 ms|t ≤ 4 ms|Accepté
+@Au moins 8 dB|M ≥ 8 dB|Accepté
+##Rendre la décision vérifiable
+Un avis utile contient la condition d’essai, la valeur obtenue et la règle de comparaison. Si la valeur n’est pas acceptable, indiquez une action puis une mesure qui permettra de vérifier son effet.
+!Exemple de conclusion. « Pour la configuration A, le délai mesuré est de 3,7 ms. La limite stricte est de 4 ms. L’essai respecte le critère avec 0,3 ms de marge. » Cette conclusion ne vaut que pour la configuration testée.
+#campus|Préparer les cinq contrôles
+##Traduire la demande en critères de recette
+Pour chaque contrôle, écrivez d’abord une question à laquelle une mesure ou un calcul peut répondre. Fixez la condition d’acceptation, l’unité et les réglages à conserver. Utilisez « Référence BTS » sur le banc avant chaque essai de référence.
+##Laboratoire · Délai de la commande
+Convertissez R en ohms et C en farads. Calculez la durée pour parcourir 95 % de la variation, puis exprimez-la en millisecondes. Le délai doit être strictement inférieur à la limite du client.
+*t_{95}=-RC\ln(0{,}05)
+##Production · Atténuation du parasite
+Vérifiez d’abord la stabilité et le gain continu. Pour les coefficients positifs du TP, testez la fréquence la plus basse de la bande avec la calculatrice en radians. Conservez assez de décimales pour distinguer deux valeurs proches.
+*G(f)=\frac{|a|}{\sqrt{1+b^2-2b\cos(2\pi f/f_e)}}
+##Entrepôt · Marge au terminal
+Déterminez la perte en espace libre à la distance demandée. Soustrayez les pertes, ajoutez le gain et retranchez la sensibilité du terminal. Comparez la marge obtenue en dB à la réserve exigée.
+*M=P_E-20\log_{10}\left(\frac{4\pi df}{c}\right)-p+G_R-S
+##Salle serveurs · Écho sur le câble
+Consignez la polarité de l’écho. Mesurez la durée aller-retour en secondes et vérifiez si la distance calculée est compatible avec la position supposée du défaut.
+*d=\frac{\mathrm{PVF}\,c\,|t_B-t_A|}{2}
+##Bâtiment · Ordre des données
+Isolez les huit données après le départ. Retrouvez le bit de poids 32. Contrôlez séparément la durée du bit et la parité. Un seul bit correct ne valide pas toute la commande.
+*T_b=\frac{1}{D}\qquad b_5=\left\lfloor\frac{V}{32}\right\rfloor\ \mathrm{mod}\ 2
+#campus|Préparer une réponse de niveau BTS
+##Lire le verbe de la consigne
+Le verbe indique le type de preuve attendu. Lire une valeur sur une courbe, la déterminer par calcul et justifier une décision sont trois opérations distinctes. Si la consigne demande une lecture graphique, indiquez vos repères et la précision de la lecture.
+@Consigne|Ce qu’il faut écrire
+@Relever|Origine de la mesure, valeur et unité
+@Établir|Loi de départ, substitutions et relation finale
+@Calculer|Formule, conversions, application et unité
+@Comparer|Deux valeurs dans la même unité et sens de l’écart
+@Justifier|Critère, preuve et décision formulée en une phrase
+##Exemple de réponse argumentée
+Un terminal exige une marge de 7 dB. La puissance reçue vaut −64 dBm et la sensibilité vaut −70 dBm. Pour calculer la marge, retranchez la sensibilité de la puissance reçue. Le résultat est une différence en dB.
+=M=-64-(-70)=6\,\mathrm{dB}
+On obtient 6 dB, soit 1 dB de moins que la marge minimale de 7 dB. Le critère de réserve est donc refusé pour cet emplacement. Une nouvelle position devra être contrôlée avec les mêmes paramètres.
+##Construire son parcours de révision
+Après le circuit RC, révisez le filtrage numérique pour Q35 à Q41, la liaison Wi-Fi pour Q42 à Q45, la réflectométrie pour Q46 à Q50 puis le décodage pour Q51 à Q54. La recette du campus réunit ces savoir-faire.
+##Vérifier son autonomie
+Fermez le cours. Reformulez la question, nommez les données, écrivez une relation littérale et prévoyez le sens du résultat. Rouvrez ensuite le banc pour vérifier votre prévision. Si le résultat diffère, identifiez l’étape à reprendre.
+!Une correction utile précise la première erreur de raisonnement. Distinguez un mauvais modèle, une conversion oubliée, un signe inversé, une erreur de calcul et une conclusion insuffisamment justifiée.
+#campus|Rédiger un avis de mise en service
+##Calculer une marge orientée dans le bon sens
+Si x doit rester sous une limite haute L, calculez le budget restant. Si x doit dépasser une limite basse L, calculez l’excédent. Une différence positive est alors favorable dans les deux cas.
+*m_{\mathrm{haut}}=L-x\qquad m_{\mathrm{bas}}=x-L
+À marge nulle, relisez la consigne. L’égalité est acceptée avec ≤ ou ≥ et refusée avec < ou >. Des marges exprimées en unités différentes ne se compensent pas.
+##Exemple résolu · Examiner une mesure incertaine
+Une commande doit répondre en moins de 4,00 ms. Vous relevez 3,96 ms avec une borne d’erreur de 0,08 ms fournie pour cet exemple. La marge calculée sur la valeur centrale est de 0,04 ms.
+=x_{\min}=3{,}96-0{,}08=3{,}88\,\mathrm{ms}
+=x_{\max}=3{,}96+0{,}08=4{,}04\,\mathrm{ms}
+L’intervalle franchit la limite. La mesure seule ne permet pas de garantir le délai. Refaites l’essai avec une meilleure résolution. Dans le simulateur, aucune incertitude instrumentale supplémentaire n’est imposée.
+##Séparer le diagnostic et la conformité
+Une réponse « oui » à la question « le défaut est-il compatible avec un court-circuit ? » confirme une hypothèse de panne. Le câble reste à contrôler. Pour chaque anomalie, formulez une action et un essai de vérification.
+@Partie du rapport|Ce que le lecteur doit pouvoir vérifier
+@Conditions|Banc, paramètres, hypothèses et unité
+@Preuve|Valeur mesurée, calcul et comparaison avec le critère
+@Avis|Conforme, non conforme ou conclusion à confirmer
+@Suite|Action proposée et critère du nouvel essai
+!Dans le carnet, rédigez une phrase par contrôle et concluez sur la mise en service. Distinguez les résultats simulés des vérifications qui restent nécessaires sur site.

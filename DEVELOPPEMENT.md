@@ -1,0 +1,41 @@
+# Cp5LabStudio · Projet Windows
+
+La racine est `D:\Dev\Cp5LabStudio`. Ouvrez ce dossier dans votre éditeur. La commande PowerShell `code D:\Dev\Cp5LabStudio` l’ouvre dans VS Code si sa commande est installée.
+
+## Démarrer
+
+Démarrez Docker Desktop en mode **conteneurs Linux**. Choisissez le lanceur selon le travail prévu.
+
+| Usage | Lanceur | Adresse | Arrêt |
+|---|---|---|---|
+| Version de référence 3.1 | Lancer-CP5Lab.cmd | http://127.0.0.1:8086/ | Arreter-CP5Lab.cmd |
+| Développement Web | Lancer-Dev.cmd | http://127.0.0.1:8087/ | docker stop cp5lab-dev |
+
+Le lanceur de développement monte les sources Web et server.py en lecture seule dans Docker. Modifiez les fichiers sur Windows et actualisez le navigateur. Relancez le conteneur après ajout de fichiers ou modification du serveur. L’image 3.1 fournie reste inchangée. Un rechargement efface la séance en cours. Les deux modes gardent les résultats dans l’onglet uniquement. La saisie dans PRONOTE reste manuelle.
+
+Le port 8085 correspond à la version 3.0 avec stockage local. Cette installation ne touche ni à ce conteneur ni à ses données. Le script Publier-Neodarwin.cmd est réservé à la publication volontaire de l’image 3.1 livrée. Il ne publie pas les changements du dossier de développement.
+
+## Sources
+
+| Dossier ou fichier | Contenu |
+|---|---|
+| Web | Version étudiante 3.1, six missions, QCM, anneaux, exercices, carnet et support de cours |
+| questions.py et regenerer.py | Séries A et B et génération du fichier Web/src/bank.js |
+| server.py | Serveur statique sans API de collecte |
+| Edition | Sources du cours, génération des équations, des figures et du PDF |
+| Blender | Six scènes .blend et générateur studio.py |
+| Unity | Projet Unity 6, six maquettes FBX, scène et scripts |
+| tests | Vérifications du serveur et de l’interface simulée, synchronisation des ressources Unity et contrôle FBX |
+
+Les fichiers d’édition, Blender et Unity proviennent de la version 2.1. Les modèles et le catalogue sont identiques à ceux utilisés par la version Web 3.1. Les outils de création sont facultatifs pour les étudiants. Le lecteur Unity conserve ses propres synthèses et renvoie au laboratoire Web pour les activités complètes. Chaque nouvel onglet Web commence par le positionnement.
+
+## Modifier les ressources
+
+- Après modification de questions.py, exécutez `py -3 -B regenerer.py` depuis la racine.
+- Pour éditer les cours, travaillez dans Edition/cours.txt. Les scripts build.py et printbook.py sont conçus pour Linux ou WSL avec Python, Pandoc, Node.js, Inkscape, ReportLab, PyMuPDF, Matplotlib et DejaVu Sans. Exécutez `python3 Edition/build.py` puis `python3 Edition/printbook.py`. Vérifiez les liens de chapitre et numéros de page si vous modifiez la pagination.
+- Ouvrez directement les fichiers .blend dans Blender. Le générateur studio.py recrée les six scènes et écrase les retouches manuelles. Utilisez-le seulement sur une copie de travail. Après régénération, `node tests/sync_unity.cjs` synchronise les modèles du catalogue et les vignettes Unity.
+- Dans Unity Hub, ajoutez le sous-dossier Unity, ouvrez-le avec 6000.3.2f1, puis chargez Assets/CP5LabStudio.unity. Le menu CP5LabStudio / Compiler Windows et Compiler-Unity.ps1 permettent de préparer le lecteur. La compilation et le rendu Unity restent à vérifier sur le poste cible.
+
+## Contrôler et construire
+
+Depuis la racine, `py -3 -B tests/check.py` teste le serveur. Avec Node.js 22 ou supérieur et npm, exécutez `npm install` puis `npm test`. La dépendance Canvas sert aux tests de rendu. Pour tester une nouvelle image sans modifier l’étiquette de référence, utilisez `docker build -t cp5labstudio:dev .`. Docker télécharge l’image Python de base si nécessaire. Pour l’utilisation en classe, consultez README.md et CP5LabStudio_Guide_3.1.pdf.

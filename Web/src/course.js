@@ -1,0 +1,113 @@
+"use strict";
+const checks={
+ rc:["Pour une charge de 2 V vers 6 V, quelle tension correspond à 95 % de la variation ?","V",5.8,0.005,"La variation totale vaut 4 V. Ajoutez 95 % de 4 V à la tension initiale de 2 V."],
+ filter:["À 12 kHz d’échantillonnage, quelle fréquence réduite correspond à un parasite de 1,8 kHz ?","sans unité",.15,.0005,"Divisez la fréquence du parasite par celle de l’échantillonnage, dans la même unité."],
+ wifi:["Un terminal reçoit −66 dBm. Sa sensibilité vaut −75 dBm. Quelle est la marge ?","dB",9,.01,"Soustrayez la sensibilité de la puissance reçue. Gardez les parenthèses autour du nombre négatif."],
+ tdr:["Un écho revient après 120 ns. Le facteur de vélocité vaut 0,60. À quelle distance se situe le défaut ?","m",10.8,.01,"Multipliez 0,60 par 300 millions de mètres par seconde, puis par 120 ns converties en secondes. Divisez le trajet par deux."],
+ eib:["Vous recevez 11000010, bit de poids faible en premier. Quelle est la valeur décimale de l’octet ?","décimal",67,0,"Les indices 0, 1 et 6 portent un 1. Additionnez leurs poids."],
+ campus:["Un équipement doit garder au moins 8 dB de marge. La mesure donne 7,7 dB. Quel est l’écart signé à l’exigence ?","dB",-.3,.001,"Pour une limite basse, retranchez la limite de la mesure. Une valeur négative indique un manque."]
+};
+function equation(i,primary){
+ return '<div class="equation'+(primary?' key':'')+'">'+mathML[i]+'</div>'
+}
+function readingBlock([type,item]){
+ if(type==='image')return diagram(item);
+ if(type==='*'||type==='=')return equation(item,type==='*');
+ if(type==='table')return '<div class="scrolltab"><table>'+item.map((row,i)=>'<tr>'+row.map((v,j)=>{const t=i&&j?'td':'th';return '<'+t+(t==='th'?' scope="'+(i?'row':'col')+'"':'')+'>'+esc(v)+'</'+t+'>'}).join('')+'</tr>').join('')+'</table></div>';
+ if(type==='h')return '<h3>'+esc(item)+'</h3>';
+ return '<p'+(type==='!'?' class="point"':'')+'>'+esc(item)+'</p>'
+}
+function reminder(id){
+ return '<div class="recall">'+lessons[id].flatMap(p=>p.blocks.filter(b=>b[0]==='*')).map(readingBlock).join('')+link('cours/'+id,icon('book')+' Consulter le cours complet','jump')+'</div>'
+}
+const objectives={
+ rc:['Préparation au sujet','Partir du schéma, établir la loi de charge et choisir une résistance.','Avant de lancer le banc, dessinez le circuit de mémoire. Quel composant impose la continuité de la tension ? Prévoyez le sens de variation du délai si R double.','Le condensateur garde sa tension au changement de consigne. À capacité constante, doubler R double τ et le délai à 95 %. La fréquence de coupure est divisée par deux.'],
+ filter:['Q35 à Q41','Passer des valeurs successives de la sonde au choix des coefficients du filtre.','Sur papier, prenez a = 0,25 et b = 0,75. La mémoire vaut 0 et les trois mesures valent 8. Calculez les trois sorties, vérifiez la stabilité et dites si le filtre conserve une entrée constante à long terme.','On obtient 2, puis 2 + 0,75 × 2 = 3,5 et enfin 2 + 0,75 × 3,5 = 4,625. La mémoire décroît car |0,75| < 1. Le gain continu vaut 0,25 / (1 − 0,75) = 1. La sortie tend donc vers 8. Pour juger du bruit, il faudra aussi calculer le gain dans la bande perturbée.'],
+ wifi:['Q42 à Q45','Convertir une puissance, calculer une marge et décider où placer la borne.','Vous recevez −61 dBm à 15 m. La sensibilité vaut −72 dBm. Si vous doublez la distance en espace libre, les 6 dB de marge demandés seront-ils encore disponibles ?','La perte augmente de 20 log₁₀(2), soit environ 6,02 dB. La puissance reçue tombe à −67,02 dBm. Il reste 4,98 dB de marge. Il manque environ 1,02 dB.'],
+ tdr:['Q46 à Q50','Lire une trace, identifier le type de défaut et le situer sur le câble.','Le front part à 20 ns. Un écho inversé apparaît à 100 ns. La vitesse vaut 200 millions de mètres par seconde. Situez le défaut et nommez la panne probable.','Le trajet dure 100 − 20 = 80 ns. Il mesure 200 × 10⁶ × 80 × 10⁻⁹ = 16 m. Le défaut se trouve à 8 m. Dans le modèle du banc, une réflexion totale inversée correspond à un court-circuit. Un écho partiel négatif indique seulement une baisse d’impédance.'],
+ eib:['Q51 à Q54','Lire la capture dans le bon sens et vérifier le débit, la valeur et la parité.','Huit bits utiles arrivent dans cet ordre, b0 en premier, 10110000. Retrouvez l’octet en hexadécimal et le bit de parité paire.','En écrivant b7 en premier, on lit 0000 1101. Le premier groupe vaut 0, le second 8 + 4 + 1 = 13, soit D. L’octet est 0x0D. Trois bits valent 1, il faut donc ajouter un 1 pour avoir un total pair.'],
+ campus:['Synthèse · Q35 à Q54','Relier chaque décision à une mesure et rédiger un avis justifié.','Le délai maximal doit rester strictement inférieur à 5 ms. Le banc affiche 5,00 ms et le relevé non arrondi indique 5,003 ms. Quel avis écrivez-vous ?','Le relevé dépasse la limite de 0,003 ms, soit 3 µs. Émettez une réserve, proposez une résistance plus faible à capacité identique, puis demandez une nouvelle mesure du délai et un contrôle des rebonds.']
+};
+function reader(l){
+ const [target,goal,prompt,answer]=objectives[l.id];
+ const challenge='<h3>Essai sans aide</h3><p>'+esc(prompt)+'</p><details><summary>Comparer avec la correction détaillée</summary><p>'+esc(answer)+'</p></details>';
+ const subject='<a class="sourcebts" target="_blank" rel="noopener" href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13736/13736-bts-sn-2021-e4-metropole-sujet-snir.pdf">Consulter le sujet BTS SN IR 2021 · PDF en ligne ↗</a>';
+
+ const [q,unit]=checks[l.id],chapters=lessons[l.id];
+ const content=chapters.map((p,i)=>'<section id="part'+i+'" class="chapter"><div class="stepsline">Étape '+(i+1)+' sur '+chapters.length+'</div><h2>'+esc(p.title)+'</h2>'+p.blocks.map(readingBlock).join('')+(i<chapters.length-1?checkpoint(l.id,i):'')+'</section>').join('');
+ const tools='<details class="mathbase" id="mathbase"><summary>'+icon('book',18)+' Bases du lycée · Unités et outils de calcul</summary>'+lessons.base.map(p=>'<h2>'+esc(p.title)+'</h2>'+p.blocks.map(readingBlock).join('')).join('')+'</details>';
+ const test='<section class="chapter try" id="practice"><h2>À vous de calculer</h2><form autocomplete="off" spellcheck="false" id="tryform"><label for="tryval">'+esc(q)+'</label><div class="response"><input autocomplete="off" spellcheck="false" maxlength="50" required inputmode="decimal" id="tryval" placeholder="Résultat" autocomplete="off"><span>'+unit+'</span><button class="button">Vérifier</button></div><p id="verdict" aria-live="polite"></p></form><details><summary>Voir la méthode et le résultat</summary><p>'+esc(checks[l.id][4])+' <strong>'+fr(checks[l.id][2],4)+' '+unit+'</strong></p></details>'+challenge+'</section>';
+ const route=chapters.map((a,i)=>'<button data-jump="part'+i+'"><span>'+(i+1)+'</span>'+esc(a.title)+'</button>').join('');
+ const bank=l.id==='campus'?'<div class="links"><b>Revoir un cours</b>'+catalog.slice(0,5).map(b=>link('cours/'+b.id,b.topic)).join('')+'</div>':'';
+ const action=link('tp/'+l.id,icon('flask')+' Passer au TP','button');
+ return '<div class="reader"><article class="paper lesson"><div class="eyebrow">'+esc(l.name)+'</div><h1>'+esc(l.topic)+'</h1><p class="job">'+esc(l.job)+'</p><p class="goal"><b>'+esc(target)+'</b> '+esc(goal)+'</p>'+tools+'<label class="mobilechapter">Aller à une étape<select autocomplete="off" spellcheck="false" id="jumpselect"><option value="">Choisir une étape</option>'+chapters.map((p,i)=>'<option value="part'+i+'">'+(i+1)+' · '+esc(p.title)+'</option>').join('')+'<option value="practice">À vous de calculer</option></select></label>'+content+test+'<section class="chapter submit"><h2>Compte rendu attendu</h2><p>'+esc(l.deliver)+'</p>'+action+subject+'</section></article><aside><div class="paper coursebar"><img src="models/'+l.id+'.png" alt="'+esc(l.name)+'"><div class="sections"><b>Dans ce cours</b>'+action+'<a class="pdfbook" target="_blank" rel="noopener" href="CP5LabStudio_Cours.pdf#page='+({rc:3,filter:14,wifi:21,tdr:26,eib:31,campus:36})[l.id]+'">'+icon('print',17)+' Support de cours PDF · 40 pages</a><div class="jumps">'+route+'<button data-jump="practice">À vous de calculer</button></div>'+bank+'</div></div></aside></div>'
+}
+function wireCourse(){
+ wireDemos();wireQuestions();
+ $('#jumpselect').onchange=e=>{if(e.target.value)$('#'+e.target.value).scrollIntoView();e.target.value=''};
+ document.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>$('#'+btn.dataset.jump).scrollIntoView({block:'start'}));
+ const [q,unit,want,tol,hint]=checks[lab.id];
+ $('#tryform').onsubmit=e=>{
+  e.preventDefault();const raw=$('#tryval').value.replace(/\s/g,'').replace(',','.').replace('−','-'),val=Number(raw),ok=raw&&Number.isFinite(val)&&Math.abs(val-want)<=tol;
+  $('#verdict').textContent=ok?'Exact. '+hint:!raw||!Number.isFinite(val)?'Entrez une valeur numérique sans unité.':'Reprenez le calcul. '+hint;
+  $('#verdict').className=ok?'right':'retry';rememberAnswer('calc',{raw,ok:!!ok,feedback:$('#verdict').textContent})
+ };
+ $('#tryval').oninput=()=>$('#verdict').textContent=''
+}
+const knowledge={
+rc:[
+ ["Si la tension du condensateur est constante, quel courant le traverse ?","Un courant constant non nul","Un courant nul","Un courant qui augmente",1,"À capacité constante, une tension fixe signifie que la charge ne varie plus. Le courant vaut donc zéro."],
+ ["Le générateur fournit 6 V et la résistance porte 1,5 V. Quelle tension reste sur C ?","4,5 V","7,5 V","1,5 V",0,"La maille donne 6 − 1,5 − uC = 0. Le nœud impose l’égalité des courants dans ce montage sans prélèvement."],
+ ["Pourquoi parle-t-on du premier ordre ?","Il n’y a qu’une maille","Le circuit ne contient qu’une résistance","La dérivée la plus élevée est d’ordre 1",2,"L’ordre est déterminé par les dérivées de l’inconnue. Ici, seule sa première dérivée intervient."],
+ ["Pourquoi la dérivée de la solution particulière est-elle nulle ici ?","Toute solution particulière est constante","L’entrée constante permet d’essayer une constante","On annule le courant à tout instant",1,"Seule la constante choisie pour la partie particulière a une pente nulle. La partie homogène décrit le transitoire."],
+ ["Pour un départ à 4 V et une décharge vers 0 V, que reste-t-il après une constante de temps ?","Environ 1,47 V","Environ 2,53 V","0 V",0,"La tension restante vaut 4 fois exp(−1). Les 63,2 % correspondent à la variation déjà effectuée."],
+ ["Quel terme rappelle l’état initial dans la transformée d’une dérivée ?","La fréquence de coupure","Le facteur RC","La valeur de départ soustraite à sU(s)",2,"La dérivée donne sU(s) moins la tension initiale. À tension initiale nulle, il ne reste que le produit."],
+ ["Dans quelle condition écrit-on directement la sortie totale comme H(s)E(s) ?","Pour tout état initial","Quand le condensateur est initialement déchargé","Seulement à la coupure",1,"L’énergie initiale donne une contribution supplémentaire. La fonction de transfert est définie à état initial nul."],
+ ["À la coupure, quelle amplitude reste-t-il pour une entrée sinusoïdale de crête 2 V ?","1 V","2 V","Environ 1,41 V",2,"Le gain vaut 1 sur racine de 2. La puissance sur une même résistance serait divisée par deux, pas l’amplitude."],
+ ["Une période vaut 20 ms. Quelle est la fréquence de la troisième harmonique ?","150 Hz","60 Hz","16,7 Hz",0,"L’inverse de 0,020 s donne 50 Hz. Le rang 3 correspond à trois fois cette fréquence."],
+ ["Pourquoi les fronts d’un créneau s’arrondissent-ils ?","Le filtre supprime seulement le continu","Les harmoniques rapides sont plus atténuées","La fréquence fondamentale double",1,"Les composantes de rang élevé participent aux fronts. Le passe-bas réduit leur amplitude."]
+],
+filter:[
+ ["On démarre à 4 et on ajoute 2 à chaque étape. Que vaut u[2] ?","6","8","12",1,"Le départ est u[0] = 4. Le premier calcul donne 6. Le deuxième réutilise 6 pour obtenir 8."],
+ ["Quelle valeur faut-il garder pour le calcul suivant ?","La nouvelle sortie","Toujours la première mesure","Le numéro du rang",0,"La sortie que l’on vient de calculer devient la sortie précédente au pas suivant."],
+ ["Avec 8 kHz d’échantillonnage, combien de mesures obtient-on par période d’un signal de 2 kHz ?","16","2","4",2,"Une période du signal dure 0,5 ms. L’acquisition revient toutes les 0,125 ms."],
+ ["Que fait la multiplication par z⁻¹ ?","Elle change le signe de chaque valeur","Elle retarde la suite d’un échantillon","Elle divise les valeurs par deux",1,"Chaque coefficient passe de son rang au rang suivant. Le produit traduit la mémoire d’un pas."],
+ ["Quel couple est stable et conserve la moyenne ?","a = 0,3 et b = 0,7","a = 0,3 et b = 1,1","a = 0,3 et b = 0,5",0,"Le module de b doit être inférieur à 1. Le gain continu vaut 1 lorsque a + b = 1."],
+ ["Quel est le module du nombre 5 + 12j ?","17","7","13",2,"Additionnez les carrés des deux coordonnées. La racine de 169 vaut 13."]
+],
+wifi:[
+ ["Si l’on double la distance en espace libre, que devient la puissance reçue ?","Divisée par deux","Divisée par quatre","Multipliée par quatre",1,"La puissance se répartit sur une surface proportionnelle au carré de la distance."],
+ ["Que représente 0 dBm ?","1 mW","0 W","10 mW",0,"Le logarithme de 1 vaut zéro. La référence du dBm est 1 mW."],
+ ["Quel niveau reçu est le plus élevé ?","−82 dBm","−76 dBm","−62 dBm",2,"Sur un axe gradué, −62 est à droite de −76 et de −82."],
+ ["Demander une plus grande réserve de réception change la portée utile. Comment ?","Elle augmente","Elle diminue","Elle reste inchangée",1,"Une réserve accrue laisse moins de pertes admissibles. La borne doit se rapprocher à paramètres identiques."]
+],
+tdr:[
+ ["Un défaut est à 7 m. Quelle longueur l’onde parcourt-elle avant le retour ?","14 m","7 m","3,5 m",0,"Le signal parcourt 7 m à l’aller puis 7 m au retour."],
+ ["Que doit valoir la tension totale à une extrémité court-circuitée ?","Le double de l’incidente","La tension incidente","Zéro",2,"Les deux conducteurs ont le même potentiel au court-circuit. La réflexion annule la tension incidente à cet endroit."],
+ ["Pour une charge adaptée, quel écho prévoit le modèle ?","Positif","Aucun","Négatif",1,"Les deux impédances sont égales. La différence au numérateur est nulle."],
+ ["Un front part à 12 ns et revient à 92 ns. Quelle durée utiliser ?","80 ns","104 ns","92 ns",0,"Soustrayez les instants des deux fronts. Divisez ensuite le trajet calculé par deux pour retrouver la distance."]
+],
+eib:[
+ ["Combien de valeurs distinctes code un octet ?","8","255","256",2,"Les huit bits offrent chacun deux choix. Les valeurs vont de 0 à 255 inclus."],
+ ["Quelle durée mesure-t-on pour un bit ?","La durée de la cellule entière","La seule impulsion basse","La durée de l’octet",0,"La cellule entière fixe le rythme. L’impulsion n’occupe qu’une partie de la cellule."],
+ ["Que vaut le chiffre hexadécimal F ?","16","15","10",1,"Le premier chiffre est zéro. Le dernier des seize chiffres correspond donc à 15."],
+ ["Quelle parité paire complète trois bits à 1 ?","0","Impossible à dire","1",2,"Trois plus un donne quatre. Le nombre de bits à 1 devient pair."]
+],
+campus:[
+ ["Un délai de 4 ms satisfait-il « moins de 4 ms » ?","Oui","Non","Toujours après arrondi",1,"La condition est stricte. Une valeur égale à la limite est refusée."],
+ ["Un court-circuit correctement localisé valide-t-il le fonctionnement du câble ?","Oui","Oui si la distance est exacte","Non",2,"Vous avez établi le diagnostic. Il faudra encore traiter la panne et vérifier la liaison."],
+ ["Que doit contenir une justification ?","Le critère, la preuve et la décision","Une formule sans unité","Le score seul",0,"Un autre technicien doit pouvoir contrôler la décision à partir de vos données."]
+]};
+function checkpoint(id,i){
+ const q=knowledge[id][i];
+ return '<div class="quickcheck" data-chk="'+i+'"><strong>'+q[0]+'</strong><div>'+q.slice(1,4).map((a,j)=>'<button data-c="'+j+'">'+a+'</button>').join('')+'</div><p aria-live="polite"></p></div>'
+}
+function wireQuestions(){
+ document.querySelectorAll('[data-chk]').forEach(area=>{
+ const q=knowledge[lab.id][+area.dataset.chk],buttons=area.querySelectorAll('button'),answer=area.querySelector('p');
+ buttons.forEach(b=>b.onclick=()=>{
+  const ok=+b.dataset.c===q[4];buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+  rememberAnswer(area.dataset.chk,{ok,choice:+b.dataset.c});answer.textContent=(ok?'Exact. ':'À revoir. ')+q[5];answer.style.color=ok?'#006a50':'#97480e';
+ });
+ });
+}

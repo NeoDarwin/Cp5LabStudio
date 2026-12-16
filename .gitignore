@@ -1,0 +1,25 @@
+# Fichiers locaux et sorties de construction
+.env
+.env.*
+*.log
+*.tmp
+*.pyc
+__pycache__/
+node_modules/
+.vscode/
+.vs/
+.idea/
+Builds/
+Unity/[Ll]ibrary/
+Unity/[Tt]emp/
+Unity/[Oo]bj/
+Unity/[Ll]ogs/
+Unity/[Uu]ser[Ss]ettings/
+Unity/*.sln
+Unity/*.csproj
+*.blend1
+*.blend2
+Thumbs.db
+.DS_Store
+# Archive Docker déjà fournie localement. Un build Docker utilise Web et server.py.
+/cp5labstudio-*-amd64.tar

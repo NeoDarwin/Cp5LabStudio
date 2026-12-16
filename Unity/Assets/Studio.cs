@@ -1,0 +1,162 @@
+using UnityEngine;
+using System;
+using System.IO;
+using System.Collections.Generic;
+
+namespace CP5LabStudio {
+ public class Studio : MonoBehaviour {
+  [Serializable] public class Catalog { public Mission[] missions; }
+  [Serializable] public class Mission {
+   public string id,name,topic,job,role,course,deliver;
+   public string[] names,details,groups;
+  }
+  Mission[] missions;
+  Camera cam;
+  GameObject model;
+  Renderer[] parts;
+  Dictionary<string,Texture2D> posters = new Dictionary<string,Texture2D>();
+  Vector3 center;
+  int index=-1, spot, page;
+  float yaw=20, tilt=27, zoom=1, value;
+  bool isolate;
+  string message="";
+  Vector2 scroll;
+  GUIStyle title, text, small, btn;
+  const float W=1440,H=900;
+  void Start(){
+   missions=JsonUtility.FromJson<Catalog>(Resources.Load<TextAsset>("catalog").text).missions;
+   cam=new GameObject("Caméra").AddComponent<Camera>();
+   cam.clearFlags=CameraClearFlags.SolidColor;
+   cam.backgroundColor=new Color(.065f,.13f,.23f);
+   cam.orthographic=true;
+   RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
+   RenderSettings.ambientLight=new Color(.65f,.7f,.8f);
+   LightAt(42,-30,1.15f);LightAt(28,154,.65f);
+   foreach(var m in missions) posters[m.id]=Resources.Load<Texture2D>("tile_"+m.id);
+  }
+  void LightAt(float pitch,float pan,float power){
+   var light=new GameObject("Éclairage").AddComponent<Light>();
+   light.type=LightType.Directional;light.intensity=power;
+   light.transform.rotation=Quaternion.Euler(pitch,pan,0);
+  }
+  void Home(){
+   if(model!=null)Destroy(model);
+   index=-1;message="";cam.rect=new Rect(0,0,1,1);
+  }
+  void LoadMission(int i){
+   Home();index=i;spot=0;page=0;isolate=false;scroll=Vector2.zero;
+   model=Instantiate(Resources.Load<GameObject>(missions[i].id));
+   parts=model.GetComponentsInChildren<Renderer>();
+   var bounds=parts[0].bounds;
+   foreach(var part in parts)bounds.Encapsulate(part.bounds);
+   center=bounds.center;
+   zoom=1;yaw=20;tilt=27;
+   value=new float[]{10,112,60,104,188,0}[i];
+   cam.rect=new Rect(0,0,.62f,1);
+   View();
+  }
+  void View(){
+   float aspect=.62f*Screen.width/Screen.height;
+   cam.orthographicSize=Mathf.Max(3.55f,4.7f/aspect)/zoom;
+   var rot=Quaternion.Euler(tilt,yaw,0);
+   cam.transform.SetPositionAndRotation(center-rot*Vector3.forward*18,rot);
+   foreach(var r in parts) r.enabled=!isolate||r.name.StartsWith(missions[index].groups[spot],StringComparison.Ordinal);
+  }
+  void OpenLab(string section="tp"){
+   string file=Path.GetFullPath(Path.Combine(Application.dataPath,"..","Web","index.html"));
+   if(!File.Exists(file))file=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","Web","index.html"));
+   if(File.Exists(file))Application.OpenURL(new Uri(file).AbsoluteUri+"#"+section+"/"+missions[index].id);
+   else message="Dossier Web absent. Placez-le à côté du lecteur.";
+  }
+  void Styles(){
+   title=new GUIStyle(GUI.skin.label){fontSize=30,fontStyle=FontStyle.Bold,wordWrap=true};
+   text=new GUIStyle(GUI.skin.label){fontSize=21,wordWrap=true};
+   small=new GUIStyle(text){fontSize=18};
+   btn=new GUIStyle(GUI.skin.button){fontSize=19,wordWrap=true,padding=new RectOffset(8,8,7,7)};
+   title.normal.textColor=text.normal.textColor=Color.white;small.normal.textColor=new Color(.29f,.92f,.81f);
+  }
+  void OnGUI(){
+   if(missions==null)return;
+   if(title==null)Styles();
+   GUI.matrix=Matrix4x4.Scale(new Vector3(Screen.width/W,Screen.height/H,1));
+   if(index<0){
+    GUI.Label(new Rect(68,25,1290,55),"CP5LabStudio    /    Missions professionnelles",title);
+    GUI.Label(new Rect(70,80,900,40),"BTS CIEL IR     •     Sciences physiques et réseaux",small);
+    for(int i=0;i<missions.Length;i++){
+     Mission a=missions[i];float x=66+(i%3)*442, y=130+(i/3)*370;
+     GUI.Box(new Rect(x,y,420,345),"");
+     if(posters[a.id])GUI.DrawTexture(new Rect(x+10,y+10,400,228),posters[a.id],ScaleMode.ScaleToFit);
+     GUI.Label(new Rect(x+19,y+246,392,42),a.name,text);
+     GUI.Label(new Rect(x+19,y+288,392,42),a.topic,small);
+     if(GUI.Button(new Rect(x,y,420,345),GUIContent.none,GUIStyle.none)){LoadMission(i);return;}
+    }
+    return;
+   }
+   Mission m=missions[index];
+   var e=Event.current;
+   if(e.mousePosition.x<890&&e.mousePosition.y>90&&e.mousePosition.y<805){
+    if(e.type==EventType.MouseDrag){yaw+=e.delta.x*.37f;tilt=Mathf.Clamp(tilt-e.delta.y*.3f,4,82);e.Use();}
+    else if(e.type==EventType.ScrollWheel){zoom=Mathf.Clamp(zoom-e.delta.y*.065f,.75f,2.4f);e.Use();}
+   }
+   if(e.type==EventType.KeyDown&&e.keyCode==KeyCode.Escape){Home();return;}
+   if(GUI.Button(new Rect(27,24,160,52),"Missions",btn)){Home();return;}
+   GUI.Label(new Rect(211,31,650,55),m.name,title);
+   if(GUI.Button(new Rect(25,820,175,48),isolate?"Vue complète":"Isoler la pièce",btn))isolate=!isolate;
+   if(GUI.Button(new Rect(215,820,155,48),"Recentrer",btn)){zoom=1;yaw=20;tilt=27;}
+   GUI.Label(new Rect(398,832,450,42),"Glisser pour tourner   /   Molette pour zoomer",small);
+   GUI.Box(new Rect(895,0,545,H),"");
+   GUILayout.BeginArea(new Rect(922,25,490,850));
+   GUILayout.Label(m.role,small);GUILayout.Label(m.topic,title);
+   GUILayout.Space(10);
+   int next=GUILayout.Toolbar(page,new[]{"Mission","Cours","TP"},btn,GUILayout.Height(52));
+   if(next!=page){page=next;scroll=Vector2.zero;}
+   GUILayout.Space(10);scroll=GUILayout.BeginScrollView(scroll);
+   if(page==0){
+    GUILayout.Label(m.job,text);GUILayout.Space(15);
+    for(int j=0;j<3;j++){
+     if(GUILayout.Button(m.names[j],btn,GUILayout.Height(52)))spot=j;
+     if(spot==j)GUILayout.Label(m.details[j],small);
+    }
+   }else if(page==1){
+    if(GUILayout.Button("Ouvrir le cours complet et ses équations",btn,GUILayout.Height(60)))OpenLab("cours");
+    GUILayout.Label("Synthèse de la mission",small);
+    GUILayout.Label(m.course,text);
+   }
+   else {Experiment();GUILayout.Space(12);GUILayout.Label(m.deliver,text);}
+   GUILayout.EndScrollView();
+   GUILayout.Label(message,small);
+   if(GUILayout.Button("Ouvrir le TP complet dans le navigateur",btn,GUILayout.Height(56)))OpenLab();
+   GUILayout.EndArea();View();
+  }
+  float Slider(string label,float lo,float hi){
+   GUILayout.Label(label,small);float x=GUILayout.HorizontalSlider(value,lo,hi);GUILayout.Space(12);
+   return Mathf.Round(x);
+  }
+  void Experiment(){
+   GUILayout.Label("Manipulation rapide",small);
+   switch(index){
+    case 0:
+     value=Slider("Résistance (kΩ) · C = 100 nF",1,100);
+     double tau=value*.1;
+     GUILayout.Label($"R = {value} kΩ\nτ = {tau:F2} ms\nTemps à 95 % = {-Math.Log(.05)*tau:F2} ms\nCoupure = {1000/(2*Math.PI*tau):F2} Hz",text);break;
+    case 1:
+     value=Slider("Coefficient a en millièmes · b = 1 − a",1,400);
+     double a=value/1000.0,b=1-a,g=a/Math.Sqrt(1+b*b-2*b*Math.Cos(.4*Math.PI));
+     GUILayout.Label($"a = {a:F3} · b = {b:F3}\nGain à 2 kHz = {g:F5}\nÉchantillonnage à 10 kHz",text);break;
+    case 2:
+     value=Slider("Distance à la borne (m) · 2,4 GHz",1,150);
+     double power=4-20*Math.Log10(4*Math.PI*value/.125);
+     GUILayout.Label($"{value} m\nRéception = {power:F2} dBm\nMarge = {power+74:F2} dB",text);break;
+    case 3:
+     value=Slider("Temps aller-retour (ns) · PVF = 0,64",1,320);
+     GUILayout.Label($"Δt = {value} ns\nDistance = {value*.096:F3} m",text);break;
+    case 4:
+     value=Slider("Octet décimal · 9 600 bit/s",0,255);
+     int oct=(int)value,parity=0;string bits="";
+     for(int j=0;j<8;j++){int bit=(oct>>j)&1;bits+=bit;parity^=bit;}
+     GUILayout.Label($"{oct} · 0x{oct:X2}\nOrdre transmis = {bits}\nParité = {parity} · b5 = {bits[5]}",text);break;
+    default:GUILayout.Label("Rassemblez les résultats des cinq bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
+   }
+  }
+ }
+}

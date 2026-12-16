@@ -1,0 +1,44 @@
+[
+  {
+    "id": "rc",
+    "name": "Laboratoire d’électronique",
+    "topic": "Circuit RC du premier ordre",
+    "job": "Un bouton de commande déclenche plusieurs acquisitions. Le responsable du banc veut savoir si le filtre atteint 95 % de sa tension finale en moins de 5 ms.",
+    "deliver": "Comparez 10 kΩ et 20 kΩ avec 100 nF. Indiquez la valeur qui satisfait le délai de 5 ms. Ce seul critère ne garantit pas la suppression de tous les rebonds."
+  },
+  {
+    "id": "filter",
+    "name": "Ligne de production",
+    "topic": "Filtrage numérique",
+    "job": "Sur la ligne robotisée, une sonde de température transmet une mesure bruitée. L’automaticien demande de diviser par dix l’amplitude des parasites entre 2 et 2,5 kHz tout en conservant la valeur moyenne.",
+    "deliver": "À 10 kHz, comparez les couples (0,112, 0,888) et (0,110, 0,890). Justifiez le choix par le gain à 2 kHz et le gain continu."
+  },
+  {
+    "id": "wifi",
+    "name": "Entrepôt logistique",
+    "topic": "Bilan de liaison Wi-Fi",
+    "job": "Au fond de l’entrepôt, le terminal du cariste perd sa connexion. L’exploitant souhaite une marge de réception d’au moins 6 dB à 60 m. Étudiez la position de la borne.",
+    "deliver": "Testez 60 m puis 39 m à 2,4 GHz avec les autres valeurs de référence. Relevez les marges et proposez un emplacement compatible avec les 6 dB demandés."
+  },
+  {
+    "id": "tdr",
+    "name": "Salle serveurs",
+    "topic": "Réflectométrie temporelle",
+    "job": "Une prise de la salle serveurs ne répond plus. Le responsable souhaite localiser le défaut sur la paire torsadée et distinguer une coupure d’un court-circuit avant le remplacement du câble.",
+    "deliver": "Lancez la mission mystère. Ajustez la base de temps et les curseurs. Notez le signe de l’écho, le PVF, Δt et la distance avant de révéler le défaut."
+  },
+  {
+    "id": "eib",
+    "name": "Bâtiment intelligent",
+    "topic": "Décodage EIB / KNX",
+    "job": "Une commande d’éclairage ne répond pas comme prévu. Le bureau d’études demande de contrôler le débit, l’ordre des bits et la parité d’un octet de la capture.",
+    "deliver": "Examinez l’octet 188 puis inversez b5. Consignez les deux valeurs hexadécimales et les deux parités. Précisez la limite de ce diagnostic."
+  },
+  {
+    "id": "campus",
+    "name": "Campus connecté",
+    "topic": "Mission de synthèse",
+    "job": "Le campus ouvre demain. Vous devez émettre un avis de mise en service pour cinq équipements à partir des mesures simulées. Une réserve doit identifier le problème et proposer un nouveau réglage.",
+    "deliver": "Complétez les cinq contrôles, indiquez vos réserves dans le carnet puis imprimez le compte rendu."
+  }
+]

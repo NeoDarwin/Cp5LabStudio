@@ -1,0 +1,191 @@
+import bpy as b,math as m,os,sys,json,random
+from mathutils import Vector
+from math import sin,cos,pi
+base=os.path.abspath(os.path.join(os.path.dirname(__file__),'..'))
+out=base+'/Web/models/'
+res=base+'/Unity/Assets/Resources/'
+os.makedirs(out,exist_ok=True)
+ink='142236'; navy='293e59'; steel='69859e';paper='dae6ed'; ice='9eb5c5';white='f5f8fc';black='091324';cyan='1acdeb';orange='ff8a24';red='ed464a';green='32d99a';yellow='ffbf3e';blue='2772d7';wood='bf8058'
+def rgb(c):return [((int(c[i:i+2],16)/255+.055)/1.055)**2.4 for i in [0,2,4]]
+def material(c):
+ if c not in mats:
+  mat=b.data.materials.new('CP_'+c);mats[c]=mat;mat.diffuse_color=(*rgb(c),1);mat.use_nodes=True;bs=mat.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=mat.diffuse_color;bs.inputs['Roughness'].default_value=.38
+  if c in [cyan,green,yellow,red]:
+   bs.inputs['Emission Color'].default_value=mat.diffuse_color;bs.inputs['Emission Strength'].default_value=1.35
+ return mats[c]
+def put(kind,loc,dim,c,rot=(0,0,0),bev=.025):
+ if kind=='B':b.ops.mesh.primitive_cube_add(size=1,location=loc)
+ else:b.ops.mesh.primitive_cylinder_add(vertices=16,radius=.5,depth=1,location=loc)
+ ob=b.context.object;ob.name=group;ob.dimensions=dim;b.ops.object.transform_apply(location=False,rotation=False,scale=True);ob.rotation_euler=rot;ob.data.materials.append(material(c))
+ if bev and min(dim)>.042:
+  q=ob.modifiers.new('Chanfrein','BEVEL');q.width=min(bev,min(dim)*.21);q.segments=2
+  ob.modifiers.new('Normales','WEIGHTED_NORMAL')
+ objs.append(ob)
+def box(x,y,z,w,d,h,c,r=0,bev=.025):put('B',(x,y,z),(w,d,h),c,(0,0,r),bev)
+def bar(a,t,w,c,square=False):
+ v=Vector(t)-Vector(a)
+ if v.length>1e-5:put('B' if square else 'C',(Vector(t)+Vector(a))/2,(w,w,v.length),c,v.to_track_quat('Z','Y').to_euler())
+def wire(pts,w,c):
+ for a,t in zip(pts,pts[1:]):bar(a,t,w,c)
+def cyl(x,y,z,r,h,c):put('C',(x,y,z),(2*r,2*r,h),c)
+def dial(x,y,z,r,d,c):bar((x,y,z),(x,y-d,z),r*2,c)
+def floor(c):
+ box(0,0,-.17,6.9,3.8,.26,ink,bev=.09);box(0,0,-.04,6.86,3.76,.11,c,bev=.05)
+def zone(s,p): 
+ global group
+ group=s;anchors.append(p)
+def osc(x,y,z,k=1):
+ def q(u,v,t,w,d,h,c):box(x+u*k,y+v*k,z+t*k,w*k,d*k,h*k,c,bev=.05)
+ q(0,.61,1.05,3.85,1.32,2.1,paper);q(0,-.045,1.05,3.7,.1,1.92,navy);q(-.60,-.11,1.11,2.23,.08,1.49,black)
+ for i in range(9):q(-1.6+i*.25,-.16,1.12,.009,.006,1.29,'3c637a')
+ for i in range(5):q(-.6,-.16,.60+i*.26,2.07,.006,.009,'3c637a')
+ for l in range(2):
+  wire([(x+(-1.62+i*.034)*k,y-.18*k,z+k*(.8+.55*l+(.16*sin(i*.27) if l else .37*(1-m.exp(-(i%24)*.22))-.19))) for i in range(61)],.022*k,[yellow,cyan][l])
+ for i in range(3):
+  for j in range(3):
+   dial(x+(.78+.36*i)*k,y-.09*k,z+(.84+j*.39)*k,.12*k,.15*k,ice if j<2 else [cyan,white,yellow][i])
+  dial(x+(.78+.36*i)*k,y-.1*k,z+.35*k,.11*k,.14*k,black)
+ for i in range(9):q(-1.54+i*.226,-.11,.20,.14,.08,.07,green if i==0 else ice)
+ for i in range(10):q(1.93,.16+i*.095,1.27,.02,.048,.8,steel)
+def lab():
+ floor('3b5774');zone('Oscilloscope',(-1,.22,1.3));osc(-1,.24,.05)
+ zone('Carte',(.3,-1.16,.42));box(.33,-1.12,.135,2.76,1.14,.20,'188178')
+ for i in range(14):
+  for j in [-1,1]:box(-.91+i*.19,-1.12+j*.47,.25,.085,.085,.036,yellow)
+ for x in [-.58,-.12,.34]:
+  cyl(x,-1,.46,.165,.48,blue);cyl(x,-1,.71,.148,.025,paper)
+  bar((x-.14,-1.38,.33),(x+.14,-1.38,.33),.108,wood)
+ box(1.04,-1.11,.32,.6,.4,.14,ink)
+ for i in range(6):box(.8+.1*i,-1.11,.285,.047,.63,.1,ice)
+ zone('Alimentation',(2,0,1.25));box(2.04,.63,.86,1.66,1.76,1.67,ice,bev=.1);box(2.04,-.26,.9,1.52,.07,1.48,paper)
+ box(2.04,-.309,1.31,1.22,.04,.39,black)
+ for i in range(8):box(1.55+i*.136,-.34,1.31,.064,.03,.175,green)
+ for x,c in [(1.72,red),(2.36,ink)]:
+  dial(x,-.3,.81,.19,.15,navy);dial(x,-.3,.36,.1,.16,c)
+  wire([(x,-.45,.36),(x+.32,-.82,.21),(x+.24,-1.6,.1),(x-.18,-1.76,.11),(1.54,-1.44,.28)],.055,c)
+ for i,c in enumerate([cyan,orange]):
+  wire([(-.22+.36*i,.01,.4),(-.32+.36*i,-.37,.37),(-1.7,-.55-i*.25,.23),(-2.39,-.9-i*.34,.13),(-2.03,-1.36-i*.29,.115),(-1.1,-1.19-i*.36,.3)],.048,c)
+def crate(x,y,z,k=.66):
+ box(x,y,z+k/2,k,k,k,'cd8953');box(x,y,z+k+.01,k*.24,k+.01,.02,'f4c888');box(x,y-k/2-.012,z+k*.54,k*.38,.026,k*.26,paper)
+def console(x,y):
+ box(x,y,.76,1,.75,1.5,paper);box(x,y-.39,1,.82,.055,.61,ink);box(x,y-.423,1,.68,.022,.46,'1679a0')
+ for i in range(5):box(x-.26+i*.125,y-.44,.9+i*.035,.066,.02,.1+i*.07,cyan)
+ for i,c in enumerate([green,yellow,red]):dial(x-.25+i*.25,y-.4,.44,.066,.042,c)
+def plant():
+ floor('485666')
+ for i in range(10):box(-3+i*.65,-1.72,.026,.39,.12,.02,orange,.42)
+ zone('Robot',(-1.7,.5,1.94));cyl(-1.86,.64,.20,.77,.39,navy);cyl(-1.86,.64,.49,.59,.22,orange)
+ pts=[(-1.86,.64,.65),(-2.37,.64,1.96),(-1.23,.64,2.94),(.23,.64,2.19),(.23,.64,1.73)]
+ for i,(a,t) in enumerate(zip(pts,pts[1:])):
+  bar(a,t,.55-.068*i,orange,True);dial(a[0],1,a[2],.372-.047*i,.73,orange);dial(a[0],.26,a[2],.24-.033*i,.05,ink);dial(a[0],.2,a[2],.14-.02*i,.03,ice)
+ wire([(x,y,z+.38) for x,y,z in pts[1:-1]],.09,black)
+ for x in [.06,.4]:box(x,.64,1.62,.08,.31,.34,ink)
+ zone('Sonde',(.22,-.23,1.2))
+ for x in [-.57,2.3]:
+  for y in [.12,1.2]:box(x,y,.36,.13,.13,.72,steel)
+ for y in [0,1.29]:box(1,.0+y,.73,4,.13,.28,navy)
+ for i in range(17):bar((-.9+i*.23,.05,.74),(-.9+i*.23,1.22,.74),.19,ice)
+ for x in [.23,1.56,2.4]:crate(x,.64,.85,.61)
+ box(.22,-.1,1.06,.23,.25,.75,blue);box(.22,-.24,1.24,.15,.035,.16,cyan)
+ zone('Automate',(2.18,-1.1,1));console(2.2,-.89)
+ for i,c in enumerate([red,yellow,green]):cyl(2.52,-.72,1.67+i*.17,.08,.15,c)
+def depot():
+ floor('546177')
+ zone('Rayonnage',(-1.98,.75,1.6))
+ for x in [-2.96,-1.52,-.08,1.36,2.8]:box(x,1.48,1.4,.11,.14,2.8,blue);box(x,.42,1.4,.11,.14,2.8,blue)
+ for z in [.14,1.05,1.96]:
+  box(-.08,.94,z,5.94,1.22,.13,orange)
+  for i in range(8):
+   if (i,z) not in [(4,1.96),(5,1.96),(2,1.05)]:crate(-2.62+i*.72,.91,z+.072,.62)
+ zone('Terminal',(-.72,-.99,1.02))
+ for x in [-1.52,-.32]:
+  for y in [-.61,-1.37]:dial(x,y+.13,.34,.34,.24,black);dial(x,y-.115,.34,.18,.04,steel)
+ box(-1.02,-.98,.67,1.86,.92,.62,'ffa007',bev=.1);box(-.98,-.98,1.01,.71,.76,.14,ink)
+ for x in [-1.64,-.36]:
+  for y in [-.62,-1.34]:box(x,y,1.42,.075,.075,.98,ink)
+ box(-1,-.98,1.94,1.49,.95,.12,orange);box(-.04,-.98,1.13,.14,.82,1.98,navy)
+ for y in [-.72,-1.28]:box(.63,y,.18,1.3,.105,.07,steel)
+ box(-.38,-1.41,1.32,.37,.09,.33,black);box(-.38,-1.47,1.32,.31,.04,.24,cyan)
+ zone('Borne',(2.4,-1,2.4));cyl(2.38,-1,.07,.45,.12,navy);cyl(2.38,-1,1.28,.074,2.48,steel);box(2.4,-1,2.35,.86,.54,.75,white,bev=.12);box(2.4,-1.28,2.34,.4,.04,.071,cyan)
+ for r in [.36,.61,.86]:wire([(2.4+r*sin(i*.075),-1.11,2.57+r*cos(i*.075)) for i in range(-13,14)],.036,cyan)
+def racks():
+ floor('1a3047')
+ for j,x in enumerate([-2.29,-.18,1.93]):
+  if j==0:zone('Baie',(x,.13,1.92))
+  if j==1:zone('Brassage',(x,.08,2.23))
+  box(x,.84,1.58,2,1.52,3.14,ink,bev=.06)
+  for dx in [-.94,.94]:box(x+dx,.04,1.61,.09,.14,3.03,steel)
+  for i in range(9):
+   z=.31+i*.315;box(x,.015,z,1.75,.15,.274,navy if i%3 else steel)
+   for k in range(8):box(x-.74+k*.178,-.069,z,.132,.04,.13,black)
+   for k in range(2):box(x+.66+k*.113,-.08,z,.062,.025,.059,[green,cyan,yellow][(i+j+k)%3])
+  for i in range(6):
+   u=x-.74+i*.178;v=2.83
+   wire([(u,-.08,v),(u,-.32-i*.034,v),(x+.64,-.41-i*.033,v-.28-i*.07),(x+.73,-.36,1.1-i*.061),(u,-.25,1.25),(u,-.08,1.25)],.042,[blue,cyan,'1485dd','1662ad',orange,'1485dd'][i])
+ zone('Testeur',(1.18,-1.11,1.03))
+ box(1.25,-1,1,1.33,.68,1.96,'ffb119',bev=.15);box(1.25,-1.35,1,1.12,.06,1.71,ink);box(1.25,-1.39,1.28,.97,.04,.76,'124357')
+ wire([(.82,-1.42,1.24),(.89,-1.42,1.24),(.89,-1.42,1.53),(1,-1.42,1.53),(1,-1.42,1.24),(1.41,-1.42,1.24),(1.41,-1.42,1.01),(1.52,-1.42,1.01),(1.52,-1.42,1.24),(1.68,-1.42,1.24)],.021,green)
+ for i in range(4):dial(.89+i*.24,-1.41,.63,.076,.036,ice)
+ dial(1.25,-1.41,.36,.132,.045,steel)
+ wire([(-2.16,-.1,.94),(-2.16,-.52,.94),(-2,-1.17,.23),(-1.31,-1.51,.1),(-.51,-1.42,.18),(.39,-.98,2.22),(1.15,-1,2.31),(1.15,-1,1.98)],.077,orange)
+def house():
+ floor('b18362')
+ for i in range(13):box(-3+i*.5,0,.022,.012,3.7,.012,'896347')
+ box(0,1.77,1.5,6.86,.18,3,paper);box(-3.34,0,1.5,.18,3.58,3,'407c84')
+ for i in range(3):box(-2.39+i*1.17,1.65,1.63,1.15,.1,2.38,navy);box(-2.39+i*1.17,1.58,1.63,1.01,.05,2.23,'78c4e6')
+ box(-1.26,.62,.44,3.23,1.25,.78,'306780',bev=.14);box(-1.26,1.14,1.03,3.23,.29,.88,'297385',bev=.12)
+ for x in [-2.57,.05]:box(x,.62,.84,.42,1.23,.56,'43848f',bev=.16)
+ for x in [-1.89,-.61]:box(x,.53,.84,1.19,.88,.18,'55a5ab',bev=.12)
+ cyl(-1.06,-.95,.58,.68,.11,wood);cyl(-1.06,-.95,.31,.16,.55,ink)
+ zone('Eclairage',(-2.12,.36,2.3))
+ for x in [-2.13,-1.03]:
+  cyl(x,.4,2.74,.026,.87,ink);cyl(x,.4,2.36,.34,.23,navy);cyl(x,.4,2.22,.31,.06,yellow)
+  b.ops.object.light_add(type='POINT',location=(x,.4,2.12));b.context.object.data.energy=31;b.context.object.data.color=(1,.55,.13)
+ zone('Actionneur',(1.97,1.28,1.85))
+ box(1.95,1.37,1.58,2.17,.54,2.41,ice);box(1.95,1.07,1.58,1.97,.1,2.16,navy)
+ for z in [1.08,2.06]:
+  for i in range(5):
+   x=1.28+i*.33;box(x,.96,z,.31,.26,.68,white);box(x,.8,z,.18,.11,.21,blue);box(x,.8,z+.22,.099,.06,.065,green)
+ zone('Commande',(1.93,-1.16,.85))
+ box(1.92,-1.04,.83,1.57,.48,1.63,paper,bev=.1);box(1.92,-1.31,.84,1.38,.1,1.4,ink);dial(1.92,-1.39,.94,.46,.042,cyan);dial(1.92,-1.44,.94,.404,.04,navy)
+ for i in range(3):box(1.57+i*.35,-1.418,.33,.2,.05,.059,green)
+ wire([(1.92,-.8,.26),(1.92,.58,.26),(1.92,.64,.85)],.052,green)
+def campus():
+ floor('4f786e');box(0,-.91,.039,6.82,.8,.05,navy);box(.6,0,.038,.7,3.7,.05,navy)
+ for i in range(12):box(-3+i*.55,-.91,.069,.29,.036,.012,paper)
+ for i,(x,y,w,d,h) in enumerate([(-1.95,.62,2.07,1.55,2.48),(-.49,.62,1.02,1.53,1.34),(1.95,.56,1.93,1.62,1.8)]):
+  zone(['Batiment','Local','Reseau'][i],(x,y,h))
+  box(x,y,h/2,w,d,h,ice);box(x,y,h+.12,w*.61,d*.49,.27,steel)
+  for j in range(int(h/.43)):
+   z=.34+j*.43;box(x,y,z,w+.02,d+.02,.32,'205174');box(x,y,z+.17,w+.13,d+.13,.066,white)
+   for k in range(5):box(x-w*.4+k*.2*w,y-d*.5-.023,z,.038,.05,.32,paper)
+   for k in range(4):box(x+w*.5+.023,y-d*.39+k*.26*d,z,.05,.038,.32,paper)
+  for k in range(3):box(x-.4*w+k*.34*w,y-d*.5-.024,.34,.22,.025,.23,yellow)
+ for x,y in [(-3.11,-.36),(-2.48,-.39),(-1.06,-.37),(-2.56,-1.56),(-1.7,-1.56),(-1,-1.56),(1.38,-1.53),(2.57,-1.55),(3.16,-.37),(3.16,1.2)]:
+  cyl(x,y,.28,.044,.52,wood);cyl(x,y,.62,.215,.5,'49b57f')
+ for x,y,z in anchors:
+  wire([(x,y,z+.25),(x,y,z+.57),(.6,y,z+.57),(.6,y,.19),(.6,-1.49,.19)],.035,cyan);cyl(x,y,z+.6,.117,.18,cyan)
+def point(ob,dest):ob.rotation_euler=(Vector(dest)-ob.location).to_track_quat('-Z','Y').to_euler()
+def light(loc,e,c,size):
+ b.ops.object.light_add(type='AREA',location=loc);l=b.context.object;l.data.energy=e;l.data.color=c;l.data.shape='DISK';l.data.size=size;point(l,(0,0,.65))
+def make(fun,id,col):
+ global group,anchors,objs,mats
+ b.ops.wm.read_factory_settings(use_empty=True);group='Socle';objs=[];mats={};anchors=[];fun()
+ sc=b.context.scene;sc.world=b.data.worlds.new('Studio');sc.world.color=(.32,.4,.58)
+ b.ops.object.select_all(action='DESELECT')
+ for ob in objs:ob.select_set(True)
+ b.context.view_layer.objects.active=objs[0]
+ # Join by functional group for FBX and interactive inspection
+ deps=b.context.evaluated_depsgraph_get();web={'anchors':anchors,'parts':[]}
+ for ob in objs:
+  mesh=ob.data;mesh.calc_loop_triangles()
+  web['parts'].append([ob.name.split('.')[0],ob.data.materials[0].name[3:9],[round(f,4) for v in mesh.vertices for f in ob.matrix_world@v.co],[v for tri in mesh.loop_triangles for v in tri.vertices]])
+ with open(out+id+'.js','w') as f:f.write('window.model='+json.dumps(web,separators=(',',':'))+';')
+ b.ops.export_scene.fbx(filepath=res+id+'.fbx',use_selection=True,apply_scale_options='FBX_SCALE_ALL',axis_forward='-Z',axis_up='Y',bake_anim=False,add_leaf_bones=False)
+ box(0,0,-.33,200,200,.035,col)
+ light((-3,-4,7),680,(1,.91,.8),5);light((4,-2,5),510,(.57,.79,1),4);light((-2,4,5),840,(.46,.75,1),4)
+ b.ops.object.camera_add(location=(4.65,-13.6,8.35));cam=b.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=10.6 if id in ['eib','tdr','wifi'] else 9.55;sc.camera=cam;point(cam,(0,0,1.39 if id in ['eib','tdr','wifi'] else 1.12))
+ sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
+ b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
+for f,id,c in zip([lab,plant,depot,racks,house,campus],['rc','filter','wifi','tdr','eib','campus'],['295176','554a5c','285561','20375a','436662','335678']):
+ if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)

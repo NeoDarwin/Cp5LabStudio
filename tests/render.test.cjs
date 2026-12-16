@@ -1,0 +1,67 @@
+// Tests hors navigateur : moteur canvas natif + DOM factice, sans contrôle du CSS.
+const assert=require("node:assert/strict");const vm=require("node:vm");const fs=require("node:fs");const path=require("node:path");const {createCanvas}=require("@napi-rs/canvas");const P=require("../Web/src/physics.js");
+let checks=0;let els=new Map();let saved={};let dl=[];
+class MockElement {
+ constructor(id){this.id=id;this._html="";this._value="";this.style={};this.dataset={};this.classList={add(){},remove(){},toggle(){}};this.cv=createCanvas(900,258);this.disabled=false}
+ get value(){return this._value}set value(v){this._value=String(v)}
+ get innerHTML(){return this._html}set innerHTML(v){this._html=String(v)}
+ get textContent(){return this._html}set textContent(v){this._html=String(v)}
+ get width(){return this.cv.width}set width(v){this.cv.width=v}
+ get height(){return this.cv.height}set height(v){this.cv.height=v}
+ getBoundingClientRect(){return {width:900,height:258}}
+ getContext(kind){return this.cv.getContext(kind)}
+ replaceChildren(){this._html=""}
+ addEventListener(){}
+ showModal(){this.open=true}close(){this.open=false}
+ click(){if(this.onclick)this.onclick();if(this.download)dl.push(this.download)}
+ remove(){}
+}
+const get=id=>{if(!els.has(id))els.set(id,new MockElement(id));return els.get(id)};
+const document={addEventListener(){},querySelector:s=>["#mode","#viewer","#audit","#export"].includes(s)&&!get("stage").innerHTML.includes('id="'+s.slice(1)+'"')?null:get(s.replace(/^#/,"")),querySelectorAll:()=>[],getElementById:get,createElement:()=>new MockElement("created"),body:{appendChild(){}}};
+const context=vm.createContext({URLSearchParams,history:{replaceState(){}},location:{hash:""},window:{Physics:P,devicePixelRatio:1,addEventListener(){},scrollTo(){}},document,localStorage:{getItem:k=>saved[k],setItem:(k,v)=>saved[k]=v},console,URL,Blob,setTimeout:()=>0,clearTimeout(){}});
+for(const f of ["catalog","lessons","app","visuals","course","bank","local","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
+vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
+const ev=s=>vm.runInContext(s,context);const ok=(c,m)=>{assert.ok(c,m);checks++};
+ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===6,"Accueil");
+for(const k of ['missions','cours','tp']){
+ ev('location.hash="#'+k+'";render()');
+ const view=get('stage').innerHTML;
+ ok((view.match(/class="remainder"/g)||[]).length===6,'Anneaux '+k);
+ ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,25','Taux par tuile '+k);
+}
+for(let n=0;n<5;n++)ok(ev('(()=>{let tmp=session.attempts.at(-1).scores[0];session.attempts.at(-1).scores[0]='+n+';const s=remaining(0);session.attempts.at(-1).scores[0]=tmp;return s})()').includes('>'+((4-n)*25)+'%</text>'),'Pourcentage '+n);
+for(const id of ["rc","filter","wifi","tdr","eib","campus"]){
+ ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
+ const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
+ const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",campus:"−0,3"})[id];
+ get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
+
+}
+ev('navigate("campus")');ok(get("stage").innerHTML.includes("Vérifier mes décisions"),"Recette");
+ev('location.hash="#carnet";render()');ok(get("stage").innerHTML.includes("Bilan de séance"),"Carnet");
+for(const id of ["rc","filter","wifi","tdr","eib"]){
+ ev('navigate("'+id+'")');ok(get("stage").innerHTML.includes("Réglages du banc"),id+" controls");ok(get("metrics").innerHTML.includes("metric strong")===false,id+" result layout");
+ const canvas=id==="wifi"?"radioScene":"scope1";ok(get(canvas).cv.toBuffer("image/png").length>1000,id+" chart drawn");
+ if(process.env.SCREENSHOT_DIR)fs.writeFileSync(path.join(process.env.SCREENSHOT_DIR,id+"-chart.png"),get(canvas).cv.toBuffer("image/png"));
+}
+ev('navigate("rc");state.data.rc.r=20000;update()');ok(get("metrics").innerHTML.includes("79,58"),"RC control result");
+ev('state.answers.rc={0:"1",1:"95",2:"159"};grade(getMod())');ok(get("quiz-score").innerHTML==="3 / 3","Quiz grade");
+ev('navigate("filter");state.data.filter.b=1.01;update()');ok(get("scope2-sub").innerHTML.includes("non BIBO"),"Filter unstable");
+ev('navigate("wifi");state.data.wifi.p=30;update()');ok(get("metrics").innerHTML.includes("24,99"),"Wifi obstacle result");
+ev('navigate("tdr");state.data.tdr.termination="open";update()');ok(get("metrics").innerHTML.includes("Réflexion Γ"),"TDR open");ev('state.data.tdr.hiddenFault=true;update()');ok(get("metrics").innerHTML.includes("—"),"Mystery hides result");
+ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
+ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
+ev('location.hash="#progression";render()');
+ok(get("stage").innerHTML.includes("22 / 28")&&get("stage").innerHTML.includes("13 / 28"),'Progression');
+ok((get("stage").innerHTML.match(/class="remainder compact"/g)||[]).length===7,"Sept domaines");
+ok(get('stage').innerHTML.includes('cours/filter?etape='),'Accès ciblé');
+ev('showReport()');ok(get('dialogContent').innerHTML.includes('4 3 2 4 3 3 3'),'Report des sept scores');
+ev('resetView()');ok(ev('session.attempts.length===0 && !session.reference && !state.notes.eib && !Object.keys(practice).length'),'Fin de séance');
+ok(ev("baseline('3113122').total===13 && baseline('4 3 2 4 3 3 3').total===22 && !baseline('1111115') && !baseline('123')"),'Reprise manuelle');
+ev("session.reference=baseline('3113122');session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render()");ok(get('stage').innerHTML.includes('+9 pts')&&get('stage').innerHTML.includes('Recopié depuis PRONOTE'),'Comparaison');
+ev('clearSession();session.attempts=[];session.draft={questions:Array(28).fill(["Question",["A","B","C"]]),form:"A",answers:Array(28).fill(null),pos:0};render()');
+ok(get('stage').innerHTML.includes('Mon diagnostic')&&get('stage').innerHTML.includes('name="q3"'),'Diagnostic');
+ev('session.draft.pos=28;render()');
+ok(get('stage').innerHTML.includes('id="submitQ" disabled'),'Réponses manquantes');
+console.log(checks+" contrôles de rendu et logique UI hors navigateur PASS");

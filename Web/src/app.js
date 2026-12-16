@@ -1,0 +1,216 @@
+"use strict";
+const P=window.Physics;
+const $=s=>document.querySelector(s);
+const fr=(n,d=2)=>Number.isFinite(n)?n.toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:0}):"—";
+const defaults={
+ rc:{r:10000,cap:100,voltage:5,initial:0,f:500},
+ filter:{a:.112,b:.888,fs:10000,noiseF:2200,noise:.8,signal:100,mode:"gain"},
+ wifi:{pe:20,f:"2.4",d:79,p:20,gr:4,sensitivity:-74},
+ tdr:{pvf:"0.64",d:10,z0:100,termination:"short",zl:100,pulse:25,timebase:10,cursor1:0,cursor2:104,hiddenFault:false},
+ eib:{value:188,baud:9600}
+};
+const modules=[
+ {id:"rc",icon:"RC",name:"Circuit RC",sub:"Équation différentielle · Bode",title:"Circuit RC du premier ordre",desc:"Relier la constante de temps, la réponse indicielle et le gain fréquentiel d’un passe-bas analogique.",ref:"Rappel préalable",duration:"30 min",topics:["Loi des mailles","Constante de temps","Diagramme de Bode"],tasks:[
+  ["Calculer τ à partir de R et C.","R = 10 kΩ, C = 100 nF par défaut."],["Comparer la réponse à 1τ et à 3τ.","Repérer environ 63 % et 95 % de la variation."],["Déterminer la fréquence de coupure et vérifier le gain à −3 dB.","Modifier R et C pour observer le déplacement du seuil."]],questions:[
+  {q:"Pour R = 10 kΩ et C = 100 nF, quelle est τ en ms ?",ans:1,tol:.02,unit:"ms",why:"τ = RC = 1 ms."},{q:"À 3τ, quel pourcentage de la variation finale est atteint ?",ans:95,tol:1,unit:"%",why:"1 − e⁻³ ≈ 95 %."},{q:"Quelle est la fréquence de coupure en Hz ?",ans:159.15,tol:2,unit:"Hz",why:"fc = 1/(2πRC) ≈ 159 Hz."}],
+  formula:"τ = RC ; fc = 1/(2πRC) ; uc(t) = U + (uc(0) − U)e^(−t/τ)."},
+ {id:"filter",icon:"Z⁻¹",name:"Filtrage numérique",sub:"Transformée en Z · RII",title:"Filtrage numérique du premier ordre",desc:"Éliminer les perturbations d’un capteur de température sans perdre son information utile.",ref:"BTS SN IR 2021 · Q35–Q41",duration:"45 min",topics:["Échantillonnage","Récurrence","Stabilité","Atténuation"],tasks:[
+ ["Observer les échantillons avant et après filtrage.","Modifier a et b ; observer le compromis entre bruit et réactivité."],["Écrire T(z) et identifier le pôle.","Vérifier la stabilité pour b = 0,888."],["Déterminer le seuil pour une atténuation par 10.","Comparer le seuil exact à la lecture graphique à f/fE ≈ 0,20."],["Vérifier la bande perturbatrice de 2 à 2,5 kHz.","Comparer le calcul exact aux exigences du sujet."]],questions:[
+ {q:"Quel filtre conserve le continu ?",options:["Passe-haut","Passe-bas","Passe-bande"],ans:"Passe-bas",why:"Le continu correspond à f = 0."},{q:"Quel est le pôle pour b = 0,888 ?",ans:.888,tol:.001,why:"Le dénominateur s’annule en z = b."},{q:"La fréquence réduite minimale lue au graphique est…",ans:.20,tol:.01,why:"À |T| = 0,1, on lit environ 0,20."},{q:"Que vaut |T| à 2 kHz avec les coefficients exacts ?",ans:.10059,tol:.0005,why:"Le seuil strict est légèrement dépassé."}],
+ formula:"y[n] = a·x[n] + b·y[n−1] ; T(z) = a/(1−bz⁻¹) ; stabilité : |b| < 1."},
+ {id:"wifi",icon:"RF",name:"Liaison Wi-Fi",sub:"Puissance · Bilan radio",title:"Bilan de liaison Wi-Fi",desc:"Dimensionner une couverture radio à partir de la puissance, des pertes et du seuil de réception.",ref:"BTS SN IR 2021 · Q42–Q45",duration:"35 min",topics:["dBm","Longueur d’onde","Pertes FSPL"],tasks:[
+ ["Convertir 100 mW en dBm.","Vérifier la puissance d’émission affichée."],["Établir le bilan de liaison et déduire αmax.","PE = 20 dBm, pertes d’environnement = 20 dB, gain = 4 dBi."],["Calculer la longueur d’onde à 2,4 GHz.","Comparer avec 5 et 6 GHz."],["Calculer la portée et étudier l’effet des obstacles.","Comparer le seuil de réception à la puissance calculée."]],questions:[
+ {q:"100 mW correspondent à combien de dBm ?",ans:20,tol:.1,unit:"dBm",why:"10 log₁₀(100) = 20."},{q:"Quelles pertes en espace libre sont admissibles au maximum ?",ans:78,tol:.1,unit:"dB",why:"20 − 20 + 4 − (−74) = 78 dB."},{q:"Longueur d’onde à 2,4 GHz en cm ?",ans:12.5,tol:.1,unit:"cm",why:"λ = c/f."},{q:"Portée maximale en mètres dans le scénario BTS ?",ans:79,tol:1,unit:"m",why:"d = λ·10^(78/20)/(4π)."}],
+ formula:"PR = PE − α − p + GR ; α = 20 log₁₀(4πd/λ) ; λ = c/f."},
+ {id:"tdr",icon:"TDR",name:"Réflectométrie",sub:"Paire torsadée · Défauts",title:"Réflectométrie temporelle — TDR",desc:"Injecter une impulsion dans une ligne, mesurer son écho et localiser un défaut d’impédance.",ref:"BTS SN IR 2021 · Q46–Q50",duration:"40 min",topics:["Impédance","Réflexion","Vélocité"],tasks:[
+ ["Comparer circuit ouvert, court-circuit et adaptation.","La polarité de l’écho indique le type de défaut."],["Choisir le coefficient de vélocité du polyéthylène.","Utiliser PVF = 0,64."],["Placer les deux curseurs sur les débuts des impulsions.","Mesurer Δt en nanosecondes."],["Calculer la distance du défaut par vΔt/2.","Tester ensuite la mission mystère."]],questions:[
+ {q:"Une impulsion réfléchie inversée indique…",options:["Circuit ouvert","Court-circuit","Ligne adaptée"],ans:"Court-circuit",why:"Γ = −1 pour ZL = 0."},{q:"PVF du polyéthylène ?",ans:.64,tol:.005,why:"La documentation SP2 donne 0,64."},{q:"Vitesse de propagation dans ce câble en Mm/s ?",ans:192,tol:3,unit:"Mm/s",why:"v = 0,64 × 300 Mm/s."},{q:"Pour Δt = 104 ns, distance du défaut ?",ans:9.984,tol:.3,unit:"m",why:"L’aller-retour impose la division par deux."}],
+ formula:"Γ = (ZL − Z₀)/(ZL + Z₀) ; v = PVF·c ; d = vΔt/2."},
+ {id:"eib",icon:"01",name:"Bus EIB / KNX",sub:"Codage · Débit binaire",title:"Codage physique EIB / KNX TP",desc:"Analyser les impulsions superposées à la tension d’alimentation et reconstruire les octets transmis.",ref:"BTS SN IR 2021 · Q51–Q54",duration:"35 min",topics:["Chronogramme","LSB first","Parité"],tasks:[
+ ["Observer la différence entre un 0 logique et un 1 logique.","Le 0 présente une impulsion ; le 1 conserve la tension de repos."],["Déterminer la durée d’un bit et le débit.","Comparer à la valeur nominale de 9 600 bit/s."],["Reconstituer l’octet dans l’ordre conventionnel.","L’ordre de transmission commence par b0."],["Vérifier le sixième bit transmis et la parité.","Le critère de qualité du sujet est b5 = 1."]],questions:[
+ {q:"Durée nominale d’un bit en µs ?",ans:104.17,tol:1,unit:"µs",why:"Tb = 1/9600."},{q:"Débit EIB nominal en bit/s ?",ans:9600,tol:20,unit:"bit/s",why:"D = 1/Tb."},{q:"Valeur hexadécimale de 00111101 transmis LSB first ?",text:true,ans:"BC",why:"Ordre conventionnel : 10111100."},{q:"Dans cette trame, le sixième bit vaut…",options:["0","1"],ans:"1",why:"b5 = 1 satisfait le critère du sujet."}],
+ formula:"Tb = 1/D ; octet = Σ(bi·2ⁱ) ; parité paire calculée sur les huit bits."}
+];
+let extra={},state;
+function freshState(){
+ extra={};state={active:'home',mode:'guided',data:{},notes:{},checks:{},answers:{},scores:{},logs:[]};
+ for(const m of modules)state.data[m.id]={...defaults[m.id]};
+}
+freshState();
+function esc(s){return String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
+function log(){}
+function getMod(){return modules.find(m=>m.id===state.active)}
+function completed(m){return m.tasks.filter((_,i)=>state.checks[m.id]?.[i]).length}
+function panel(title,body,sub="",cls=""){return `<section class="panel ${cls}"><div class="panel-heading"><h2>${title}</h2><small>${sub}</small></div><div class="panel-body">${body}</div></section>`}
+function scope(id,title,legend,sub="",secondary=false){return `<section class="instrument"><div class="panel-heading"><h2><span class="dot"></span>${title}</h2><small id="${id}-sub">${sub}</small></div><div class="panel-body"><canvas id="${id}" class="scope ${secondary?"secondary-scope":""}" role="img" aria-label="${title}"></canvas><div class="legend">${legend.map(([color,name])=>`<span style="--swatch:${color}">${name}</span>`).join("")}</div></div></section>`}
+const colors={a:"#49d5e0",b:"#9ce06c",c:"#f8a768",r:"#f47a8c",gray:"#95b2c8"};
+function range(id,label,min,max,step,unit="",digits=2){const v=state.data[state.active][id];return `<div class="ctrl"><div class="ctrl-top"><label for="p-${id}">${label}</label><output id="v-${id}">${fr(v,digits)} ${unit}</output></div><input autocomplete="off" spellcheck="false" type="range" id="p-${id}" data-param="${id}" data-unit="${esc(unit)}" data-digits="${digits}" min="${min}" max="${max}" step="${step}" value="${v}"></div>`}
+function select(id,label,opts){const v=state.data[state.active][id];return `<div class="ctrl"><label for="p-${id}">${label}</label><select autocomplete="off" spellcheck="false" id="p-${id}" data-param="${id}">${opts.map(([val,txt])=>`<option value="${val}" ${String(v)===String(val)?"selected":""}>${txt}</option>`).join("")}</select></div>`}
+function num(id,label,min,max,step){return `<div class="ctrl"><label for="p-${id}">${label}</label><input autocomplete="off" spellcheck="false" id="p-${id}" data-param="${id}" type="number" min="${min}" max="${max}" step="${step}" value="${state.data[state.active][id]}"></div>`}
+function controlContent(m){
+ switch(m.id){
+ case"rc":return range("r","Résistance R",1000,100000,1000,"Ω",0)+range("cap","Capacité C",10,1000,10,"nF",0)+range("voltage","Tension finale",1,12,.5,"V",1)+range("initial","Tension initiale",0,12,.5,"V",1)+range("f","Fréquence de test",1,10000,1,"Hz",0);
+ case"filter":return range("a","Coefficient a",.001,1,.001,"",3)+range("b","Coefficient b",0,1.05,.001,"",3)+range("fs","Échantillonnage fE",6000,20000,100,"Hz",0)+range("noiseF","Fréquence parasite",2000,2500,10,"Hz",0)+range("noise","Amplitude parasite",0,2,.05,"V",2)+range("signal","Signal utile",0,400,10,"Hz",0)+`<button class="button secondary small" id="unityGain">Régler b = 1 − a</button>`;
+ case"wifi":return range("pe","Puissance émise PE",0,30,1,"dBm",0)+select("f","Bande Wi-Fi",[["2.4","2,4 GHz"],["5","5 GHz"],["6","6 GHz"]])+range("d","Distance",1,250,1,"m",0)+range("p","Pertes d’environnement",0,40,1,"dB",0)+range("gr","Gain récepteur GR",0,12,1,"dBi",0)+range("sensitivity","Seuil de réception",-95,-45,1,"dBm",0);
+ case"tdr":return select("pvf","Matériau isolant / PVF",[["0.53","PVC · 0,53"],["0.64","Polyéthylène · 0,64"],["0.67","Gel · 0,67"],["0.72","Papier · 0,72"],["1","Référence vide · 1"]])+`<div id="faultControls" class="${state.data.tdr.hiddenFault?"hidden":""}">`+range("d","Position du défaut",1,30,.1,"m",1)+select("termination","Terminaison",[["short","Court-circuit"],["open","Circuit ouvert"],["matched","Adaptée"],["custom","Charge réglable"]])+range("zl","Charge ZL (mode réglable)",0,300,5,"Ω",0)+`</div>`+range("z0","Impédance caractéristique",50,150,5,"Ω",0)+range("pulse","Largeur de l’impulsion",10,60,1,"ns",0)+range("timebase","Base de temps",10,50,5,"ns/div",0)+range("cursor1","Curseur A",0,600,1,"ns",0)+range("cursor2","Curseur B",0,600,1,"ns",0)+`<button class="button secondary small" id="mystery">${state.data.tdr.hiddenFault?"Révéler le défaut":"Lancer une mission mystère"}</button>`;
+ case"eib":return num("value","Octet (décimal, 0–255)",0,255,1)+range("baud","Débit paramétré",4800,19200,100,"bit/s",0)+`<button class="button secondary small" id="randomByte">Générer un autre octet</button><div class="hint">Les bits du chronogramme sont également modifiables en cliquant sur les cases.</div>`;
+ }
+}
+function quiz(m){const items=m.questions.map((q,i)=>{
+ const current=state.answers[m.id]?.[i]??"";
+ return `<div class="quiz-q"><label for="q${i}">${i+1}. ${esc(q.q)}${q.unit?" ("+q.unit+")":""}</label>${q.options?`<select autocomplete="off" spellcheck="false" id="q${i}" data-question="${i}"><option value="">Choisir…</option>${q.options.map(o=>`<option ${o===current?"selected":""}>${esc(o)}</option>`).join("")}</select>`:`<input autocomplete="off" spellcheck="false" id="q${i}" data-question="${i}" type="text" inputmode="${q.text?"text":"decimal"}" autocomplete="off" placeholder="Ta réponse" value="${esc(current)}">`}<div class="quiz-result" id="qres${i}"></div></div>`;
+ }).join("");
+ return panel("Validation des acquis",`<div class="hint">Questions basées sur le scénario de référence. Rétablir les paramètres avant de répondre.</div>${items}<div class="task-actions"><button class="button small" id="grade">Valider mes réponses</button><span id="quiz-score" class="pill hidden"></span></div>`,"QCM et calculs");
+}
+function tasks(m){return panel("Protocole de TP",m.tasks.map((t,i)=>`<div class="task ${state.checks[m.id]?.[i]?"complete":""}"><div><input autocomplete="off" spellcheck="false" type="checkbox" id="task-${i}" data-task="${i}" ${state.checks[m.id]?.[i]?"checked":""}><label for="task-${i}">${esc(t[0])}</label></div>${state.mode==="guided"?`<small>${esc(t[1])}</small>`:""}</div>`).join("")+`<div class="hint" id="task-progress">${completed(m)} / ${m.tasks.length} étapes réalisées</div><div class="progress-track"><i id="task-bar" style="width:${completed(m)/m.tasks.length*100}%"></i></div>`,m.duration)}
+function bench(m){
+ let visual="";
+ const wave=[[colors.a,"CH1 · Entrée"],[colors.b,"CH2 · Sortie"]];
+ switch(m.id){
+ case"rc":visual=panel("Montage électrique",`<canvas id="rcScene" class="canvas-light schematic" role="img" aria-label="Circuit RC passe-bas, sortie aux bornes du condensateur"></canvas>`,"Schéma de câblage")+scope("scope1","Oscilloscope · réponse indicielle",wave,"Temps (ms)")+scope("scope2","Analyseur fréquentiel",[[colors.a,"Gain (dB)"],[colors.c,"Coupure −3 dB"]],"Bode · fréquence logarithmique",true);break;
+ case"filter":visual=panel("Structure du filtre",`<canvas id="filterScene" class="canvas-light schematic" role="img" aria-label="Sommateur, gains et retard"></canvas>`,"Rétroaction numérique")+scope("scope1","Oscilloscope numérique",wave,"Signal échantillonné")+scope("scope2","Réponse fréquentielle",[[colors.a,"|T|"],[colors.r,"Seuil 0,1"],[colors.b,"Bande 2–2,5 kHz"]],"Fréquence réduite",true);break;
+ case"wifi":visual=panel("Banc radio — propagation",`<canvas class="canvas-light" id="radioScene" role="img" aria-label="Émetteur, obstacle et point d’accès"></canvas><div id="wifiDetails"></div>`,"Schéma de principe")+scope("scope2","Analyseur de puissance reçue",[[colors.a,"Puissance reçue"],[colors.r,"Sensibilité"],[colors.b,"Distance testée"]],"Pertes en espace libre",true);break;
+ case"tdr":visual=panel("Montage de test de la ligne",`<canvas class="canvas-light" id="tdrScene" role="img" aria-label="Réflectomètre et ligne de transmission"></canvas>`,"Générateur · ligne · terminaison")+scope("scope1","Oscilloscope TDR",[[colors.a,"CH1 · tension"],[colors.c,"Curseur A"],[colors.b,"Curseur B"]],"Base de temps 10 ns/div");break;
+ case"eib":visual=scope("scope1","Oscilloscope · trame EIB",[[colors.a,"Tension différentielle"],[colors.gray,"Limites de bits"]],"Start · 8 bits · parité · stop")+panel("Décodeur de trame",`<div id="bits" class="bit-strip"></div><div id="eibDecode"></div>`,"LSB First");break;
+ }
+ return `<div class="heading"><div><div class="eyebrow">${esc(m.ref)}</div><h1>${esc(m.title)}</h1><p>${esc(m.desc)}</p></div><div class="heading-actions"><button class="button secondary small" id="reset">Référence BTS</button></div></div>
+ ${state.mode==="assessment"?'<div class="banner">Mode évaluation : les formules-rappels et les résultats calculés sont masqués. Les instruments restent utilisables. Les réponses sont évaluées en fin de questionnaire.</div>':""}
+ <div class="workspace"><div class="left-column"><div id="metrics" class="metric-row"></div>${visual}${state.mode==="guided"?panel("Rappel de cours",`${reminder(m.id)}<p class="muted" style="font-size:12px;margin-bottom:0">${m.topics.join(" · ")}</p>`):""}${state.mode!=="free"?tasks(m)+quiz(m):""}${panel("Cahier de laboratoire",`<label class="muted" for="notes">Observations, calculs et conclusion</label><textarea autocomplete="off" spellcheck="false" class="notes" maxlength="12000" id="notes" placeholder="Décrire les mesures et justifier la conclusion…">${esc(state.notes[m.id]||"")}</textarea>`,"Enregistrement local")}</div>
+ ${panel("Réglages du banc",controlContent(m),"Paramètres actifs","control-panel")}</div>`;
+}
+function bindBench(){
+ const m=getMod(),d=state.data[m.id];
+ document.querySelectorAll("[data-param]").forEach(el=>{
+  const change=()=>{let v=el.value;if(el.type==="range"||el.type==="number"){if(el.type==="number"&&v==="")return;v=Number(v);if(!Number.isFinite(v))return;v=Math.max(+el.min,Math.min(+el.max,v));if(el.type==="number")v=Math.round(v)}d[el.dataset.param]=v;const out=$("#v-"+el.dataset.param);if(out)out.textContent=fr(v,+el.dataset.digits)+" "+el.dataset.unit;update();store()};
+  el.addEventListener("input",change);el.addEventListener("change",()=>{change();if(el.type==="number")el.value=d[el.dataset.param];log(el.dataset.param+" : "+d[el.dataset.param])});
+ });
+ $("#reset").onclick=()=>{state.data[m.id]={...defaults[m.id]};log("Paramètres de référence");store();render()};
+
+ $("#notes").oninput=e=>{state.notes[m.id]=e.target.value;store()};
+ document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{state.checks[m.id]??={};state.checks[m.id][el.dataset.task]=el.checked;el.closest(".task").classList.toggle("complete",el.checked);$("#task-progress").textContent=`${completed(m)} / ${m.tasks.length} étapes réalisées`;$("#task-bar").style.width=100*completed(m)/m.tasks.length+"%";store()});
+ document.querySelectorAll("[data-question]").forEach(el=>el.oninput=()=>{state.answers[m.id]??={};state.answers[m.id][el.dataset.question]=el.value;state.scores[m.id]=null;$("#quiz-score")?.classList.add("hidden");const result=$("#qres"+el.dataset.question);result.textContent="";store()});
+ if($("#grade"))$("#grade").onclick=()=>grade(m);
+ if($("#unityGain"))$("#unityGain").onclick=()=>{d.b=+(1-d.a).toFixed(3);store();render()};
+ if($("#randomByte"))$("#randomByte").onclick=()=>{d.value=Math.floor(Math.random()*256);store();render()};
+ if($("#mystery"))$("#mystery").onclick=()=>{if(d.hiddenFault){d.hiddenFault=false;log("Défaut révélé")}else{d.hiddenFault=true;d.d=+(4+Math.random()*22).toFixed(1);d.termination=Math.random()>.5?"short":"open";d.timebase=30;d.cursor1=0;d.cursor2=100;log("Mission mystère")};store();render()};
+}
+function grade(m){let score=0;for(let i=0;i<m.questions.length;i++){const q=m.questions[i],raw=String(state.answers[m.id]?.[i]??"").trim();let valid=false;if(raw!==""){if(q.options)valid=raw===q.ans;else if(q.text)valid=raw.toUpperCase().replace(/^0X/,"")===q.ans;else{const n=Number(raw.replace(/\s/g,"").replace(",","."));valid=Number.isFinite(n)&&Math.abs(n-q.ans)<=q.tol}}if(valid)score++;const r=$("#qres"+i);r.className="quiz-result "+(valid?"correct":"incorrect");r.textContent=state.mode==="assessment"?(valid?"Correct":"À revoir"):(valid?"Correct — ":"À revoir — ")+q.why;}
+ state.scores[m.id]={score,total:m.questions.length};$("#quiz-score").textContent=score+" / "+m.questions.length;$("#quiz-score").classList.remove("hidden");log("Évaluation : "+score+"/"+m.questions.length);store();
+}
+function about(){const dlg=$("#dialog");$("#dialogContent").innerHTML=`<h2>CP5LabStudio</h2><p>Laboratoire de sciences physiques appliquées à la couche physique des réseaux, conçu pour le BTS CIEL IR. Les cinq bancs utilisent des modèles analytiques idéalisés, sans émission radio ni interaction avec un réseau réel.</p><h3>Références pédagogiques</h3><ul><li><a target="_blank" rel="noopener noreferrer" href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13736/13736-bts-sn-2021-e4-metropole-sujet-snir.pdf">Sujet BTS SN IR 2021 — Éduscol</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13736/13736-bts-sn-2021-e4-metropole-elements-de-correction.pdf">Éléments de correction</a></li></ul><h3>Limites</h3><p>Modèle radio : pertes en espace libre plus pertes fixes. TDR : réflexions idéales de premier ordre, sans dispersion. KNX : chronogramme pédagogique simplifié, pas de pile protocolaire réelle. Le seuil de gain numérique calculé avec les coefficients arrondis est à 2 014 Hz, alors que le sujet attend une lecture graphique d’environ 2 kHz.</p><p>Les réponses et les notes sont temporaires. Le professeur reporte le résultat validé dans PRONOTE. Aucune connexion automatique à PRONOTE. Les liens Éduscol ouvrent des pages externes si vous les sélectionnez.</p>`;dlg.showModal()}
+function tdrCalc(d){return P.tdr({...d,pvf:+d.pvf,zl:d.termination==="short"?0:d.termination==="open"?Infinity:d.termination==="matched"?d.z0:d.zl})}
+function measurement(id){
+ const d=state.data[id],r=(label,value,unit="",status="")=>({label,value,unit,status});
+ switch(id){
+ case"rc":{const a=P.rc(d.r,d.cap*1e-9),g=P.rcGain(d.f,a.tau);return [r("Constante de temps",a.tau*1e3,"ms"),r("Fréquence de coupure",a.fc,"Hz"),r("Gain à f test",P.db(g),"dB"),r("Temps de réponse 95 %",-Math.log(.05)*a.tau*1e3,"ms")]}
+ case"filter":{const stable=Math.abs(d.b)<1,t=P.threshold(d.a,d.b,.1,d.fs);return [r("Pôle",d.b,"",stable?"ok":"bad"),r("Gain continu",stable?d.a/(1-d.b):NaN,""),r("Gain à 2 kHz",P.digitalGain(d.a,d.b,2000,d.fs),"",P.digitalGain(d.a,d.b,2000,d.fs)<=.1&&stable?"ok":"bad"),r("Seuil |T| = 0,1",stable&&t!==null?t:NaN,"Hz")]}
+ case"wifi":{const a=P.link({...d,f:+d.f*1e9});return [r("Puissance reçue",a.pr,"dBm",a.margin>=0?"ok":"bad"),r("Marge",a.margin,"dB",a.margin>=0?"ok":"bad"),r("Pertes espace libre",a.alpha,"dB"),r("Portée maximale",a.maxD,"m")]}
+ case"tdr":{const a=tdrCalc(d), delta=Math.abs(d.cursor2-d.cursor1);return [r("Vitesse",a.v/1e6,"Mm/s"),r("Δt curseurs",delta,"ns"),r("Distance mesurée",a.v*delta*1e-9/2,"m"),r("Réflexion Γ",d.hiddenFault?NaN:a.gamma,"",a.gamma===0?"ok":"")]}
+ case"eib":{const a=P.eib(d.value,d.baud);return [r("Durée d’un bit",a.tb*1e6,"µs"),r("Débit",d.baud,"bit/s",d.baud===9600?"ok":"bad"),r("Octet","0x"+a.hex),r("Bit b5",a.bits[5],"",a.quality?"ok":"bad")]}
+ }
+}
+function update(){
+ const m=getMod();if(!m)return;
+ $("#metrics").innerHTML=measurement(m.id).map(a=>`<div class="metric ${state.mode==="assessment"?"":a.status}"><label>${a.label}</label><strong>${state.mode==="assessment"?"—":typeof a.value==="number"?fr(a.value, m.id==="filter"?4:2):esc(a.value)}</strong><small>${a.unit}</small></div>`).join("");
+ switch(m.id){case"rc":drawRC();break;case"filter":drawFilter();break;case"wifi":drawWifi();break;case"tdr":drawTDR();break;case"eib":drawEIB();break}
+}
+function surface(id,dark=true){
+ const canvas=typeof id==="string"?document.getElementById(id):id;if(!canvas)return null;
+ const box=canvas.getBoundingClientRect();const w=Math.max(150,box.width),h=Math.max(50,box.height),dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ return {ctx,w,h,dark,fg:dark?"#bed2e1":"#39586b",grid:dark?"#233b50":"#d6e5ec"};
+}
+function line(ctx,x1,y1,x2,y2,stroke,width=1,dash=[]){ctx.save();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
+function label(ctx,s,x,y,color="#bed2e1",align="left",size=11,weight="400"){ctx.save();ctx.font=weight+" "+size+"px system-ui";ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillText(String(s),x,y);ctx.restore()}
+function plot(id,o){
+ const s=surface(id,o.dark!==false);if(!s)return;const {ctx,w,h,fg,grid}=s;
+ const p={l:48,r:16,t:17,b:32};const pw=w-p.l-p.r,ph=h-p.t-p.b;
+ const xx=x=>p.l+(x-o.xmin)/(o.xmax-o.xmin)*pw,yy=y=>p.t+(o.ymax-y)/(o.ymax-o.ymin)*ph;
+ const nX=o.nx||5,nY=o.ny||4;const labelEvery=Math.max(1,Math.ceil(nX*38/Math.max(1,pw)));
+ for(let i=0;i<=nX;i++){const x=o.xmin+(o.xmax-o.xmin)*i/nX;line(ctx,xx(x),p.t,xx(x),p.t+ph,grid);if(i%labelEvery===0||i===nX&&i%labelEvery===0)label(ctx,o.xFmt?o.xFmt(x):fr(x,2),xx(x),p.t+ph+13,fg,"center",10)}
+ for(let i=0;i<=nY;i++){const y=o.ymin+(o.ymax-o.ymin)*i/nY;line(ctx,p.l,yy(y),p.l+pw,yy(y),grid);label(ctx,o.yFmt?o.yFmt(y):fr(y,2),p.l-6,yy(y),fg,"right",10)}
+ if(o.band){ctx.save();ctx.fillStyle=o.band.color||"#81d9a022";ctx.fillRect(xx(o.band.from),p.t,xx(o.band.to)-xx(o.band.from),ph);ctx.restore()}
+ ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();
+ for(const ser of o.series||[]){ctx.beginPath();ctx.strokeStyle=ser.color;ctx.lineWidth=ser.width||2;ctx.setLineDash(ser.dash||[]);let started=false;for(const [x,y] of ser.points){if(!Number.isFinite(y)||!Number.isFinite(x)){started=false;continue}if(!started){ctx.moveTo(xx(x),yy(y));started=true}else ctx.lineTo(xx(x),yy(y))}ctx.stroke();ctx.setLineDash([]);if(ser.dots&&ser.points.length<150){ctx.fillStyle=ser.color;for(const [x,y] of ser.points){if(!Number.isFinite(y))continue;ctx.beginPath();ctx.arc(xx(x),yy(y),2,0,Math.PI*2);ctx.fill()}}}
+ for(const ref of o.refs||[]){if(ref.x!==undefined){line(ctx,xx(ref.x),p.t,xx(ref.x),p.t+ph,ref.color,1.4,[4,4]);if(ref.label)label(ctx,ref.label,Math.min(xx(ref.x)+4,p.l+pw-85),p.t+9,ref.color,"left",10,"600")}else{line(ctx,p.l,yy(ref.y),p.l+pw,yy(ref.y),ref.color,1.3,[5,4]);if(ref.label)label(ctx,ref.label,p.l+pw-4,yy(ref.y)-8,ref.color,"right",10,"600")}}
+ ctx.restore();line(ctx,p.l,p.t+ph,p.l+pw,p.t+ph,fg);line(ctx,p.l,p.t,p.l,p.t+ph,fg);
+ if(o.xLabel)label(ctx,o.xLabel,p.l+pw/2,h-5,fg,"center",10);if(o.yLabel)label(ctx,o.yLabel,5,8,fg,"left",10);
+ return {ctx,w,h,xx,yy,p,pw,ph};
+}
+const pts=(n,min,max,fun)=>Array.from({length:n+1},(_,i)=>{const x=min+(max-min)*i/n;return [x,fun(x,i)]});
+function drawCircuit(id,kind,d){
+ const s=surface(id,false);if(!s)return;const {ctx,w,h}=s;const fg="#31556c",teal="#078a93";const mid=h*.38;const X=q=>q*w;
+ function stroke(a,b,c,e,color=fg){line(ctx,X(a),b,X(c),e,color,1.8)}
+ function node(x,y){ctx.fillStyle=fg;ctx.beginPath();ctx.arc(X(x),y,3,0,Math.PI*2);ctx.fill()}
+ function box(x1,x2,y1,y2,txt){ctx.fillStyle="#e1eff4";ctx.fillRect(X(x1),y1,X(x2-x1),y2-y1);ctx.strokeStyle=fg;ctx.strokeRect(X(x1),y1,X(x2-x1),y2-y1);label(ctx,txt,X((x1+x2)/2),(y1+y2)/2,fg,"center",11,"700")}
+ if(kind==="rc"){
+   const bottom=h*.81;stroke(.10,mid,.28,mid);box(.28,.49,mid-13,mid+13,"R");stroke(.49,mid,.88,mid);stroke(.67,mid,.67,mid+26);stroke(.60,mid+26,.74,mid+26);stroke(.60,mid+34,.74,mid+34);stroke(.67,mid+34,.67,bottom);stroke(.10,bottom,.88,bottom);node(.67,mid);node(.67,bottom);
+   label(ctx,fr(d.r/1000,1)+" kΩ",X(.385),mid-24,teal,"center",12,"700");label(ctx,fr(d.cap,0)+" nF",X(.82),mid+33,teal,"center",12,"700");label(ctx,"Ve",X(.10),mid-17,fg,"center",12,"700");label(ctx,"Vs",X(.88),mid-17,fg,"center",12,"700");label(ctx,"C",X(.57),mid+31,fg,"center",11,"700");label(ctx,"0 V",X(.13),bottom+12,fg,"center",10);
+ } else {
+   const bottom=h*.74;stroke(.06,mid,.18,mid);box(.18,.37,mid-14,mid+14,fr(d.a,3));stroke(.37,mid,.48,mid);ctx.strokeStyle=fg;ctx.beginPath();ctx.arc(X(.51),mid,12,0,Math.PI*2);ctx.stroke();label(ctx,"+",X(.51),mid,fg,"center",17,"700");stroke(.51+12/w,mid,.94,mid);node(.84,mid);stroke(.84,mid,.84,bottom);stroke(.84,bottom,.71,bottom);box(.55,.71,bottom-13,bottom+13,"z⁻¹");stroke(.55,bottom,.43,bottom);box(.25,.43,bottom-13,bottom+13,fr(d.b,3));stroke(.25,bottom,.19,bottom);stroke(.19,bottom,.19,mid+27);stroke(.19,mid+27,.51,mid+27);stroke(.51,mid+27,.51,mid+12);label(ctx,"x[n]",X(.08),mid-16,teal,"center",11,"700");label(ctx,"y[n]",X(.89),mid-16,teal,"center",11,"700");label(ctx,"y[n−1]",X(.485),bottom-21,teal,"center",10);label(ctx,"retard Tₑ",X(.63),bottom+23,fg,"center",10);
+ }
+}
+function drawRC(){
+ const d=state.data.rc;drawCircuit("rcScene","rc",d);const {tau,fc}=P.rc(d.r,d.cap*1e-9),T=tau*1e3*5,ym=Math.max(d.initial,d.voltage)*1.1||1;
+ plot("scope1",{xmin:0,xmax:T,ymin:0,ymax:ym,xLabel:"Temps (ms)",yLabel:"V",series:[{color:colors.a,points:[[0,d.voltage],[T,d.voltage]]},{color:colors.b,points:pts(240,0,T,x=>P.rcStep(x*1e-3,tau,d.voltage,d.initial))}],refs:[{x:tau*1e3,label:"τ",color:colors.c},{x:3*tau*1e3,label:"3τ",color:colors.c}]});
+ const lo=Math.floor(Math.log10(Math.min(fc/10,d.f))),hi=Math.ceil(Math.log10(Math.max(fc*10,d.f)));
+ plot("scope2",{xmin:lo,xmax:hi,ymin:-60,ymax:0,nx:Math.min(7,hi-lo),xLabel:"Fréquence (Hz)",yLabel:"Gain dB",xFmt:x=>fr(10**x,0),series:[{color:colors.a,points:pts(220,lo,hi,x=>P.db(P.rcGain(10**x,tau)))}],refs:[{y:-3.0103,label:"−3 dB",color:colors.c},{x:Math.log10(d.f),label:"f test",color:colors.b}]});
+ $("#scope1-sub").textContent="Réponse sur 5τ";
+}
+function drawFilter(){
+ const d=state.data.filter;drawCircuit("filterScene","filter",d);const stable=Math.abs(d.b)<1,N=Math.max(80,Math.floor(d.fs*.018)),input=Array.from({length:N},(_,i)=>2+.5*(d.signal===0?0:Math.sin(2*Math.PI*d.signal*i/d.fs))+d.noise*Math.sin(2*Math.PI*d.noiseF*i/d.fs)),out=P.filter(input,d.a,d.b,0);
+ const maxX=(N-1)/d.fs*1e3,ymax=stable?Math.max(4,...out)*1.08:Math.max(5,Math.min(15,Math.max(...out)));
+ plot("scope1",{xmin:0,xmax:maxX,ymin:-1,ymax,xLabel:"Temps (ms)",yLabel:"V",series:[{color:colors.a,points:input.map((v,i)=>[i/d.fs*1e3,v]),dots:true},{color:colors.b,points:out.map((v,i)=>[i/d.fs*1e3,v]),dots:true}]});
+ const threshold=stable?P.threshold(d.a,d.b,.1,d.fs):null;
+ if(stable){const ymax=Math.max(1,P.digitalGain(d.a,d.b,0,d.fs));plot("scope2",{xmin:0,xmax:.5,ymin:0,ymax,xLabel:"f / fE",yLabel:"|T|",band:{from:2000/d.fs,to:2500/d.fs},series:[{color:colors.a,points:pts(250,0,.5,x=>P.digitalGain(d.a,d.b,x*d.fs,d.fs))}],refs:[{y:.1,label:"0,1",color:colors.r},...(threshold!==null&&state.mode!=="assessment"?[{x:threshold/d.fs,label:"Seuil",color:colors.c}]:[])]});$("#scope2-sub").textContent="Fréquence réduite · 0 à Nyquist"}
+ else{const s=surface("scope2");label(s.ctx,"Réponse fréquentielle stationnaire non valable : filtre non stable",s.w/2,s.h/2,colors.r,"center",12,"700");$("#scope2-sub").textContent="Filtre non BIBO stable"}
+ $("#scope1-sub").textContent="fE = "+fr(d.fs,0)+" Hz · "+N+" échantillons";
+}
+function radioDiagram(d,a){
+ const s=surface("radioScene",false);if(!s)return;const {ctx,w,h}=s;const mid=h*.48,l=44,r=w-45;
+ ctx.fillStyle="#e7f2f7";ctx.fillRect(0,0,w,h);for(let i=0;i<5;i++){ctx.beginPath();ctx.strokeStyle="#c2e0e6";ctx.lineWidth=1.5;ctx.arc(l+5,mid,24+i*24,-.65,.65);ctx.stroke()}
+ line(ctx,l+21,mid,r-20,mid,a.margin>=0?"#1b9b8a":"#d45459",2,[5,5]);
+ const wallCount=Math.min(4,Math.ceil(d.p/10));for(let i=0;i<wallCount;i++){let x=l+40+(r-l-80)*(i+1)/(wallCount+1);ctx.fillStyle="#bdcbd5";ctx.fillRect(x-6,mid-33,12,66);line(ctx,x-6,mid-18,x+6,mid-18,"#98aab9");line(ctx,x-6,mid+4,x+6,mid+4,"#98aab9")}
+ ctx.fillStyle="#1d4058";ctx.fillRect(l-22,mid-30,44,31);ctx.fillStyle="#9fcee0";ctx.fillRect(l-18,mid-26,36,23);ctx.fillStyle="#1d4058";ctx.beginPath();ctx.moveTo(l-22,mid+1);ctx.lineTo(l+22,mid+1);ctx.lineTo(l+30,mid+9);ctx.lineTo(l-30,mid+9);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#233d55";ctx.fillRect(r-23,mid-5,46,16);line(ctx,r-18,mid-5,r-18,mid-33,"#233d55",3);line(ctx,r+18,mid-5,r+18,mid-33,"#233d55",3);ctx.fillStyle=a.margin>=0?"#28d0a6":"#fa7f82";ctx.fillRect(r-12,mid+1,7,3);ctx.fillRect(r,mid+1,7,3);
+ label(ctx,"PC",l,mid+27,"#34546d","center",12,"700");label(ctx,"Point d’accès",r,mid+27,"#34546d","center",11,"700");
+ line(ctx,l+4,h-32,r-4,h-32,"#647b8d");line(ctx,l+4,h-37,l+4,h-27,"#647b8d");line(ctx,r-4,h-37,r-4,h-27,"#647b8d");label(ctx,fr(d.d,0)+" m",w/2,h-16,"#34546d","center",12,"700");
+ label(ctx,fr(d.f,1)+" GHz",w/2,15,"#34546d","center",12,"700");
+ if(state.mode!=="assessment")label(ctx,a.margin>=0?"LIAISON POSSIBLE":"SIGNAL SOUS LE SEUIL",w/2,35,a.margin>=0?"#187a69":"#ba414d","center",11,"700");
+}
+function drawWifi(){
+ const d=state.data.wifi,a=P.link({...d,f:+d.f*1e9});radioDiagram(d,a);$("#wifiDetails").innerHTML=state.mode==="assessment"?"":`<table class="data-table"><tr><th>Puissance émise</th><td>${fr(P.mw(d.pe),2)} mW</td></tr><tr><th>Longueur d’onde</th><td>${fr(a.lambda*100,2)} cm</td></tr><tr><th>Affaiblissement maximal α</th><td>${fr(a.maxLoss,1)} dB</td></tr></table>`;
+ const xmax=Math.max(250,d.d*1.1,Math.min(1000,a.maxD*1.1)),max=+d.pe+10,min=Math.min(-110,d.sensitivity-10,P.link({...d,f:+d.f*1e9,d:xmax}).pr-3);
+ plot("scope2",{xmin:1,xmax,ymin:min,ymax:max,xLabel:"Distance (m)",yLabel:"dBm",series:[{color:colors.a,points:pts(400,1,xmax,x=>P.link({...d,d:x,f:+d.f*1e9}).pr)}],refs:[{y:d.sensitivity,label:"Seuil",color:colors.r},{x:d.d,label:"Mesure",color:colors.b}]});
+}
+function lineDiagram(d,a){
+ const s=surface("tdrScene",false);if(!s)return;const {ctx,w,h}=s;const mid=h*.44,left=80,right=w-40;ctx.fillStyle="#eaf4f8";ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#193c52";ctx.fillRect(12,mid-40,65,77);ctx.fillStyle="#0e2634";ctx.fillRect(20,mid-32,49,32);line(ctx,23,mid-12,32,mid-12,"#5ddabf",2);line(ctx,32,mid-12,32,mid-26,"#5ddabf",2);line(ctx,32,mid-26,47,mid-26,"#5ddabf",2);line(ctx,47,mid-26,47,mid-12,"#5ddabf",2);line(ctx,47,mid-12,64,mid-12,"#5ddabf",2);
+ label(ctx,"TDR",44,mid+19,"#a4cedc","center",10,"700");
+ const l=left,r=right;for(let i=0;i<2;i++){ctx.beginPath();ctx.strokeStyle=i===0?"#369db4":"#cb975c";ctx.lineWidth=2;for(let x=l;x<=r;x++){let y=mid+(i?1:-1)*10*Math.sin((x-l)/13);if(x===l)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
+ line(ctx,l+10,mid-34,r-10,mid-34,"#168eae",2);line(ctx,r-10,mid-34,r-17,mid-39,"#168eae",2);line(ctx,r-10,mid-34,r-17,mid-29,"#168eae",2);label(ctx,"Onde incidente",(l+r)/2,mid-47,"#168eae","center",11);
+ if(a.gamma!==0){line(ctx,r-10,mid+34,l+10,mid+34,"#bd4c5c",2);line(ctx,l+10,mid+34,l+17,mid+29,"#bd4c5c",2);line(ctx,l+10,mid+34,l+17,mid+39,"#bd4c5c",2);label(ctx,"Onde réfléchie",(l+r)/2,mid+47,"#bd4c5c","center",11)}
+ ctx.fillStyle="#597186";ctx.fillRect(r,mid-23,13,46);label(ctx,d.hiddenFault?"?":d.termination==="short"?"CC":d.termination==="open"?"CO":"ZL",r+6,mid-35,"#36556a","center",11,"700");
+ label(ctx,d.hiddenFault?"Position inconnue":"d = "+fr(d.d,1)+" m",(l+r)/2,h-18,"#36556a","center",12,"700");
+}
+function drawTDR(){
+ const d=state.data.tdr,a=tdrCalc(d),delay=a.delay*1e9;lineDiagram(d,a);
+ const start=0, width=d.pulse, xmin=-d.timebase, xmax=d.timebase*13;
+ const points=pts(1000,xmin,xmax,t=>{
+  const pulse=(t,start)=>t>=start&&t<start+width?1:0;
+  return pulse(t,start)*3+a.gamma*3*pulse(t,delay);
+ });
+ plot("scope1",{xmin,xmax,ymin:-6,ymax:6,nx:14,ny:6,xLabel:"Temps (ns)",yLabel:"V",series:[{color:colors.a,points}],refs:[{x:d.cursor1,label:"A",color:colors.c},{x:d.cursor2,label:"B",color:colors.b}]});
+ $("#scope1-sub").textContent=fr(d.timebase,0)+" ns/div · Δt = "+fr(Math.abs(d.cursor2-d.cursor1),0)+" ns";
+}
+function drawEIB(){
+ const d=state.data.eib,a=P.eib(d.value,d.baud),tb=a.tb*1e6;
+ const points=pts(1100,0,11*tb,(t)=>{const pos=Math.min(10,Math.floor(t/tb)),frac=t/tb-pos;return P.eibVoltage(a.frame[pos],frac)});
+ const ref=Array.from({length:10},(_,i)=>({x:(i+1)*tb,color:"#587486"}));
+ plot("scope1",{xmin:0,xmax:11*tb,ymin:20,ymax:36,nx:5,ny:4,xLabel:"Temps (µs)",yLabel:"V",series:[{color:colors.a,points}],refs:[{y:29,color:colors.gray,label:"29 V"},...ref]});
+ $("#scope1-sub").textContent="Tb = "+fr(tb,2)+" µs";
+ const names=["Start",...Array.from({length:8},(_,i)=>"b"+i),"Parité","Stop"];
+ $("#bits").innerHTML=a.frame.map((b,i)=>`<button ${i>=1&&i<=8?'data-bit="'+(i-1)+'" class="bit editable '+(i===6?"active":"")+'"':'disabled class="bit"'} aria-label="${names[i]} : ${b}"><small>${names[i]}</small><strong>${state.mode==="assessment"&&i>=1&&i<=9?"?":b}</strong></button>`).join("");
+ document.querySelectorAll("[data-bit]").forEach(b=>b.onclick=()=>{d.value^=1<<Number(b.dataset.bit);$("#p-value").value=d.value;store();update()});
+ $("#eibDecode").innerHTML=state.mode==="assessment"?'<div class="hint">Décoder la trame à partir du chronogramme.</div>':`<table class="data-table"><tr><th>Octet dans l’ordre transmis</th><td>${a.bits.join("")}</td></tr><tr><th>Ordre b7 → b0</th><td>${a.msb}</td></tr><tr><th>Valeur hexadécimale</th><td>0x${a.hex}</td></tr><tr><th>Bit de parité paire</th><td>${a.parity}</td></tr><tr><th>Critère de qualité du sujet</th><td><span class="pill ${a.quality?"":"bad"}">${a.quality?"b5 = 1 · Conforme":"b5 = 0 · Non conforme"}</span></td></tr></table><div class="hint">Ce critère concerne l’exercice BTS ; il ne représente pas à lui seul un diagnostic complet KNX.</div>`;
+}

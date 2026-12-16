@@ -1,0 +1,9 @@
+FROM python:3.13-slim
+WORKDIR /app
+ENV CP5_BIND=0.0.0.0 CP5_PORT=8080 PYTHONUTF8=1
+COPY server.py ./
+COPY Web/ ./Web/
+USER 10001:10001
+EXPOSE 8080
+HEALTHCHECK --interval=30s --start-period=5s --timeout=4s CMD ["python3","-BS","-c","import http.client as h;c=h.HTTPConnection('127.0.0.1',8080,timeout=2);c.request('GET','/health');assert c.getresponse().status==200"]
+ENTRYPOINT ["python3","-BS","/app/server.py"]

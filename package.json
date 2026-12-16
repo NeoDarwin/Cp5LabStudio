@@ -1,0 +1,12 @@
+{
+  "name": "cp5labstudio",
+  "version": "3.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/physics.test.cjs && node tests/lessons.test.cjs && node tests/session.test.cjs && node tests/render.test.cjs",
+    "sync-unity": "node tests/sync_unity.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
