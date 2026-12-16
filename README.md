@@ -66,7 +66,7 @@ Le fichier `VERSION` (X.Y.Z) est la seule source du numéro de version. Tout en 
 | Conteneur créé par les lanceurs | cp5labXY | cp5lab32 |
 | Réponse de /health | CP5-X.Y | CP5-3.2 |
 
-Pour changer de version : `python -B outils/version.py 3.3.0`, complétez CHANGELOG.md, commitez, puis `git tag -a v3.3.0 -m "CP5LabStudio 3.3.0"` et `git push origin v3.3.0`. Le workflow Release vérifie que le tag correspond à VERSION, lance les tests, construit l’image, la publie sur GHCR (et sur Docker Hub si les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` sont définis) et joint l’archive TAR à la Release. Les étapes prévues sont décrites dans ROADMAP.md.
+Pour changer de version : `python -B outils/version.py 3.4.0`, complétez CHANGELOG.md, commitez et poussez sur main. Le workflow Release détecte la modification de VERSION, crée le tag v3.4.0 s’il n’existe pas, lance les tests, construit l’image, la publie sur GHCR (et sur Docker Hub si les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` sont définis) et joint l’archive TAR à la Release. Une version passée peut être republiée depuis l’onglet Actions, workflow Release, bouton « Run workflow » avec son numéro (par exemple 3.2.0). Un tag vX.Y.Z poussé à la main déclenche aussi la publication. Les étapes prévues sont décrites dans ROADMAP.md.
 
 ## Vérification et maintenance
 

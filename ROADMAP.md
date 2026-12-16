@@ -22,4 +22,4 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 1. `python -B outils/version.py X.Y.0`
 2. Compléter `CHANGELOG.md` et passer l'étape à « Livrée » ici.
 3. `python -B outils/version.py --check`, `python -B tests/check.py`, `npm test`.
-4. Commit, fusion dans `main`, puis `git tag -a vX.Y.0 -m "CP5LabStudio X.Y.0"` et `git push origin main vX.Y.0`.
+4. Commit et push sur `main` : le workflow Release crée le tag vX.Y.0, publie l’image `X.Y` et la Release avec l’archive TAR.
