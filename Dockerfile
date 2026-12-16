@@ -1,4 +1,5 @@
-FROM python:3.13-slim
+# Image officielle python, tirée du miroir public de Google (même contenu que Docker Hub, sans limite d’authentification).
+FROM mirror.gcr.io/library/python:3.13-slim
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="CP5LabStudio" \
       org.opencontainers.image.description="Laboratoire de révision de physique BTS CIEL, serveur statique en lecture seule" \

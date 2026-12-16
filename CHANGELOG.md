@@ -10,6 +10,7 @@ Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwi
   - ER : RC, filtre numérique, capteurs et CAN, MLI, AOP et alimentation, LoRaWAN, boucle LC, énergie.
   Toutes les valeurs sont calculées par le moteur physique des bancs.
 - Code de sujet (ex. `IR-7F3A`, 65 536 sujets par option) : le même code redonne exactement le même sujet, sans rien stocker. Saisie des réponses, note indicative, corrigé détaillé avec calculs, impression du sujet (avec espaces de réponse) et du corrigé.
+- Image : l’image de base python est tirée du miroir `mirror.gcr.io`, car Docker Hub refusait les téléchargements anonymes des runners GitHub (401, puis 429).
 - Tests : `tests/sujets.test.cjs` vérifie 3 000 sujets. Il contrôle la reproductibilité, le barème à 20, la durée, la compatibilité des parties, des réponses finies et acceptées, le refus des réponses fausses et des grandeurs réalistes. S’y ajoutent 180 contrôles de rendu et 72 en navigateur réel.
 
 ## 4.3.0 — Étape 11 · Fiabilisation : navigateur réel, croquis compilés, diagramme d’antenne
