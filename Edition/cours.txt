@@ -1091,6 +1091,47 @@ La rotation de la pompe fixe la fréquence de référence fr. Chaque organe vibr
 À fe = 1 kHz sans filtre, l’engrènement se replie à 359 Hz : c’est la raie inexpliquée. Avec fe = 2 kHz et N = 2 048, Δf ≈ 0,98 Hz et la raie revient à 641 Hz. La raie de roulement de P2 atteint environ 0,53 mm/s, au-dessus de l’alarme de 0,3 mm/s, alors qu’elle est négligeable sur P1 : il faut planifier le remplacement du roulement.
 =f_r=\frac{1\,480}{60}\approx24{,}7\,\mathrm{Hz}\qquad3{,}58\times24{,}7\approx88{,}3\,\mathrm{Hz}
 !Rédigez : fréquences attendues, réglages fe et N, résolution, origine de la raie parasite, filtre retenu, diagnostic.
+#current|Puissances en régime sinusoïdal
+##Les trois puissances
+En monophasé, la tension u et le courant i sont sinusoïdaux, décalés d’un angle φ. La puissance active P, en watts, est celle qui est réellement consommée. La puissance réactive Q, en var, est échangée sans être consommée. La puissance apparente S, en VA, dimensionne les câbles et les protections.
+*P=U\,I\cos\varphi\qquad Q=U\,I\sin\varphi\qquad S=U\,I=\sqrt{P^2+Q^2}
+=I=\frac{5\,000}{230\times0{,}98}\approx22{,}2\,\mathrm{A}
+##Le facteur de puissance
+Le facteur de puissance k = P/S vaut cos φ en sinusoïdal. Une alimentation à découpage sans correction (PFC) descend vers 0,7 à 0,85 ; avec un correcteur actif, elle dépasse 0,95. À puissance égale, le courant appelé diminue quand le facteur de puissance augmente.
+@Facteur de puissance|Courant pour 5,5 kW|Charge d’un disjoncteur 32 A
+@0,70|34,2 A|107 %
+@0,85|28,1 A|88 %
+@0,98|24,4 A|76 %
+!Un disjoncteur ne doit pas être chargé à plus de 80 % de son calibre en régime permanent.
+#current|Le capteur de courant à effet Hall
+##Principe
+Un champ magnétique perpendiculaire à une plaquette semi-conductrice parcourue par un courant fait apparaître une tension à ses bornes : c’est l’effet Hall. Le conducteur à mesurer traverse un circuit magnétique qui concentre son champ sur la plaquette. La mesure est isolée du réseau 230 V.
+##Caractéristique
+Le capteur alimenté en 5 V délivre 2,5 V à courant nul, et sa tension varie proportionnellement au courant instantané, positif ou négatif.
+*V_h=V_0+s\,i\qquad V_0=2{,}5\,\mathrm{V}\quad s=40\,\mathrm{mV/A}
+=\hat{I}=24{,}4\times\sqrt{2}\approx34{,}5\,\mathrm{A}\Rightarrow V_h=2{,}5\pm1{,}38\,\mathrm{V}
+!Cette plage de 1,12 à 3,88 V dépasse les 3,3 V admis par le CAN : il faut un conditionnement.
+#current|Conditionner le signal par un AOP
+##Les montages de base
+En régime linéaire, l’AOP idéal a des courants d’entrée nuls et une tension différentielle nulle. Sa sortie reste comprise entre ses tensions d’alimentation : au-delà, il sature.
+@Montage|Relation|Usage
+@Suiveur|Vs = Ve|adapter les impédances
+@Non inverseur|Vs = (1 + R2/R1)·Ve|amplifier sans inverser
+@Inverseur|Vs = −(R2/R1)·Ve|amplifier en inversant
+@Soustracteur|Vs = (R2/R1)·(V2 − V1)|retirer une tension continue
+##Recentrer une plage
+Le soustracteur retire les 2,5 V du capteur. En reliant sa référence à 1,65 V, il recentre le signal au milieu de la plage 0–3,3 V du CAN.
+*V_s=V_{ref}+\frac{R_2}{R_1}\left(V_h-2{,}5\right)
+=V_s=1{,}65+0{,}82\times\left(\pm1{,}38\right)=1{,}65\pm1{,}13\,\mathrm{V}
+!Pour un faible courant, on utilise aussi un shunt suivi d’un amplificateur d’instrumentation, ou un pont de Wheatstone pour une jauge de contrainte.
+#current|Le CAN à approximations successives
+##Principe
+Le CAN SAR contient un convertisseur numérique-analogique et un comparateur. Il teste les bits du poids fort au poids faible : il met le bit à 1, compare la tension d’essai à la tension à convertir et garde le bit si l’entrée est plus grande. Un CAN n bits convertit en n comparaisons.
+*q=\frac{V_{ref}}{2^n}\qquad N=\mathrm{E}\left(\frac{V_e}{q}\right)\qquad \text{résolution en courant}=\frac{q}{G\,s}
+##Exemple résolu · Conversion de 2 V sur 12 bits
+q = 3,3/4 096 ≈ 0,806 mV. Bit 11 : essai 1,65 V, 2 V est plus grand, on garde 1. Bit 10 : essai 2,475 V, trop grand, on met 0. Bit 9 : essai 2,06 V, 0. Bit 8 : essai 1,856 V, 1. La conversion se poursuit jusqu’au bit 0 et donne le code 2 482, soit 2,000 V.
+=N=\mathrm{E}\left(\frac{2}{0{,}000\,806}\right)=2\,482\qquad\text{résolution}=\frac{0{,}806\,\mathrm{mV}}{0{,}82\times40\,\mathrm{mV/A}}\approx0{,}025\,\mathrm{A}
+!Rédigez : courant efficace et crête, puissances, plage du capteur, montage retenu et son gain, plage au CAN, résolution, décision.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

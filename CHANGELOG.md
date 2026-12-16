@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.10.0 — Étape 18 · Mission « Départs électriques » (Hall, AOP, CAN SAR, puissances)
+
+- Nouvelle mission dans un centre de données. Un départ monophasé 230 V protégé par un disjoncteur de 32 A (80 % au plus, soit 25,6 A) alimente une baie de 5,5 kW. Un capteur à effet Hall (40 mV/A, 2,5 V au repos) doit être raccordé au CAN 12 bits 0–3,3 V d’un microcontrôleur.
+- Le banc calcule le courant efficace et crête, les puissances P, Q, S et le facteur de puissance (triangle des puissances). Il trace la sortie du capteur et celle du montage à AOP choisi (suiveur, non inverseur ou soustracteur recentré sur 1,65 V) face à la plage du CAN, et déroule les 12 comparaisons d’une conversion à approximations successives. La solution passe par des alimentations avec PFC et un soustracteur de gain 0,82 (résolution ≈ 0,025 A).
+- Cours en 4 chapitres (puissances en sinusoïdal, capteur à effet Hall, conditionnement par AOP, CAN SAR) avec exemple résolu. Le PDF compte 92 pages.
+- QCM de positionnement : domaine « Mesure de courant et puissances » (20 domaines, 80 questions). Les codes PRONOTE à 19 chiffres restent acceptés.
+- Sujets E4 : nouvelle partie « Mesure de courant et puissances d’un départ » (IR et ER) dans les quatre sites. Ajouter cette partie modifie les sujets obtenus avec les codes générés par les versions précédentes.
+- Cette version termine les six missions issues de l’analyse de couverture du référentiel (4.5 à 4.10).
+
 ## 4.9.0 — Étape 17 · Mission « Pompe sous surveillance » (échantillonnage, FFT, filtres)
 
 - Nouvelle mission de maintenance prédictive dans une station d’épuration. La pompe de relevage P2 (1 480 tr/min, 6 aubes, réducteur de 26 dents) est surveillée par un accéléromètre. Le boîtier d’origine (1 kHz, 512 points, sans filtre) montre une raie inexpliquée, et l’exploitant veut 1 Hz de résolution et la détection d’un défaut de roulement.

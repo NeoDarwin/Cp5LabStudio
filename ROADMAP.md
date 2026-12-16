@@ -23,6 +23,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 15 | 4.7.0 | Mission « Convoyeur de tri » : moteur à courant continu, réducteur, hacheur et ondulation, pont en H, moteur pas à pas, servomoteur | Livrée |
 | 16 | 4.8.0 | Mission « Four de refusion » : actions P, I, D, réponse indicielle, Ziegler-Nichols, FTBO, Bode, marges de gain et de phase | Livrée |
 | 17 | 4.9.0 | Mission « Pompe sous surveillance » : Shannon, repliement, FFT et résolution, fenêtre de Hann, Butterworth du 2e ordre (Sallen-Key), RIF à moyenne glissante | Livrée |
+| 18 | 4.10.0 | Mission « Départs électriques » : puissances P, Q, S et facteur de puissance, capteur de courant à effet Hall, AOP (suiveur, non inverseur, soustracteur), CAN à approximations successives | Livrée |
 | 18 | 4.10.0 | Mission mesure de courant : effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance | À faire |
 | 19 | 4.11.0 | Outils enseignant : fiche de séance par mission, vue « classe » sans conservation à partir des codes PRONOTE | À faire |
 

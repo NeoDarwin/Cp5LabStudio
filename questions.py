@@ -8,7 +8,7 @@ for _l in (Path(__file__).resolve().parent/'Edition/cours.txt').read_text(encodi
 def _page(k):return _order.index(k)+1
 names=[('base','Bases de calcul'),('rc','Circuit RC'),('filter','Filtrage numérique'),('wifi','Liaison Wi-Fi'),('tdr','Réflectométrie'),('eib','Bus EIB / KNX'),
  ('parking','Boucle inductive LC'),('rs485','Bus RS485'),('lora','LoRaWAN et antennes'),('coldroom','Capteurs, CAN et incertitudes'),('energy','Énergie et PoE'),
- ('fiber','Fibre optique'),('cooling','Commande MLI et électronique'),('modulation','Modulations numériques'),('antenna','Antennes et propagation urbaine'),('conveyor','Actionneurs et hacheur'),('pid','Régulation PID et stabilité'),('spectrum','Échantillonnage et spectre'),('campus','Synthèse et décision')]
+ ('fiber','Fibre optique'),('cooling','Commande MLI et électronique'),('modulation','Modulations numériques'),('antenna','Antennes et propagation urbaine'),('conveyor','Actionneurs et hacheur'),('pid','Régulation PID et stabilité'),('spectrum','Échantillonnage et spectre'),('current','Mesure de courant et puissances'),('campus','Synthèse et décision')]
 groups=[(k,t,_page(k)) for k,t in names]
 # Anciens codes PRONOTE : pour chaque ancienne longueur, position dans `names` de chaque chiffre du code.
 # Ajouter ici la liste complète des domaines de la version précédente à chaque nouveau domaine.
@@ -17,7 +17,8 @@ _layouts=[['base','rc','filter','wifi','tdr','eib','campus'],
  ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','campus'],
  ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','campus'],
  ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','campus'],
- ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','pid','campus']]
+ ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','pid','campus'],
+ ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','pid','spectrum','campus']]
 _keys=[k for k,_ in names]
 legacy={str(len(l)):[_keys.index(k) for k in l] for l in _layouts}
 # Ligne = étape | objectif | énoncé A | choix 1/2/3 | explication | énoncé B | choix 1/2/3 | explication
@@ -93,6 +94,10 @@ rows = """2|Convertir les préfixes|Combien de secondes représentent 3 ms ?|0,0
 2|Calculer une fréquence repliée|Une raie à 800 Hz est échantillonnée à 1 kHz. Où apparaît-elle ?|200 Hz/800 Hz/1,8 kHz|1 000 − 800 = 200 Hz : la raie se replie sous fe/2.|Une raie à 1 200 Hz est échantillonnée à 1 kHz. Où apparaît-elle ?|200 Hz/1 200 Hz/600 Hz|1 200 − 1 000 = 200 Hz.
 3|Choisir les paramètres d’une FFT|fe = 1 024 Hz et N = 1 024. Quelle résolution ?|1 Hz/0,5 Hz/1 024 Hz|Δf = fe ÷ N.|Pour diviser la résolution par deux à fe constante, que faire ?|Doubler N/Doubler fe/Diviser N par deux|Δf = fe ÷ N.
 4|Choisir un filtre|Où placer le filtre anti-repliement ?|Avant le CAN, en analogique/Après la FFT/Dans le logiciel de supervision|Une raie repliée ne peut plus être distinguée après l’échantillonnage.|Pente d’un filtre du 2e ordre au-delà de fc ?|−40 dB par décade/−20 dB par décade/−3 dB par décade|Chaque ordre ajoute −20 dB par décade.
+1|Calculer un courant efficace|Un serveur absorbe 460 W sous 230 V avec cos φ = 1. Quel courant ?|2 A/0,5 A/460 A|I = P ÷ (U × cos φ).|Même serveur avec cos φ = 0,5. Quel courant ?|4 A/1 A/2 A|À puissance égale, le courant double quand cos φ est divisé par deux.
+2|Relier les puissances|P = 4 kW et Q = 3 kvar. Quelle puissance apparente ?|5 kVA/7 kVA/1 kVA|S = √(P² + Q²).|S = 10 kVA et P = 8 kW. Facteur de puissance ?|0,8/1,25/0,2|k = P ÷ S.
+3|Choisir un montage à AOP|Quel montage recopie une tension sans charger la source ?|Le suiveur/Le soustracteur/L’inverseur|Gain 1 et très grande impédance d’entrée.|R1 = 10 kΩ et R2 = 20 kΩ en non inverseur. Quel gain ?|3/2/0,5|G = 1 + R2 ÷ R1.
+4|Exploiter un CAN|Combien de comparaisons pour un CAN SAR 10 bits ?|10/1 024/1|Un bit testé par comparaison.|CAN 8 bits, pleine échelle 2,56 V. Quel quantum ?|10 mV/2,56 mV/1 mV|q = 2,56 ÷ 256.
 1|Appliquer une limite stricte|Le délai doit être inférieur à 5 ms. On mesure exactement 5 ms. Quel avis donner ?|Non conforme/Conforme/Il faut arrondir|La limite stricte exclut l’égalité.|La marge doit être au moins égale à 6 dB. On mesure 6 dB. Quel avis donner ?|Conforme/Non conforme/Il faut arrondir|La borne est incluse lorsque la consigne dit « au moins ».
 2|Comparer sans arrondir|Le gain maximal vaut 0,1. Le calcul donne 0,10059. Quelle décision prendre ?|Refuser ce réglage/Accepter car on affiche 0,10/Comparer uniquement le gain continu|La valeur avant arrondi dépasse la limite.|Le gain maximal vaut 0,1. On trouve 0,0997. Que conclure pour cette mesure ?|Le seuil est respecté/Le gain est trop élevé/Il faut arrondir à l’entier|La valeur complète est inférieure à la limite.
 3|Justifier un résultat|Quel relevé justifie que la marge respecte une exigence de 6 dB minimum ?|7 dB mesurés, soit 1 dB de réserve/Le voyant est allumé/Le signal semble bon|La mesure avec son unité permet une comparaison chiffrée.|Que présenter pour prouver qu’un délai est inférieur à 5 ms ?|4,7 ms mesurées, soit 0,3 ms de réserve/Le montage semble rapide/Le composant est neuf|Une décision défendable associe mesure, unité et écart à l’exigence.

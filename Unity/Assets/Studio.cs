@@ -58,7 +58,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90},{"conveyor",83},{"pid",2},{"spectrum",1000}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90},{"conveyor",83},{"pid",2},{"spectrum",1000},{"current",85}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -195,6 +195,10 @@ namespace CP5LabStudio {
     case "cooling":
      value=Mathf.Round(Slider("Rapport cyclique MLI (%) · ventilateur 12 V",0,100));
      GUILayout.Label($"α = {value} %\nTension moyenne = {value/100f*12:F2} V\nValeur efficace = {Math.Sqrt(value/100.0)*12:F2} V",text);break;
+    case "current":
+     value=Mathf.Round(Slider("Facteur de puissance (%) · baie de 5,5 kW sous 230 V, disjoncteur 32 A",60,100));
+     double iI=5500/(230*value/100.0),pkI=iI*Math.Sqrt(2),vhI=2.5+.04*pkI,vsI=1.65+.82*.04*pkI;
+     GUILayout.Label($"cos φ = {value/100f:F2} · I = {iI:F2} A ({(iI<=25.6?"≤ 25,6 A : conforme":"> 25,6 A : surcharge")})\nS = {230*iI/1000:F2} kVA · Q = {230*iI*Math.Sqrt(1-value*value/10000.0)/1000:F2} kvar\nCapteur Hall : jusqu’à {vhI:F2} V · soustracteur (G = 0,82) : jusqu’à {vsI:F2} V ({(vsI<=3.3?"dans la plage du CAN":"saturation")})\nRésolution 12 bits = {3.3/4096/(.82*.04)*1000:F1} mA",text);break;
     case "spectrum":
      value=Mathf.Round(Slider("Fréquence d’échantillonnage fe (Hz) · N = 1 024 points, engrènement à 641 Hz",400,4000)/50)*50;
      double fa=Math.Abs(641.3-Math.Round(641.3/value)*value);

@@ -34,7 +34,7 @@ for(const id of ev("catalog.map(c=>c.id)")){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",modulation:"80",antenna:"1,5",conveyor:"0,6",pid:"7,5",spectrum:"300",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",modulation:"80",antenna:"1,5",conveyor:"0,6",pid:"7,5",spectrum:"300",current:"5,43",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
@@ -119,6 +119,9 @@ ev('navigate("spectrum");update()');ok(get("metrics").innerHTML.includes('metric
 ev('Object.assign(state.data.spectrum,{fe:"2000",n:"2048"});update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Résolution')&&get("metrics").innerHTML.includes('metric ok"><label>Raie repliée')&&get("metrics").innerHTML.includes('metric bad"><label>Raie de roulement')&&get("spectrumDetails").innerHTML.includes("usure"),"fe 2 kHz, N 2 048 : pas de repliement, roulement de P2 en alarme");
 ev('Object.assign(state.data.spectrum,{fe:"1000",n:"1024",aa:"on",fc:250,pump:"p1"});update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Raie repliée')&&get("metrics").innerHTML.includes('metric ok"><label>Raie de roulement'),"Filtre anti-repliement, pompe P1 saine");
 ev('state.answers.spectrum={0:"0,977",1:"359",2:"88,3",3:"-12,3",4:"filtrer le signal analogique avant l’échantillonnage"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM spectre");
+ev('navigate("current");update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Courant efficace')&&get("metrics").innerHTML.includes('metric bad"><label>Tension crête au CAN')&&get("currentDetails").innerHTML.includes("28,13 A"),"Courant : départ d’origine surchargé, AOP saturé");
+ev('Object.assign(state.data.current,{pf:"0.98",mode:"diff",k:.82});update()');ok(["Courant efficace","Facteur de puissance","Tension crête au CAN","Résolution"].every(l=>get("metrics").innerHTML.includes('metric ok"><label>'+l))&&get("currentDetails").innerHTML.includes("départ conforme"),"Courant : PFC et soustracteur conformes");
+ev('state.answers.current={0:"22,18",1:"3,6",2:"3,3",3:"0,806",4:"amplifie la différence entre ses deux entrées"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM courant");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');

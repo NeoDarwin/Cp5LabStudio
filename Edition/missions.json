@@ -119,6 +119,13 @@
     "deliver": "Calculez la fréquence de rotation, la fréquence de défaut de bague externe (3,58 fois la rotation) et celle d’engrènement du réducteur. Choisissez fe et N pour une résolution d’au plus 1 Hz, expliquez la raie parasite par le repliement et supprimez-la avec un filtre anti-repliement. Concluez sur l’état du roulement de la pompe P2."
   },
   {
+    "id": "current",
+    "name": "Départs électriques",
+    "topic": "Capteur à effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance",
+    "job": "Un hébergeur ajoute à chaque départ monophasé 230 V de ses baies une mesure de courant connectée, pour facturer ses clients et prévenir les déclenchements. Le disjoncteur de 32 A ne doit pas dépasser 80 % de charge en continu. Un capteur à effet Hall (40 mV/A, 2,5 V au repos) attaque un microcontrôleur dont le CAN 12 bits accepte 0 à 3,3 V. La baie d’un client consomme 5,5 kW avec d’anciennes alimentations.",
+    "deliver": "Calculez le courant efficace, les puissances apparente et réactive et le facteur de puissance du départ, et vérifiez la charge du disjoncteur. Choisissez le montage à AOP qui ramène la sortie du capteur dans la plage du CAN, calculez la résolution en ampères et déroulez une conversion à approximations successives. Proposez une action sur la baie."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

@@ -34,7 +34,8 @@ for(const option of ['IR','ER']){
   for(const p of s.parts)for(const q of p.qs){if(q.type!=='num')continue;
    if(/kHz/.test(q.unit))ok(q.ans>5&&q.ans<500,'Fréquence LC réaliste');
    if(q.unit==='dBm'&&/reçue/.test(q.q))ok(q.ans<0&&q.ans>-160,'Puissance reçue réaliste');
-   if(q.unit==='mA')ok(q.ans>=4&&q.ans<=20,'Courant 4–20 mA');}
+   if(q.unit==='mA'&&!/résolution/i.test(q.q))ok(q.ans>=4&&q.ans<=20,'Courant 4–20 mA');
+   if(q.unit==='mA'&&/résolution/i.test(q.q))ok(q.ans>0&&q.ans<200,'Résolution de courant réaliste');}
  }
 }
 for(const o of ['IR','ER'])ok(Object.keys(S.PARTS).filter(id=>S.PARTS[id].options.includes(o)).every(id=>seen[o].has(id)),'Toutes les parties '+o+' tirées');

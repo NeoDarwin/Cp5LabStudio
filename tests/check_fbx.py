@@ -1,6 +1,6 @@
 import os,bpy as b
 from mathutils import Vector
-for id in ['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','pid','spectrum','campus']:
+for id in ['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','pid','spectrum','current','campus']:
  b.ops.wm.read_factory_settings(use_empty=True)
  b.ops.import_scene.fbx(filepath=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../Unity/Assets/Resources/',id+'.fbx'))
  meshes=[o for o in b.context.scene.objects if o.type=='MESH']

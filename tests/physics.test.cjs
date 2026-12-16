@@ -53,6 +53,11 @@ close(P.movingAvg(250,4,1000),0,1e-12);close(P.movingAvg(0.001,4,1000),1,1e-6);c
 let ff=P.fft(Array.from({length:64},(_,k)=>Math.sin(2*Math.PI*8*k/64)));close(ff[8],32,1e-9);ok(ff[3]<1e-9,"FFT : raie unique");
 let vb=P.vibration({fe:2000,n:2048,lines:P.pumpLines({fault:true})});close(vb.df,.9765625);ok(vb.lines.every(l=>!l.aliased)&&Math.abs(vb.lines[0].amp-1)<.06,"Spectre sans repliement, raie 1× à 1 mm/s");ok(vb.lines.find(l=>l.defect).amp>.3,"Défaut de roulement détecté");
 let va=P.vibration({fe:1000,n:1024,lines:P.pumpLines({}),aa:true,fc:250});ok(va.lines.find(l=>l.gear).aliased&&va.lines.find(l=>l.gear).amp<.05,"Repliement atténué par le filtre");ok(P.vibration({fe:1000,n:1024,lines:P.pumpLines({})}).lines.find(l=>l.gear).amp>.2,"Raie repliée sans filtre");
+let ap=P.acPower({p:5000,pf:.98});close(ap.i,22.18,.01);close(P.acPower({p:4800,pf:.8}).q,3600,1);close(P.hall(20),3.3);close(P.hall(-62.5),0);close(P.hall(100),5);
+close(P.opampOut(2,{mode:"follower"}).out,2);ok(P.opampOut(2,{mode:"noninv",k:1}).sat,"non inverseur saturé");close(P.opampOut(3.88,{mode:"diff",k:.82}).out,2.78,.01);close(P.opampGain("noninv",2),3);
+let sr=P.sar(2);ok(sr.code===2482&&sr.steps.length===12&&sr.steps[0].keep&&!sr.steps[1].keep,"SAR 12 bits");close(P.sar(3.3).code,4095);close(P.sar(0).code,0);
+let cc=P.currentChain({p:5500,pf:.85,mode:"follower",k:.82});ok(!cc.ok&&cc.sat,"départ d’origine surchargé et saturé");close(cc.i,28.13,.01);
+cc=P.currentChain({p:5500,pf:.98,mode:"diff",k:.82});ok(cc.ok&&!cc.sat,"départ corrigé");close(cc.vmax,2.78,.01);close(cc.vmin,.52,.01);close(cc.res,.0246,.0002);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);

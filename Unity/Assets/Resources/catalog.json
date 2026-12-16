@@ -426,6 +426,31 @@
       ]
     },
     {
+      "id": "current",
+      "name": "Départs électriques",
+      "topic": "Capteur à effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance",
+      "role": "Technicien d’exploitation en centre de données",
+      "job": "Un hébergeur ajoute à chaque départ monophasé 230 V de ses baies une mesure de courant connectée, pour facturer ses clients et prévenir les déclenchements. Le disjoncteur de 32 A ne doit pas dépasser 80 % de charge en continu. Un capteur à effet Hall (40 mV/A, 2,5 V au repos) attaque un microcontrôleur dont le CAN 12 bits accepte 0 à 3,3 V. La baie d’un client consomme 5,5 kW avec d’anciennes alimentations.",
+      "example": "5,5 kW avec cos φ = 0,85 : I = 5 500/(230 × 0,85) ≈ 28,1 A, au-dessus des 25,6 A admis. Avec des alimentations à 0,98, I ≈ 24,4 A. Crête : 34,5 A, soit 2,5 ± 1,38 V au capteur. Un soustracteur de gain 0,82 donne 1,65 ± 1,13 V, dans la plage du CAN ; résolution 0,806 mV/(0,82 × 0,04 V/A) ≈ 0,025 A.",
+      "deliver": "Calculez le courant efficace, les puissances apparente et réactive et le facteur de puissance du départ, et vérifiez la charge du disjoncteur. Choisissez le montage à AOP qui ramène la sortie du capteur dans la plage du CAN, calculez la résolution en ampères et déroulez une conversion à approximations successives. Proposez une action sur la baie.",
+      "groups": [
+        "Tableau",
+        "Carte",
+        "Baie"
+      ],
+      "course": "Puissances en sinusoïdal\nEn régime sinusoïdal, P = U·I·cos φ est la puissance active, Q = U·I·sin φ la puissance réactive et S = U·I la puissance apparente. Un mauvais facteur de puissance augmente le courant pour une même puissance utile.\n\nCapteur à effet Hall et AOP\nLe capteur délivre 2,5 V au repos et 40 mV par ampère. Un soustracteur à AOP retire les 2,5 V, multiplie l’écart par R2/R1 et le recentre sur 1,65 V pour rester entre 0 et 3,3 V.\n\nLe CAN à approximations successives\nLe CAN SAR teste les bits un à un, du poids fort au poids faible : il compare la tension d’entrée à celle d’un CNA interne et garde le bit si l’entrée est plus grande. Douze comparaisons donnent un code de 12 bits.\n\nExemple\n5,5 kW avec cos φ = 0,85 : I = 5 500/(230 × 0,85) ≈ 28,1 A, au-dessus des 25,6 A admis. Avec des alimentations à 0,98, I ≈ 24,4 A. Crête : 34,5 A, soit 2,5 ± 1,38 V au capteur. Un soustracteur de gain 0,82 donne 1,65 ± 1,13 V, dans la plage du CAN ; résolution 0,806 mV/(0,82 × 0,04 V/A) ≈ 0,025 A.",
+      "names": [
+        "Tableau",
+        "Carte",
+        "Baie"
+      ],
+      "details": [
+        "Le tableau divisionnaire distribue le 230 V vers chaque baie à travers un disjoncteur de 32 A. Le capteur à effet Hall entoure le conducteur sans le couper.",
+        "Un AOP adapte la tension du capteur (2,5 V ± 2 V) à la plage du CAN (0 à 3,3 V). Le microcontrôleur échantillonne, calcule la valeur efficace et les puissances.",
+        "Les serveurs de la baie absorbent un courant qui dépend de leur puissance et du facteur de puissance de leurs alimentations : avec un correcteur de facteur de puissance, il approche 1."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

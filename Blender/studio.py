@@ -376,6 +376,19 @@ def pompe():
  for k in range(5):box(2.12+k*.09,-.725,.98+.03*(k%3),.04,.005,.06+.05*((k*7)%4),cyan,bev=0)
  for k in range(3):dial(2.1+k*.2,-.71,.6,.025,.01,[green,yellow,red][k])
  bar((2.3,-.3,1.4),(2.3,-.3,1.9),.03,black)
+def tableau():
+ floor('545c68')
+ zone('Tableau',(-2.2,.4,2.6))
+ box(-2.2,.5,1.2,1.4,.4,2.3,'d5dde4',bev=.05);box(-2.2,.29,1.2,1.25,.02,2.1,'eef2f5',bev=0)
+ for row in range(3):
+  for j in range(6):box(-2.7+j*.2,.27,.7+row*.6,.14,.06,.3,white,bev=.01);box(-2.7+j*.2,.24,.75+row*.6,.05,.02,.08,[blue,red,black][row],bev=0)
+ zone('Carte',(-.4,-.4,1.5))
+ box(-.4,-.3,.6,.7,.3,.5,white,bev=.04);box(-.4,-.46,.68,.5,.02,.25,'1f7a4a',bev=0);box(-.4,-.47,.7,.2,.01,.1,black,bev=0);dial(-.2,-.47,.6,.02,.01,green)
+ cyl(-1.2,.0,1.1,.12,.12,'2b2b2b');wire([(-1.5,.3,1.1),(-1.2,.0,1.1),(.8,.0,1.1)],.04,'3a3a3a');wire([(-1.2,.0,1.04),(-.6,-.2,.8),(-.4,-.3,.85)],.02,orange)
+ zone('Baie',(2.1,.3,2.8))
+ box(2.1,.4,1.15,1.1,1.1,2.3,black,bev=.05);box(2.1,-.16,1.15,1.0,.02,2.15,'1d2a3c',bev=0)
+ for j in range(8):box(2.1,-.18,.3+j*.24,.9,.02,.16,'2b3d52',bev=0);dial(2.45,-.19,.3+j*.24,.02,.01,[green,cyan][j%2])
+ box(2.75,.4,1.15,.1,.2,1.9,'6b7480',bev=0)
 def point(ob,dest):ob.rotation_euler=(Vector(dest)-ob.location).to_track_quat('-Z','Y').to_euler()
 def light(loc,e,c,size):
  b.ops.object.light_add(type='AREA',location=loc);l=b.context.object;l.data.energy=e;l.data.color=c;l.data.shape='DISK';l.data.size=size;point(l,(0,0,.65))
@@ -399,5 +412,5 @@ def make(fun,id,col):
  sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
  b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
  sys.path.insert(0,base+'/outils');import gltf;gltf.export(id)  # Web/models/<id>.glb et .glb.js (visionneuse three.js)
-for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,fiberlink,baie,telereleve,mairie,convoyeur,four,pompe,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','pid','spectrum','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','3f5c4a','4a4f63','3e5a66','4a5568','505a48','5a4a48','3f5f5a','335678']):
+for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,fiberlink,baie,telereleve,mairie,convoyeur,four,pompe,tableau,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','pid','spectrum','current','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','3f5c4a','4a4f63','3e5a66','4a5568','505a48','5a4a48','3f5f5a','4f5a6e','335678']):
  if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)
