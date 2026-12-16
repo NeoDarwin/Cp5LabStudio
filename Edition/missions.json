@@ -42,6 +42,13 @@
     "deliver": "Choisissez le nombre de spires qui place L dans la plage du détecteur (80 à 300 µH). Calculez f0 avec 100 nF, puis vérifiez qu’une moto, qui réduit L de 0,2 %, dépasse le seuil de 0,1 % de variation de fréquence."
   },
   {
+    "id": "rs485",
+    "name": "Supervision industrielle",
+    "topic": "Liaison RS485 et réflexions",
+    "job": "Dans l’atelier, la supervision ne reçoit plus les mesures d’un variateur relié à l’automate par un bus RS485 de 600 m. Le responsable maintenance veut savoir si la panne vient de la configuration ou du câble avant d’intervenir.",
+    "deliver": "Test 1 : mesurez la durée d’un bit, calculez le débit et l’écart à 9 600 bit/s (tolérance ± 5 %). Test 2 : mesurez le retard de l’écho, calculez la distance du défaut avec v = 2,0 × 10⁸ m/s et identifiez sa nature."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

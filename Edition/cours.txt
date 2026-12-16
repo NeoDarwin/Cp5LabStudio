@@ -593,6 +593,57 @@ Une moto réduit L de 0,2 %. La fréquence augmente donc d’environ 0,1 %. Le d
 ##Rédiger la conclusion
 La moto est détectée, mais tout juste. Une conclusion de niveau BTS donne la valeur, la compare au seuil et signale la faible marge. On peut proposer un seuil plus sensible, au risque de fausses détections, ou une boucle mieux adaptée aux deux-roues.
 !Pour les questions Q46 à Q53 du sujet IR 2025, enchaînez périmètre, inductance, période lue, fréquence, puis comparaison aux plages du détecteur.
+#rs485|Pourquoi une liaison différentielle ?
+##Deux fils au lieu d’un
+Une liaison série simple, comme l’UART d’une carte, compare un fil à la masse. Sur 600 m d’atelier, les moteurs et les variateurs induisent des parasites. Avec RS485, l’émetteur pilote deux fils A et B en opposition, et le récepteur ne regarde que leur différence.
+##Le mode commun disparaît
+Un parasite proche du câble s’ajoute presque identiquement aux deux fils torsadés. On l’appelle tension de mode commun. Dans la soustraction, il s’élimine.
+=v_A=V_c+n+\frac{v_d}{2}\qquad v_B=V_c+n-\frac{v_d}{2}
+*v_A-v_B=v_d
+##Lire l’oscilloscope
+Sur l’écran, les voies A et B semblent bruitées. La fonction mathématique A − B de l’oscilloscope affiche un signal propre. Sur ce banc, un 1 logique correspond à A − B positif et un 0 logique à A − B négatif. Le récepteur tranche à ± 200 mV.
+!Vérifiez toujours la convention de la documentation : certains constructeurs inversent le nom des fils A et B. Une inversion de câblage inverse tous les bits.
+#rs485|Lire une trame série
+##Le format d’une trame
+Au repos, la ligne est à 1. Un bit de start à 0 annonce l’octet. Suivent les huit bits de données, poids faible en premier, une parité éventuelle, puis un bit de stop à 1.
+@Position|Rôle|Valeur
+@1|Start|0
+@2 à 9|Données b0 à b7|Octet, poids faible en premier
+@10 (facultatif)|Parité paire|Rend pair le nombre de 1
+@Dernier|Stop|1
+##Exemple résolu · La lettre A
+La lettre A vaut 65, soit 0100 0001 en binaire. Envoyée poids faible en premier, elle donne 1000 0010. Sans parité, la trame complète compte dix bits : 0 1000 0010 1.
+=65=64+1=2^6+2^0
+##Maître et esclave
+Avec Modbus RTU, l’automate maître interroge chaque esclave à son tour. Tous doivent partager le même débit, le même format de trame et la même parité. Un seul réglage différent suffit à couper le dialogue.
+!Une erreur de parité n’empêche pas de voir des signaux sur le bus. C’est pourquoi on décode la trame avant d’accuser le câble.
+#rs485|Vérifier le débit à ± 5 %
+##Mesurer la durée d’un bit
+Placez les curseurs sur plusieurs bits identiques consécutifs, puis divisez par leur nombre. Le débit est l’inverse de la durée d’un bit.
+*T_b=\frac{1}{D}\qquad D=\frac{1}{T_b}
+=T_b=\frac{1}{9\,600}\approx104{,}17\,\mu\mathrm{s}
+##Calculer l’écart relatif
+Le récepteur se resynchronise sur chaque bit de start. Il tolère un écart de débit d’environ ± 5 % sur une trame. On compare donc l’écart relatif à cette tolérance.
+*\varepsilon=\frac{D-D_{nom}}{D_{nom}}
+=D=\frac{1}{100\times10^{-6}}=10\,000\,\mathrm{bit/s}\qquad \varepsilon=\frac{10\,000-9\,600}{9\,600}\approx4{,}17\,\%
+##Conclure sur la configuration
+Un écart de 4,17 % reste dans la tolérance : la configuration du débit n’explique pas la panne. Un variateur réglé à 19 200 bit/s donnerait un écart de 100 % et une communication impossible.
+!Rédigez : valeur mesurée, calcul, comparaison à ± 5 %, puis conclusion « hypothèse de configuration retenue » ou « écartée ».
+#rs485|Localiser un défaut par réflexion
+##Le principe de l’écho
+Le second test injecte une impulsion brève dans la paire. Une discontinuité d’impédance renvoie une partie de l’onde vers l’émetteur. On mesure le retard entre l’impulsion et son écho.
+*d=\frac{v\,\Delta t}{2}
+=d=\frac{2{,}0\times10^{8}\times6\times10^{-6}}{2}=600\,\mathrm{m}
+##La nature du défaut
+Le coefficient de réflexion compare la charge à l’impédance caractéristique du câble, 120 Ω.
+*\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}
+@Situation|Charge ZL|Coefficient Γ|Écho observé
+@Coupure|Infinie|+1|De même signe
+@Court-circuit|0 Ω|−1|Inversé
+@Terminaison 120 Ω|120 Ω|0|Aucun
+##Valider la réparation
+Après remplacement du tronçon, refaites le test 2 : sans défaut ni écho visible, la ligne est adaptée. Refaites ensuite le test 1 puis une interrogation Modbus réelle.
+!Pour les questions Q54 à Q64 du sujet IR 2025, traitez d’abord le test de configuration, puis la réflectométrie, puis la validation de la réparation.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

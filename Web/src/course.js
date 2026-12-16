@@ -6,6 +6,7 @@ const checks={
  tdr:["Un écho revient après 120 ns. Le facteur de vélocité vaut 0,60. À quelle distance se situe le défaut ?","m",10.8,.01,"Multipliez 0,60 par 300 millions de mètres par seconde, puis par 120 ns converties en secondes. Divisez le trajet par deux."],
  eib:["Vous recevez 11000010, bit de poids faible en premier. Quelle est la valeur décimale de l’octet ?","décimal",67,0,"Les indices 0, 1 et 6 portent un 1. Additionnez leurs poids."],
  parking:["Une boucle de 5 m × 2 m comporte 3 spires. Quelle est son inductance avec L = P·(N² + N) ?","µH",168,0.5,"Le périmètre vaut 14 m. Multipliez-le par 3² + 3 = 12."],
+ rs485:["On mesure Tb = 110 µs sur un bus prévu à 9 600 bit/s. Quel est l’écart relatif de débit, en % (avec son signe) ?","%",-5.3,0.05,"D = 1/110 µs ≈ 9 091 bit/s. Retranchez 9 600 puis divisez par 9 600."],
  campus:["Un équipement doit garder au moins 8 dB de marge. La mesure donne 7,7 dB. Quel est l’écart signé à l’exigence ?","dB",-.3,.001,"Pour une limite basse, retranchez la limite de la mesure. Une valeur négative indique un manque."]
 };
 function equation(i,primary){
@@ -18,6 +19,9 @@ function readingBlock([type,item]){
  if(type==='h')return '<h3>'+esc(item)+'</h3>';
  return '<p'+(type==='!'?' class="point"':'')+'>'+esc(item)+'</p>'
 }
+// Pages du livret : une page par chapitre, dans l’ordre de cours.txt, plus la fiche finale (voir Edition/printbook.py).
+function pdfPage(id){let p=1;for(const [k,v] of Object.entries(lessons)){if(k===id)return p;p+=v.length}return 1}
+function pdfPages(){return Object.values(lessons).reduce((a,v)=>a+v.length,0)+1}
 function reminder(id){
  return '<div class="recall">'+lessons[id].flatMap(p=>p.blocks.filter(b=>b[0]==='*')).map(readingBlock).join('')+link('cours/'+id,icon('book')+' Consulter le cours complet','jump')+'</div>'
 }
@@ -28,6 +32,7 @@ const objectives={
  tdr:['CIEL 2025 IR · Q60 à Q64 · SN 2021 · Q46 à Q50','Lire une trace, identifier le type de défaut et le situer sur le câble.','Le front part à 20 ns. Un écho inversé apparaît à 100 ns. La vitesse vaut 200 millions de mètres par seconde. Situez le défaut et nommez la panne probable.','Le trajet dure 100 − 20 = 80 ns. Il mesure 200 × 10⁶ × 80 × 10⁻⁹ = 16 m. Le défaut se trouve à 8 m. Dans le modèle du banc, une réflexion totale inversée correspond à un court-circuit. Un écho partiel négatif indique seulement une baisse d’impédance.'],
  eib:['CIEL 2025 IR · Q54 à Q59 · SN 2021 · Q51 à Q54','Lire la capture dans le bon sens et vérifier le débit, la valeur et la parité.','Huit bits utiles arrivent dans cet ordre, b0 en premier, 10110000. Retrouvez l’octet en hexadécimal et le bit de parité paire.','En écrivant b7 en premier, on lit 0000 1101. Le premier groupe vaut 0, le second 8 + 4 + 1 = 13, soit D. L’octet est 0x0D. Trois bits valent 1, il faut donc ajouter un 1 pour avoir un total pair.'],
  parking:['CIEL 2025 IR · Q46 à Q53 · ER · Q47 à Q60','Dimensionner la boucle, calculer la fréquence de l’oscillateur et conclure sur la détection.','Une boucle de 3 m × 2 m comporte 4 spires et un condensateur de 150 nF. Calculez L, f0, puis la fréquence quand un véhicule réduit L de 1 %.','P = 10 m et L = 10 × (16 + 4) = 200 µH. f0 = 1/(2π√(200 × 10⁻⁶ × 150 × 10⁻⁹)) ≈ 29,06 kHz. Avec L × 0,99, f1 = f0/√0,99 ≈ 29,21 kHz, soit environ 146 Hz de plus.'],
+ rs485:['CIEL 2025 IR · Q54 à Q64','Séparer une erreur de configuration d’un défaut de câble, chiffres à l’appui.','Sur un bus à 9 600 bit/s, quatre bits identiques durent 432 µs. Un écho de même signe revient 3,5 µs après l’impulsion, avec v = 2,0 × 10⁸ m/s. Concluez.','Tb = 432/4 = 108 µs, donc D ≈ 9 259 bit/s et l’écart vaut −3,55 % : la configuration est dans la tolérance. L’écho positif indique une coupure à 2,0 × 10⁸ × 3,5 × 10⁻⁶ / 2 = 350 m. Il faut réparer le câble puis refaire les deux tests.'],
  campus:['Synthèse · SN 2021 Q35 à Q54','Relier chaque décision à une mesure et rédiger un avis justifié.','Le délai maximal doit rester strictement inférieur à 5 ms. Le banc affiche 5,00 ms et le relevé non arrondi indique 5,003 ms. Quel avis écrivez-vous ?','Le relevé dépasse la limite de 0,003 ms, soit 3 µs. Émettez une réserve, proposez une résistance plus faible à capacité identique, puis demandez une nouvelle mesure du délai et un contrôle des rebonds.']
 };
 function reader(l){
@@ -42,7 +47,7 @@ function reader(l){
  const route=chapters.map((a,i)=>'<button data-jump="part'+i+'"><span>'+(i+1)+'</span>'+esc(a.title)+'</button>').join('');
  const bank=l.id==='campus'?'<div class="links"><b>Revoir un cours</b>'+catalog.filter(b=>b.id!=='campus').map(b=>link('cours/'+b.id,b.topic)).join('')+'</div>':'';
  const action=link('tp/'+l.id,icon('flask')+' Passer au TP','button');
- return '<div class="reader"><article class="paper lesson"><div class="eyebrow">'+esc(l.name)+'</div><h1>'+esc(l.topic)+'</h1><p class="job">'+esc(l.job)+'</p><p class="goal"><b>'+esc(target)+'</b> '+esc(goal)+'</p>'+tools+'<label class="mobilechapter">Aller à une étape<select autocomplete="off" spellcheck="false" id="jumpselect"><option value="">Choisir une étape</option>'+chapters.map((p,i)=>'<option value="part'+i+'">'+(i+1)+' · '+esc(p.title)+'</option>').join('')+'<option value="practice">À vous de calculer</option></select></label>'+content+test+'<section class="chapter submit"><h2>Compte rendu attendu</h2><p>'+esc(l.deliver)+'</p>'+action+subject+'</section></article><aside><div class="paper coursebar"><img src="models/'+l.id+'.png" alt="'+esc(l.name)+'"><div class="sections"><b>Dans ce cours</b>'+action+'<a class="pdfbook" target="_blank" rel="noopener" href="CP5LabStudio_Cours.pdf#page='+({rc:3,filter:14,wifi:21,tdr:26,eib:31,parking:36,campus:40})[l.id]+'">'+icon('print',17)+' Support de cours PDF · 44 pages</a><div class="jumps">'+route+'<button data-jump="practice">À vous de calculer</button></div>'+bank+'</div></div></aside></div>'
+ return '<div class="reader"><article class="paper lesson"><div class="eyebrow">'+esc(l.name)+'</div><h1>'+esc(l.topic)+'</h1><p class="job">'+esc(l.job)+'</p><p class="goal"><b>'+esc(target)+'</b> '+esc(goal)+'</p>'+tools+'<label class="mobilechapter">Aller à une étape<select autocomplete="off" spellcheck="false" id="jumpselect"><option value="">Choisir une étape</option>'+chapters.map((p,i)=>'<option value="part'+i+'">'+(i+1)+' · '+esc(p.title)+'</option>').join('')+'<option value="practice">À vous de calculer</option></select></label>'+content+test+'<section class="chapter submit"><h2>Compte rendu attendu</h2><p>'+esc(l.deliver)+'</p>'+action+subject+'</section></article><aside><div class="paper coursebar"><img src="models/'+l.id+'.png" alt="'+esc(l.name)+'"><div class="sections"><b>Dans ce cours</b>'+action+'<a class="pdfbook" target="_blank" rel="noopener" href="CP5LabStudio_Cours.pdf#page='+pdfPage(l.id)+'">'+icon('print',17)+' Support de cours PDF · '+pdfPages()+' pages</a><div class="jumps">'+route+'<button data-jump="practice">À vous de calculer</button></div>'+bank+'</div></div></aside></div>'
 }
 function wireCourse(){
  wireDemos();wireQuestions();
@@ -99,6 +104,11 @@ parking:[
  ["Que réduit un véhicule placé sur la boucle ?","L’inductance","La capacité","La résistance du câble",0,"Les courants induits dans la masse métallique s’opposent au champ et diminuent L."],
  ["Combien de spires placent une boucle de 11,6 m de périmètre entre 80 et 300 µH ?","2 ou 3","3 ou 4","4 ou 5",1,"N² + N vaut 12 ou 20, soit 139,2 ou 232 µH. Avec 2 spires on obtient 69,6 µH, avec 5 spires 348 µH."],
  ["Si L diminue de 1 %, de combien varie environ la fréquence ?","−1 %","+0,5 %","+2 %",1,"f varie comme 1/√L : la variation relative vaut environ la moitié de celle de L, avec le signe opposé."]
+],
+rs485:[
+ ["Que lit un récepteur RS485 ?","La tension de A seule","La différence A − B","La somme A + B",1,"Le parasite commun aux deux fils disparaît dans la différence."],
+ ["Combien de bits compte une trame 8 bits avec parité et un stop ?","9","10","11",2,"Start, huit données, parité et stop font onze bits."],
+ ["Un variateur à 9 900 bit/s sur un bus à 9 600 bit/s est-il dans la tolérance de ± 5 % ?","Oui, l’écart vaut environ 3,1 %","Non, l’écart vaut 300 %","Non, il faut un écart nul",0,"(9 900 − 9 600)/9 600 ≈ 3,1 %, inférieur à 5 %."]
 ],
 campus:[
  ["Un délai de 4 ms satisfait-il « moins de 4 ms » ?","Oui","Non","Toujours après arrondi",1,"La condition est stricte. Une valeur égale à la limite est refusée."],

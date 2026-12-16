@@ -9,7 +9,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 1 | 3.3.0 | Recalage BTS CIEL : références E4 2025, étiquetage des thèmes du programme, Wi-Fi avec PIRE, FSL en MHz/km et obstacle | Livrée |
 | 2 | 3.4.0 | Source unique des missions : un fichier par mission qui génère Web, Édition et Unity | Livrée |
 | 3 | 3.5.0 | Mission « Parking connecté » : boucle inductive, oscillateur LC | Livrée |
-| 4 | 3.6.0 | Mission « Supervision industrielle » : RS485, trame, mesure différentielle, terminaison | À faire |
+| 4 | 3.6.0 | Mission « Supervision industrielle » : RS485, trame, mesure différentielle, terminaison | Livrée |
 | 5 | 3.7.0 | Mission « LoRaWAN et antennes » : PIRE, diagramme de rayonnement, modulation chirp, SF | À faire |
 | 6 | 3.8.0 | Mission « Capteurs IoT » : chaîne de mesure, CAN, Shannon, incertitudes A et B | À faire |
 | 7 | 3.9.0 | Mission « Énergie » : PUE d'un datacenter, budget PoE, autonomie d'un capteur | À faire |

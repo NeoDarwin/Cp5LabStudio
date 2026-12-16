@@ -22,7 +22,7 @@ const context=vm.createContext({URLSearchParams,history:{replaceState(){}},locat
 for(const f of ["catalog","lessons","app","visuals","course","bank","local","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
 vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
 const ev=s=>vm.runInContext(s,context);const ok=(c,m)=>{assert.ok(c,m);checks++};
-ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===7,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
+ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===8,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
 for(const k of ['missions','cours','tp']){
  ev('location.hash="#'+k+'";render()');
  const view=get('stage').innerHTML;
@@ -30,17 +30,17 @@ for(const k of ['missions','cours','tp']){
  ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,25','Taux par tuile '+k);
 }
 for(let n=0;n<5;n++)ok(ev('(()=>{let tmp=session.attempts.at(-1).scores[0];session.attempts.at(-1).scores[0]='+n+';const s=remaining(0);session.attempts.at(-1).scores[0]=tmp;return s})()').includes('>'+((4-n)*25)+'%</text>'),'Pourcentage '+n);
-for(const id of ["rc","filter","wifi","tdr","eib","parking","campus"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","campus"]){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
 ev('navigate("campus")');ok(get("stage").innerHTML.includes("Vérifier mes décisions"),"Recette");
 ev('location.hash="#carnet";render()');ok(get("stage").innerHTML.includes("Bilan de séance"),"Carnet");
-for(const id of ["rc","filter","wifi","tdr","eib","parking"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485"]){
  ev('navigate("'+id+'")');ok(get("stage").innerHTML.includes("Réglages du banc"),id+" controls");ok(get("metrics").innerHTML.includes("metric strong")===false,id+" result layout");
  const canvas=id==="wifi"?"radioScene":id==="parking"?"loopScene":"scope1";ok(get(canvas).cv.toBuffer("image/png").length>1000,id+" chart drawn");
  if(process.env.SCREENSHOT_DIR)fs.writeFileSync(path.join(process.env.SCREENSHOT_DIR,id+"-chart.png"),get(canvas).cv.toBuffer("image/png"));
@@ -56,6 +56,11 @@ ev('navigate("parking");update()');ok(get("metrics").innerHTML.includes("139,2")
 ev('state.data.parking.vehicle="0.2";update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Δf / f0'),"Moto détectée au seuil 0,1 %");ev('state.data.parking.threshold=.2;update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Δf / f0'),"Moto non détectée au seuil 0,2 %");
 ev('state.data.parking.turns=5;update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Inductance'),"Hors plage à 5 spires");
 ev('state.answers.parking={0:"11,6",1:"139,2",2:"42,66",3:"0,1",4:"Augmente"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM boucle");
+ev('navigate("rs485");update()');ok(get("metrics").innerHTML.includes("104,17")&&get("metrics").innerHTML.includes("600"),"RS485 : Tb et défaut à 600 m");ok(get("rs485Decode").innerHTML.includes("0 1 0 0 0 0 0 1 0 1")&&get("rs485Decode").innerHTML.includes("0x41"),"Trame de la lettre A");ok(/Γ = [−-]1$/.test(get("scope2-sub").textContent),"Écho inversé");
+ev('state.data.rs485.baud=10200;update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Débit'),"Débit hors tolérance");ev('state.data.rs485.baud=9900;state.data.rs485.fault="matched";update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Débit')&&get("scope2-sub").innerHTML.includes("Aucun écho"),"Débit toléré, ligne adaptée");
+ev('state.data.rs485.parity="even";update()');ok(get("rs485Decode").innerHTML.includes("0 1 0 0 0 0 0 1 0 0 1"),"Parité paire");
+ev('state.answers.rs485={0:"104,17",1:"4,17",2:"400",3:"Un court-circuit",4:"Le parasite commun s’annule dans A − B"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM RS485");
+ev('state.data.rs485.mystery=true;update()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Panne mystère masquée");ev('state.data.rs485.mystery=false');
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');

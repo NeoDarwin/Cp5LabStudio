@@ -1,0 +1,39 @@
+{
+  "id": "rs485",
+  "ordre": 7,
+  "name": "Supervision industrielle",
+  "topic": "Liaison RS485 et réflexions",
+  "role": "Technicien de maintenance industrielle",
+  "job": "Dans l’atelier, la supervision ne reçoit plus les mesures d’un variateur relié à l’automate par un bus RS485 de 600 m. Le responsable maintenance veut savoir si la panne vient de la configuration ou du câble avant d’intervenir.",
+  "deliver": "Test 1 : mesurez la durée d’un bit, calculez le débit et l’écart à 9 600 bit/s (tolérance ± 5 %). Test 2 : mesurez le retard de l’écho, calculez la distance du défaut avec v = 2,0 × 10⁸ m/s et identifiez sa nature.",
+  "reference": "CIEL · Transporter l’information · Liaison série différentielle · E4 2025 IR Q54–Q64",
+  "reperes": [
+    {
+      "nom": "Automate",
+      "detail": "Le maître Modbus interroge le variateur. Son port RS485 émet sur deux fils A et B. L’oscilloscope y mesure A, B et la différence A − B."
+    },
+    {
+      "nom": "Câble",
+      "detail": "La paire torsadée blindée a une impédance caractéristique de 120 Ω. Une résistance de 120 Ω à chaque extrémité évite les réflexions."
+    },
+    {
+      "nom": "Variateur",
+      "detail": "L’esclave doit être réglé au même débit, au même format de trame et à la même parité que le maître. Une erreur de réglage suffit à couper la communication."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "Une liaison différentielle",
+      "texte": "Le récepteur lit la différence A − B. Un parasite qui s’ajoute aux deux fils, le mode commun, disparaît dans la différence. C’est ce qui permet des liaisons de plus de 1 000 m en milieu industriel."
+    },
+    {
+      "titre": "Trame et débit",
+      "texte": "Un octet est envoyé entre un bit de start à 0 et un bit de stop à 1, poids faible en premier. À 9 600 bit/s, un bit dure Tb = 1/9 600 ≈ 104,2 µs. Un écart de débit supérieur à environ 5 % fait perdre la synchronisation."
+    },
+    {
+      "titre": "Localiser un défaut",
+      "texte": "Une impulsion injectée revient après un aller-retour. La distance vaut d = v·Δt/2. Un écho de même signe indique une coupure, un écho inversé un court-circuit, et l’absence d’écho une ligne adaptée."
+    }
+  ],
+  "exemple": "Un écho inversé revient 6 µs après l’impulsion. Avec v = 2,0 × 10⁸ m/s, le court-circuit se trouve à 2,0 × 10⁸ × 6 × 10⁻⁶ / 2 = 600 m, soit au niveau du variateur."
+}

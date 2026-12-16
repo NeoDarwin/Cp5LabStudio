@@ -52,7 +52,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -161,6 +161,10 @@ namespace CP5LabStudio {
      value=Mathf.Round(Slider("Nombre de spires · boucle 4,3 m × 1,5 m · C = 100 nF",1,6));
      double inductance=11.6*(value*value+value),f0=1/(2*Math.PI*Math.Sqrt(inductance*1e-6*100e-9));
      GUILayout.Label($"N = {value}\nL = {inductance:F1} µH ({(inductance>=80&&inductance<=300?"dans":"hors de")} la plage 80–300 µH)\nf0 = {f0/1000:F2} kHz\nMoto (L −0,2 %) : Δf = {f0*(1/Math.Sqrt(.998)-1):F1} Hz",text);break;
+    case "rs485":
+     value=Slider("Durée d’un bit mesurée (µs) · bus à 9 600 bit/s",80,130);
+     double rate=1e6/value,err=(rate-9600)/96.0;
+     GUILayout.Label($"Tb = {value:F1} µs\nDébit = {rate:F0} bit/s\nÉcart = {err:F2} % ({(Math.Abs(err)<=5?"dans":"hors de")} la tolérance ± 5 %)",text);break;
     default:GUILayout.Label("Rassemblez les résultats des bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
    }
   }

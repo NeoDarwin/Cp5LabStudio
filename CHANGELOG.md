@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.6.0 — Étape 4 · Mission « Supervision industrielle » (RS485)
+
+- Nouvelle mission, thème « transporter l'information », calquée sur le sujet E4 2025 IR (Q54–Q64) : un automate interroge un variateur par une liaison RS485 de plusieurs centaines de mètres.
+- Banc Web : oscilloscope A, B et A − B avec parasite de mode commun, décodeur de trame (start, 8 bits LSB en premier, parité, stop), contrôle du débit à ± 5 %, réflectométrie (v = 2,0 × 10⁸ m/s) pour localiser une coupure ou un court-circuit ; mode « Panne mystère » qui masque débit, défaut et distance.
+- Cours : 4 chapitres (liaison différentielle, trame série, tolérance de débit, réflexions et terminaison), exemple résolu « La lettre A », 3 questions de vérification ; livret PDF régénéré (48 pages). La table des pages du livret est désormais calculée à partir de l'ordre des chapitres.
+- Maquette 3D `Blender/studio.py` (armoire automate, câble, variateur) : `rs485.blend`, `rs485.fbx`, vignette et modèle Web.
+- Unity : banc rapide « durée d'un bit ».
+- Moteur physique : `uartFrame`, `rs485Levels`, `baudCheck`, `lineEcho` (63 contrôles) ; 105 contrôles de rendu.
+
 ## 3.5.0 — Étape 3 · Mission « Parking connecté » (boucle inductive)
 
 - Nouvelle mission, thème « acquérir l'information », calquée sur les sujets E4 2025 (IR Q46–Q53, ER Q47–Q60) : boucle de 4,3 m × 1,5 m, L = P·(N² + N), oscillateur LC, détection d'une moto au seuil de 0,1 %.

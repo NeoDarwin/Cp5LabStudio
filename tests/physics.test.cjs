@@ -6,6 +6,10 @@ close(P.digitalGain(.112,.888,0,10000),1);close(P.digitalGain(.112,.888,2000,100
 close(P.dbm(100),20);close(P.mw(20),100);close(P.wavelength(2.4e9),.125);let l=P.link({pe:20,f:2.4e9,d:79,p:20,gr:4,sensitivity:-74});close(l.maxLoss,78);close(l.maxD,79.0103,.02);close(l.pr,-74,.01);close(l.pire,20);let lg=P.link({pe:14,ge:2,f:868e6,d:.1e3,p:0,gr:0,sensitivity:-136});close(lg.pire,16);close(P.fsl(868,.1),lg.alpha,.01);close(P.fsl(2400,.079),l.alpha,.01);close(P.fsl(868,.1),71.22,.01);let l2=P.link({pe:20,f:5e9,d:79,p:20,gr:4,sensitivity:-74});assert.ok(l2.maxD<l.maxD);count++;
 let lp=P.loop({length:4.3,width:1.5,turns:3,cap:100e-9,drop:1});close(lp.perimeter,11.6);close(lp.l0*1e6,139.2,1e-9);close(lp.f0,42658.0,.5);close(lp.rel*100,.50378,1e-4);assert.ok(lp.f1>lp.f0);count++;
 close(P.loop({length:4.3,width:1.5,turns:3,cap:100e-9,drop:.2}).rel*100,.1001,1e-4);close(P.loopL(4.3,1.5,2)*1e6,69.6,1e-9);close(P.lcFreq(1e-3,1e-6),5032.92,.01);
+eq(P.uartFrame(0x41),[0,1,0,0,0,0,0,1,0,1]);eq(P.uartFrame(0x41,true),[0,1,0,0,0,0,0,1,0,0,1]);eq(P.uartFrame(7,true).length,11);
+let lv=P.rs485Levels(1,2,2.5,.8);close(lv.a-lv.b,2);close(lv.a,4.3);eq(P.rs485Levels(0).diff,-2);
+let bc=P.baudCheck(100e-6);close(bc.rate,10000);close(bc.err*100,4.1667,1e-3);eq(bc.ok,true);eq(P.baudCheck(110e-6).ok,false);
+let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);
 console.log(count+" contrôles physiques PASS");

@@ -19,13 +19,13 @@ Le port 8085 correspond à la version 3.0 avec stockage local. Cette installatio
 
 | Dossier ou fichier | Contenu |
 |---|---|
-| Web | Version étudiante, sept missions, QCM, anneaux, exercices, carnet et support de cours |
+| Web | Version étudiante, huit missions, QCM, anneaux, exercices, carnet et support de cours |
 | missions | Source unique des missions, un fichier JSON par mission |
 | questions.py et regenerer.py | Séries A et B et génération du fichier Web/src/bank.js |
 | server.py | Serveur statique sans API de collecte |
 | Edition | Sources du cours, génération des équations, des figures et du PDF |
 | Blender | Sept scènes .blend et générateur studio.py (Blender 4.2 ou plus, ou module Python bpy) |
-| Unity | Projet Unity 6, sept maquettes FBX, scène et scripts |
+| Unity | Projet Unity 6, huit maquettes FBX, scène et scripts |
 | VERSION et outils/version.py | Numéro de version unique et propagation vers package.json, compose.yaml, le titre Web et le README |
 | .github/workflows | CI (tests et image à chaque push) et Release (publication sur tag vX.Y.Z) |
 | tests | Vérifications du serveur et de l’interface simulée, synchronisation des ressources Unity et contrôle FBX |
@@ -37,7 +37,7 @@ Les fichiers d’édition, Blender et Unity proviennent de la version 2.1. Les m
 - Les missions sont décrites une seule fois dans `missions/NN-id.json` (textes, rôle, repères de la maquette, cours résumé, référence au programme). Après modification, exécutez `python -B outils/missions.py` : le script régénère Web/src/catalog.js, Edition/missions.json et le catalogue Unity. Ne modifiez pas ces trois fichiers à la main ; la CI le refuse.
 - Après modification de questions.py, exécutez `python -B regenerer.py` depuis la racine. Selon l’installation de Python, la commande peut être `py -3` au lieu de `python`.
 - Pour éditer les cours, travaillez dans Edition/cours.txt. Les scripts build.py et printbook.py lisent et écrivent en UTF-8 ; ils restent conçus pour Linux ou WSL avec Python, Pandoc, Node.js, Inkscape, ReportLab, PyMuPDF, Matplotlib et DejaVu Sans. Exécutez `python3 Edition/build.py` puis `python3 Edition/printbook.py`. Vérifiez les liens de chapitre et numéros de page si vous modifiez la pagination.
-- Ouvrez directement les fichiers .blend dans Blender. Le générateur studio.py recrée les sept scènes et écrase les retouches manuelles. `python Blender/studio.py -- parking` ne régénère qu’une scène. Utilisez-le seulement sur une copie de travail. Après régénération, `python -B outils/missions.py` resynchronise le catalogue et les vignettes Unity.
+- Ouvrez directement les fichiers .blend dans Blender. Le générateur studio.py recrée les huit scènes et écrase les retouches manuelles. `python Blender/studio.py -- parking` ne régénère qu’une scène. Utilisez-le seulement sur une copie de travail. Après régénération, `python -B outils/missions.py` resynchronise le catalogue et les vignettes Unity.
 - Dans Unity Hub, ajoutez le sous-dossier Unity, ouvrez-le avec 6000.3.2f1, puis chargez Assets/CP5LabStudio.unity. Le menu CP5LabStudio / Compiler Windows et Compiler-Unity.ps1 permettent de préparer le lecteur. La compilation et le rendu Unity restent à vérifier sur le poste cible.
 
 ## Contrôler et construire

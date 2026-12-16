@@ -36,5 +36,11 @@
     const perimeter=2*(length+width),l0=loopL(length,width,turns),f0=lcFreq(l0,cap),l1=l0*(1-drop/100),f1=lcFreq(l1,cap);
     return {perimeter,l0,f0,l1,f1,df:f1-f0,rel:(f1-f0)/f0};
   };
-  return {loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  // Liaison série RS485 : trame UART (start, 8 bits LSB first, parité paire facultative, stop).
+  const uartFrame=(value,parity=false)=>{const bits=bitsLSB(value),p=bits.reduce((a,b)=>a+b,0)%2;return [0,...bits,...(parity?[p]:[]),1]};
+  // Convention du banc : 1 logique (repos) <=> A − B = +vd ; 0 logique <=> A − B = −vd ; mode commun 2,5 V.
+  const rs485Levels=(bit,vd=2,common=2.5,noise=0)=>{const d=bit?vd:-vd;return {a:common+noise+d/2,b:common+noise-d/2,diff:d}};
+  const baudCheck=(measuredTb,nominal=9600,tol=.05)=>{const rate=1/measuredTb,err=(rate-nominal)/nominal;return {rate,err,ok:Math.abs(err)<=tol}};
+  const lineEcho=({d,v=2e8,z0=120,zl})=>({delay:2*d/v,gamma:reflection(z0,zl)});
+  return {uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });
