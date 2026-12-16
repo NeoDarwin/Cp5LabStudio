@@ -1,0 +1,59 @@
+# Docker Hub · rattrapage : publie sur Docker Hub les versions déjà sorties (ou une seule).
+# Pour chaque numéro de VERSION de l'historique de main, reconstruit l'image du dernier commit
+# portant ce numéro et pousse neodarwin/cp5labstudio:X.Y et :X.Y.Z.
+name: Docker Hub · rattrapage
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version à publier (X.Y.Z), vide = toutes les versions depuis 3.2.0"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  dockerhub:
+    runs-on: ubuntu-latest
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      WANTED: ${{ github.event.inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+      - name: Connexion Docker Hub
+        run: |
+          if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+            echo "::error::Ajoutez les secrets DOCKERHUB_USERNAME et DOCKERHUB_TOKEN (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - name: Construction et publication
+        run: |
+          declare -A LAST
+          ORDER=()
+          for c in $(git log --reverse --format=%H -- VERSION); do
+            v=$(git show "$c:VERSION" | tr -d '[:space:]')
+            [ -z "${LAST[$v]}" ] && ORDER+=("$v")
+            LAST[$v]=$c
+          done
+          DONE=0
+          for v in "${ORDER[@]}"; do
+            if [ -n "$WANTED" ] && [ "$v" != "$WANTED" ]; then continue; fi
+            if [ -z "$WANTED" ] && [ "$(printf '%s\n3.2.0\n' "$v" | sort -V | head -1)" != "3.2.0" ]; then continue; fi
+            t=$(echo "$v" | cut -d. -f1,2)
+            echo "::group::$v (${LAST[$v]})"
+            git checkout -q -f "${LAST[$v]}"
+            git lfs checkout >/dev/null 2>&1 || true
+            docker build --pull --build-arg VERSION="$v" -t neodarwin/cp5labstudio:"$t" -t neodarwin/cp5labstudio:"$v" .
+            docker push neodarwin/cp5labstudio:"$v"
+            docker push neodarwin/cp5labstudio:"$t"
+            echo "::endgroup::"
+            DONE=$((DONE+1))
+          done
+          test "$DONE" -gt 0 || { echo "::error::Aucune version trouvée pour '${WANTED}'"; exit 1; }
+          echo "$DONE version(s) publiée(s) sur Docker Hub."

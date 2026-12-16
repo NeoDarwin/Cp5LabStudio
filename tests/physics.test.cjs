@@ -21,6 +21,11 @@ let ta=P.typeA([1,2,3,4]);close(ta.mean,2.5);close(ta.s,1.2909944,1e-6);close(ta
 let aq=P.acquisition({t:4});close(aq.resolution,.1220703125);close(aq.sens,.04);eq(aq.fault,false);close(aq.uA,0);close(aq.uSensor,.32/Math.sqrt(3));
 let aq12=P.acquisition({t:4,bits:12,noise:.2});close(aq12.resolution,.030517578125);eq(aq12.code,2588);ok(Math.abs(aq12.tRead-4)<aq12.resolution);ok(aq12.uA>0);ok(aq12.U>2*aq12.uSensor);
 eq(P.acquisition({t:4,broken:true}).fault,true);eq(P.acquisition({t:4,broken:true}).code,0);eq(P.acquisition({t:20,shunt:500}).saturated,true);
+let dc=P.dcPower({it:20,eta:.94,cop:3,light:1});close(dc.ups,21.2766,1e-4);close(dc.cooling,7.0922,1e-4);close(dc.total,29.3688,1e-4);close(dc.pue,1.46844,1e-5);
+close(P.dcPower({it:30,eta:1,cop:3,light:5}).pue,1.5);let ey=P.energyYear(30,.2);close(ey.kwh,262800);close(ey.cost,52560,1e-6);
+let pb=P.poeBudget({cams:12,aps:6,budget:370});close(pb.used,364.8,1e-9);eq(pb.ok,true);eq(P.poeBudget({cams:13,aps:6,budget:370}).ok,false);close(P.poeBudget({cams:4,aps:8}).used,301.6,1e-9);
+let pc=P.poeCable();close(pc.i,.35);close(pc.loss,2.45,1e-9);close(pc.pd,12.95,1e-9);
+let au=P.autonomy({capacity:2600,sleep:20,tx:45,ttx:.062,interval:300});close(au.iavg*1e3,29.2959,1e-3);close(au.years,8.105,1e-3);ok(P.autonomy({capacity:2600,sleep:20,tx:45,ttx:1.4828,interval:300}).years<1);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);

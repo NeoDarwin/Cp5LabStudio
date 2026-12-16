@@ -60,5 +60,10 @@
    const readings=NOISE.map(k=>read(adc(loop420(t+k*noise,tmin,tmax)*1e-3*shunt,vref,bits).code));
    const A=typeA(readings),tol=pt100Tol(t,cls),uSensor=tol/Math.sqrt(3),uQ=a.q/Math.sqrt(12)/sens,uc=Math.sqrt(A.u**2+uSensor**2+uQ**2);
    return {r,i,u,...a,sens,resolution:a.q/sens,tRead:broken?NaN:read(a.code),fault:i<3.6,inRange:t>=tmin&&t<=tmax,readings,mean:A.mean,s:A.s,uA:A.u,tol,uSensor,uQ,uc,U:2*uc}};
-  return {pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  const dcPower=({it,eta=.94,cop=3,light=1})=>{const ups=it/eta,losses=ups-it,cooling=ups/cop,total=ups+cooling+light;return {ups,losses,cooling,light,total,pue:total/it}};
+  const energyYear=(kw,price=.2,hours=8760)=>({kwh:kw*hours,cost:kw*hours*price});
+  const poeBudget=({cams=0,aps=0,budget=370,camW=15.4,apW=30})=>{const used=cams*camW+aps*apW;return {used,free:budget-used,ratio:used/budget,ok:used<=budget}};
+  const poeCable=(p=15.4,v=44,r=20)=>{const i=p/v,loss=r*i*i;return {i,loss,pd:p-loss}};
+  const autonomy=({capacity,derate=.8,sleep,tx,ttx,interval})=>{const iavg=(tx*ttx+sleep*1e-3*(interval-ttx))/interval,hours=capacity*derate/iavg;return {iavg,hours,years:hours/8760,duty:ttx/interval}};
+  return {dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

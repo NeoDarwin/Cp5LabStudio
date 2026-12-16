@@ -740,6 +740,55 @@ Le type A s’évalue par une série de n mesures répétées. Le type B s’év
 ##Rédiger le résultat
 Avec les réglages du banc (10 mesures, bruit de 0,15 °C, CAN 10 bits), on écrit T = 4,00 ± 0,39 °C (k = 2) : la vraie valeur a environ 95 % de chances de se trouver dans cet intervalle. Ici, c’est la sonde qui domine l’incertitude : passer en classe A améliorerait davantage le résultat qu’un CAN 16 bits.
 !Arrondissez l’incertitude à deux chiffres significatifs au plus, puis la valeur à la même décimale.
+#energy|Puissance et énergie
+##Deux grandeurs à ne pas confondre
+La puissance, en watts, indique à quel rythme un équipement consomme. L’énergie, en joules ou en kilowattheures, est la quantité consommée pendant une durée. Le fournisseur facture l’énergie.
+*P=U\,I\qquad E=P\,t
+=E=30\,\mathrm{kW}\times8\,760\,\mathrm{h}=262\,800\,\mathrm{kWh}\approx262{,}8\,\mathrm{MWh}
+##Le coût et la sobriété
+À 0,20 €/kWh, ces 262,8 MWh coûtent environ 52 560 € par an. Chaque watt économisé en permanence vaut 8,76 kWh par an, soit environ 1,75 €.
+@Équipement|Puissance typique|Énergie par an
+@Serveur rack chargé|300 à 500 W|2,6 à 4,4 MWh
+@Switch 48 ports PoE|100 W hors PoE|0,9 MWh
+@Borne Wi-Fi 6|15 à 25 W|130 à 220 kWh
+@Capteur LoRaWAN|≈ 0,1 mW en moyenne|≈ 1 Wh
+!Une puissance en kW multipliée par une durée en heures donne directement des kWh.
+#energy|Le PUE d’une salle serveurs
+##Où part l’énergie ?
+Les serveurs consomment la puissance informatique PIT et la transforment intégralement en chaleur. L’onduleur qui les alimente a des pertes, et la climatisation consomme pour évacuer toute cette chaleur.
+*P_{ond}=\frac{P_{IT}}{\eta}\qquad P_{froid}=\frac{P_{ond}}{COP}\qquad PUE=\frac{P_{totale}}{P_{IT}}
+##Exemple résolu · Salle de 20 kW
+L’onduleur a un rendement de 94 %, le groupe froid un COP de 3, l’éclairage consomme 1 kW.
+=P_{ond}=\frac{20}{0{,}94}\approx21{,}28\,\mathrm{kW}\qquad P_{froid}=\frac{21{,}28}{3}\approx7{,}09\,\mathrm{kW}
+=P_{totale}=21{,}28+7{,}09+1=29{,}37\,\mathrm{kW}\qquad PUE=\frac{29{,}37}{20}\approx1{,}47
+La salle respecte l’objectif de 1,5. Avec un COP de 5 (free cooling en hiver), le PUE tomberait à 1,32 et la facture baisserait d’environ 5 000 € par an.
+!Un PUE idéal vaut 1. Il se dégrade quand le froid ou les pertes augmentent, jamais quand on ajoute des serveurs utiles.
+#energy|Le budget d’un switch PoE
+##L’énergie par le câble réseau
+Le Power over Ethernet transporte l’alimentation sur les paires du câble. Le switch réserve une puissance par port selon la classe négociée, dans la limite de son budget total.
+@Norme|Classe|Réservé au switch|Disponible au terminal
+@802.3af (PoE)|3|15,4 W|12,95 W
+@802.3at (PoE+)|4|30 W|25,5 W
+@802.3bt (PoE++)|6|60 W|51 W
+##Les pertes en ligne
+Le courant traverse 100 m de câble, dont la résistance de boucle peut atteindre 20 Ω. Une partie de la puissance se perd en chaleur par effet Joule.
+*I=\frac{P}{U}\qquad P_J=R\,I^{2}
+=I=\frac{15{,}4}{44}=0{,}35\,\mathrm{A}\qquad P_J=20\times0{,}35^{2}=2{,}45\,\mathrm{W}\qquad 15{,}4-2{,}45=12{,}95\,\mathrm{W}
+##Vérifier le budget
+Douze caméras classe 3 et six bornes classe 4 réservent 12 × 15,4 + 6 × 30 = 364,8 W. Sur un switch de 370 W, il reste 5,2 W : impossible d’ajouter une caméra.
+!Le budget se calcule avec les puissances réservées au switch, pas avec la consommation réelle des terminaux.
+#energy|L’autonomie d’un capteur sur pile
+##Le courant moyen
+Un capteur LoRaWAN dort presque tout le temps et ne se réveille que pour mesurer et émettre. On pondère chaque courant par sa durée sur une période T.
+*I_{moy}=\frac{I_{tx}\,t_{tx}+I_{veille}\,(T-t_{tx})}{T}
+=I_{moy}=\frac{45\times0{,}062+0{,}020\times299{,}938}{300}\approx0{,}0293\,\mathrm{mA}=29{,}3\,\mu\mathrm{A}
+##La capacité utile
+La capacité d’une pile s’exprime en mAh. On n’en garde que 80 % environ pour tenir compte de l’autodécharge et du froid.
+*t=\frac{0{,}8\,C}{I_{moy}}
+=t=\frac{0{,}8\times2\,600}{0{,}0293}\approx71\,000\,\mathrm{h}\approx8{,}1\,\mathrm{ans}
+##Le prix d’un grand facteur d’étalement
+À SF12, la trame dure 1,48 s au lieu de 62 ms. Le courant moyen passe à environ 242 µA et l’autonomie tombe sous un an. Un bon bilan de liaison qui permet un SF faible économise donc aussi les piles.
+!Rédigez : courant moyen, capacité utile, autonomie en heures puis en années, comparaison à l’objectif de 5 ans.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

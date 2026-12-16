@@ -226,6 +226,31 @@
       ]
     },
     {
+      "id": "energy",
+      "name": "Salle serveurs",
+      "topic": "Puissance, énergie et autonomie",
+      "role": "Technicien systèmes et réseaux",
+      "job": "Le site de production doit réduire sa facture d’électricité. La direction demande au service informatique un bilan chiffré : efficacité énergétique de la salle serveurs, réserve de puissance du switch PoE qui alimente caméras et bornes Wi-Fi, et durée de vie des piles des capteurs LoRaWAN de l’atelier.",
+      "example": "Pour 20 kW informatiques, un onduleur à 94 % absorbe 21,3 kW ; un groupe froid de COP 3 consomme 21,3/3 = 7,1 kW et l’éclairage 1 kW. Total : 29,4 kW, soit un PUE de 1,47 et environ 51 000 € par an à 0,20 €/kWh.",
+      "deliver": "Calculez le PUE de la salle et son coût annuel, puis proposez une amélioration chiffrée. Établissez le budget PoE du switch et dites si l’on peut ajouter des équipements. Calculez le courant moyen d’un capteur et son autonomie, et vérifiez l’objectif de 5 ans.",
+      "groups": [
+        "Baies",
+        "Climatisation",
+        "PoE"
+      ],
+      "course": "Puissance et énergie\nLa puissance en watts indique un débit d’énergie ; l’énergie en kWh se facture. Une salle de 30 kW qui fonctionne toute l’année consomme 30 × 8 760 = 262 800 kWh.\n\nLe PUE\nLe PUE divise la puissance totale de la salle par la puissance informatique. Un PUE de 1,5 signifie que pour 1 W utile au calcul, 0,5 W part dans le refroidissement et les pertes.\n\nAutonomie sur pile\nUn capteur dort presque tout le temps et émet quelques millisecondes. Son courant moyen pondère chaque courant par sa durée ; l’autonomie vaut la capacité utile de la pile divisée par ce courant moyen.\n\nExemple\nPour 20 kW informatiques, un onduleur à 94 % absorbe 21,3 kW ; un groupe froid de COP 3 consomme 21,3/3 = 7,1 kW et l’éclairage 1 kW. Total : 29,4 kW, soit un PUE de 1,47 et environ 51 000 € par an à 0,20 €/kWh.",
+      "names": [
+        "Baies",
+        "Climatisation",
+        "PoE"
+      ],
+      "details": [
+        "Les serveurs et le stockage consomment la puissance informatique PIT. Toute cette puissance finit en chaleur qu’il faut évacuer. L’onduleur qui les protège a un rendement inférieur à 1.",
+        "Le groupe froid évacue la chaleur. Son coefficient de performance COP indique combien de watts de chaleur il évacue pour un watt électrique consommé.",
+        "Le switch alimente caméras et bornes Wi-Fi par le câble Ethernet. Chaque port réserve 15,4 W (classe 3, 802.3af) ou 30 W (classe 4, 802.3at) dans un budget total limité."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

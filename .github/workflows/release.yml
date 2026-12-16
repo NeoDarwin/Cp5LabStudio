@@ -5,7 +5,8 @@
 #   - « Run workflow » avec une version (ex. 3.2.0) : republie le commit où VERSION valait ce numéro.
 # Produit :
 #   - ghcr.io/neodarwin/cp5labstudio:X.Y et :X.Y.Z
-#   - Docker Hub neodarwin/cp5labstudio:X.Y et :X.Y.Z si les secrets DOCKERHUB_USERNAME et DOCKERHUB_TOKEN existent
+#   - Docker Hub neodarwin/cp5labstudio:X.Y et :X.Y.Z (secrets DOCKERHUB_USERNAME et DOCKERHUB_TOKEN obligatoires :
+#     sans eux le run échoue en dernière étape ; le workflow dockerhub.yml rattrape les versions manquantes)
 #   - une Release GitHub avec cp5labstudio-X.Y-amd64.tar et son empreinte .sha256
 name: Release
 
@@ -111,12 +112,6 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
           docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.version }}
-      - name: Publication Docker Hub (facultative)
-        if: steps.v.outputs.skip != 'true' && env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
-        run: |
-          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
-          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
-          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.version }}
       - name: Release GitHub
         if: steps.v.outputs.skip != 'true'
         env:
@@ -124,6 +119,18 @@ jobs:
         run: |
           V=${{ steps.v.outputs.version }}
           awk -v v="$V" '$0 ~ "^## "v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-          printf '\n**Image Docker** : `ghcr.io/neodarwin/cp5labstudio:%s` (alias `%s`).\n' "${{ steps.v.outputs.tag }}" "$V" >> notes.md
+          printf '\n**Image Docker** : `neodarwin/cp5labstudio:%s` sur Docker Hub et `ghcr.io/neodarwin/cp5labstudio:%s` (alias `%s`).\n' "${{ steps.v.outputs.tag }}" "${{ steps.v.outputs.tag }}" "$V" >> notes.md
           gh release create "v$V" --target ${{ steps.v.outputs.sha }} --title "CP5LabStudio $V" --notes-file notes.md \
             cp5labstudio-${{ steps.v.outputs.tag }}-amd64.tar cp5labstudio-${{ steps.v.outputs.tag }}-amd64.tar.sha256
+      # Docker Hub en dernier : la Release et GHCR restent publiées même si Docker Hub échoue,
+      # mais le run devient rouge tant que la version n'est pas sur Docker Hub.
+      - name: Publication Docker Hub
+        if: steps.v.outputs.skip != 'true'
+        run: |
+          if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+            echo "::error::Secrets DOCKERHUB_USERNAME et DOCKERHUB_TOKEN absents : la version n'est pas sur Docker Hub. Ajoutez-les (Settings > Secrets and variables > Actions) puis lancez « Docker Hub · rattrapage »."
+            exit 1
+          fi
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
+          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.version }}

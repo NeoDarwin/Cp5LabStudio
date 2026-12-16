@@ -52,7 +52,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -175,6 +175,10 @@ namespace CP5LabStudio {
      value=Mathf.Round(Slider("Nombre de bits du CAN · 5 V · shunt 250 Ω · −50…+50 °C",8,16));
      double quantum=5/Math.Pow(2,value),loopI=4+16*54/100.0,code=Math.Floor(loopI*.25/quantum),reso=quantum/.04;
      GUILayout.Label($"{value} bits · q = {quantum*1000:F3} mV\nÀ 4 °C : I = {loopI:F2} mA · U = {loopI*.25:F2} V · N = {code}\nRésolution = {reso:F3} °C ({(reso<=.1?"conforme":"insuffisante")} pour 0,1 °C)",text);break;
+    case "energy":
+     value=Mathf.Round(Slider("COP de la climatisation · salle de 20 kW, onduleur 94 %, éclairage 1 kW",1.5f,7f)*10)/10f;
+     double pOnd=20/.94,pFroid=pOnd/value,pTot=pOnd+pFroid+1;
+     GUILayout.Label($"COP = {value:F1}\nClimatisation = {pFroid:F2} kW · total = {pTot:F2} kW\nPUE = {pTot/20:F2} ({(pTot/20<=1.5?"objectif atteint":"au-dessus de 1,5")})\nCoût annuel = {pTot*8760*.2:F0} €",text);break;
     default:GUILayout.Label("Rassemblez les résultats des bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
    }
   }

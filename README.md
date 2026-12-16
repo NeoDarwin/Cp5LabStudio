@@ -1,4 +1,4 @@
-# CP5LabStudio 3.8 · Séance temporaire
+# CP5LabStudio 3.9 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -66,7 +66,7 @@ Le fichier `VERSION` (X.Y.Z) est la seule source du numéro de version. Tout en 
 | Conteneur créé par les lanceurs | cp5labXY | cp5lab32 |
 | Réponse de /health | CP5-X.Y | CP5-3.2 |
 
-**Chaque push sur main publie une image Docker.** Avant de pousser, incrémentez la version : `python -B outils/version.py X.Y.Z` (Z pour une correction, Y pour une étape de la feuille de route), complétez CHANGELOG.md, commitez et poussez. Le workflow Release crée le tag vX.Y.Z, refuse un push qui réutilise une version déjà publiée, lance les tests, construit l’image, la publie sur GHCR (et sur Docker Hub si les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` sont définis) et joint l’archive TAR à la Release. Une version passée peut être republiée depuis l’onglet Actions, workflow Release, bouton « Run workflow » avec son numéro (par exemple 3.2.0). Un tag vX.Y.Z poussé à la main déclenche aussi la publication. Les étapes prévues sont décrites dans ROADMAP.md.
+**Chaque push sur main publie une image Docker.** Avant de pousser, incrémentez la version : `python -B outils/version.py X.Y.Z` (Z pour une correction, Y pour une étape de la feuille de route), complétez CHANGELOG.md, commitez et poussez. Le workflow Release crée le tag vX.Y.Z, refuse un push qui réutilise une version déjà publiée, lance les tests, construit l’image, la publie sur GHCR puis sur Docker Hub, et joint l’archive TAR à la Release. Docker Hub exige les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` (Settings > Secrets and variables > Actions) : sans eux, la Release et GHCR sont publiées mais le run finit en échec. Le workflow « Docker Hub · rattrapage » (onglet Actions, « Run workflow ») publie sur Docker Hub une version donnée, ou toutes les versions depuis 3.2.0 si le champ reste vide. Une version passée peut être republiée depuis l’onglet Actions, workflow Release, bouton « Run workflow » avec son numéro (par exemple 3.2.0). Un tag vX.Y.Z poussé à la main déclenche aussi la publication. Les étapes prévues sont décrites dans ROADMAP.md.
 
 ## Vérification et maintenance
 

@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.9.0 — Étape 7 · Mission « Salle serveurs » (énergie) et Docker Hub obligatoire
+
+- Nouvelle mission, thème « utiliser l'information », au service informatique d'un site de production qui doit réduire sa facture : PUE de la salle serveurs (onduleur, COP de la climatisation), énergie et coût annuels, budget d'un switch PoE (classes 3 et 4, pertes Joule dans 100 m de câble), autonomie d'un capteur LoRaWAN sur pile selon l'intervalle et le facteur d'étalement.
+- Banc Web : répartition de la puissance de la salle, jauge du budget PoE, PUE selon le COP avec l'économie possible, autonomie du capteur selon l'intervalle d'émission (objectif 5 ans).
+- Cours : 4 chapitres (puissance et énergie, PUE, budget PoE, autonomie sur pile), exemple résolu « Salle de 20 kW », 3 questions de vérification ; livret PDF régénéré (60 pages).
+- Maquette 3D `Blender/studio.py` (baies, climatisation, baie réseau avec switch PoE, borne et caméra) : `energy.blend`, `energy.fbx`, vignette et modèle Web.
+- Unity : banc rapide « COP de la climatisation ».
+- Moteur physique : `dcPower`, `energyYear`, `poeBudget`, `poeCable`, `autonomy` (126 contrôles) ; 142 contrôles de rendu.
+- Docker Hub : la publication de `neodarwin/cp5labstudio:X.Y` devient obligatoire. Sans les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN`, la Release et GHCR sont publiées mais le run échoue. Nouveau workflow « Docker Hub · rattrapage » pour publier une version passée, ou toutes depuis 3.2.0.
+
 ## 3.8.0 — Étape 6 · Mission « Chambre froide » (capteurs, CAN et incertitudes)
 
 - Nouvelle mission, thème « acquérir l'information », dans la chambre froide d'une plateforme logistique pharmaceutique (2 à 8 °C, audit qualité) : sonde PT100, transmetteur 4–20 mA, shunt de l'automate et CAN.

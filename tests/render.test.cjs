@@ -22,7 +22,7 @@ const context=vm.createContext({URLSearchParams,history:{replaceState(){}},locat
 for(const f of ["catalog","lessons","app","visuals","course","bank","local","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
 vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
 const ev=s=>vm.runInContext(s,context);const ok=(c,m)=>{assert.ok(c,m);checks++};
-ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===10,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
+ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===11,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
 for(const k of ['missions','cours','tp']){
  ev('location.hash="#'+k+'";render()');
  const view=get('stage').innerHTML;
@@ -30,17 +30,17 @@ for(const k of ['missions','cours','tp']){
  ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,25','Taux par tuile '+k);
 }
 for(let n=0;n<5;n++)ok(ev('(()=>{let tmp=session.attempts.at(-1).scores[0];session.attempts.at(-1).scores[0]='+n+';const s=remaining(0);session.attempts.at(-1).scores[0]=tmp;return s})()').includes('>'+((4-n)*25)+'%</text>'),'Pourcentage '+n);
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","campus"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy","campus"]){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
 ev('navigate("campus")');ok(get("stage").innerHTML.includes("Vérifier mes décisions"),"Recette");
 ev('location.hash="#carnet";render()');ok(get("stage").innerHTML.includes("Bilan de séance"),"Carnet");
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy"]){
  ev('navigate("'+id+'")');ok(get("stage").innerHTML.includes("Réglages du banc"),id+" controls");ok(get("metrics").innerHTML.includes("metric strong")===false,id+" result layout");
  const canvas=id==="wifi"?"radioScene":id==="parking"?"loopScene":"scope1";ok(get(canvas).cv.toBuffer("image/png").length>1000,id+" chart drawn");
  if(process.env.SCREENSHOT_DIR)fs.writeFileSync(path.join(process.env.SCREENSHOT_DIR,id+"-chart.png"),get(canvas).cv.toBuffer("image/png"));
@@ -68,6 +68,9 @@ ev('navigate("coldroom");update()');ok(get("metrics").innerHTML.includes("12,64"
 ev('state.data.coldroom.bits="12";update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Résolution')&&/2\s?588/.test(get("metrics").textContent),"12 bits conformes");ev('state.data.coldroom.shunt="500";state.data.coldroom.t=20;update()');ok(get("metrics").innerHTML.includes("saturé"),"CAN saturé avec 500 Ω");
 ev('state.data.coldroom.shunt="250";state.data.coldroom.t=4;state.data.coldroom.wire="broken";update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Courant de boucle')&&get("coldDetails").innerHTML.includes("Mesure invalide"),"Coupure de boucle détectée");ev('state.data.coldroom.wire="ok"');
 ev('state.answers.coldroom={0:"92,3",1:"12,64",2:"4,88",3:"0,122",4:"Une coupure de la boucle"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM chaîne de mesure");
+ev('navigate("energy");update()');ok(get("metrics").innerHTML.includes('metric ok"><label>PUE')&&get("metrics").innerHTML.includes("1,47")&&get("metrics").innerHTML.includes('metric ok"><label>Autonomie'),"Énergie : PUE 1,47 et autonomie conforme");ok(get("energyDetails").innerHTML.includes("12,95 W")&&get("energyDetails").innerHTML.includes("29,3 µA"),"PoE et courant moyen");
+ev('state.data.energy.cams=13;state.data.energy.cop=2;state.data.energy.sf="12";update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Budget PoE')&&get("metrics").innerHTML.includes('metric bad"><label>PUE')&&get("metrics").innerHTML.includes('metric bad"><label>Autonomie'),"Dépassements PoE, PUE et autonomie");
+ev('state.answers.energy={0:"1,5",1:"262,8",2:"301,6",3:"29,3",4:"améliorer le COP de la climatisation"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM énergie");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');

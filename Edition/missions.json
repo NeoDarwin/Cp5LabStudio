@@ -63,6 +63,13 @@
     "deliver": "Calculez la résistance de la sonde, le courant de boucle, la tension sur le shunt et le code du CAN. Choisissez le nombre de bits qui donne une résolution d’au plus 0,1 °C. Estimez l’incertitude de type A sur 10 mesures, l’incertitude de type B de la sonde et du CAN, puis donnez le résultat sous la forme T = valeur ± U."
   },
   {
+    "id": "energy",
+    "name": "Salle serveurs",
+    "topic": "Puissance, énergie et autonomie",
+    "job": "Le site de production doit réduire sa facture d’électricité. La direction demande au service informatique un bilan chiffré : efficacité énergétique de la salle serveurs, réserve de puissance du switch PoE qui alimente caméras et bornes Wi-Fi, et durée de vie des piles des capteurs LoRaWAN de l’atelier.",
+    "deliver": "Calculez le PUE de la salle et son coût annuel, puis proposez une amélioration chiffrée. Établissez le budget PoE du switch et dites si l’on peut ajouter des équipements. Calculez le courant moyen d’un capteur et son autonomie, et vérifiez l’objectif de 5 ans."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

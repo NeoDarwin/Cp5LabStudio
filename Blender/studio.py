@@ -240,6 +240,25 @@ def coldroom():
  for i in range(5):box(1.85+i*.22,.25,1.5,.18,.1,.4,[blue,white,white,green,white][i],bev=.02)
  box(2.3,.25,.95,.9,.06,.35,black,bev=0);box(2.3,.22,.95,.75,.02,.24,cyan,bev=0)
  wire([(.2,-.1,1.27),(.3,-.1,.12),(1.45,.45,.12),(1.6,.5,.5)],.035,blue);wire([(.2,-.2,1.27),(.36,-.2,.16),(1.5,.35,.16),(1.6,.42,.5)],.035,red)
+def serverroom():
+ floor('56606e')
+ for i in range(10):box(-3+i*.6,0,.025,.56,3.5,.01,'6c7a88' if i%2 else '7d8b98',bev=0)
+ zone('Baies',(-1.3,.4,2.4))
+ for k,x in enumerate([-2.5,-1.9,-1.3,-.7]):
+  box(x,.6,1.1,.56,1.0,2.2,black,bev=.04);box(x,.09,1.1,.5,.02,2.05,'1d2a3c',bev=0)
+  for j in range(9):box(x,.07,.3+j*.2,.42,.02,.1,'2b3d52',bev=0);dial(x+.15,.06,.3+j*.2,.025,.01,[green,cyan,green,yellow][(j+k)%4])
+ box(-1.6,-.55,.06,2.6,.6,.03,'8fd0f0',bev=0)
+ zone('Climatisation',(1.4,1.0,2.4))
+ box(1.4,1.1,1.05,1.1,.8,2.1,'d5dde4',bev=.06)
+ for j in range(6):box(1.4,.69,.5+j*.25,.9,.02,.1,steel,bev=0)
+ box(1.4,.68,1.9,.4,.02,.18,ink,bev=0);dial(1.4,.67,1.9,.04,.01,cyan)
+ zone('PoE',(2.75,-.7,2.2))
+ box(2.75,-.6,.85,.9,.6,1.7,navy,bev=.05);box(2.75,-.91,.85,.78,.02,1.5,'1d2a3c',bev=0)
+ box(2.75,-.94,1.35,.72,.04,.14,'d5dde4',bev=.02)
+ for j in range(8):box(2.45+j*.085,-.97,1.35,.06,.02,.05,black,bev=0);dial(2.45+j*.085,-.98,1.4,.012,.01,green)
+ box(2.75,-.94,1.05,.72,.04,.14,'d5dde4',bev=.02);box(2.75,-.94,.6,.72,.04,.36,ink,bev=.02)
+ cyl(2.5,-.6,1.76,.18,.06,white);dial(2.5,-.6,1.8,.03,.01,cyan)
+ box(3.02,-.6,1.82,.16,.32,.16,white,bev=.03);cyl(3.02,-.78,1.82,.06,.04,black)
 def point(ob,dest):ob.rotation_euler=(Vector(dest)-ob.location).to_track_quat('-Z','Y').to_euler()
 def light(loc,e,c,size):
  b.ops.object.light_add(type='AREA',location=loc);l=b.context.object;l.data.energy=e;l.data.color=c;l.data.shape='DISK';l.data.size=size;point(l,(0,0,.65))
@@ -262,5 +281,5 @@ def make(fun,id,col):
  b.ops.object.camera_add(location=(4.65,-13.6,8.35));cam=b.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=10.6 if id in ['eib','tdr','wifi'] else 9.55;sc.camera=cam;point(cam,(0,0,1.39 if id in ['eib','tdr','wifi'] else 1.12))
  sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
  b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
-for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','335678']):
+for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','335678']):
  if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)
