@@ -351,6 +351,31 @@
       ]
     },
     {
+      "id": "conveyor",
+      "name": "Convoyeur de tri",
+      "topic": "Moteur à courant continu, hacheur, pont en H, moteur pas à pas et servomoteur",
+      "role": "Technicien de maintenance en centre logistique",
+      "job": "Dans un centre de tri de colis, un tapis de 200 kg de charge est entraîné par un moteur à courant continu de 48 V, piloté par un hacheur en pont en H, à travers un réducteur de rapport 20. Le tapis doit avancer à 0,8 m/s ± 5 %. En bout de ligne, un aiguillage pivote de 90° grâce à un moteur pas à pas, en 0,25 s au plus, pour envoyer les colis vers le bon quai.",
+      "example": "Force sur le tapis : 0,04 × 200 × 9,81 + 10 ≈ 88,5 N. Couple moteur : 88,5 × 0,05/(20 × 0,9) ≈ 0,246 N·m, courant 0,246/0,12 ≈ 2,05 A. Pour 0,8 m/s, Ω = 320 rad/s, E = 38,4 V, U = 38,4 + 0,8 × 2,05 ≈ 40 V, soit α ≈ 0,83 sous 48 V.",
+      "deliver": "Calculez le couple et le courant du moteur, puis le rapport cyclique qui donne 0,8 m/s. Vérifiez que l’ondulation du courant reste sous 0,5 A en choisissant la fréquence de hachage. Expliquez comment le pont en H inverse le sens. Réglez le moteur pas à pas de l’aiguillage pour pivoter de 90° en 0,25 s.",
+      "groups": [
+        "Moteur",
+        "Tapis",
+        "Aiguillage"
+      ],
+      "course": "Le moteur à courant continu\nLa tension d’alimentation se partage entre la force électromotrice et la chute de tension dans l’induit : U = E + R·I. La vitesse suit la tension, le courant suit le couple de la charge.\n\nHacheur et pont en H\nLe hacheur découpe la tension du bus : Umoy = α·U. L’inductance du moteur lisse le courant, avec une ondulation ΔI = α(1 − α)·U/(L·f). Le pont en H, à quatre transistors, inverse le sens du courant donc du moteur.\n\nPas à pas et servomoteur\nUn moteur pas à pas avance d’un angle fixe à chaque impulsion : 1,8° pour 200 pas par tour, moins en micropas. Un servomoteur se place à un angle fixé par la largeur d’une impulsion de 1 à 2 ms.\n\nExemple\nForce sur le tapis : 0,04 × 200 × 9,81 + 10 ≈ 88,5 N. Couple moteur : 88,5 × 0,05/(20 × 0,9) ≈ 0,246 N·m, courant 0,246/0,12 ≈ 2,05 A. Pour 0,8 m/s, Ω = 320 rad/s, E = 38,4 V, U = 38,4 + 0,8 × 2,05 ≈ 40 V, soit α ≈ 0,83 sous 48 V.",
+      "names": [
+        "Moteur",
+        "Tapis",
+        "Aiguillage"
+      ],
+      "details": [
+        "Le moteur à courant continu développe un couple proportionnel au courant (C = k·I) et une force électromotrice proportionnelle à la vitesse (E = k·Ω). Le hacheur règle sa tension moyenne.",
+        "Le réducteur divise la vitesse par 20 et multiplie le couple. Le tambour de 5 cm de rayon transforme la rotation en vitesse de tapis : v = Ω·r.",
+        "Un moteur pas à pas de 200 pas par tour, piloté en micropas, fait pivoter le volet d’aiguillage d’un angle précis, sans capteur de position."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

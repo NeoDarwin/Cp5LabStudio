@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.7.0 — Étape 15 · Mission « Convoyeur de tri » (actionneurs et conversion d’énergie)
+
+- Nouvelle mission dans un centre de tri de colis. Un tapis chargé de 200 kg est entraîné par un moteur à courant continu de 48 V, à travers un hacheur en pont en H, un réducteur de rapport 20 et un tambour. La consigne est de 0,8 m/s ± 5 %. Un aiguillage à moteur pas à pas doit pivoter de 90° en 0,25 s, et une trappe est commandée par servomoteur.
+- Le banc calcule la force, le couple, le courant (C = k·I), la vitesse (U = E + R·I, E = k·Ω), le rapport cyclique nécessaire, l’ondulation ΔI = α(1 − α)·U/(L·f) selon la fréquence de hachage et les rendements. Il traite aussi le sens de marche par le pont en H, les micropas et l’angle du servomoteur.
+- Instruments : tension hachée et courant ondulé, schéma du pont en H avec la diagonale commandée et la trappe, caractéristique vitesse-couple et point de fonctionnement.
+- Cours en 4 chapitres (moteur à courant continu, du moteur au tapis, hacheur et pont en H, pas à pas et servomoteur) avec exemple résolu. Le PDF compte 80 pages.
+- QCM de positionnement : domaine « Actionneurs et hacheur » (17 domaines, 68 questions). Les anciens codes restent acceptés.
+- Sujets E4 : nouvelle partie « Entraînement d’un convoyeur par moteur à courant continu » (IR et ER) dans trois sites.
+
 ## 4.6.0 — Étape 14 · Mission « Passerelle urbaine » (antennes, propagation urbaine, ROS)
 
 - Nouvelle mission, contextualisée dans une métropole : des capteurs de stationnement LoRaWAN, à 1,5 km de l’hôtel de ville, doivent être couverts par une passerelle installée sur le toit. Le premier essai échoue (antenne omnidirectionnelle, 15 m de RG58, antenne de 80 Ω).

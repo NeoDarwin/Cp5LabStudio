@@ -20,7 +20,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 12 | 4.4.0 | Générateur de sujets d’entraînement E4, option IR ou ER, avec corrigé et barème (voir ci-dessous) | Livrée |
 | 13 | 4.5.0 | Mission « Télérelève radio » : modulations ASK, FSK, PSK, QAM, constellation, débit, bande occupée, S/B, Shannon, OFDM Wi-Fi 6 | Livrée |
 | 14 | 4.6.0 | Mission « Passerelle urbaine » : gain et angle d’ouverture à −3 dB, modèle de propagation urbain, ROS et adaptation 50 Ω, câble, bilan complet | Livrée |
-| 15 | 4.7.0 | Mission convoyeur de tri : moteur à courant continu, hacheur, pont en H, moteur pas à pas, servomoteur | À faire |
+| 15 | 4.7.0 | Mission « Convoyeur de tri » : moteur à courant continu, réducteur, hacheur et ondulation, pont en H, moteur pas à pas, servomoteur | Livrée |
 | 16 | 4.8.0 | Mission régulation PID : réponse indicielle, FTBO, Bode, marges de stabilité | À faire |
 | 17 | 4.9.0 | Mission analyse spectrale : FFT, repliement, filtres RIF et actifs du 2e ordre | À faire |
 | 18 | 4.10.0 | Mission mesure de courant : effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance | À faire |

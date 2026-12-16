@@ -58,7 +58,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90},{"conveyor",83}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -195,6 +195,10 @@ namespace CP5LabStudio {
     case "cooling":
      value=Mathf.Round(Slider("Rapport cyclique MLI (%) · ventilateur 12 V",0,100));
      GUILayout.Label($"α = {value} %\nTension moyenne = {value/100f*12:F2} V\nValeur efficace = {Math.Sqrt(value/100.0)*12:F2} V",text);break;
+    case "conveyor":
+     value=Mathf.Round(Slider("Rapport cyclique α (%) · bus 48 V, k = 0,12, R = 0,8 Ω, charge 0,246 N·m",0,100));
+     double iC=.246/.12,uC=value/100.0*48,wC=Math.Max(0,(uC-.8*iC)/.12),vC=wC*.05/20;
+     GUILayout.Label($"α = {value} % · Umoy = {uC:F1} V\nCourant = {iC:F2} A · Ω = {wC:F0} rad/s\nVitesse du tapis = {vC:F3} m/s ({(Math.Abs(vC-.8)<=.04?"conforme":"hors consigne 0,8 ± 0,04")})\nOndulation à 20 kHz = {value/100.0*(1-value/100.0)*48/(2e-3*20000):F2} A",text);break;
     case "antenna":
      value=Mathf.Round(Slider("Angle d’ouverture horizontal θH (°) · θV = 14°, capteur à 30° de l’axe, 1,5 km en ville",30,360));
      double gA=10*Math.Log10(.7*41253/(value*14)),offA=value>=360?0:Math.Min(20,12*Math.Pow(30/value,2)),lA=31.2+35*Math.Log10(1500),prA=14+gA-offA-1.9-lA;

@@ -325,6 +325,24 @@ def mairie():
  box(2.35,.4,.35,.9,.5,.5,'c0392b',bev=.08);box(2.35,.15,.58,.55,.02,.06,'f5f8fc',bev=0)
  box(3.0,-.75,.45,.5,.5,.9,'2e7d52',bev=.1);cyl(3.0,-.75,.95,.12,.06,ink)
  for x in [.6,3.2]:bar((x,.75,.05),(x,.75,1.5),.05,'4d4d4d');box(x,.62,1.5,.12,.3,.06,'4d4d4d',bev=0);box(x,.55,1.46,.1,.12,.02,yellow,bev=0)
+def convoyeur():
+ floor('5d6570')
+ zone('Moteur',(-2.6,-.4,1.6))
+ box(-2.6,-.55,.55,.5,.5,.5,'2b5fa8',bev=.06);cyl(-2.6,-.55,.85,.18,.1,steel)
+ bar((-2.85,-.55,.55),(-3.05,-.55,.55),.22,'2b5fa8');box(-2.6,-.15,.45,.4,.3,.4,steel,bev=.04)
+ box(-2.6,.6,.6,.5,.3,.7,white,bev=.04);box(-2.6,.44,.75,.3,.02,.12,cyan,bev=0);dial(-2.5,.44,.55,.02,.01,green);dial(-2.7,.44,.55,.02,.01,red)
+ zone('Tapis',(0,0,1.4))
+ for x in [-2.2,2.2]:bar((x,-.45,.75),(x,.45,.75),.18,steel)
+ box(0,0,.84,4.4,.9,.04,'2c2c2c',bev=0);box(0,0,.66,4.4,.9,.04,'2c2c2c',bev=0)
+ for x in [-1.8,-.6,.6,1.8]:
+  for y in [-.5,.5]:bar((x,y,.05),(x,y,.7),.07,'aab6c0')
+ for x,c in [(-1.4,'c8a165'),(-.3,'d6b47e'),(.9,'b98d58')]:box(x,0,1.06,.5,.4,.4,c,bev=.03)
+ for x in [-1.4,-.3,.9]:box(x,-.205,1.12,.2,.01,.12,white,bev=0)
+ for y in [-.48,.48]:box(0,y,.86,4.4,.04,.1,'aab6c0',bev=0)
+ zone('Aiguillage',(2.7,.0,1.7))
+ cyl(2.45,.55,.95,.12,.25,'4d4d4d');box(2.45,.55,1.12,.14,.14,.1,black,bev=.02)
+ box(2.75,.25,.95,.7,.06,.25,orange,r=.6,bev=.02)
+ box(3.0,-1.0,.5,.8,.5,1.0,'cfd8df',bev=.04);box(3.0,-1.26,.55,.5,.02,.3,ink,bev=0)
 def point(ob,dest):ob.rotation_euler=(Vector(dest)-ob.location).to_track_quat('-Z','Y').to_euler()
 def light(loc,e,c,size):
  b.ops.object.light_add(type='AREA',location=loc);l=b.context.object;l.data.energy=e;l.data.color=c;l.data.shape='DISK';l.data.size=size;point(l,(0,0,.65))
@@ -348,5 +366,5 @@ def make(fun,id,col):
  sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
  b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
  sys.path.insert(0,base+'/outils');import gltf;gltf.export(id)  # Web/models/<id>.glb et .glb.js (visionneuse three.js)
-for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,fiberlink,baie,telereleve,mairie,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','3f5c4a','4a4f63','3e5a66','4a5568','335678']):
+for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,fiberlink,baie,telereleve,mairie,convoyeur,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','antenna','conveyor','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','3f5c4a','4a4f63','3e5a66','4a5568','505a48','335678']):
  if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)

@@ -42,6 +42,9 @@ let mm=P.mismatch(75);close(mm.gamma,.2);close(mm.vswr,1.5);close(mm.ml,.17729,1
 close(P.pathLoss(1500,868e6,3.5),142.37,1e-2);close(P.pathLoss(2000,868e6,2)-P.pathLoss(1000,868e6,2),6.0206,1e-4);
 let ul=P.urbanLink({thH:90,thV:14,phi:30,dKm:1.5,n:3.5,zl:50,coax:"lmr400",len:15,sf:9});close(ul.margin,11.0,.05);eq(ul.ok,true);close(P.urbanLink({thH:90,thV:14,phi:30,dKm:ul.dmax,n:3.5,zl:50,coax:"lmr400",len:15,sf:9}).margin,10,1e-6);
 eq(P.urbanLink({thH:360,thV:20,phi:30,dKm:1.5,n:3.5,zl:80,coax:"rg58",len:15,sf:9}).ok,false);
+let cv=P.conveyor({alpha:.8341358,mass:200});close(cv.force,88.48,1e-2);close(cv.cm,.24578,1e-5);close(cv.m.i,2.0481,1e-4);close(cv.v,.8,1e-6);close(cv.alphaFor(.8),.8341358,1e-6);eq(P.conveyor({alpha:.5,mass:200,dir:-1}).v<0,true);
+close(P.chopper({alpha:.5,u:48,l:2e-3,f:20e3}).ripple,.3);close(P.chopper({alpha:.75,u:48,l:1,f:1}).mean,36);let dm=P.dcMotor({u:37.6,k:.12,r:.8,torque:.24});close(dm.i,2);close(dm.w,300);close(dm.eta,72/75.2);
+let st=P.stepper({micro:4,f:800});close(st.angle,.45);close(st.rpm,60);close(st.t90,.25);eq(P.servo(1.5),90);eq(P.servo(3),180);eq(P.servo(.5),0);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);

@@ -968,6 +968,44 @@ La puissance reçue part de la puissance émise, ajoute les gains des antennes e
 Avec une sectorielle 90° × 14° (13,6 dBi) visant le quartier à 30° près (−1,3 dB), une antenne de 50 Ω et 15 m de LMR-400 (1,9 dB), à 1,5 km en ville (142,4 dB) : PR = 14 + 13,6 − 1,3 − 1,9 − 142,4 ≈ −118 dBm. En SF9 (−129 dBm), la marge vaut 11 dB : c’est conforme.
 =M=-118-(-129)=11\,\mathrm{dB}
 !Rédigez : gain de l’antenne, atténuation hors axe, ROS, pertes du câble, affaiblissement, puissance reçue, marge et décision.
+#conveyor|Le moteur à courant continu
+##Deux relations à retenir
+Le couple du moteur est proportionnel au courant, et la force électromotrice à la vitesse, avec la même constante k. La tension d’alimentation se partage entre E et la chute de tension dans la résistance de l’induit.
+*C=k\,I\qquad E=k\,\Omega\qquad U=E+R\,I
+=I=\frac{0{,}246}{0{,}12}\approx2{,}05\,\mathrm{A}\qquad E=0{,}12\times320=38{,}4\,\mathrm{V}
+##Bilan de puissance
+Le moteur reçoit Pa = U·I, perd R·I² par effet Joule et fournit Pu = C·Ω. Son rendement vaut η = Pu/Pa : il est meilleur à vitesse élevée, quand E pèse plus que R·I.
+*P_a=U\,I\qquad P_u=C\,\Omega\qquad \eta=\frac{P_u}{P_a}
+!Le courant dépend de la charge, la vitesse dépend de la tension : on règle la vitesse en réglant U.
+#conveyor|Du moteur au tapis
+##Réducteur et tambour
+Le réducteur de rapport N divise la vitesse et multiplie le couple (avec un rendement ηr). Le tambour de rayon r transforme la rotation en translation.
+*v=\frac{\Omega\,r}{N}\qquad C_m=\frac{F\,r}{N\,\eta_r}
+##Exemple résolu · Tapis de 0,8 m/s
+La force vaut F = 0,04 × 200 × 9,81 + 10 ≈ 88,5 N, d’où Cm = 88,5 × 0,05/(20 × 0,9) ≈ 0,246 N·m et I ≈ 2,05 A. Pour 0,8 m/s, Ω = 20 × 0,8/0,05 = 320 rad/s, E = 38,4 V et U = 38,4 + 0,8 × 2,05 ≈ 40,0 V. Sous 48 V, α = 40/48 ≈ 0,83.
+=\alpha=\frac{40{,}0}{48}\approx0{,}83
+!Si la tension nécessaire dépasse celle du bus, la vitesse demandée est inaccessible : il faut changer le réducteur ou le moteur.
+#conveyor|Hacheur et pont en H
+##Le hacheur série
+Le transistor est saturé pendant αT et bloqué pendant (1 − α)T. Le moteur reçoit la tension moyenne α·U. Son inductance lisse le courant, qui oscille autour de sa valeur moyenne.
+*U_{moy}=\alpha\,U\qquad \Delta I=\frac{\alpha(1-\alpha)\,U}{L\,f}
+=\Delta I=\frac{0{,}83\times0{,}17\times48}{2\times10^{-3}\times20\,000}\approx0{,}17\,\mathrm{A}
+##Le pont en H
+Quatre transistors forment un H autour du moteur. En commandant T1 et T4, le courant traverse le moteur dans un sens ; avec T2 et T3, dans l’autre sens. On ne commande jamais T1 et T2 ensemble : ce serait un court-circuit du bus.
+@Transistors commandés|Sens du courant|Mouvement
+@T1 et T4|Gauche → droite|Avant
+@T2 et T3|Droite → gauche|Arrière
+@T2 et T4|Moteur court-circuité|Freinage
+!L’ondulation est maximale pour α = 0,5. Augmenter f ou L la réduit.
+#conveyor|Moteur pas à pas et servomoteur
+##Le moteur pas à pas
+À chaque impulsion, le rotor avance d’un pas : 360°/200 = 1,8° pour un moteur de 200 pas. En micropas, le driver divise ce pas par µ. La position est connue en comptant les impulsions, sans capteur.
+*\theta_{pas}=\frac{360^\circ}{200\,\mu}\qquad n=\frac{60\,f}{200\,\mu}\qquad t=\frac{N_{pas}}{f}
+=t=\frac{50}{200}=0{,}25\,\mathrm{s}\ \text{pour}\ 90^\circ\ \text{en pas entier à}\ 200\,\mathrm{Hz}
+##Le servomoteur
+Un servomoteur contient un moteur, un réducteur et un capteur de position. Il se place à l’angle commandé par la largeur d’une impulsion répétée toutes les 20 ms : 1 ms pour 0°, 2 ms pour 180°.
+*\theta=180^\circ\times\frac{t_i-1\,\mathrm{ms}}{1\,\mathrm{ms}}
+!Rédigez : couple, courant, α, ondulation, sens du pont, réglage du pas à pas et du servomoteur.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

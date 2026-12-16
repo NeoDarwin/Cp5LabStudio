@@ -98,6 +98,13 @@
     "deliver": "Estimez le gain de l’antenne à partir de ses angles d’ouverture à −3 dB et l’atténuation hors axe vers le quartier. Calculez l’affaiblissement en ville avec le modèle log-distance, le coefficient de réflexion, le ROS et les pertes de désadaptation, puis les pertes du câble. Établissez le bilan de liaison et proposez une installation conforme."
   },
   {
+    "id": "conveyor",
+    "name": "Convoyeur de tri",
+    "topic": "Moteur à courant continu, hacheur, pont en H, moteur pas à pas et servomoteur",
+    "job": "Dans un centre de tri de colis, un tapis de 200 kg de charge est entraîné par un moteur à courant continu de 48 V, piloté par un hacheur en pont en H, à travers un réducteur de rapport 20. Le tapis doit avancer à 0,8 m/s ± 5 %. En bout de ligne, un aiguillage pivote de 90° grâce à un moteur pas à pas, en 0,25 s au plus, pour envoyer les colis vers le bon quai.",
+    "deliver": "Calculez le couple et le courant du moteur, puis le rapport cyclique qui donne 0,8 m/s. Vérifiez que l’ondulation du courant reste sous 0,5 A en choisissant la fréquence de hachage. Expliquez comment le pont en H inverse le sens. Réglez le moteur pas à pas de l’aiguillage pour pivoter de 90° en 0,25 s."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

@@ -14,6 +14,7 @@ const checks={
  cooling:["Un ventilateur 12 V est commandé en MLI avec α = 0,35. Quelle est la tension moyenne, en V ?","V",4.2,0.05,"Umoy = α·U."],
  modulation:["Un modem 16-QAM fonctionne à 20 kBd. Quel est son débit binaire, en kbit/s ?","kbit/s",80,0.5,"n = log2 16 = 4 bits par symbole ; D = n·R."],
  antenna:["Une antenne d’impédance 75 Ω est reliée à un câble de 50 Ω. Quel est le ROS ?","",1.5,0.01,"Γ = (75 − 50)/(75 + 50) = 0,2 ; ROS = (1 + Γ)/(1 − Γ)."],
+ conveyor:["Un hacheur sous 48 V, L = 2 mH, f = 10 kHz, fonctionne à α = 0,5. Quelle est l’ondulation du courant, en A ?","A",0.6,0.005,"ΔI = α(1 − α)·U/(L·f) = 0,25 × 48/(2 × 10⁻³ × 10⁴)."],
  campus:["Un équipement doit garder au moins 8 dB de marge. La mesure donne 7,7 dB. Quel est l’écart signé à l’exigence ?","dB",-.3,.001,"Pour une limite basse, retranchez la limite de la mesure. Une valeur négative indique un manque."]
 };
 function equation(i,primary){
@@ -47,6 +48,7 @@ const objectives={
  cooling:['CIEL · Utiliser l’information · Commande et régulation · Option ER','Régler une commande MLI en boucle fermée et dimensionner l’électronique associée.','Une sonde de 10 mV/°C doit couvrir 0 à 60 °C sur un CAN 0–3,3 V. Quel gain maximal pour l’AOP ? Avec R1 = 10 kΩ, quelle R2 normalisée ? La carte consomme 0,3 A sous 5 V à partir de 24 V : puissance dissipée par un régulateur linéaire ?','À 60 °C, la sonde donne 0,6 V ; G ≤ 3,3/0,6 = 5,5. R2 ≤ 45 kΩ : on choisit 39 kΩ (G = 4,9). Pd = (24 − 5) × 0,3 = 5,7 W : il faut un convertisseur à découpage.'],
  modulation:['CIEL · Transporter l’information · Modulations numériques','Choisir une modulation à partir du débit demandé, de la bande disponible et du rapport signal sur bruit.','Un canal radio de 12,5 kHz (β = 0,25) doit écouler 30 kbit/s. Le S/B mesuré vaut 20 dB. Quelle rapidité maximale ? Quelle modulation choisir parmi QPSK (10 dB), 16-QAM (17 dB) et 64-QAM (24 dB) ? Quelle est la capacité de Shannon du canal ?','Rmax = 12,5/1,25 = 10 kBd. QPSK donne 20 kbit/s, insuffisant ; 16-QAM donne 40 kbit/s avec 3 dB de marge de S/B : on la retient (64-QAM exigerait 24 dB). C = 12,5 × log2(1 + 100) ≈ 83 kbit/s : 40 kbit/s restent sous la limite.'],
  antenna:['CIEL 2025 ER · bilan de liaison et antennes · Transporter l’information','Choisir une antenne et son câble à partir d’un bilan de liaison en milieu urbain.','Une passerelle doit couvrir un capteur à 1 km en ville dense (n = 4, 31,2 dB à 1 m). Le capteur émet 14 dBm avec 0 dBi ; la sensibilité vaut −129 dBm. L’antenne de 60° × 12° (η = 0,7) est alimentée par 10 m de RG213 (22 dB/100 m) ; son impédance vaut 60 Ω. Calculez le gain, le ROS, puis la marge.','G = 10·log(0,7 × 41 253/720) ≈ 16,0 dBi. Γ = 10/110 ≈ 0,091, ROS ≈ 1,2, pertes de désadaptation ≈ 0,04 dB. Câble : 2,2 dB. L = 31,2 + 40 × 3 = 151,2 dB. PR = 14 + 16 − 0,04 − 2,2 − 151,2 ≈ −123,4 dBm, marge ≈ 5,6 dB : insuffisante pour 10 dB, il faut un SF plus élevé ou un meilleur emplacement.'],
+ conveyor:['CIEL · Utiliser l’information · Chaîne d’action, actionneurs, conversion d’énergie','Dimensionner la commande d’un moteur à courant continu et d’un moteur pas à pas.','Un moteur (k = 0,1 V·s/rad, R = 1 Ω) entraîne un tapis par un réducteur N = 25 et un tambour de 4 cm de rayon. La charge impose 0,2 N·m au moteur. Quel courant ? Quelle tension pour 0,5 m/s ? Quel α sous 24 V ? Un pas à pas de 200 pas en demi-pas doit tourner de 90° en 0,2 s : quelle fréquence d’impulsions ?','I = 0,2/0,1 = 2 A. Ω = 25 × 0,5/0,04 = 312,5 rad/s, E = 31,25 V : U = 33,25 V dépasse 24 V, la vitesse est inaccessible ; au mieux α = 1 donne Ω = (24 − 2)/0,1 = 220 rad/s, soit 0,35 m/s. Pas à pas : 90° = 100 demi-pas, f = 100/0,2 = 500 Hz.'],
  campus:['Synthèse · SN 2021 Q35 à Q54','Relier chaque décision à une mesure et rédiger un avis justifié.','Le délai maximal doit rester strictement inférieur à 5 ms. Le banc affiche 5,00 ms et le relevé non arrondi indique 5,003 ms. Quel avis écrivez-vous ?','Le relevé dépasse la limite de 0,003 ms, soit 3 µs. Émettez une réserve, proposez une résistance plus faible à capacité identique, puis demandez une nouvelle mesure du délai et un contrôle des rebonds.']
 };
 function reader(l){
@@ -158,6 +160,11 @@ antenna:[
  ["Réduire de moitié l’angle d’ouverture horizontal d’une antenne…","augmente son gain d’environ 3 dB","divise son gain par deux","ne change pas son gain",0,"G est inversement proportionnel au produit θH·θV : diviser θH par 2 double G, soit +3 dB."],
  ["Que vaut le ROS d’une antenne parfaitement adaptée ?","1","0","∞",0,"Γ = 0 : aucune onde réfléchie, ROS = 1."],
  ["En ville (n = 3,5), doubler la distance ajoute…","environ 10,5 dB d’affaiblissement","6 dB","3 dB",0,"10 × 3,5 × log 2 ≈ 10,5 dB, contre 6 dB en espace libre."]
+],
+conveyor:[
+ ["Si la charge du tapis augmente, le courant du moteur…","augmente, car C = k·I","diminue","ne change pas",0,"Le moteur doit fournir plus de couple, donc plus de courant ; la vitesse baisse un peu (R·I)."],
+ ["Doubler la fréquence de hachage…","divise l’ondulation du courant par deux","double la tension moyenne","double la vitesse",0,"ΔI = α(1 − α)·U/(L·f) : f au dénominateur."],
+ ["Un servomoteur reçoit une impulsion de 1,5 ms. Quel angle ?","90°","45°","150°",0,"1 ms → 0°, 2 ms → 180° : 1,5 ms donne le milieu."]
 ],
 campus:[
  ["Un délai de 4 ms satisfait-il « moins de 4 ms » ?","Oui","Non","Toujours après arrondi",1,"La condition est stricte. Une valeur égale à la limite est refusée."],

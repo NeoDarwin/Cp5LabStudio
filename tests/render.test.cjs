@@ -34,7 +34,7 @@ for(const id of ev("catalog.map(c=>c.id)")){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",modulation:"80",antenna:"1,5",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",modulation:"80",antenna:"1,5",conveyor:"0,6",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
@@ -107,6 +107,10 @@ ev('navigate("antenna");update()');ok(get("metrics").innerHTML.includes('metric 
 ev('Object.assign(state.data.antenna,{thH:90,thV:14,za:50,coax:"lmr400"});update()');ok(get("metrics").innerHTML.includes('metric ok"><label>ROS')&&get("metrics").innerHTML.includes('metric ok"><label>Marge')&&get("metrics").innerHTML.includes("13,6")&&get("antennaDetails").innerHTML.includes("142,4 dB"),"Sectorielle 13,6 dBi, LMR-400, 50 Ω : conforme");
 ev('state.data.antenna.n="4";update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Marge'),"Urbain dense : marge insuffisante");
 ev('state.answers.antenna={0:"13,6",1:"1,33",2:"1,5",3:"142,4",4:"entre les deux directions où la puissance rayonnée vaut la moitié du maximum"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM antenne");
+ev('navigate("conveyor");update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Vitesse du tapis')&&get("metrics").innerHTML.includes('metric bad"><label>Ondulation')&&get("metrics").innerHTML.includes('metric bad"><label>Aiguillage')&&get("conveyorDetails").innerHTML.includes("0,834"),"Convoyeur : réglage d’origine hors consigne, α nécessaire 0,834");
+ev('Object.assign(state.data.conveyor,{alpha:.83,fc:"20",fstep:200});update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Vitesse du tapis')&&get("metrics").innerHTML.includes('metric ok"><label>Ondulation')&&get("metrics").innerHTML.includes('metric ok"><label>Aiguillage'),"α = 0,83, 20 kHz, 200 Hz : conforme");
+ev('state.data.conveyor.dir="-1";update()');ok(/[−-]0,8/.test(get("metrics").innerHTML)&&ev("conveyorCalc(state.data.conveyor).v<0"),"Pont en H : marche arrière");
+ev('state.answers.conveyor={0:"36",1:"37,6",2:"0,3",3:"60",4:"on commande l’autre diagonale de transistors"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM convoyeur");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');
