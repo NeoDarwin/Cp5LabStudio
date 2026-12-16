@@ -33,6 +33,12 @@ namespace CP5LabStudio {
    RenderSettings.ambientLight=new Color(.65f,.7f,.8f);
    LightAt(42,-30,1.15f);LightAt(28,154,.65f);
    foreach(var m in missions) posters[m.id]=Resources.Load<Texture2D>("tile_"+m.id);
+#if UNITY_WEBGL && !UNITY_EDITOR
+   // Jumeau numérique dans le navigateur : unity/index.html#<id> ouvre directement la maquette
+   // (le serveur refuse les paramètres d'URL, d'où le fragment).
+   var url=Application.absoluteURL;int q=url.IndexOf('#');
+   if(q>=0){string id=url.Substring(q+1);int i=Array.FindIndex(missions,m=>m.id==id);if(i>=0)LoadMission(i);}
+#endif
   }
   void LightAt(float pitch,float pan,float power){
    var light=new GameObject("Éclairage").AddComponent<Light>();
@@ -65,6 +71,9 @@ namespace CP5LabStudio {
    foreach(var r in parts) r.enabled=!isolate||r.name.StartsWith(missions[index].groups[spot],StringComparison.Ordinal);
   }
   void OpenLab(string section="tp"){
+#if UNITY_WEBGL && !UNITY_EDITOR
+   Application.OpenURL("../index.html#"+section+"/"+missions[index].id);return;
+#endif
    string file=Path.GetFullPath(Path.Combine(Application.dataPath,"..","Web","index.html"));
    if(!File.Exists(file))file=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","Web","index.html"));
    if(File.Exists(file))Application.OpenURL(new Uri(file).AbsoluteUri+"#"+section+"/"+missions[index].id);

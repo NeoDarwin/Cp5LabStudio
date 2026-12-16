@@ -1,13 +1,19 @@
-// Orthographic CPU rasterizer, no network or graphics library required.
+// Visionneuse 3D. Rendu WebGL par three.js embarqué (Web/vendor/three-cp5.js, maquette glTF
+// models/<id>.glb.js) ; sinon repli sur le rasteriseur orthographique CPU (models/<id>.js).
+// Aucun accès réseau : tout est chargé par <script> depuis le serveur local.
+function loadScript(src,ok,ko){const e=document.createElement('script');e.onload=ok;e.onerror=ko;e.src=src;document.body.appendChild(e);return e}
+function webglReady(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function viewer(lab){
- const box=$('#viewer'), cv=box.querySelector('canvas'), g=cv.getContext('2d'),pins=$('#pins'),s=document.createElement('script');
- let data,parts,angle=.33,pitch=.47,zoom=1,selected=0,xray=false,frame=0,dead=false,drag;
+ const box=$('#viewer'), cv=box.querySelector('canvas'),pins=$('#pins'),s=document.createElement('script'),extra=[];
+ let g,gl=null,data,parts,angle=.33,pitch=.47,zoom=1,selected=0,xray=false,frame=0,dead=false,drag;
  const choose=i=>{selected=i;document.querySelectorAll('[data-spot]').forEach((btn,j)=>{btn.classList.toggle('picked',i===j);$('#spot'+j).hidden=i!==j});schedule()};
  pins.innerHTML=lab.spots.map(([n],i)=>'<button aria-label="'+n+'" class="pin">'+(i+1)+'</button>').join('');
  document.querySelectorAll('[data-spot]').forEach((el,i)=>el.onclick=pins.children[i].onclick=()=>choose(i));
  function schedule(){if(!frame&&!dead)frame=requestAnimationFrame(draw)}
  function draw(){
   frame=0;if(!data||dead)return;
+  if(gl)return gl.draw();
+  g=g||cv.getContext('2d');
   const w=cv.width=Math.min(1380,Math.round(box.clientWidth*1.7)),h=cv.height=Math.round(w*box.clientHeight/box.clientWidth);if(!w||!h)return;
   const ca=Math.cos(angle),sa=Math.sin(angle),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=Math.min(w/8.9,h/6.4)*zoom,aim=data.anchors[selected],k=Math.min(.92,Math.max(0,zoom-1));
   function proj(x,y,z){x-=aim[0]*k;y-=aim[1]*k;z-=1.23+(aim[2]-1.23)*k;const d=-sa*x+ca*y;return [w*.5+scale*(ca*x+sa*y),h*.51-scale*(sp*d+cp*z),d*cp-z*sp]}
@@ -43,7 +49,7 @@ function viewer(lab){
  $('#xr').onclick=()=>{xray=!xray;$('#xr').classList.toggle('picked',xray);schedule()};
  const observer=new ResizeObserver(schedule);observer.observe(box);choose(0);
  s.onload=()=>{
-  if(dead)return;data=window.model;const zones=[...new Set(data.parts.map(p=>p[0]))].filter(n=>n!=='Socle');
+  if(dead)return;data=window.model;three();const zones=[...new Set(data.parts.map(p=>p[0]))].filter(n=>n!=='Socle');
   parts=data.parts.map(([name,color,v,indices])=>{
    const tris=[],rgb=color.match(/../g).map(x=>parseInt(x,16));
    for(let j=0;j<indices.length;j+=3){
@@ -55,5 +61,40 @@ function viewer(lab){
  };
  s.onerror=()=>{$('#gesture').textContent='Vue fixe. Consultez les équipements dans la liste.';pins.hidden=true;$('.tools').hidden=true};
  s.src='models/'+lab.id+'.js';document.body.appendChild(s);
- return ()=>{dead=true;observer.disconnect();cancelAnimationFrame(frame);s.remove()}
+ // Rendu WebGL : même caméra orthographique (angle, pitch, zoom, cible) que le rendu CPU.
+ function three(){
+  if(!webglReady())return;
+  const go=()=>{if(dead||!window.CP5Three||!(window.modelGlb||{})[lab.id])return;try{gl=threeView()}catch(e){gl=null}schedule()};
+  const glb=()=>extra.push(loadScript('models/'+lab.id+'.glb.js',go,()=>{}));
+  if(window.CP5Three)glb();else extra.push(loadScript('vendor/three-cp5.js',glb,()=>{}));
+ }
+ function threeView(){
+  const T=window.CP5Three,zones=[...new Set(data.parts.map(p=>p[0]))].filter(n=>n!=='Socle');
+  const bin=Uint8Array.from(atob(window.modelGlb[lab.id]),c=>c.charCodeAt(0)).buffer;
+  const glc=document.createElement('canvas');glc.className=cv.className;glc.setAttribute('aria-hidden','true');glc.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+  const renderer=new T.WebGLRenderer({canvas:glc,antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.outputColorSpace=T.SRGBColorSpace;
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,100),meshes=[];
+  scene.add(new T.HemisphereLight(0xe8f0ff,0x3a4658,1.7));const sun=new T.DirectionalLight(0xfff1dc,2.1);sun.position.set(-3,-4,7);scene.add(sun);const fill=new T.DirectionalLight(0x9cc8ff,.7);fill.position.set(4,-2,5);scene.add(fill);
+  let ready=false;
+  new T.GLTFLoader().parse(bin,'',gltf=>{
+   const root=gltf.scene;root.rotation.x=Math.PI/2;scene.add(root);
+   root.traverse(o=>{if(!o.isMesh)return;let n=o,name='';while(n&&!name){name=(n.name||'').split(/[._]/)[0];n=n.parent}
+    const base=o.material;base.flatShading=true;base.needsUpdate=true;const ghost=base.clone();ghost.transparent=true;ghost.opacity=.16;ghost.depthWrite=false;
+    meshes.push({o,zone:zones.indexOf(name),base,ghost})});
+   ready=true;cv.style.opacity=0;box.insertBefore(glc,cv.nextSibling);schedule()
+  },()=>{gl=null;schedule()});
+  const v=new T.Vector3();
+  return {draw(){
+   if(!ready)return;
+   const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(w,h,false);
+   const ca=Math.cos(angle),sa=Math.sin(angle),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=Math.min(w/8.9,h/6.4)*zoom,aim=data.anchors[selected],k=Math.min(.92,Math.max(0,zoom-1));
+   const target=new T.Vector3(aim[0]*k,aim[1]*k,1.23+(aim[2]-1.23)*k),fwd=new T.Vector3(-sa*cp,ca*cp,-sp);
+   camera.up.set(-sa*sp,ca*sp,cp);camera.position.copy(target).addScaledVector(fwd,-30);camera.lookAt(target);
+   camera.left=-w/2/scale;camera.right=w/2/scale;camera.top=h*.51/scale;camera.bottom=-h*.49/scale;camera.near=.1;camera.far=80;camera.updateProjectionMatrix();
+   for(const m of meshes)m.o.material=xray&&m.zone!==selected&&m.zone>-2?m.ghost:m.base;
+   renderer.render(scene,camera);
+   data.anchors.forEach((a,i)=>{v.set(...a).project(camera);const x=(v.x+1)/2,y=(1-v.y)/2,el=pins.children[i];el.style.left=x*100+'%';el.style.top=y*100+'%';el.classList.toggle('picked',selected===i);el.hidden=(xray&&i!==selected)||x<0||x>1||y<0||y>1})
+  },dispose(){renderer.dispose();glc.remove();cv.style.opacity=''}};
+ }
+ return ()=>{dead=true;observer.disconnect();cancelAnimationFrame(frame);s.remove();extra.forEach(e=>e.remove());if(gl)gl.dispose()}
 }

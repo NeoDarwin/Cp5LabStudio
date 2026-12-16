@@ -13,7 +13,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 5 | 3.7.0 | Mission « Capteurs connectés » (LoRaWAN et antennes) : PIRE, bilan de liaison, modulation chirp, SF, temps d’émission, antenne λ/4 (diagramme de rayonnement reporté) | Livrée |
 | 6 | 3.8.0 | Mission « Chambre froide » (capteurs et CAN) : PT100, boucle 4–20 mA, CAN, Shannon, incertitudes A et B | Livrée |
 | 7 | 3.9.0 | Mission « Salle serveurs » (énergie) : puissance et énergie, PUE et COP, budget PoE et pertes Joule, autonomie d’un capteur sur pile | Livrée |
-| 8 | 4.0.0 | 3D glTF et three.js embarqué, jumeau numérique Unity WebGL | À faire |
+| 8 | 4.0.0 | 3D glTF et three.js embarqué, jumeau numérique Unity WebGL (build à lancer dans Unity) | Livrée |
 | 9 | 4.1.0 | Fibre optique, boucle fermée (MLI, ventilation), fonctions ER (AOP, alimentation) | À faire |
 | 10 | 4.2.0 | Mesures réelles par Web Serial (ESP32 ou Arduino) | À faire |
 

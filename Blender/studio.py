@@ -281,5 +281,6 @@ def make(fun,id,col):
  b.ops.object.camera_add(location=(4.65,-13.6,8.35));cam=b.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=10.6 if id in ['eib','tdr','wifi'] else 9.55;sc.camera=cam;point(cam,(0,0,1.39 if id in ['eib','tdr','wifi'] else 1.12))
  sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
  b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
+ sys.path.insert(0,base+'/outils');import gltf;gltf.export(id)  # Web/models/<id>.glb et .glb.js (visionneuse three.js)
 for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','335678']):
  if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)

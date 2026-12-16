@@ -1,12 +1,15 @@
 {
   "name": "cp5labstudio",
-  "version": "3.9.1",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
-    "test": "node tests/physics.test.cjs && node tests/lessons.test.cjs && node tests/session.test.cjs && node tests/render.test.cjs",
-    "missions": "python3 -B outils/missions.py"
+    "test": "node tests/physics.test.cjs && node tests/lessons.test.cjs && node tests/session.test.cjs && node tests/render.test.cjs && node tests/gltf.test.cjs",
+    "missions": "python3 -B outils/missions.py",
+    "build:3d": "node outils/three/build.mjs"
   },
   "devDependencies": {
-    "@napi-rs/canvas": "0.1.100"
+    "@napi-rs/canvas": "0.1.100",
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
   }
 }

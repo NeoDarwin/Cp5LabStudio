@@ -16,12 +16,15 @@ def run(cmd=None):
                 c.request(verb,path);r=c.getresponse();data=r.read();c.close()
                 assert r.status==code,(path,r.status)
                 assert 'no-store' in r.getheader('Cache-Control') and r.getheader('Set-Cookie') is None
-                assert "connect-src 'none'" in r.getheader('Content-Security-Policy')
+                csp=r.getheader('Content-Security-Policy')
+                if path.startswith('/unity/'):assert "connect-src 'self'" in csp and "'wasm-unsafe-eval'" in csp and "'unsafe-eval'" not in csp.replace("'wasm-unsafe-eval'",'')
+                else:assert "connect-src 'none'" in csp and 'wasm' not in csp
                 return data
             assert ('CP5-'+tag).encode()==call('/health')
             assert b'bank.js' in call('/')
             for part in (root/'Web').rglob('*'):
                 if part.is_file():assert call('/'+part.relative_to(root/'Web').as_posix())==part.read_bytes()
+            assert call('/unity/available.js').startswith(b'window.cp5Unity=')
             for verb in ['POST','PUT','PATCH','DELETE','OPTIONS']:call('/api',405,verb)
             for path in ['/api/session','/api','/data/parcours.json','/server.py','/?id=123']:call(path,404)
             print('PASS • fichiers, absence d’API, écritures refusées, cache désactivé')

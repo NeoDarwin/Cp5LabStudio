@@ -6,9 +6,12 @@ BASE=Path(__file__).resolve().parent
 ROOT=BASE/'Web'
 VERSION=(BASE/'VERSION').read_text(encoding='utf-8').strip()
 TAG='.'.join(VERSION.split('.')[:2])
-MIME={'.js':'text/javascript; charset=utf-8','.css':'text/css','.html':'text/html; charset=utf-8','.otf':'font/otf','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8','.png':'image/png','.pdf':'application/pdf'}
+MIME={'.js':'text/javascript; charset=utf-8','.css':'text/css','.html':'text/html; charset=utf-8','.otf':'font/otf','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8','.png':'image/png','.pdf':'application/pdf','.glb':'model/gltf-binary','.wasm':'application/wasm','.data':'application/octet-stream','.json':'application/json','.ico':'image/x-icon'}
 FILES={'/'+p.relative_to(ROOT).as_posix():p for p in ROOT.rglob('*') if p.is_file() and p.suffix in MIME and not p.is_symlink()}
 FILES['/']=FILES['/index.html']
+CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'"
+# Jumeau numérique Unity WebGL (Web/unity) : WebAssembly et lecture de ses propres fichiers .data/.wasm.
+CSP_UNITY="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'"
 class Static(BaseHTTPRequestHandler):
     server_version='CP5LabStudio'
     sys_version=''
@@ -24,7 +27,7 @@ class Static(BaseHTTPRequestHandler):
         self.send_header('Cache-Control','no-store, max-age=0')
         self.send_header('Cross-Origin-Resource-Policy','same-origin')
         self.send_header('X-Frame-Options','SAMEORIGIN')
-        self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
+        self.send_header('Content-Security-Policy',CSP_UNITY if self.path.startswith('/unity/') else CSP)
         self.end_headers()
         if self.command!='HEAD':self.wfile.write(payload)
     def do_GET(self):

@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.0.0 — Étape 8 · 3D glTF, three.js embarqué et jumeau numérique Unity WebGL
+
+- Maquettes : les 11 scènes Blender sont exportées en glTF binaire (`Web/models/<id>.glb`, 1,1 Mo au total) par `outils/gltf.py`, appelé aussi par `Blender/studio.py`. Chaque page « Scène 3D » propose le fichier .glb, ouvrable dans n’importe quel logiciel 3D.
+- Visionneuse Web : rendu WebGL par three.js r187 embarqué (`Web/vendor/three-cp5.js`, construit par `npm run build:3d`, licence MIT jointe), éclairé et lissé, avec les mêmes commandes (rotation, zoom, repères, rayons X). Aucun réseau : la maquette est chargée par balise script, `connect-src 'none'` est conservé. Sans WebGL, le rasteriseur logiciel d’origine prend le relais.
+- Jumeau numérique : menu Unity « CP5LabStudio / Compiler WebGL (jumeau numérique) », gabarit WebGL sans script en ligne, ouverture directe d’une mission par `unity/index.html#<id>`, retour au laboratoire Web depuis le lecteur. Le serveur autorise WebAssembly (`'wasm-unsafe-eval'`, `connect-src 'self'`) pour le seul dossier `/unity/`. Le lien apparaît dans la Scène 3D quand le build est présent. Le build est à lancer dans Unity 6 sur le poste de l’enseignant (non compilé par la CI).
+- Unity : le contrôle des maquettes du build Windows suit le catalogue (11 missions) au lieu d’une liste figée de 6.
+- Tests : `tests/gltf.test.cjs` relit chaque maquette avec le three.js embarqué et vérifie ses trois repères ; `tests/check.py` contrôle la politique de sécurité propre au dossier `/unity/`.
+
 ## 3.9.1 — Docker Hub via l'environnement Cp4labstudio
 
 - Les workflows Release et « Docker Hub · rattrapage » s'exécutent dans l'environnement GitHub `Cp4labstudio`, qui porte les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` : chaque version est désormais publiée sur Docker Hub (`neodarwin/cp5labstudio:X.Y` et `:X.Y.Z`).
