@@ -56,6 +56,13 @@
     "deliver": "Établissez le bilan de liaison (PIRE, pertes en espace libre, puissance reçue, marge) pour le facteur d’étalement choisi. Calculez le temps d’émission d’une trame et l’intervalle minimal imposé par le rapport cyclique de 1 %. Dimensionnez l’antenne quart d’onde du capteur."
   },
   {
+    "id": "coldroom",
+    "name": "Chambre froide",
+    "topic": "Chaîne de mesure, CAN et incertitudes",
+    "job": "Une plateforme logistique pharmaceutique doit garder ses médicaments entre 2 et 8 °C. La sonde PT100 de la chambre froide passe par un transmetteur 4–20 mA puis par la carte d’acquisition de l’automate. L’auditeur qualité exige une mesure résolue au dixième de degré et une incertitude chiffrée.",
+    "deliver": "Calculez la résistance de la sonde, le courant de boucle, la tension sur le shunt et le code du CAN. Choisissez le nombre de bits qui donne une résolution d’au plus 0,1 °C. Estimez l’incertitude de type A sur 10 mesures, l’incertitude de type B de la sonde et du CAN, puis donnez le résultat sous la forme T = valeur ± U."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

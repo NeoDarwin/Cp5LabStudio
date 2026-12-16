@@ -11,7 +11,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 3 | 3.5.0 | Mission « Parking connecté » : boucle inductive, oscillateur LC | Livrée |
 | 4 | 3.6.0 | Mission « Supervision industrielle » : RS485, trame, mesure différentielle, terminaison | Livrée |
 | 5 | 3.7.0 | Mission « Capteurs connectés » (LoRaWAN et antennes) : PIRE, bilan de liaison, modulation chirp, SF, temps d’émission, antenne λ/4 (diagramme de rayonnement reporté) | Livrée |
-| 6 | 3.8.0 | Mission « Capteurs IoT » : chaîne de mesure, CAN, Shannon, incertitudes A et B | À faire |
+| 6 | 3.8.0 | Mission « Chambre froide » (capteurs et CAN) : PT100, boucle 4–20 mA, CAN, Shannon, incertitudes A et B | Livrée |
 | 7 | 3.9.0 | Mission « Énergie » : PUE d'un datacenter, budget PoE, autonomie d'un capteur | À faire |
 | 8 | 4.0.0 | 3D glTF et three.js embarqué, jumeau numérique Unity WebGL | À faire |
 | 9 | 4.1.0 | Fibre optique, boucle fermée (MLI, ventilation), fonctions ER (AOP, alimentation) | À faire |

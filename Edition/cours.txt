@@ -694,6 +694,52 @@ L’antenne fouet du capteur est un monopôle quart d’onde, posé sur un plan 
 ##Conclure
 Rédigez le bilan dans l’ordre : PIRE, pertes, puissance reçue, comparaison à la sensibilité, marge. Justifiez ensuite le SF retenu et vérifiez que l’intervalle de mesure respecte le rapport cyclique.
 !Pour les questions Q65 à Q69 du sujet IR 2025 et Q61 à Q80 du sujet ER, ce même raisonnement s’applique aux données de l’énoncé.
+#coldroom|De la température au courant
+##La chaîne de mesure
+Dans une chambre froide pharmaceutique, la température doit rester entre 2 et 8 °C et chaque mesure peut être auditée. Elle traverse plusieurs maillons : la sonde la transforme en résistance, le transmetteur en courant, le shunt en tension, puis le CAN en nombre.
+@Maillon|Entrée|Sortie
+@Sonde PT100|Température (°C)|Résistance (Ω)
+@Transmetteur|Résistance (Ω)|Courant 4–20 mA
+@Shunt de l’automate|Courant (mA)|Tension (V)
+@CAN n bits|Tension (V)|Code entier N
+##La sonde PT100
+Le platine voit sa résistance augmenter presque linéairement avec la température. La PT100 vaut 100 Ω à 0 °C.
+*R=R_0\,(1+\alpha T)\qquad R_0=100\,\Omega\quad\alpha=3{,}85\times10^{-3}\,{}^{\circ}\mathrm{C}^{-1}
+=R(4\,{}^{\circ}\mathrm{C})=100\times(1+0{,}00385\times4)=101{,}54\,\Omega
+!La sonde n’est jamais parfaite : en classe B, la tolérance vaut ± (0,3 + 0,005·|T|) °C, soit ± 0,32 °C à 4 °C.
+#coldroom|La boucle de courant 4–20 mA
+##Pourquoi un courant ?
+Sur plusieurs dizaines de mètres en milieu industriel, une tension serait faussée par la résistance des fils et les parasites. Un courant reste le même tout le long de la boucle. Le transmetteur impose donc un courant proportionnel à la température.
+*I=4+16\,\frac{T-T_{min}}{T_{max}-T_{min}}\quad(\mathrm{mA})
+=I(4\,{}^{\circ}\mathrm{C})=4+16\times\frac{4-(-50)}{50-(-50)}=12{,}64\,\mathrm{mA}
+##Le zéro décalé
+Le bas de l’échelle vaut 4 mA et non 0 mA. Un courant nul ne peut donc pas être une mesure : il révèle une coupure de fil ou un transmetteur hors tension. Selon la recommandation NAMUR NE 43, tout courant inférieur à 3,6 mA ou supérieur à 21 mA est un défaut.
+!L’automate doit traiter ce défaut comme une alarme distincte : afficher −50 °C pour un fil coupé ferait croire à une panne de froid.
+#coldroom|Convertir en numérique
+##Du courant à la tension
+L’entrée de l’automate place un shunt dans la boucle. Avec 250 Ω, la plage 4–20 mA devient 1–5 V.
+*U=R_s\,I\qquad S=\frac{R_s\times16\,\mathrm{mA}}{T_{max}-T_{min}}
+=U=250\times12{,}64\times10^{-3}=3{,}16\,\mathrm{V}\qquad S=\frac{250\times0{,}016}{100}=0{,}04\,\mathrm{V/{}^{\circ}C}
+##Le quantum et le code
+Un CAN de n bits découpe sa plage de référence en 2ⁿ pas égaux. Le code est la partie entière du rapport U/q.
+*q=\frac{V_{ref}}{2^{n}}\qquad N=E\left(\frac{U}{q}\right)
+=q=\frac{5}{1\,024}\approx4{,}88\,\mathrm{mV}\qquad N=E\left(\frac{3{,}16}{0{,}00488}\right)=647
+##Exemple résolu · Choisir le nombre de bits
+La résolution en température vaut q/S, où S est la sensibilité de la chaîne. Avec 10 bits : 4,88 mV/0,04 V/°C ≈ 0,122 °C, au-dessus de l’exigence de 0,1 °C. Avec 12 bits, q ≈ 1,22 mV et la résolution tombe à 0,031 °C : c’est le choix à retenir.
+=\frac{q}{S}=\frac{5/4\,096}{0{,}04}\approx0{,}031\,{}^{\circ}\mathrm{C}
+!Un shunt de 500 Ω doublerait la sensibilité, mais 20 mA donneraient 10 V : le CAN de référence 5 V saturerait.
+#coldroom|Échantillonner et exprimer un résultat
+##Le théorème de Shannon
+Le CAN mesure à intervalles réguliers Te. Pour reconstituer un signal, la fréquence d’échantillonnage doit dépasser le double de sa plus haute fréquence. Une température de chambre froide varie en quelques minutes : une mesure par seconde suffit largement. Une vibration de compresseur à 50 Hz demanderait plus de 100 mesures par seconde.
+*f_e>2\,f_{max}
+##Incertitudes de type A et B
+Le type A s’évalue par une série de n mesures répétées. Le type B s’évalue à partir des documentations : tolérance de la sonde, quantum du CAN.
+*u_A=\frac{s}{\sqrt{n}}\qquad u_{B,sonde}=\frac{a}{\sqrt{3}}\qquad u_{B,CAN}=\frac{q}{S\sqrt{12}}
+*u_c=\sqrt{u_A^2+u_{B,sonde}^2+u_{B,CAN}^2}\qquad U=2\,u_c
+=u_{B,sonde}=\frac{0{,}32}{\sqrt{3}}\approx0{,}18\,{}^{\circ}\mathrm{C}\qquad U\approx2\times0{,}195\approx0{,}39\,{}^{\circ}\mathrm{C}
+##Rédiger le résultat
+Avec les réglages du banc (10 mesures, bruit de 0,15 °C, CAN 10 bits), on écrit T = 4,00 ± 0,39 °C (k = 2) : la vraie valeur a environ 95 % de chances de se trouver dans cet intervalle. Ici, c’est la sonde qui domine l’incertitude : passer en classe A améliorerait davantage le résultat qu’un CAN 16 bits.
+!Arrondissez l’incertitude à deux chiffres significatifs au plus, puis la valeur à la même décimale.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

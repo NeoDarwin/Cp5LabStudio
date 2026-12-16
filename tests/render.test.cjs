@@ -22,7 +22,7 @@ const context=vm.createContext({URLSearchParams,history:{replaceState(){}},locat
 for(const f of ["catalog","lessons","app","visuals","course","bank","local","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
 vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
 const ev=s=>vm.runInContext(s,context);const ok=(c,m)=>{assert.ok(c,m);checks++};
-ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===9,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
+ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===10,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
 for(const k of ['missions','cours','tp']){
  ev('location.hash="#'+k+'";render()');
  const view=get('stage').innerHTML;
@@ -30,17 +30,17 @@ for(const k of ['missions','cours','tp']){
  ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,25','Taux par tuile '+k);
 }
 for(let n=0;n<5;n++)ok(ev('(()=>{let tmp=session.attempts.at(-1).scores[0];session.attempts.at(-1).scores[0]='+n+';const s=remaining(0);session.attempts.at(-1).scores[0]=tmp;return s})()').includes('>'+((4-n)*25)+'%</text>'),'Pourcentage '+n);
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","campus"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","campus"]){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
 ev('navigate("campus")');ok(get("stage").innerHTML.includes("Vérifier mes décisions"),"Recette");
 ev('location.hash="#carnet";render()');ok(get("stage").innerHTML.includes("Bilan de séance"),"Carnet");
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom"]){
  ev('navigate("'+id+'")');ok(get("stage").innerHTML.includes("Réglages du banc"),id+" controls");ok(get("metrics").innerHTML.includes("metric strong")===false,id+" result layout");
  const canvas=id==="wifi"?"radioScene":id==="parking"?"loopScene":"scope1";ok(get(canvas).cv.toBuffer("image/png").length>1000,id+" chart drawn");
  if(process.env.SCREENSHOT_DIR)fs.writeFileSync(path.join(process.env.SCREENSHOT_DIR,id+"-chart.png"),get(canvas).cv.toBuffer("image/png"));
@@ -64,6 +64,10 @@ ev('state.data.rs485.mystery=true;update()');ok(get("metrics").innerHTML.include
 ev('navigate("lora");update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Puissance reçue')&&get("metrics").innerHTML.includes("61,7"),"LoRa : trame reçue à SF7, 61,7 ms");ok(get("loraDetails").innerHTML.includes("105,2 dB")&&get("loraDetails").innerHTML.includes("8,64 cm"),"Bilan et antenne λ/4");ok(!get("metrics").innerHTML.includes('metric ok"><label>Marge'),"Marge SF7 inférieure à 10 dB");
 ev('state.data.lora.obstacles=40;state.data.lora.d=15;update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Puissance reçue'),"SF7 perdu à 15 km");ev('state.data.lora.sf="12";update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Puissance reçue')&&get("scope1-sub").innerHTML.includes("32,768"),"SF12 rétablit la liaison");
 ev('state.answers.lora={0:"1,024",1:"293",2:"105,2",3:"8,64",4:"augmente la portée mais allonge le temps d’émission"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM LoRa");
+ev('navigate("coldroom");update()');ok(get("metrics").innerHTML.includes("12,64")&&get("metrics").innerHTML.includes("647")&&get("metrics").innerHTML.includes('metric bad"><label>Résolution'),"Chaîne : 12,64 mA, N = 647, 10 bits insuffisants");ok(get("coldDetails").innerHTML.includes("4,883 mV")&&get("coldDetails").innerHTML.includes("T = 4,00 ± 0,39 °C"),"Quantum et résultat T ± U");
+ev('state.data.coldroom.bits="12";update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Résolution')&&/2\s?588/.test(get("metrics").textContent),"12 bits conformes");ev('state.data.coldroom.shunt="500";state.data.coldroom.t=20;update()');ok(get("metrics").innerHTML.includes("saturé"),"CAN saturé avec 500 Ω");
+ev('state.data.coldroom.shunt="250";state.data.coldroom.t=4;state.data.coldroom.wire="broken";update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Courant de boucle')&&get("coldDetails").innerHTML.includes("Mesure invalide"),"Coupure de boucle détectée");ev('state.data.coldroom.wire="ok"');
+ev('state.answers.coldroom={0:"92,3",1:"12,64",2:"4,88",3:"0,122",4:"Une coupure de la boucle"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM chaîne de mesure");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');

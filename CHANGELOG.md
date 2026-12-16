@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.8.0 — Étape 6 · Mission « Chambre froide » (capteurs, CAN et incertitudes)
+
+- Nouvelle mission, thème « acquérir l'information », dans la chambre froide d'une plateforme logistique pharmaceutique (2 à 8 °C, audit qualité) : sonde PT100, transmetteur 4–20 mA, shunt de l'automate et CAN.
+- Banc Web : chaîne de mesure animée (°C → Ω → mA → V → code → °C), réglage de l'échelle du transmetteur, du shunt, de la référence et du nombre de bits du CAN, détection de saturation et de coupure de boucle (< 3,6 mA, NAMUR NE 43), caractéristique I = f(T), effet de la quantification lors d'une ouverture de porte, 10 mesures répétées, incertitudes de type A et B (sonde classe A ou B, quantum) et résultat T ± U (k = 2).
+- Cours : 4 chapitres (chaîne et PT100, boucle 4–20 mA, quantum et code, Shannon et incertitudes), exemple résolu « Choisir le nombre de bits », 3 questions de vérification ; livret PDF régénéré (56 pages).
+- Maquette 3D `Blender/studio.py` (chambre froide et sonde, transmetteur, armoire d'acquisition) : `coldroom.blend`, `coldroom.fbx`, vignette et modèle Web.
+- Unity : banc rapide « nombre de bits du CAN ».
+- Moteur physique : `pt100`, `pt100Tol`, `loop420`, `adc`, `typeA`, `acquisition` (109 contrôles) ; 131 contrôles de rendu.
+
 ## 3.7.0 — Étape 5 · Mission « Capteurs connectés » (LoRaWAN et antennes)
 
 - Nouvelle mission, thème « transporter l'information », calquée sur les sujets E4 2025 (IR Q65–Q69, ER Q61–Q80) : un capteur de niveau de réservoir doit joindre une passerelle LoRaWAN à 868 MHz située à plusieurs kilomètres.

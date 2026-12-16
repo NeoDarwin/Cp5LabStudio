@@ -48,5 +48,17 @@
   const loraAirtime=({sf,bw=125e3,cr=1,pl,preamble=8,crc=1,ih=0})=>{const ts=loraSymbol(sf,bw),de=ts>=16e-3?1:0,n=8+Math.max(Math.ceil((8*pl-4*sf+28+16*crc-20*ih)/(4*(sf-2*de)))*(cr+4),0);return {ts,de,symbols:n,preamble:(preamble+4.25)*ts,payload:n*ts,toa:(preamble+4.25)*ts+n*ts}};
   const quarterWave=f=>c/f/4;
   const lora=({pe,ge=0,cable=0,gr=0,obstacles=0,fMHz=868,dKm,sf,pl=25,duty=.01})=>{const pire=pe+ge-cable,loss=fsl(fMHz,dKm),pr=pire-loss-obstacles+gr,sens=loraSens[sf],margin=pr-sens,air=loraAirtime({sf,pl}),maxLoss=pire+gr-obstacles-sens;return {pire,loss,pr,sens,margin,ok:margin>=0,rate:loraRate(sf),...air,interval:air.toa/duty,maxD:10**((maxLoss-32.45-20*Math.log10(fMHz))/20),lambda:c/(fMHz*1e6),quarter:quarterWave(fMHz*1e6)}};
-  return {loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  const pt100=(t,r0=100,alpha=3.85e-3)=>r0*(1+alpha*t);
+  const pt100Tol=(t,cls="B")=>cls==="A"?.15+.002*Math.abs(t):.3+.005*Math.abs(t);
+  const loop420=(t,tmin,tmax)=>Math.min(20.5,Math.max(3.8,4+16*(t-tmin)/(tmax-tmin)));
+  const adc=(u,vref,n)=>{const q=vref/2**n,code=Math.min(2**n-1,Math.max(0,Math.floor(u/q)));return {q,code,saturated:u>=vref}};
+  const typeA=values=>{const n=values.length,mean=values.reduce((a,b)=>a+b,0)/n,s=Math.sqrt(values.reduce((a,v)=>a+(v-mean)**2,0)/(n-1));return {n,mean,s,u:s/Math.sqrt(n)}};
+  const NOISE=[.8,-1.1,.3,1.6,-.4,-1.3,.6,-.2,1,-.9];
+  const acquisition=({t,tmin=-50,tmax=50,shunt=250,bits=10,vref=5,broken=false,noise=0,cls="B"})=>{
+   const sens=shunt*.016/(tmax-tmin),r=pt100(t),i=broken?0:loop420(t,tmin,tmax),u=i*1e-3*shunt,a=adc(u,vref,bits);
+   const read=code=>tmin+((code+.5)*a.q/shunt*1e3-4)/16*(tmax-tmin);
+   const readings=NOISE.map(k=>read(adc(loop420(t+k*noise,tmin,tmax)*1e-3*shunt,vref,bits).code));
+   const A=typeA(readings),tol=pt100Tol(t,cls),uSensor=tol/Math.sqrt(3),uQ=a.q/Math.sqrt(12)/sens,uc=Math.sqrt(A.u**2+uSensor**2+uQ**2);
+   return {r,i,u,...a,sens,resolution:a.q/sens,tRead:broken?NaN:read(a.code),fault:i<3.6,inRange:t>=tmin&&t<=tmax,readings,mean:A.mean,s:A.s,uA:A.u,tol,uSensor,uQ,uc,U:2*uc}};
+  return {pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

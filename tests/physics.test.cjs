@@ -1,6 +1,7 @@
 const assert=require("node:assert/strict");const P=require("../Web/src/physics.js");let count=0;
 const close=(actual,want,tol=1e-8)=>{assert.ok(Math.abs(actual-want)<=tol,actual+" != "+want);count++};
 const eq=(a,b)=>{assert.deepEqual(a,b);count++};
+const ok=(c,m)=>{assert.ok(c,m);count++};
 let rc=P.rc(10000,100e-9);close(rc.tau,.001);close(rc.fc,159.154943,1e-5);close(P.rcStep(rc.tau,rc.tau,5),3.1606028,1e-6);close(P.rcGain(rc.fc,rc.tau),1/Math.sqrt(2));close(P.rcStep(0,.001,5,3),3);close(P.rcStep(.003,.001,1,5),1+4*Math.exp(-3));
 close(P.digitalGain(.112,.888,0,10000),1);close(P.digitalGain(.112,.888,2000,10000),.1005899284);close(P.digitalGain(.112,.888,2500,10000),.0837467975);close(P.threshold(.112,.888,.1,10000),2013.803851,1e-5);eq(P.threshold(.1,1.01,.1,10000),null);close(P.filter([10,10],.112,.888)[0],1.12);close(P.filter([10,10],.112,.888)[1],2.11456);close(P.filter(Array(200).fill(10),.112,.888).at(-1),10,1e-8);
 close(P.dbm(100),20);close(P.mw(20),100);close(P.wavelength(2.4e9),.125);let l=P.link({pe:20,f:2.4e9,d:79,p:20,gr:4,sensitivity:-74});close(l.maxLoss,78);close(l.maxD,79.0103,.02);close(l.pr,-74,.01);close(l.pire,20);let lg=P.link({pe:14,ge:2,f:868e6,d:.1e3,p:0,gr:0,sensitivity:-136});close(lg.pire,16);close(P.fsl(868,.1),lg.alpha,.01);close(P.fsl(2400,.079),l.alpha,.01);close(P.fsl(868,.1),71.22,.01);let l2=P.link({pe:20,f:5e9,d:79,p:20,gr:4,sensitivity:-74});assert.ok(l2.maxD<l.maxD);count++;
@@ -13,6 +14,13 @@ close(P.loraSymbol(7)*1e3,1.024);close(P.loraRate(12),292.97,.01);close(P.loraRa
 let at=P.loraAirtime({sf:7,pl:25});eq(at.symbols,48);close(at.toa*1e3,61.696,1e-3);let at12=P.loraAirtime({sf:12,pl:12});eq(at12.de,1);eq(at12.symbols,23);close(at12.toa*1e3,1155.072,1e-3);
 close(P.quarterWave(868e6)*100,8.6406,1e-3);let lo=P.lora({pe:14,ge:2,cable:1,gr:6,dKm:5,sf:7,pl:25});close(lo.pire,15);close(lo.loss,105.2,.01);close(lo.pr,-84.2,.01);close(lo.margin,38.8,.01);eq(lo.ok,true);close(lo.interval,6.1696,1e-4);
 eq(P.lora({pe:14,gr:6,obstacles:40,dKm:15,sf:7}).ok,false);eq(P.lora({pe:14,gr:6,obstacles:40,dKm:15,sf:12}).ok,true);close(P.lora({pe:14,gr:0,dKm:1,sf:7}).maxD,P.lora({pe:14,gr:0,dKm:3,sf:7}).maxD);
+close(P.pt100(-20),92.3,1e-9);close(P.pt100(0),100);close(P.pt100Tol(4),.32);close(P.pt100Tol(-10,"A"),.17);
+close(P.loop420(4,-50,50),12.64);close(P.loop420(-50,-50,50),4);close(P.loop420(-80,-50,50),3.8);close(P.loop420(90,-50,50),20.5);
+let ad=P.adc(3.16,5,10);close(ad.q*1e3,4.8828125);eq(ad.code,647);eq(P.adc(6,5,10).code,1023);eq(P.adc(6,5,10).saturated,true);
+let ta=P.typeA([1,2,3,4]);close(ta.mean,2.5);close(ta.s,1.2909944,1e-6);close(ta.u,.6454972,1e-6);
+let aq=P.acquisition({t:4});close(aq.resolution,.1220703125);close(aq.sens,.04);eq(aq.fault,false);close(aq.uA,0);close(aq.uSensor,.32/Math.sqrt(3));
+let aq12=P.acquisition({t:4,bits:12,noise:.2});close(aq12.resolution,.030517578125);eq(aq12.code,2588);ok(Math.abs(aq12.tRead-4)<aq12.resolution);ok(aq12.uA>0);ok(aq12.U>2*aq12.uSensor);
+eq(P.acquisition({t:4,broken:true}).fault,true);eq(P.acquisition({t:4,broken:true}).code,0);eq(P.acquisition({t:20,shunt:500}).saturated,true);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);

@@ -8,6 +8,7 @@ const checks={
  parking:["Une boucle de 5 m × 2 m comporte 3 spires. Quelle est son inductance avec L = P·(N² + N) ?","µH",168,0.5,"Le périmètre vaut 14 m. Multipliez-le par 3² + 3 = 12."],
  rs485:["On mesure Tb = 110 µs sur un bus prévu à 9 600 bit/s. Quel est l’écart relatif de débit, en % (avec son signe) ?","%",-5.3,0.05,"D = 1/110 µs ≈ 9 091 bit/s. Retranchez 9 600 puis divisez par 9 600."],
  lora:["À SF12 et BW = 125 kHz, quelle est la durée d’un symbole LoRa, en ms ?","ms",32.768,0.01,"Ts = 2^SF/BW = 4 096/125 000 s. Convertissez en millisecondes."],
+ coldroom:["Un CAN 12 bits de référence 5 V mesure la tension d’un shunt de 250 Ω sur une boucle 4–20 mA calibrée de −50 à +50 °C. Quelle est sa résolution en °C ?","°C",0.031,0.002,"q = 5/4 096 V ; sensibilité = 250 × 0,016/100 = 0,04 V/°C ; résolution = q/sensibilité."],
  campus:["Un équipement doit garder au moins 8 dB de marge. La mesure donne 7,7 dB. Quel est l’écart signé à l’exigence ?","dB",-.3,.001,"Pour une limite basse, retranchez la limite de la mesure. Une valeur négative indique un manque."]
 };
 function equation(i,primary){
@@ -35,6 +36,7 @@ const objectives={
  parking:['CIEL 2025 IR · Q46 à Q53 · ER · Q47 à Q60','Dimensionner la boucle, calculer la fréquence de l’oscillateur et conclure sur la détection.','Une boucle de 3 m × 2 m comporte 4 spires et un condensateur de 150 nF. Calculez L, f0, puis la fréquence quand un véhicule réduit L de 1 %.','P = 10 m et L = 10 × (16 + 4) = 200 µH. f0 = 1/(2π√(200 × 10⁻⁶ × 150 × 10⁻⁹)) ≈ 29,06 kHz. Avec L × 0,99, f1 = f0/√0,99 ≈ 29,21 kHz, soit environ 146 Hz de plus.'],
  rs485:['CIEL 2025 IR · Q54 à Q64','Séparer une erreur de configuration d’un défaut de câble, chiffres à l’appui.','Sur un bus à 9 600 bit/s, quatre bits identiques durent 432 µs. Un écho de même signe revient 3,5 µs après l’impulsion, avec v = 2,0 × 10⁸ m/s. Concluez.','Tb = 432/4 = 108 µs, donc D ≈ 9 259 bit/s et l’écart vaut −3,55 % : la configuration est dans la tolérance. L’écho positif indique une coupure à 2,0 × 10⁸ × 3,5 × 10⁻⁶ / 2 = 350 m. Il faut réparer le câble puis refaire les deux tests.'],
  lora:['CIEL 2025 IR · Q65 à Q69 · ER · Q61 à Q80','Justifier le choix d’un facteur d’étalement par un bilan de liaison chiffré.','Un capteur émet 14 dBm avec une antenne de 0 dBi vers une passerelle de 6 dBi, à 8 km et 868 MHz. La végétation ajoute 35 dB. Quel est le plus petit SF utilisable ? Combien dure une trame de 25 octets à SF10 et quel intervalle impose le rapport cyclique de 1 % ?','FSL = 32,45 + 20 log 868 + 20 log 8 ≈ 109,3 dB, donc PR = 14 − 109,3 − 35 + 6 ≈ −124,3 dBm. SF7 (−123 dBm) échoue ; SF8 (−126 dBm) passe avec 1,7 dB de marge seulement : SF9 ou SF10 sont plus sûrs. À SF10, Ts = 8,192 ms et la trame compte 12,25 + 38 symboles, soit environ 0,41 s ; il faut attendre au moins 41 s entre deux trames.'],
+ coldroom:['CIEL · Acquérir l’information · Incertitudes','Dimensionner une chaîne d’acquisition et exprimer un résultat de mesure avec son incertitude.','Un transmetteur 0…+100 °C alimente un shunt de 100 Ω lu par un CAN 10 bits de référence 2,5 V. Calculez le courant et le code à 37 °C, puis la résolution. La sonde de classe A donne ± 0,224 °C et 10 mesures ont un écart type de 0,05 °C : donnez U.','I = 4 + 16 × 0,37 = 9,92 mA, U = 0,992 V, q = 2,5/1 024 ≈ 2,44 mV, N = 406. Sensibilité = 100 × 0,016/100 = 0,016 V/°C, résolution ≈ 0,153 °C. uA = 0,05/√10 ≈ 0,016 °C, uB sonde = 0,224/√3 ≈ 0,129 °C, uB CAN = 0,153/√12 ≈ 0,044 °C ; uc ≈ 0,137 °C et U ≈ 0,27 °C.'],
  campus:['Synthèse · SN 2021 Q35 à Q54','Relier chaque décision à une mesure et rédiger un avis justifié.','Le délai maximal doit rester strictement inférieur à 5 ms. Le banc affiche 5,00 ms et le relevé non arrondi indique 5,003 ms. Quel avis écrivez-vous ?','Le relevé dépasse la limite de 0,003 ms, soit 3 µs. Émettez une réserve, proposez une résistance plus faible à capacité identique, puis demandez une nouvelle mesure du délai et un contrôle des rebonds.']
 };
 function reader(l){
@@ -116,6 +118,11 @@ lora:[
  ["Que fait une passerelle LoRaWAN ?","Elle relaie les trames radio vers le serveur de réseau","Elle déchiffre et stocke les mesures","Elle alimente les capteurs",0,"La passerelle ne lit pas les données chiffrées : elle les transmet par IP au serveur de réseau."],
  ["Passer de SF7 à SF8…","double la durée d’un symbole","divise la portée par deux","double le débit",0,"Ts = 2^SF/BW : un SF de plus double Ts et améliore la sensibilité d’environ 3 dB."],
  ["Une trame dure 0,4 s. Avec un rapport cyclique de 1 %, quel intervalle minimal entre deux trames ?","4 s","40 s","400 s",1,"T = 0,4/0,01 = 40 s."]
+],
+coldroom:[
+ ["Pourquoi transmettre la mesure en 4–20 mA plutôt qu’en tension ?","Le courant est le même tout le long de la boucle","Le courant consomme moins","Le courant est plus précis que le CAN",0,"La résistance des fils et les parasites faussent une tension, pas le courant imposé dans une boucle série."],
+ ["Passer d’un CAN 10 bits à 12 bits…","divise le quantum par 4","divise le quantum par 2","multiplie la plage par 4",0,"q = Vref/2ⁿ : deux bits de plus divisent q par 2² = 4."],
+ ["Une température varie au plus à 0,1 Hz. Quelle fréquence d’échantillonnage minimale ?","0,05 Hz","Plus de 0,2 Hz","10 Hz exactement",1,"Shannon : fe > 2 fmax = 0,2 Hz."]
 ],
 campus:[
  ["Un délai de 4 ms satisfait-il « moins de 4 ms » ?","Oui","Non","Toujours après arrondi",1,"La condition est stricte. Une valeur égale à la limite est refusée."],

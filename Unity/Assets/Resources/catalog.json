@@ -201,6 +201,31 @@
       ]
     },
     {
+      "id": "coldroom",
+      "name": "Chambre froide",
+      "topic": "Chaîne de mesure, CAN et incertitudes",
+      "role": "Technicien en instrumentation",
+      "job": "Une plateforme logistique pharmaceutique doit garder ses médicaments entre 2 et 8 °C. La sonde PT100 de la chambre froide passe par un transmetteur 4–20 mA puis par la carte d’acquisition de l’automate. L’auditeur qualité exige une mesure résolue au dixième de degré et une incertitude chiffrée.",
+      "example": "À 4 °C, I = 4 + 16 × 54/100 = 12,64 mA et U = 250 × 12,64 mA = 3,16 V. Avec un CAN 10 bits sous 5 V, q ≈ 4,88 mV ; la sensibilité vaut 0,04 V/°C, d’où une résolution de 0,12 °C : trop grossière. Avec 12 bits, elle tombe à 0,03 °C.",
+      "deliver": "Calculez la résistance de la sonde, le courant de boucle, la tension sur le shunt et le code du CAN. Choisissez le nombre de bits qui donne une résolution d’au plus 0,1 °C. Estimez l’incertitude de type A sur 10 mesures, l’incertitude de type B de la sonde et du CAN, puis donnez le résultat sous la forme T = valeur ± U.",
+      "groups": [
+        "Sonde",
+        "Transmetteur",
+        "Acquisition"
+      ],
+      "course": "La chaîne de mesure\nCapteur, conditionnement, transmission puis conversion : chaque maillon transforme la grandeur et peut ajouter une erreur. On suit les unités à chaque étape : °C, Ω, mA, V puis code numérique.\n\nLe quantum et la résolution\nUn CAN de n bits et de référence Vref découpe la plage en 2^n pas de q = Vref/2^n. Ramené en degrés par la sensibilité de la chaîne, ce pas donne la résolution en température.\n\nExprimer un résultat\nL’incertitude de type A vient de la dispersion de mesures répétées, celle de type B des documentations : tolérance de la sonde, quantum du CAN. On les combine puis on élargit avec k = 2.\n\nExemple\nÀ 4 °C, I = 4 + 16 × 54/100 = 12,64 mA et U = 250 × 12,64 mA = 3,16 V. Avec un CAN 10 bits sous 5 V, q ≈ 4,88 mV ; la sensibilité vaut 0,04 V/°C, d’où une résolution de 0,12 °C : trop grossière. Avec 12 bits, elle tombe à 0,03 °C.",
+      "names": [
+        "Sonde",
+        "Transmetteur",
+        "Acquisition"
+      ],
+      "details": [
+        "La PT100 est une résistance de platine qui vaut 100 Ω à 0 °C et augmente de 0,385 Ω par degré. En classe B, sa tolérance vaut ± (0,3 + 0,005·|T|) °C.",
+        "Le transmetteur convertit la plage −50 à +50 °C en un courant de 4 à 20 mA. Le zéro décalé à 4 mA permet de détecter une coupure de fil : 0 mA n’est jamais une mesure.",
+        "Un shunt de 250 Ω transforme le courant en tension de 1 à 5 V. Le CAN de l’automate, de référence 5 V, la convertit en un code entier de n bits."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",
