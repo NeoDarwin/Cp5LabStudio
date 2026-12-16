@@ -23,3 +23,4 @@ Thumbs.db
 .DS_Store
 # Archive Docker déjà fournie localement. Un build Docker utilise Web et server.py.
 /cp5labstudio-*-amd64.tar
+/cp5labstudio-*-amd64.tar.sha256

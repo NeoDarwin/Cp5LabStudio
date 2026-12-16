@@ -1,0 +1,84 @@
+# Publication d'une version : pousser un tag vX.Y.Z identique au fichier VERSION.
+#   git tag -a v3.2.0 -m "CP5LabStudio 3.2.0" && git push origin v3.2.0
+# Produit :
+#   - ghcr.io/neodarwin/cp5labstudio:X.Y et :X.Y.Z
+#   - Docker Hub neodarwin/cp5labstudio:X.Y et :X.Y.Z si les secrets DOCKERHUB_USERNAME et DOCKERHUB_TOKEN existent
+#   - une Release GitHub avec cp5labstudio-X.Y-amd64.tar et son empreinte .sha256
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Le tag Git doit correspondre au fichier VERSION
+        id: v
+        run: |
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          test "${GITHUB_REF_NAME}" = "v${VERSION}" || { echo "Tag ${GITHUB_REF_NAME} ≠ VERSION ${VERSION}"; exit 1; }
+          python -B outils/version.py --check
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=$(echo "$VERSION" | cut -d. -f1,2)" >> "$GITHUB_OUTPUT"
+      - name: Tests
+        run: |
+          python -B tests/check.py
+          npm ci
+          npm test
+      - name: Construction de l'image
+        run: |
+          docker build --pull --build-arg VERSION=${{ steps.v.outputs.version }} \
+            -t neodarwin/cp5labstudio:${{ steps.v.outputs.tag }} \
+            -t neodarwin/cp5labstudio:${{ steps.v.outputs.version }} \
+            -t ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.tag }} \
+            -t ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.version }} .
+      - name: Contrôle de santé
+        run: |
+          docker run -d --name cp5rel --read-only --cap-drop=ALL -p 127.0.0.1:8086:8080 neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8086/health && break; sleep 1; done
+          test "$(curl -fsS http://127.0.0.1:8086/health)" = "CP5-${{ steps.v.outputs.tag }}"
+          docker rm -f cp5rel
+      - name: Archive hors ligne pour les postes de classe
+        run: |
+          TAR=cp5labstudio-${{ steps.v.outputs.tag }}-amd64.tar
+          docker save neodarwin/cp5labstudio:${{ steps.v.outputs.tag }} -o "$TAR"
+          sha256sum "$TAR" > "$TAR.sha256"
+      - name: Publication GHCR
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
+          docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.version }}
+      - name: Publication Docker Hub (facultative)
+        if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
+          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.version }}
+      - name: Release GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=${{ steps.v.outputs.version }}
+          awk -v v="$V" '$0 ~ "^## "v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          printf '\n**Image Docker** : `ghcr.io/neodarwin/cp5labstudio:%s` (alias `%s`).\n' "${{ steps.v.outputs.tag }}" "$V" >> notes.md
+          gh release create "v$V" --title "CP5LabStudio $V" --notes-file notes.md \
+            cp5labstudio-${{ steps.v.outputs.tag }}-amd64.tar cp5labstudio-${{ steps.v.outputs.tag }}-amd64.tar.sha256

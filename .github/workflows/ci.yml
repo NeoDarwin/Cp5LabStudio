@@ -1,0 +1,54 @@
+# Contrôles à chaque push et pull request : tests, cohérence de version, image Docker.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Cohérence de la version (VERSION, package.json, compose, titre)
+        run: python -B outils/version.py --check
+      - name: Serveur statique
+        run: python -B tests/check.py
+      - name: Dépendances de test
+        run: npm ci
+      - name: Physique, cours, session, rendu
+        run: npm test
+
+  image:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Construction de l'image
+        run: |
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          docker build --pull --build-arg VERSION="$VERSION" -t cp5labstudio:ci .
+      - name: Contrôle du conteneur en lecture seule
+        run: |
+          TAG=$(cut -d. -f1,2 VERSION)
+          docker run -d --name cp5ci --read-only --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8086:8080 cp5labstudio:ci
+          for i in $(seq 1 20); do curl -fsS -H 'Host: 127.0.0.1' http://127.0.0.1:8086/health && break; sleep 1; done
+          test "$(curl -fsS http://127.0.0.1:8086/health)" = "CP5-$TAG"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8086/api)" = "405"
+          test "$(docker inspect -f '{{len .Mounts}} {{.HostConfig.ReadonlyRootfs}}' cp5ci)" = "0 true"
+          docker rm -f cp5ci

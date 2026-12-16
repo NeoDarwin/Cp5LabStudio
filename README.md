@@ -1,19 +1,19 @@
-# CP5LabStudio 3.1 · Séance temporaire
+# CP5LabStudio 3.2 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
 ## Première utilisation
 
-Sous Windows x64, décompressez l’intégralité du ZIP. Démarrez Docker Desktop en mode conteneurs Linux. Ouvrez Lancer-CP5Lab.cmd puis utilisez [le laboratoire 3.1](http://127.0.0.1:8086/). Les six missions, les cours, les maquettes, les exercices et les TP fonctionnent sans service distant. Les liens Éduscol consultés volontairement nécessitent Internet.
+Sous Windows x64, récupérez le dossier du dépôt et, depuis la page Releases, l’archive `cp5labstudio-X.Y-amd64.tar` de la version voulue avec son fichier `.sha256`. Placez-les à la racine du dossier. Démarrez Docker Desktop en mode conteneurs Linux. Ouvrez Lancer-CP5Lab.cmd puis utilisez [le laboratoire](http://127.0.0.1:8086/). Les six missions, les cours, les maquettes, les exercices et les TP fonctionnent sans service distant. Les liens Éduscol consultés volontairement nécessitent Internet.
 
 Pour une installation manuelle, ouvrez PowerShell dans le dossier contenant le TAR.
 
 ```powershell
-docker load -i cp5labstudio-3.1-amd64.tar
-docker run -d --name cp5lab31 --pull=never --read-only --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8086:8080 neodarwin/cp5labstudio:3.1
+docker load -i cp5labstudio-3.2-amd64.tar
+docker run -d --name cp5lab32 --pull=never --read-only --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8086:8080 neodarwin/cp5labstudio:3.2
 ```
 
-Démarrez ensuite le serveur avec `docker start cp5lab31` puis ouvrez le navigateur. Pour arrêter, utilisez `docker stop cp5lab31`. Docker relance le serveur de cours. Une nouvelle page commence une séance vierge. Arrêter Docker ne ferme pas un onglet déjà ouvert.
+Démarrez ensuite le serveur avec `docker start cp5lab32` puis ouvrez le navigateur. Pour arrêter, utilisez `docker stop cp5lab32`. Toutes les versions 3.x utilisent le port 8086 : arrêtez l’ancienne version avant de lancer la nouvelle. Docker relance le serveur de cours. Une nouvelle page commence une séance vierge. Arrêter Docker ne ferme pas un onglet déjà ouvert.
 
 La version 3.0 utilise habituellement le port 8085. Le nouveau conteneur utilise 8086 pour éviter toute confusion et ne monte aucun volume. Les résultats existants de la 3.0 et son volume cp5-parcours ne sont ni transférés ni supprimés. Si nécessaire, reportez les résultats utiles dans PRONOTE, puis appliquez la procédure d’effacement convenue avec l’établissement pour les anciens volumes et fichiers. Vérifiez aussi les anciens exports et sauvegardes. Évitez de distribuer les deux versions ensemble.
 
@@ -45,23 +45,39 @@ Pour conserver les données exclusivement dans PRONOTE, montrez le bilan à l’
 
 ## Publication par l’enseignant
 
-Le fichier Publier-Neodarwin.cmd est réservé au responsable du dépôt. Le nom local neodarwin/cp5labstudio:3.1 ne prouve pas une publication. Vérifiez la destination et la visibilité souhaitées. Le script vérifie le SHA-256 du TAR, charge l’image, lui applique le nom sélectionné et exécute docker push. En cas de refus, il propose de vous connecter au registre avec Docker sur votre poste. Ne communiquez aucun secret par messagerie. Aucun accès à PRONOTE n’est nécessaire.
+Le fichier Publier-Neodarwin.cmd est réservé au responsable du dépôt. Le nom local neodarwin/cp5labstudio:X.Y ne prouve pas une publication. Vérifiez la destination et la visibilité souhaitées. Le script lit le fichier VERSION, vérifie le SHA-256 du TAR avec son fichier `.sha256`, charge l’image, lui applique le nom sélectionné et exécute docker push. En cas de refus, il propose de vous connecter au registre avec Docker sur votre poste. Ne communiquez aucun secret par messagerie. Aucun accès à PRONOTE n’est nécessaire.
 
-- Docker Hub utilise `neodarwin/cp5labstudio:3.1`.
-- Le registre local utilise `localhost:5000/neodarwin/cp5labstudio:3.1`. Depuis un autre poste, utilisez le nom réseau du serveur du registre à la place de localhost.
-- GitHub Container Registry utilise `ghcr.io/neodarwin/cp5labstudio:3.1`.
+- Docker Hub utilise `neodarwin/cp5labstudio:X.Y`.
+- Le registre local utilise `localhost:5000/neodarwin/cp5labstudio:X.Y`. Depuis un autre poste, utilisez le nom réseau du serveur du registre à la place de localhost.
+- GitHub Container Registry utilise `ghcr.io/neodarwin/cp5labstudio:X.Y`.
 
-Seule l’étiquette 3.1 est visée. Le script ne modifie pas latest. La réussite est indiquée par le digest renvoyé par docker push. Après publication, la classe peut utiliser docker pull sur le nom exact, puis docker run avec la même référence. Aucun volume de données ne doit être monté.
+Seule l’étiquette X.Y de la version courante est visée. Le script ne modifie pas latest. La réussite est indiquée par le digest renvoyé par docker push. Après publication, la classe peut utiliser docker pull sur le nom exact, puis docker run avec la même référence. Aucun volume de données ne doit être monté.
+
+## Versions et images Docker
+
+Le fichier `VERSION` (X.Y.Z) est la seule source du numéro de version. Tout en découle :
+
+| Élément | Règle | Exemple pour 3.2.0 |
+|---|---|---|
+| Tag Git et Release GitHub | vX.Y.Z | v3.2.0 |
+| Image Docker | neodarwin/cp5labstudio:X.Y (et :X.Y.Z) | neodarwin/cp5labstudio:3.2 |
+| Image GHCR | ghcr.io/neodarwin/cp5labstudio:X.Y | ghcr.io/neodarwin/cp5labstudio:3.2 |
+| Archive hors ligne | cp5labstudio-X.Y-amd64.tar + .sha256 | cp5labstudio-3.2-amd64.tar |
+| Conteneur créé par les lanceurs | cp5labXY | cp5lab32 |
+| Réponse de /health | CP5-X.Y | CP5-3.2 |
+
+Pour changer de version : `python -B outils/version.py 3.3.0`, complétez CHANGELOG.md, commitez, puis `git tag -a v3.3.0 -m "CP5LabStudio 3.3.0"` et `git push origin v3.3.0`. Le workflow Release vérifie que le tag correspond à VERSION, lance les tests, construit l’image, la publie sur GHCR (et sur Docker Hub si les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` sont définis) et joint l’archive TAR à la Release. Les étapes prévues sont décrites dans ROADMAP.md.
 
 ## Vérification et maintenance
 
 Verifier-Docker.cmd contrôle l’absence de volume, la lecture seule et le rejet des requêtes d’écriture sur un conteneur temporaire. Le test et les lanceurs Windows doivent être exécutés sur un poste pilote Docker Desktop. Les tests de la version fournie ont été réalisés sur les composants extraits, dont le serveur, et sur un document simulé pour l’interface.
 
-Le Dockerfile permet de reconstruire l’image avec `docker build --pull -t neodarwin/cp5labstudio:3.1 .`. Le compose.yaml est une autre méthode de lancement une fois l’image chargée. Les questions de l’image sont dans Web/src/bank.js. Pour adapter les séries, éditez questions.py puis exécutez `python -B regenerer.py` (Windows) ou `python3 -B regenerer.py` (Linux) et reconstruisez. Le lanceur de publication utilise exclusivement le TAR fourni avec son empreinte. Pour une image modifiée, choisissez une nouvelle étiquette et publiez votre propre construction.
+Le Dockerfile permet de reconstruire l’image avec `docker build --pull --build-arg VERSION=3.2.0 -t neodarwin/cp5labstudio:3.2 .`. Le compose.yaml est une autre méthode de lancement une fois l’image chargée. Les questions de l’image sont dans Web/src/bank.js. Pour adapter les séries, éditez questions.py puis exécutez `python -B regenerer.py` (Windows) ou `python3 -B regenerer.py` (Linux) et reconstruisez. Le lanceur de publication utilise exclusivement le TAR fourni avec son empreinte. Pour une image modifiée, changez de version (voir ci-dessous) et publiez votre propre construction.
 
 Commandes de contrôle disponibles avec Python 3.12+ et Node 22+. Le dernier test nécessite aussi @napi-rs/canvas (`npm install`). Sous Windows, remplacez `python3` par `python`, ou par `py -3` si le lanceur Python est installé.
 
 ```text
+python3 -B outils/version.py --check
 python3 -B tests/check.py
 node tests/session.test.cjs
 node tests/physics.test.cjs

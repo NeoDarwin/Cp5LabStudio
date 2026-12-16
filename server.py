@@ -2,7 +2,10 @@
 import os, re, signal, threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-ROOT=Path(__file__).resolve().parent/'Web'
+BASE=Path(__file__).resolve().parent
+ROOT=BASE/'Web'
+VERSION=(BASE/'VERSION').read_text(encoding='utf-8').strip()
+TAG='.'.join(VERSION.split('.')[:2])
 MIME={'.js':'text/javascript; charset=utf-8','.css':'text/css','.html':'text/html; charset=utf-8','.otf':'font/otf','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8','.png':'image/png','.pdf':'application/pdf'}
 FILES={'/'+p.relative_to(ROOT).as_posix():p for p in ROOT.rglob('*') if p.is_file() and p.suffix in MIME and not p.is_symlink()}
 FILES['/']=FILES['/index.html']
@@ -26,7 +29,7 @@ class Static(BaseHTTPRequestHandler):
         if self.command!='HEAD':self.wfile.write(payload)
     def do_GET(self):
         if not re.fullmatch(r'(localhost|127\.0\.0\.1)(:[0-9]{1,5})?',self.headers.get('Host','').lower()):return self.respond(403)
-        if self.path=='/health':return self.respond(200,b'CP5-3.1')
+        if self.path=='/health':return self.respond(200,('CP5-'+TAG).encode())
         p=FILES.get(self.path)
         if not p:return self.respond(404)
         self.respond(200,p.read_bytes(),MIME[p.suffix])
@@ -38,5 +41,5 @@ class Server(ThreadingHTTPServer):
 if __name__=='__main__':
     srv=Server((os.getenv('CP5_BIND','127.0.0.1'),int(os.getenv('CP5_PORT','8080'))),Static)
     signal.signal(signal.SIGTERM,lambda *_:threading.Thread(target=srv.shutdown,daemon=True).start())
-    print('CP5LabStudio 3.1 • serveur statique prêt',flush=True)
+    print('CP5LabStudio '+VERSION+' • serveur statique prêt',flush=True)
     srv.serve_forever(poll_interval=.15);srv.server_close()

@@ -8,23 +8,25 @@ Démarrez Docker Desktop en mode **conteneurs Linux**. Choisissez le lanceur sel
 
 | Usage | Lanceur | Adresse | Arrêt |
 |---|---|---|---|
-| Version de référence 3.1 | Lancer-CP5Lab.cmd | http://127.0.0.1:8086/ | Arreter-CP5Lab.cmd |
+| Version courante (fichier VERSION) | Lancer-CP5Lab.cmd | http://127.0.0.1:8086/ | Arreter-CP5Lab.cmd |
 | Développement Web | Lancer-Dev.cmd | http://127.0.0.1:8087/ | docker stop cp5lab-dev |
 
-Le lanceur de développement monte les sources Web et server.py en lecture seule dans Docker. Modifiez les fichiers sur Windows et actualisez le navigateur. Relancez le conteneur après ajout de fichiers ou modification du serveur. L’image 3.1 fournie reste inchangée. Un rechargement efface la séance en cours. Les deux modes gardent les résultats dans l’onglet uniquement. La saisie dans PRONOTE reste manuelle.
+Le lanceur de développement monte les sources Web et server.py en lecture seule dans Docker. Modifiez les fichiers sur Windows et actualisez le navigateur. Relancez le conteneur après ajout de fichiers ou modification du serveur. Le conteneur de développement utilise l’image de la version courante. Un rechargement efface la séance en cours. Les deux modes gardent les résultats dans l’onglet uniquement. La saisie dans PRONOTE reste manuelle.
 
-Le port 8085 correspond à la version 3.0 avec stockage local. Cette installation ne touche ni à ce conteneur ni à ses données. Le script Publier-Neodarwin.cmd est réservé à la publication volontaire de l’image 3.1 livrée. Il ne publie pas les changements du dossier de développement.
+Le port 8085 correspond à la version 3.0 avec stockage local. Cette installation ne touche ni à ce conteneur ni à ses données. Le script Publier-Neodarwin.cmd est réservé à la publication volontaire de l’archive TAR de la version courante. Il ne publie pas les changements du dossier de développement.
 
 ## Sources
 
 | Dossier ou fichier | Contenu |
 |---|---|
-| Web | Version étudiante 3.1, six missions, QCM, anneaux, exercices, carnet et support de cours |
+| Web | Version étudiante, six missions, QCM, anneaux, exercices, carnet et support de cours |
 | questions.py et regenerer.py | Séries A et B et génération du fichier Web/src/bank.js |
 | server.py | Serveur statique sans API de collecte |
 | Edition | Sources du cours, génération des équations, des figures et du PDF |
 | Blender | Six scènes .blend et générateur studio.py |
 | Unity | Projet Unity 6, six maquettes FBX, scène et scripts |
+| VERSION et outils/version.py | Numéro de version unique et propagation vers package.json, compose.yaml, le titre Web et le README |
+| .github/workflows | CI (tests et image à chaque push) et Release (publication sur tag vX.Y.Z) |
 | tests | Vérifications du serveur et de l’interface simulée, synchronisation des ressources Unity et contrôle FBX |
 
 Les fichiers d’édition, Blender et Unity proviennent de la version 2.1. Les modèles et le catalogue sont identiques à ceux utilisés par la version Web 3.1. Les outils de création sont facultatifs pour les étudiants. Le lecteur Unity conserve ses propres synthèses et renvoie au laboratoire Web pour les activités complètes. Chaque nouvel onglet Web commence par le positionnement.

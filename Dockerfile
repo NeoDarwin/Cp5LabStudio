@@ -1,7 +1,12 @@
 FROM python:3.13-slim
+ARG VERSION=dev
+LABEL org.opencontainers.image.title="CP5LabStudio" \
+      org.opencontainers.image.description="Laboratoire de révision de physique BTS CIEL, serveur statique en lecture seule" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.source="https://github.com/NeoDarwin/Cp5LabStudio"
 WORKDIR /app
 ENV CP5_BIND=0.0.0.0 CP5_PORT=8080 PYTHONUTF8=1
-COPY server.py ./
+COPY VERSION server.py ./
 COPY Web/ ./Web/
 USER 10001:10001
 EXPOSE 8080

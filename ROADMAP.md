@@ -1,0 +1,25 @@
+# Feuille de route
+
+Chaque étape est livrée par une version mineure : commit(s) sur une branche, tag vX.Y.0, image Docker `X.Y`.
+Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dans le rapport « Cp5LabStudio : expertise et plan d'évolution ».
+
+| Étape | Version | Contenu | État |
+|---|---|---|---|
+| 0 | 3.2.0 | Versionnement unique, CI, publication GHCR et Release TAR | Livrée |
+| 1 | 3.3.0 | Recalage BTS CIEL : références E4 2025, étiquetage des thèmes du programme, Wi-Fi avec PIRE, FSL en MHz/km et obstacle | À faire |
+| 2 | 3.4.0 | Source unique des missions : un fichier par mission qui génère Web, Édition et Unity | À faire |
+| 3 | 3.5.0 | Mission « Parking connecté » : boucle inductive, oscillateur LC | À faire |
+| 4 | 3.6.0 | Mission « Supervision industrielle » : RS485, trame, mesure différentielle, terminaison | À faire |
+| 5 | 3.7.0 | Mission « LoRaWAN et antennes » : PIRE, diagramme de rayonnement, modulation chirp, SF | À faire |
+| 6 | 3.8.0 | Mission « Capteurs IoT » : chaîne de mesure, CAN, Shannon, incertitudes A et B | À faire |
+| 7 | 3.9.0 | Mission « Énergie » : PUE d'un datacenter, budget PoE, autonomie d'un capteur | À faire |
+| 8 | 4.0.0 | 3D glTF et three.js embarqué, jumeau numérique Unity WebGL | À faire |
+| 9 | 4.1.0 | Fibre optique, boucle fermée (MLI, ventilation), fonctions ER (AOP, alimentation) | À faire |
+| 10 | 4.2.0 | Mesures réelles par Web Serial (ESP32 ou Arduino) | À faire |
+
+## Procédure de livraison d'une étape
+
+1. `python -B outils/version.py X.Y.0`
+2. Compléter `CHANGELOG.md` et passer l'étape à « Livrée » ici.
+3. `python -B outils/version.py --check`, `python -B tests/check.py`, `npm test`.
+4. Commit, fusion dans `main`, puis `git tag -a vX.Y.0 -m "CP5LabStudio X.Y.0"` et `git push origin main vX.Y.0`.
