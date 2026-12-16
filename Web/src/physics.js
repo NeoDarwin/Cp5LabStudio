@@ -42,5 +42,11 @@
   const rs485Levels=(bit,vd=2,common=2.5,noise=0)=>{const d=bit?vd:-vd;return {a:common+noise+d/2,b:common+noise-d/2,diff:d}};
   const baudCheck=(measuredTb,nominal=9600,tol=.05)=>{const rate=1/measuredTb,err=(rate-nominal)/nominal;return {rate,err,ok:Math.abs(err)<=tol}};
   const lineEcho=({d,v=2e8,z0=120,zl})=>({delay:2*d/v,gamma:reflection(z0,zl)});
-  return {uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  const loraSens={7:-123,8:-126,9:-129,10:-132,11:-134.5,12:-137};
+  const loraSymbol=(sf,bw=125e3)=>2**sf/bw;
+  const loraRate=(sf,bw=125e3,cr=1)=>sf*bw/2**sf*4/(4+cr);
+  const loraAirtime=({sf,bw=125e3,cr=1,pl,preamble=8,crc=1,ih=0})=>{const ts=loraSymbol(sf,bw),de=ts>=16e-3?1:0,n=8+Math.max(Math.ceil((8*pl-4*sf+28+16*crc-20*ih)/(4*(sf-2*de)))*(cr+4),0);return {ts,de,symbols:n,preamble:(preamble+4.25)*ts,payload:n*ts,toa:(preamble+4.25)*ts+n*ts}};
+  const quarterWave=f=>c/f/4;
+  const lora=({pe,ge=0,cable=0,gr=0,obstacles=0,fMHz=868,dKm,sf,pl=25,duty=.01})=>{const pire=pe+ge-cable,loss=fsl(fMHz,dKm),pr=pire-loss-obstacles+gr,sens=loraSens[sf],margin=pr-sens,air=loraAirtime({sf,pl}),maxLoss=pire+gr-obstacles-sens;return {pire,loss,pr,sens,margin,ok:margin>=0,rate:loraRate(sf),...air,interval:air.toa/duty,maxD:10**((maxLoss-32.45-20*Math.log10(fMHz))/20),lambda:c/(fMHz*1e6),quarter:quarterWave(fMHz*1e6)}};
+  return {loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

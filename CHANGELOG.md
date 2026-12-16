@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.7.0 — Étape 5 · Mission « Capteurs connectés » (LoRaWAN et antennes)
+
+- Nouvelle mission, thème « transporter l'information », calquée sur les sujets E4 2025 (IR Q65–Q69, ER Q61–Q80) : un capteur de niveau de réservoir doit joindre une passerelle LoRaWAN à 868 MHz située à plusieurs kilomètres.
+- Banc Web : bilan de liaison complet (PE, GE, câble, FSL, obstacles, GR), choix du facteur d'étalement SF7 à SF12 avec sa sensibilité, scène de la liaison, analyseur de spectre des chirps (préambule puis données), courbe de puissance reçue selon la distance et portée maximale, temps d'émission et intervalle minimal imposé par le rapport cyclique de 1 %, longueur de l'antenne quart d'onde.
+- Cours : 4 chapitres (architecture LoRaWAN, bilan de liaison, facteur d'étalement, temps d'émission et antenne), exemple résolu « Réservoir à 5 km », 3 questions de vérification ; livret PDF régénéré (52 pages).
+- Maquette 3D `Blender/studio.py` (réservoir et capteur, végétation, station avec passerelle) : `lora.blend`, `lora.fbx`, vignette et modèle Web.
+- Unity : banc rapide « facteur d'étalement » (Ts, débit, temps d'émission, sensibilité).
+- Moteur physique : `loraSymbol`, `loraRate`, `loraAirtime` (formule Semtech), `quarterWave`, `lora` (81 contrôles) ; 118 contrôles de rendu.
+
 ## 3.6.0 — Étape 4 · Mission « Supervision industrielle » (RS485)
 
 - Nouvelle mission, thème « transporter l'information », calquée sur le sujet E4 2025 IR (Q54–Q64) : un automate interroge un variateur par une liaison RS485 de plusieurs centaines de mètres.

@@ -1,7 +1,7 @@
 """Deux formes parallèles. La première proposition est la bonne avant mélange."""
 groups = [
  ('base','Bases de calcul',1),('rc','Circuit RC',3),('filter','Filtrage numérique',14),
- ('wifi','Liaison Wi-Fi',21),('tdr','Réflectométrie',26),('eib','Bus EIB / KNX',31),('campus','Synthèse et décision',44)
+ ('wifi','Liaison Wi-Fi',21),('tdr','Réflectométrie',26),('eib','Bus EIB / KNX',31),('campus','Synthèse et décision',48)
 ]
 # Ligne = étape | objectif | énoncé A | choix 1/2/3 | explication | énoncé B | choix 1/2/3 | explication
 rows = """2|Convertir les préfixes|Combien de secondes représentent 3 ms ?|0,003 s/0,03 s/3 000 s|Milli signifie un millième. Divisez 3 par 1 000.|Combien de secondes représentent 80 µs ?|0,000080 s/0,080 s/0,008 s|Micro signifie un millionième. Divisez 80 par un million.

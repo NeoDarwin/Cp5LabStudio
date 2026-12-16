@@ -210,6 +210,22 @@ def workshop():
  for i in range(3):dial(2.35+i*.2,.62,.82,.06,.04,[green,yellow,ice][i])
  cyl(2.55,.95,1.85,.28,.25,steel)
  cyl(.9,1.05,.42,.42,.84,'7a8794');cyl(.9,1.05,.95,.3,.22,steel);bar((.9,.63,.42),(1.6,.63,.42),.16,ink)
+def reservoir():
+ floor('4f6b58')
+ zone('Capteur',(-2.4,.4,2.3))
+ cyl(-2.4,.6,.9,.85,1.8,'c9d3da');cyl(-2.4,.6,1.83,.88,.06,steel);cyl(-2.4,.6,.55,.86,.5,blue)
+ for i in range(6):box(-3.26,.6,.2+i*.28,.04,.2,.02,steel,bev=0)
+ box(-2.4,-.3,.75,.34,.14,.44,white,bev=.04);box(-2.4,-.38,.85,.22,.02,.1,cyan,bev=0);bar((-2.4,-.3,.97),(-2.4,-.3,1.55),.03,black)
+ bar((-2.4,-.3,.55),(-2.4,-.3,.02),.06,steel);dial(-2.4,-.37,.68,.04,.02,green)
+ zone('Liaison',(0,.2,1.1))
+ for x,y,h in [(-.9,.9,1.2),(-.2,1.2,1.5),(.6,.85,1.1),(.1,-.9,1),(1.1,1.3,1.35)]:
+  cyl(x,y,h*.25,.07,h*.5,wood);cyl(x,y,h*.62,.36,h*.5,green if x<0 else '2fae6f');cyl(x,y,h*.95,.24,h*.3,'2fae6f')
+ for i in range(9):box(-1.8+i*.42,-.1,.3+.06*m.sin(i),.18,.05,.05,yellow,bev=0)
+ zone('Passerelle',(2.5,.3,2.6))
+ box(2.5,.45,.7,1.5,1.4,1.4,'b8c4cc',bev=.06);box(2.5,-.27,.55,.5,.03,.8,navy,bev=0)
+ for i in range(3):box(2.1+i*.4,-.26,1.1,.28,.03,.2,ice,bev=0)
+ bar((2.5,.45,1.4),(2.5,.45,3.1),.07,steel);box(2.5,.25,2.1,.36,.16,.5,white,bev=.04);dial(2.5,.16,2.2,.04,.02,green)
+ bar((2.5,.45,3.1),(2.5,.45,3.55),.05,white);cyl(2.5,.45,3.58,.05,.06,red)
 def point(ob,dest):ob.rotation_euler=(Vector(dest)-ob.location).to_track_quat('-Z','Y').to_euler()
 def light(loc,e,c,size):
  b.ops.object.light_add(type='AREA',location=loc);l=b.context.object;l.data.energy=e;l.data.color=c;l.data.shape='DISK';l.data.size=size;point(l,(0,0,.65))
@@ -232,5 +248,5 @@ def make(fun,id,col):
  b.ops.object.camera_add(location=(4.65,-13.6,8.35));cam=b.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=10.6 if id in ['eib','tdr','wifi'] else 9.55;sc.camera=cam;point(cam,(0,0,1.39 if id in ['eib','tdr','wifi'] else 1.12))
  sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
  b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
-for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,campus],['rc','filter','wifi','tdr','eib','parking','rs485','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','335678']):
+for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','335678']):
  if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)

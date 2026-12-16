@@ -644,6 +644,56 @@ Le coefficient de réflexion compare la charge à l’impédance caractéristiqu
 ##Valider la réparation
 Après remplacement du tronçon, refaites le test 2 : sans défaut ni écho visible, la ligne est adaptée. Refaites ensuite le test 1 puis une interrogation Modbus réelle.
 !Pour les questions Q54 à Q64 du sujet IR 2025, traitez d’abord le test de configuration, puis la réflectométrie, puis la validation de la réparation.
+#lora|Un réseau LoRaWAN pour les capteurs
+##Longue portée, faible débit
+Un capteur de niveau envoie quelques octets toutes les dix minutes. Il n’a besoin ni de Wi-Fi ni de 4G, mais d’une liaison qui porte loin et consomme peu pour tenir des années sur pile. C’est le rôle des réseaux LPWAN, comme LoRaWAN, dans la bande libre des 868 MHz.
+##L’architecture en étoile
+Le capteur émet sans connexion préalable. Toutes les passerelles qui l’entendent relaient la trame au serveur de réseau, qui élimine les doublons et la transmet au serveur d’application. Le lien passerelle-serveur passe par Ethernet ou 4G.
+@Élément|Rôle|Liaison
+@Capteur (end device)|Mesure et émet|Radio LoRa 868 MHz
+@Passerelle (gateway)|Relaie sans décoder les données|Radio vers IP
+@Serveur de réseau|Dédoublonne, gère le débit adaptatif|IP
+@Serveur d’application|Déchiffre et exploite la mesure|IP
+!Les données sont chiffrées de bout en bout avec la clé AppSKey. La passerelle ne peut pas lire la mesure.
+#lora|Établir un bilan de liaison
+##Additionner en décibels
+On exprime les puissances en dBm et les gains ou pertes en dB : le bilan devient une suite d’additions et de soustractions.
+*P_{dBm}=10\log\frac{P}{1\,\mathrm{mW}}\qquad PIRE=P_E+G_E-L_c
+*P_R=PIRE-FSL-L_o+G_R
+##Les pertes en espace libre
+Avec la fréquence en MHz et la distance en km, la formule pratique s’écrit :
+*FSL=32{,}45+20\log f_{MHz}+20\log d_{km}
+##Exemple résolu · Réservoir à 5 km
+Le capteur émet 14 dBm avec une antenne de 2 dBi et 1 dB de pertes de câble. La passerelle a une antenne de 6 dBi.
+=PIRE=14+2-1=15\,\mathrm{dBm}
+=FSL=32{,}45+20\log 868+20\log 5\approx105{,}2\,\mathrm{dB}
+=P_R=15-105{,}2+6=-84{,}2\,\mathrm{dBm}
+Sans obstacle, la marge vaut −84,2 − (−123) = 38,8 dB à SF7. Avec 20 dB de végétation, elle tombe à 18,8 dB.
+#lora|Choisir le facteur d’étalement
+##Le chirp LoRa
+Un symbole LoRa est une rampe de fréquence, le chirp, qui balaie toute la bande BW. Le facteur d’étalement SF fixe le nombre de valeurs possibles, 2^SF, et donc la durée du symbole.
+*T_s=\frac{2^{SF}}{BW}\qquad R_b=SF\,\frac{BW}{2^{SF}}\,\frac{4}{4+CR}
+=T_s=\frac{2^{7}}{125\,000}=1{,}024\,\mathrm{ms}\qquad R_b=12\times\frac{125\,000}{4\,096}\times\frac{4}{5}\approx293\,\mathrm{bit/s}
+##Sensibilité ou débit
+@SF|Ts (ms)|Débit (bit/s)|Sensibilité (dBm)
+@7|1,024|5 469|−123
+@9|4,096|1 758|−129
+@10|8,192|977|−132
+@12|32,768|293|−137
+Chaque SF supplémentaire double la durée du symbole et gagne environ 2,5 à 3 dB de sensibilité. Le serveur de réseau choisit le plus petit SF qui garde une marge suffisante : c’est le débit adaptatif (ADR).
+!Un SF élevé n’est pas gratuit : la trame occupe la bande plus longtemps, consomme davantage et augmente le risque de collision.
+#lora|Temps d’émission et antenne
+##Le rapport cyclique de 1 %
+Dans la bande 868 MHz, un émetteur ne doit pas occuper le canal plus de 1 % du temps. Après une trame de durée Ta, il doit donc attendre :
+*T_{min}=\frac{T_a}{0{,}01}=100\,T_a
+Une trame de 25 octets dure environ 62 ms à SF7 et 1,48 s à SF12. L’intervalle minimal passe de 6,2 s à près de 2,5 min.
+##L’antenne quart d’onde
+L’antenne fouet du capteur est un monopôle quart d’onde, posé sur un plan de masse. Sa longueur est fixée par la fréquence.
+*\lambda=\frac{c}{f}\qquad \ell=\frac{\lambda}{4}
+=\ell=\frac{3\times10^{8}}{4\times868\times10^{6}}\approx8{,}64\,\mathrm{cm}
+##Conclure
+Rédigez le bilan dans l’ordre : PIRE, pertes, puissance reçue, comparaison à la sensibilité, marge. Justifiez ensuite le SF retenu et vérifiez que l’intervalle de mesure respecte le rapport cyclique.
+!Pour les questions Q65 à Q69 du sujet IR 2025 et Q61 à Q80 du sujet ER, ce même raisonnement s’applique aux données de l’énoncé.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

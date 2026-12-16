@@ -176,6 +176,31 @@
       ]
     },
     {
+      "id": "lora",
+      "name": "Capteurs connectés",
+      "topic": "LoRaWAN, bilan de liaison et antenne",
+      "role": "Technicien réseaux et objets connectés",
+      "job": "Une régie des eaux veut suivre à distance le niveau d’un réservoir situé à plusieurs kilomètres de la station de pompage. Un capteur LoRaWAN à 868 MHz doit joindre la passerelle installée sur le toit de la station sans dépasser la limite d’occupation de la bande.",
+      "example": "Avec PE = 14 dBm, GE = 2 dBi, 1 dB de câble et GR = 6 dBi, à 5 km et 868 MHz : PIRE = 15 dBm, FSL = 32,45 + 20 log 868 + 20 log 5 ≈ 105,2 dB, donc PR ≈ −84,2 dBm. À SF7 (sensibilité −123 dBm), la marge vaut 38,8 dB.",
+      "deliver": "Établissez le bilan de liaison (PIRE, pertes en espace libre, puissance reçue, marge) pour le facteur d’étalement choisi. Calculez le temps d’émission d’une trame et l’intervalle minimal imposé par le rapport cyclique de 1 %. Dimensionnez l’antenne quart d’onde du capteur.",
+      "groups": [
+        "Capteur",
+        "Liaison",
+        "Passerelle"
+      ],
+      "course": "Un réseau en étoile longue portée\nLes capteurs LoRaWAN émettent vers une ou plusieurs passerelles, qui relaient les trames vers le serveur de réseau puis l’application. Les débits sont faibles mais la portée atteint plusieurs kilomètres pour une consommation très réduite.\n\nLe bilan de liaison\nLa puissance reçue vaut PIRE − pertes + gain de l’antenne de réception, en dBm et en dB. La liaison fonctionne si elle dépasse la sensibilité du récepteur ; l’écart est la marge.\n\nLe facteur d’étalement\nChaque symbole LoRa est un chirp de durée Ts = 2^SF/BW. Passer de SF7 à SF12 améliore la sensibilité d’environ 14 dB mais divise le débit par près de 19 et allonge d’autant le temps d’émission.\n\nExemple\nAvec PE = 14 dBm, GE = 2 dBi, 1 dB de câble et GR = 6 dBi, à 5 km et 868 MHz : PIRE = 15 dBm, FSL = 32,45 + 20 log 868 + 20 log 5 ≈ 105,2 dB, donc PR ≈ −84,2 dBm. À SF7 (sensibilité −123 dBm), la marge vaut 38,8 dB.",
+      "names": [
+        "Capteur",
+        "Liaison",
+        "Passerelle"
+      ],
+      "details": [
+        "Le capteur de niveau est relié à un module LoRa qui émet au plus 14 dBm à 868 MHz. Son antenne fouet est un monopôle quart d’onde d’environ 8,6 cm.",
+        "Entre le réservoir et la station, l’onde perd de la puissance en espace libre, puis dans la végétation et les obstacles. Le bilan de liaison additionne gains et pertes en dB.",
+        "La passerelle sur le toit reçoit toutes les trames de la zone et les transmet au serveur de réseau par Ethernet ou 4G. Sa sensibilité dépend du facteur d’étalement SF."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

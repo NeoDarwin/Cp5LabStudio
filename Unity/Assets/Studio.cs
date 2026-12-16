@@ -52,7 +52,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -165,6 +165,12 @@ namespace CP5LabStudio {
      value=Slider("Durée d’un bit mesurée (µs) · bus à 9 600 bit/s",80,130);
      double rate=1e6/value,err=(rate-9600)/96.0;
      GUILayout.Label($"Tb = {value:F1} µs\nDébit = {rate:F0} bit/s\nÉcart = {err:F2} % ({(Math.Abs(err)<=5?"dans":"hors de")} la tolérance ± 5 %)",text);break;
+    case "lora":
+     value=Mathf.Round(Slider("Facteur d’étalement SF · BW = 125 kHz · trame de 25 octets",7,12));
+     int sf=(int)value,de=sf>=11?1:0;double ts=Math.Pow(2,sf)/125000,rb=sf*125000/Math.Pow(2,sf)*.8;
+     double sym=8+Math.Max(Math.Ceiling((8*25-4*sf+28+16)/(4.0*(sf-2*de)))*5,0),toa=(12.25+sym)*ts;
+     double[] sens={-123,-126,-129,-132,-134.5,-137};
+     GUILayout.Label($"SF{sf}\nTs = {ts*1000:F3} ms · débit = {rb:F0} bit/s\nTemps d’émission = {toa*1000:F1} ms · intervalle 1 % = {toa*100:F1} s\nSensibilité = {sens[sf-7]:F1} dBm",text);break;
     default:GUILayout.Label("Rassemblez les résultats des bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
    }
   }

@@ -49,6 +49,13 @@
     "deliver": "Test 1 : mesurez la durée d’un bit, calculez le débit et l’écart à 9 600 bit/s (tolérance ± 5 %). Test 2 : mesurez le retard de l’écho, calculez la distance du défaut avec v = 2,0 × 10⁸ m/s et identifiez sa nature."
   },
   {
+    "id": "lora",
+    "name": "Capteurs connectés",
+    "topic": "LoRaWAN, bilan de liaison et antenne",
+    "job": "Une régie des eaux veut suivre à distance le niveau d’un réservoir situé à plusieurs kilomètres de la station de pompage. Un capteur LoRaWAN à 868 MHz doit joindre la passerelle installée sur le toit de la station sans dépasser la limite d’occupation de la bande.",
+    "deliver": "Établissez le bilan de liaison (PIRE, pertes en espace libre, puissance reçue, marge) pour le facteur d’étalement choisi. Calculez le temps d’émission d’une trame et l’intervalle minimal imposé par le rapport cyclique de 1 %. Dimensionnez l’antenne quart d’onde du capteur."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

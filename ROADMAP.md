@@ -10,7 +10,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 2 | 3.4.0 | Source unique des missions : un fichier par mission qui génère Web, Édition et Unity | Livrée |
 | 3 | 3.5.0 | Mission « Parking connecté » : boucle inductive, oscillateur LC | Livrée |
 | 4 | 3.6.0 | Mission « Supervision industrielle » : RS485, trame, mesure différentielle, terminaison | Livrée |
-| 5 | 3.7.0 | Mission « LoRaWAN et antennes » : PIRE, diagramme de rayonnement, modulation chirp, SF | À faire |
+| 5 | 3.7.0 | Mission « Capteurs connectés » (LoRaWAN et antennes) : PIRE, bilan de liaison, modulation chirp, SF, temps d’émission, antenne λ/4 (diagramme de rayonnement reporté) | Livrée |
 | 6 | 3.8.0 | Mission « Capteurs IoT » : chaîne de mesure, CAN, Shannon, incertitudes A et B | À faire |
 | 7 | 3.9.0 | Mission « Énergie » : PUE d'un datacenter, budget PoE, autonomie d'un capteur | À faire |
 | 8 | 4.0.0 | 3D glTF et three.js embarqué, jumeau numérique Unity WebGL | À faire |

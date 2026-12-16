@@ -7,6 +7,7 @@ const checks={
  eib:["Vous recevez 11000010, bit de poids faible en premier. Quelle est la valeur décimale de l’octet ?","décimal",67,0,"Les indices 0, 1 et 6 portent un 1. Additionnez leurs poids."],
  parking:["Une boucle de 5 m × 2 m comporte 3 spires. Quelle est son inductance avec L = P·(N² + N) ?","µH",168,0.5,"Le périmètre vaut 14 m. Multipliez-le par 3² + 3 = 12."],
  rs485:["On mesure Tb = 110 µs sur un bus prévu à 9 600 bit/s. Quel est l’écart relatif de débit, en % (avec son signe) ?","%",-5.3,0.05,"D = 1/110 µs ≈ 9 091 bit/s. Retranchez 9 600 puis divisez par 9 600."],
+ lora:["À SF12 et BW = 125 kHz, quelle est la durée d’un symbole LoRa, en ms ?","ms",32.768,0.01,"Ts = 2^SF/BW = 4 096/125 000 s. Convertissez en millisecondes."],
  campus:["Un équipement doit garder au moins 8 dB de marge. La mesure donne 7,7 dB. Quel est l’écart signé à l’exigence ?","dB",-.3,.001,"Pour une limite basse, retranchez la limite de la mesure. Une valeur négative indique un manque."]
 };
 function equation(i,primary){
@@ -33,6 +34,7 @@ const objectives={
  eib:['CIEL 2025 IR · Q54 à Q59 · SN 2021 · Q51 à Q54','Lire la capture dans le bon sens et vérifier le débit, la valeur et la parité.','Huit bits utiles arrivent dans cet ordre, b0 en premier, 10110000. Retrouvez l’octet en hexadécimal et le bit de parité paire.','En écrivant b7 en premier, on lit 0000 1101. Le premier groupe vaut 0, le second 8 + 4 + 1 = 13, soit D. L’octet est 0x0D. Trois bits valent 1, il faut donc ajouter un 1 pour avoir un total pair.'],
  parking:['CIEL 2025 IR · Q46 à Q53 · ER · Q47 à Q60','Dimensionner la boucle, calculer la fréquence de l’oscillateur et conclure sur la détection.','Une boucle de 3 m × 2 m comporte 4 spires et un condensateur de 150 nF. Calculez L, f0, puis la fréquence quand un véhicule réduit L de 1 %.','P = 10 m et L = 10 × (16 + 4) = 200 µH. f0 = 1/(2π√(200 × 10⁻⁶ × 150 × 10⁻⁹)) ≈ 29,06 kHz. Avec L × 0,99, f1 = f0/√0,99 ≈ 29,21 kHz, soit environ 146 Hz de plus.'],
  rs485:['CIEL 2025 IR · Q54 à Q64','Séparer une erreur de configuration d’un défaut de câble, chiffres à l’appui.','Sur un bus à 9 600 bit/s, quatre bits identiques durent 432 µs. Un écho de même signe revient 3,5 µs après l’impulsion, avec v = 2,0 × 10⁸ m/s. Concluez.','Tb = 432/4 = 108 µs, donc D ≈ 9 259 bit/s et l’écart vaut −3,55 % : la configuration est dans la tolérance. L’écho positif indique une coupure à 2,0 × 10⁸ × 3,5 × 10⁻⁶ / 2 = 350 m. Il faut réparer le câble puis refaire les deux tests.'],
+ lora:['CIEL 2025 IR · Q65 à Q69 · ER · Q61 à Q80','Justifier le choix d’un facteur d’étalement par un bilan de liaison chiffré.','Un capteur émet 14 dBm avec une antenne de 0 dBi vers une passerelle de 6 dBi, à 8 km et 868 MHz. La végétation ajoute 35 dB. Quel est le plus petit SF utilisable ? Combien dure une trame de 25 octets à SF10 et quel intervalle impose le rapport cyclique de 1 % ?','FSL = 32,45 + 20 log 868 + 20 log 8 ≈ 109,3 dB, donc PR = 14 − 109,3 − 35 + 6 ≈ −124,3 dBm. SF7 (−123 dBm) échoue ; SF8 (−126 dBm) passe avec 1,7 dB de marge seulement : SF9 ou SF10 sont plus sûrs. À SF10, Ts = 8,192 ms et la trame compte 12,25 + 38 symboles, soit environ 0,41 s ; il faut attendre au moins 41 s entre deux trames.'],
  campus:['Synthèse · SN 2021 Q35 à Q54','Relier chaque décision à une mesure et rédiger un avis justifié.','Le délai maximal doit rester strictement inférieur à 5 ms. Le banc affiche 5,00 ms et le relevé non arrondi indique 5,003 ms. Quel avis écrivez-vous ?','Le relevé dépasse la limite de 0,003 ms, soit 3 µs. Émettez une réserve, proposez une résistance plus faible à capacité identique, puis demandez une nouvelle mesure du délai et un contrôle des rebonds.']
 };
 function reader(l){
@@ -109,6 +111,11 @@ rs485:[
  ["Que lit un récepteur RS485 ?","La tension de A seule","La différence A − B","La somme A + B",1,"Le parasite commun aux deux fils disparaît dans la différence."],
  ["Combien de bits compte une trame 8 bits avec parité et un stop ?","9","10","11",2,"Start, huit données, parité et stop font onze bits."],
  ["Un variateur à 9 900 bit/s sur un bus à 9 600 bit/s est-il dans la tolérance de ± 5 % ?","Oui, l’écart vaut environ 3,1 %","Non, l’écart vaut 300 %","Non, il faut un écart nul",0,"(9 900 − 9 600)/9 600 ≈ 3,1 %, inférieur à 5 %."]
+],
+lora:[
+ ["Que fait une passerelle LoRaWAN ?","Elle relaie les trames radio vers le serveur de réseau","Elle déchiffre et stocke les mesures","Elle alimente les capteurs",0,"La passerelle ne lit pas les données chiffrées : elle les transmet par IP au serveur de réseau."],
+ ["Passer de SF7 à SF8…","double la durée d’un symbole","divise la portée par deux","double le débit",0,"Ts = 2^SF/BW : un SF de plus double Ts et améliore la sensibilité d’environ 3 dB."],
+ ["Une trame dure 0,4 s. Avec un rapport cyclique de 1 %, quel intervalle minimal entre deux trames ?","4 s","40 s","400 s",1,"T = 0,4/0,01 = 40 s."]
 ],
 campus:[
  ["Un délai de 4 ms satisfait-il « moins de 4 ms » ?","Oui","Non","Toujours après arrondi",1,"La condition est stricte. Une valeur égale à la limite est refusée."],

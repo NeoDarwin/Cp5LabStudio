@@ -9,6 +9,10 @@ close(P.loop({length:4.3,width:1.5,turns:3,cap:100e-9,drop:.2}).rel*100,.1001,1e
 eq(P.uartFrame(0x41),[0,1,0,0,0,0,0,1,0,1]);eq(P.uartFrame(0x41,true),[0,1,0,0,0,0,0,1,0,0,1]);eq(P.uartFrame(7,true).length,11);
 let lv=P.rs485Levels(1,2,2.5,.8);close(lv.a-lv.b,2);close(lv.a,4.3);eq(P.rs485Levels(0).diff,-2);
 let bc=P.baudCheck(100e-6);close(bc.rate,10000);close(bc.err*100,4.1667,1e-3);eq(bc.ok,true);eq(P.baudCheck(110e-6).ok,false);
+close(P.loraSymbol(7)*1e3,1.024);close(P.loraRate(12),292.97,.01);close(P.loraRate(7),5468.75,.01);
+let at=P.loraAirtime({sf:7,pl:25});eq(at.symbols,48);close(at.toa*1e3,61.696,1e-3);let at12=P.loraAirtime({sf:12,pl:12});eq(at12.de,1);eq(at12.symbols,23);close(at12.toa*1e3,1155.072,1e-3);
+close(P.quarterWave(868e6)*100,8.6406,1e-3);let lo=P.lora({pe:14,ge:2,cable:1,gr:6,dKm:5,sf:7,pl:25});close(lo.pire,15);close(lo.loss,105.2,.01);close(lo.pr,-84.2,.01);close(lo.margin,38.8,.01);eq(lo.ok,true);close(lo.interval,6.1696,1e-4);
+eq(P.lora({pe:14,gr:6,obstacles:40,dKm:15,sf:7}).ok,false);eq(P.lora({pe:14,gr:6,obstacles:40,dKm:15,sf:12}).ok,true);close(P.lora({pe:14,gr:0,dKm:1,sf:7}).maxD,P.lora({pe:14,gr:0,dKm:3,sf:7}).maxD);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);
