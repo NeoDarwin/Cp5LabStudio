@@ -1,8 +1,8 @@
 services:
   cp5:
-    image: neodarwin/cp5labstudio:3.2
+    image: neodarwin/cp5labstudio:3.3
     pull_policy: never
-    container_name: cp5lab32
+    container_name: cp5lab33
     ports:
       - "127.0.0.1:8086:8080"
     read_only: true

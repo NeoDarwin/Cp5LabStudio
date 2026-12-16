@@ -49,6 +49,8 @@ ev('navigate("rc");state.data.rc.r=20000;update()');ok(get("metrics").innerHTML.
 ev('state.answers.rc={0:"1",1:"95",2:"159"};grade(getMod())');ok(get("quiz-score").innerHTML==="3 / 3","Quiz grade");
 ev('navigate("filter");state.data.filter.b=1.01;update()');ok(get("scope2-sub").innerHTML.includes("non BIBO"),"Filter unstable");
 ev('navigate("wifi");state.data.wifi.p=30;update()');ok(get("metrics").innerHTML.includes("24,99"),"Wifi obstacle result");
+ok(get("stage").innerHTML.includes("CIEL · Transporter l’information"),"Référence CIEL");ok(get("wifiDetails").innerHTML.includes("PIRE = PE + GE")&&get("wifiDetails").innerHTML.includes("20 dBm"),"PIRE affichée");
+ev('state.data.wifi.ge=2;update()');ok(get("wifiDetails").innerHTML.includes("22 dBm"),"Gain émetteur");ev('state.data.wifi.ge=0;update()');
 ev('navigate("tdr");state.data.tdr.termination="open";update()');ok(get("metrics").innerHTML.includes("Réflexion Γ"),"TDR open");ev('state.data.tdr.hiddenFault=true;update()');ok(get("metrics").innerHTML.includes("—"),"Mystery hides result");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");

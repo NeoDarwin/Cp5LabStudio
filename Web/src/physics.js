@@ -17,9 +17,11 @@
   const mw=dbm=>10**(dbm/10);
   const wavelength=f=>c/f;
   const freeLoss=(f,d)=>20*Math.log10(4*Math.PI*d/wavelength(f));
-  const link=({pe,f,d,p,gr,sensitivity})=>{
-    const lambda=wavelength(f),alpha=freeLoss(f,d),pr=pe-alpha-p+gr,maxLoss=pe-p+gr-sensitivity;
-    return {lambda,alpha,pr,margin:pr-sensitivity,maxLoss,maxD:lambda/(4*Math.PI)*10**(maxLoss/20)};
+  // Forme des sujets BTS CIEL : f en MHz, d en km (c arrondi à 3e8).
+  const fsl=(fMHz,dKm)=>32.45+20*Math.log10(fMHz)+20*Math.log10(dKm);
+  const link=({pe,ge=0,f,d,p,gr,sensitivity})=>{
+    const pire=pe+ge,lambda=wavelength(f),alpha=freeLoss(f,d),pr=pire-alpha-p+gr,maxLoss=pire-p+gr-sensitivity;
+    return {pire,lambda,alpha,pr,margin:pr-sensitivity,maxLoss,maxD:lambda/(4*Math.PI)*10**(maxLoss/20)};
   };
   const reflection=(z0,zl)=>zl===Infinity?1:(zl-z0)/(zl+z0);
   const tdr=({pvf,d,z0,zl})=>({v:c*pvf,delay:2*d/(c*pvf),gamma:reflection(z0,zl)});
@@ -27,5 +29,5 @@
   const eib=(value,baud=9600)=>{const bits=bitsLSB(value),parity=bits.reduce((a,b)=>a+b,0)%2;return {bits,parity,frame:[0,...bits,parity,1],quality:bits[5]===1,tb:1/baud,msb:value.toString(2).padStart(8,"0"),hex:value.toString(16).toUpperCase().padStart(2,"0")}};
   // Educational KNX TP1 waveform: idealized active negative pulse, recovery overshoot.
   const eibVoltage=(bit,frac)=>bit===1?29:frac<.333?24:frac<.666?29+5*Math.exp(-4*(frac-.333)):29;
-  return {c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  return {c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

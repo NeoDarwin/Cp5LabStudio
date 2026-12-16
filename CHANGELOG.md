@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.3.0 — Étape 1 · Recalage sur le BTS CIEL
+
+- Chaque banc indique son thème du programme CIEL (traiter ou transporter l'information) et les questions correspondantes des sujets E4 2025 option IR ; le sujet BTS SN 2021 reste cité comme entraînement complémentaire.
+- Cours : lien direct vers le sujet BTS CIEL 2025 IR pour Wi-Fi, réflectométrie et EIB/KNX.
+- Mission Wi-Fi : gain d'antenne émettrice GE, calcul et affichage de la PIRE, forme FSL = 32,45 + 20 log f(MHz) + 20 log d(km), deux questions supplémentaires (PIRE LoRaWAN, FSL à 868 MHz).
+- Moteur physique : `fsl()` et `link()` avec PIRE ; 5 contrôles physiques et 4 contrôles de rendu ajoutés.
+- Fenêtre « À propos » : place de la physique dans l'épreuve E4 et liens vers les sujets CIEL 2025 IR et ER.
+
 ## 3.2.0 — Étape 0 · Versionnement unique et publication automatisée
 
 - Fichier `VERSION` comme source unique ; `outils/version.py` propage et contrôle le numéro.
