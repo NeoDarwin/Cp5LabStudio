@@ -1,6 +1,6 @@
 # Feuille de route
 
-Chaque étape est livrée par une version mineure : commit(s) sur une branche, tag vX.Y.0, image Docker `X.Y`.
+Chaque étape est livrée par une version mineure (X.Y.0) ; chaque correction intermédiaire par une version de correctif (X.Y.Z). Tout push sur `main` publie l'image Docker correspondante : la version doit donc changer à chaque push.
 Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dans le rapport « Cp5LabStudio : expertise et plan d'évolution ».
 
 | Étape | Version | Contenu | État |

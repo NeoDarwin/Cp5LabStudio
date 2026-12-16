@@ -2,6 +2,11 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.4.1 — Image Docker à chaque push
+
+- Le workflow Release s'exécute à chaque push sur `main` et publie l'image `X.Y.Z` (et `X.Y`) avec sa Release.
+- Un push qui réutilise une version déjà publiée échoue : il faut incrémenter `VERSION` avant chaque push.
+
 ## 3.4.0 — Étape 2 · Source unique des missions
 
 - Nouveau dossier `missions/` : un fichier JSON par mission (textes, rôle, repères 3D, résumé de cours, référence au programme CIEL).

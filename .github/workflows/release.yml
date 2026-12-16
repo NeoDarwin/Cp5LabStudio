@@ -1,5 +1,6 @@
 # Publication d'une version. Trois déclencheurs :
-#   - un push sur main qui modifie VERSION : la version est publiée si le tag vX.Y.Z n'existe pas encore ;
+#   - chaque push sur main : la version du fichier VERSION est publiée. Si elle l'est déjà pour un autre
+#     commit, le workflow échoue : chaque push doit incrémenter VERSION (outils/version.py) ;
 #   - un tag vX.Y.Z poussé à la main (il doit être identique au fichier VERSION) ;
 #   - « Run workflow » avec une version (ex. 3.2.0) : republie le commit où VERSION valait ce numéro.
 # Produit :
@@ -11,7 +12,6 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: [VERSION]
     tags: ["v*.*.*"]
   workflow_dispatch:
     inputs:
@@ -53,7 +53,12 @@ jobs:
             test "${GITHUB_REF_NAME}" = "v${VERSION}" || { echo "Tag ${GITHUB_REF_NAME} ≠ VERSION ${VERSION}"; exit 1; }
           fi
           if gh release view "v${VERSION}" >/dev/null 2>&1; then
-            echo "La Release v${VERSION} existe déjà : rien à publier."
+            DONE=$(git rev-list -n1 "v${VERSION}" 2>/dev/null || true)
+            if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF_TYPE}" = "branch" ] && [ "$DONE" != "$(git rev-parse HEAD)" ]; then
+              echo "::error::La version ${VERSION} est déjà publiée pour ${DONE}. Chaque push sur main doit incrémenter VERSION : python -B outils/version.py X.Y.Z"
+              exit 1
+            fi
+            echo "La Release v${VERSION} existe déjà pour ce commit : rien à publier."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
