@@ -72,9 +72,9 @@ function drawLocal(content){
 function survey(){
  const r=session.draft,first=!session.attempts.length;
  if(!r){jump('progression');return}
- if(first)$('#mast').innerHTML=logoSmall();else{page='progression';header()}
+ if(first&&!session.skipped)$('#mast').innerHTML=logoSmall();else{page='progression';header()}
  const G=session.groups.length,g=Math.floor(r.pos/4),N=r.answers.length,n=r.answers.filter(a=>a!=null).length;
- const hero='<div class="welcome"><div><div class="eyebrow">BTS CIEL IR &nbsp; / &nbsp; '+(first&&!session.reference?'Premier lancement':'Nouvel essai')+' · Série '+r.form+'</div><h1>'+(first&&!session.reference?'Mon diagnostic de départ':'Mesurer mes progrès')+'</h1><p>'+(first&&!session.reference?'Répondez sans aide. Vos résultats serviront de référence pour la suite.':'Le premier diagnostic reste votre référence. Seul un essai terminé modifie le bilan. Gardez cet onglet ouvert.')+'</p></div>'+(first?'':link('progression','Retour au suivi','button secondary'))+'</div>';
+ const hero='<div class="welcome"><div><div class="eyebrow">BTS CIEL IR &nbsp; / &nbsp; '+(first&&!session.reference?'Premier lancement':'Nouvel essai')+' · Série '+r.form+'</div><h1>'+(first&&!session.reference?'Mon diagnostic de départ':'Mesurer mes progrès')+'</h1><p>'+(first&&!session.reference?'Répondez sans aide. Vos résultats serviront de référence pour la suite.':'Le premier diagnostic reste votre référence. Seul un essai terminé modifie le bilan. Gardez cet onglet ouvert.')+'</p></div>'+(first?(session.skipped?link('missions','Retour aux missions','button secondary'):'<button id="skipQ" class="button secondary" title="Accéder aux missions, aux cours, aux TP et aux sujets sans positionnement">Passer le diagnostic</button>'):link('progression','Retour au suivi','button secondary'))+'</div>';
  const side='<aside class="paper navigator"><b>'+n+' / '+N+' réponses</b><div class="meter"><i style="width:'+100*n/N+'%"></i></div>'+session.groups.map(([,name],i)=>'<button data-group="'+i+'" class="'+(g===i?'sel':'')+'">'+(i+1)+' · '+name+'<span>'+r.answers.slice(4*i,4*i+4).filter(x=>x!=null).length+'/4</span></button>').join('')+'<button data-group="'+G+'" class="'+(g===G?'sel':'')+'">Vérification finale</button><p>1 point par bonne réponse. Une erreur ou « Je ne sais pas » vaut 0. La fermeture ou le rechargement de cet onglet efface la séance.</p>'+infoData+'</aside>';
  const body=g===G?'<h2>Vérifier mes réponses</h2><p>'+(n===N?'Les '+N+' réponses sont renseignées. Vous pouvez encore les modifier avant de valider.':'Il manque '+(N-n)+' réponse(s). Sélectionnez une rubrique pour la compléter.')+'</p>'+session.groups.map(([,name],i)=>'<button data-group="'+i+'" class="verify">'+name+'<b>'+r.answers.slice(i*4,i*4+4).filter(x=>x!=null).length+'/4 &nbsp; Modifier ›</b></button>').join('')+'<p>'+(first&&!session.reference?'Ce premier essai restera la référence de cette séance.':'Le dernier bilan sera actualisé et le précédent restera visible pendant cette séance.')+'</p><button class="button" id="submitQ" '+(n<N?'disabled':'')+'>Valider '+(first&&!session.reference?'mon diagnostic':'mon bilan')+'</button>':
  '<div class="eyebrow">Domaine '+(g+1)+' sur '+G+'</div><h2>'+esc(session.groups[g][1])+'</h2>'+r.questions.slice(4*g,4*g+4).map(([q,opts],j)=>{
@@ -93,12 +93,14 @@ function survey(){
   $('.navigator .sel span').textContent=r.answers.slice(4*g,4*g+4).filter(x=>x!=null).length+'/4';
  });
  if($('#submitQ'))$('#submitQ').onclick=()=>{if(submitAttempt())jump('progression')};
+ if($('#skipQ'))$('#skipQ').onclick=()=>{session.skipped=true;jump('missions')};
 }
 function target(q){
  return q.key==='base'?'cours/rc?base='+q.step:'cours/'+q.key+'?etape='+q.step
 }
 function chapter(q){return lessons[q.key][q.step-1].title}
 function dashboard(){
+ if(!session.attempts.length){drawLocal('<div class="welcome"><div><div class="eyebrow">Suivi individuel · BTS CIEL</div><h1>Ma progression</h1><p>Vous avez passé le diagnostic de départ. Faites-le pour situer vos acquis sur les '+domains.length+' domaines et obtenir vos priorités de révision.</p></div>'+link('diagnostic','Faire le diagnostic','button')+'</div>');return}
  const list=session.attempts,a=session.reference||list[0],z=list.at(-1),more=a!==z;
  const wrong=z.bits.map((b,i)=>i).filter(i=>!z.bits[i]).sort((i,j)=>z.scores[i>>2]-z.scores[j>>2]||i-j);
  const N=pool.length,d=gain(a,z);
@@ -147,6 +149,7 @@ function showReport(){
  }
 }
 function remaining(index,compact=false){
+ if(!session.attempts.length)return '';
  const sc=session.attempts.at(-1).scores[index],pct=(4-sc)*25;
  const color=['#006f65','#1371a2','#995300','#ac410b','#9e3430'][pct/25];
  const desc=pct+' % à acquérir · '+sc+' bonnes réponses sur 4 au dernier QCM';

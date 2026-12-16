@@ -50,7 +50,7 @@ function notebook(){
 }
 function render(){
  leave();leave=()=>{};
- if(!session.attempts.length||location.hash==='#diagnostic'){survey();return}
+ if((!session.attempts.length&&!session.skipped)||location.hash==='#diagnostic'){survey();return}
  if(location.hash==='#progression'){page='progression';header();dashboard();return}
  if(location.hash.startsWith('#sujets')){page='sujets';header();drawExam();return}
 

@@ -90,6 +90,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    ok(over<=1,'Mobile sans débordement '+h+' ('+over+' px)');
   }
 
+  // Passer le diagnostic : accès direct aux sujets.
+  const skip=await browser.newPage({viewport:{width:1300,height:900}});skip.on('pageerror',e=>errors.push('pageerror '+e.message));
+  await skip.goto(URL_);await skip.click('#skipQ');await skip.waitForSelector('.tile');
+  ok(await skip.locator('.tile').count()===13,'Diagnostic passé : missions affichées');
+  await skip.evaluate(()=>{location.hash='#sujets/IR-7F3A'});await skip.waitForSelector('.exampart');ok(true,'Sujets accessibles sans diagnostic');
+
   // 7. Aucune erreur JavaScript ni violation de la politique de sécurité.
   ok(errors.length===0,'Erreurs navigateur :\n'+errors.join('\n'));
   console.log(checks+' contrôles en navigateur réel (Chromium) PASS');

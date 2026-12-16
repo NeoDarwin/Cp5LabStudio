@@ -19,6 +19,8 @@ La version 3.0 utilise habituellement le port 8085. Le nouveau conteneur utilise
 
 ## Séance et réévaluation
 
+Le bouton « Passer le diagnostic » permet d’accéder directement aux missions et aux sujets (démonstration, séance ciblée) ; le diagnostic reste disponible depuis la page Progression.
+
 1. Au premier diagnostic, répondez aux 56 questions. Quatorze domaines, un par mission plus les bases de calcul, ont chacun quatre questions. Une bonne réponse vaut un point. Une erreur ou une réponse inconnue vaut zéro.
 2. Sur les tuiles, un anneau indique la proportion à acquérir au dernier QCM validé. Trois bonnes réponses sur quatre donnent 25 % restants. Les exercices et les étapes de TP sont distingués du questionnaire.
 3. Dans Progression, révisez les chapitres recommandés. « Me réévaluer » alterne les deux séries. L’autoévaluation reste à confirmer par le professeur. Le score sur 20 vaut 20 × bonnes réponses / 56.

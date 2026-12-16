@@ -2,6 +2,10 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.4.1 — Passer le diagnostic
+
+- Au premier lancement, un bouton « Passer le diagnostic » donne accès aux missions, aux cours, aux TP et aux sujets E4 sans positionnement. Il sert pour une démonstration, une séance ciblée ou un enseignant. Les tuiles n’affichent alors pas d’anneau. La page Progression propose de faire le diagnostic, qui reste accessible à tout moment.
+
 ## 4.4.0 — Étape 12 · Générateur de sujets d’entraînement E4 (IR et ER)
 
 - Nouveau menu « Sujets E4 » : sujet d’entraînement au format de l’épreuve, option IR (1 h 30, 3 parties) ou ER (2 h, 4 parties), barème sur 20 réparti selon le temps estimé de chaque question (demi-points).

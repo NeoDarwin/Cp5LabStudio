@@ -86,6 +86,12 @@ ok(ev('realFeed("# start")===false&&real.points.length===0&&realFeed("12,5;3,2")
 ev('navigate("coldroom");realLines("coldroom",state.data.coldroom).forEach(l=>realFeed(l,false));realDraw()');ok(get("realResult").innerHTML.includes("Mesures reçues n")&&/21,\d ± 0,\d °C/.test(get("realResult").innerHTML),"Chambre froide réelle : résultat T ± U");
 ev('navigate("cooling");state.data.cooling.kp=.1;update();realLines("cooling",state.data.cooling).forEach(l=>realFeed(l,false));realDraw()');ok(get("realResult").innerHTML.includes("sous 40 °C")&&get("realResult").innerHTML.includes("α attendu"),"Ventilation réelle : température et rapport cyclique");
 ev('navigate("fiber")');ok(!get("stage").innerHTML.includes('id="realScope"'),"Pas de panneau série hors missions instrumentées");
+ev('const keep=session;clearSession();location.hash="";render()');ok(get("stage").innerHTML.includes('id="skipQ"'),"Bouton Passer le diagnostic");
+ev('session.skipped=true;location.hash="#missions";render()');ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===13&&!get("stage").innerHTML.includes('class="remainder'),"Missions accessibles sans diagnostic");
+ev('location.hash="#progression";render()');ok(get("stage").innerHTML.includes("Faire le diagnostic"),"Progression sans diagnostic");
+ev('location.hash="#tp/rc";render()');ok(get("stage").innerHTML.includes('id="metrics"'),"TP sans diagnostic");
+ev('location.hash="#diagnostic";render()');ok(get("stage").innerHTML.includes("Retour aux missions")&&!get("stage").innerHTML.includes('id="skipQ"'),"Diagnostic repris plus tard");
+ev('session=keep;location.hash="";render()');
 ev('location.hash="#sujets";render()');ok(get("stage").innerHTML.includes("Sujets d’entraînement")&&get("mast").innerHTML.includes("Sujets E4"),"Page Sujets E4");
 ev('location.hash="#sujets/IR-7F3A";render()');ok(get("stage").innerHTML.includes("Sujet <b>IR-7F3A</b>")&&get("stage").innerHTML.includes("Partie C")&&!get("stage").innerHTML.includes("Partie D"),"Sujet IR en 3 parties");
 ev('const sj=SJ.build("IR-7F3A");sj.parts.forEach(p=>p.qs.forEach(q=>exam.answers[q.n]=q.type==="num"?SJ.fr(q.ans,q.dig+1):q.expect));exam.graded=true;drawExam()');ok(get("stage").innerHTML.includes("<b>20 / 20</b>")&&!get("stage").innerHTML.includes('examans wrong'),"Correction : 20 / 20 avec les réponses attendues");
