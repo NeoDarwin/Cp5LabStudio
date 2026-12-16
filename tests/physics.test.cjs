@@ -30,6 +30,7 @@ let fb=P.fiberBudget({pe:-5,sens:-20,km:10,att:.35,connectors:4,splices:2});clos
 let na=P.numAperture(1.48,1.46);close(na.na,.24249,1e-5);close(na.accept,14.033,1e-3);close(na.critical,80.57,1e-2);close(P.otdr(10,1.5).delay*1e6,100);
 close(P.pwm(.6).mean,7.2,1e-9);close(P.pwm(.25).rms,6);close(P.nonInverting(10,47),5.7);let lr=P.linearReg(12,5,.5);close(lr.pd,3.5);close(lr.eta,5/12);
 eq(P.serialLine('12;3,21'),[12,3.21]);eq(P.serialLine('12,3.21'),[12,3.21]);eq(P.serialLine('5\t1.5\t30'),[5,1.5,30]);eq(P.serialLine('# start'),null);eq(P.serialLine('ok;x'),null);eq(P.serialLine(''),null);
+close(P.dipole(Math.PI/2),1,1e-12);eq(P.dipole(0),0);close(20*Math.log10(P.dipole(Math.PI/3)),-1.761,1e-3);close(P.antennaTilt(0).db,0,1e-12);close(P.antennaTilt(30).db,-1.761,1e-3);eq(P.antennaTilt(90).db,-20);close(P.antennaTilt(60).db,-7.58,.01);
 {const pts=[];for(let t=0;t<=600;t+=2)pts.push([t,5*(1-Math.exp(-t/100))]);const f=P.rcTauFit(pts);close(f.tau,100,1);close(f.vf,5,.05);const d=[];for(let t=0;t<=600;t+=2)d.push([t,5*Math.exp(-t/50)]);close(P.rcTauFit(d).tau,50,1);eq(P.rcTauFit(pts.slice(0,5)),null);eq(P.rcTauFit(pts.map(([t])=>[t,1])),null)}
 let f0=P.fanLoop({kp:0}),f1=P.fanLoop({kp:.1}),f3=P.fanLoop({kp:.3});ok(f0.final>43&&f1.final<f0.final&&f3.final<f1.final&&f3.error>0,"Régulation P : erreur statique décroissante");close(f0.duty,.2);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);

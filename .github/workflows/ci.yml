@@ -34,6 +34,57 @@ jobs:
       - name: Physique, cours, session, rendu
         run: npm test
 
+  navigateur:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Dépendances de test
+        run: npm ci
+      - name: Chromium pour Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Parcours complet en navigateur réel (mise en page, CSP, WebGL, Web Serial simulé)
+        run: npm run test:e2e
+
+  croquis:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - carte: arduino:avr:uno
+            plateformes: |
+              - name: arduino:avr
+            croquis: |
+              - Materiel/arduino/rc_charge
+          - carte: esp32:esp32:esp32
+            plateformes: |
+              - name: esp32:esp32
+                source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            croquis: |
+              - Materiel/arduino/rc_charge
+              - Materiel/esp32/temperature
+              - Materiel/esp32/ventilation
+    name: croquis (${{ matrix.carte }})
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilation des croquis Arduino et ESP32
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: ${{ matrix.carte }}
+          platforms: ${{ matrix.plateformes }}
+          sketch-paths: ${{ matrix.croquis }}
+          enable-warnings-report: true
+
   image:
     needs: tests
     runs-on: ubuntu-latest
