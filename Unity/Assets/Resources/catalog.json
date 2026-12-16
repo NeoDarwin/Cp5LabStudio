@@ -376,6 +376,31 @@
       ]
     },
     {
+      "id": "pid",
+      "name": "Four de refusion",
+      "topic": "Régulation PID, réponse indicielle, Bode et marges de stabilité",
+      "role": "Technicien méthodes d’une ligne CMS",
+      "job": "Chez un sous-traitant électronique, les cartes passent dans un four de refusion à plusieurs zones. La zone de préchauffage doit passer de 150 à 180 °C au changement de profil. Le régulateur actuel, en action proportionnelle seule, oscille et reste loin de la consigne. Les composants tolèrent au plus 5 % de dépassement, et la zone doit être stabilisée à ± 5 % en moins de 120 s, avec une marge de phase d’au moins 45°.",
+      "example": "En P seul avec Kp = 2 %/°C et K = 2 °C/%, l’erreur statique vaut 30/(1 + 4) = 6 °C. Ziegler-Nichols (Ku = 4, Tu ≈ 54 s) donne Kp = 2,4, Ti ≈ 27 s et Td ≈ 6,8 s, mais 23 % de dépassement. Avec Kp = 1, Ti = 60 s et Td = 8 s : 1 % de dépassement, 47 s, marge de phase de 71°.",
+      "deliver": "Mesurez le dépassement, le temps de réponse à 5 % et l’erreur statique sur la réponse indicielle. Expliquez l’effet de chaque action P, I et D. Calculez les réglages de Ziegler-Nichols et montrez leurs limites. Proposez un réglage PID conforme et justifiez-le par les marges de gain et de phase lues sur le diagramme de Bode.",
+      "groups": [
+        "Zone",
+        "Regulateur",
+        "Convoyeur"
+      ],
+      "course": "Les trois actions\nL’action proportionnelle corrige selon l’écart, mais laisse une erreur statique. L’action intégrale l’annule en cumulant l’écart. L’action dérivée anticipe l’évolution et amortit le dépassement.\n\nRéponse indicielle\nOn évalue un réglage sur la réponse à un échelon de consigne : dépassement en %, temps de réponse à 5 % et erreur statique. Un correcteur plus énergique répond plus vite, mais dépasse davantage.\n\nStabilité et marges\nSur le diagramme de Bode de la boucle ouverte, la marge de phase se lit là où le gain vaut 0 dB, et la marge de gain là où la phase vaut −180°. On vise au moins 45° et 6 dB.\n\nExemple\nEn P seul avec Kp = 2 %/°C et K = 2 °C/%, l’erreur statique vaut 30/(1 + 4) = 6 °C. Ziegler-Nichols (Ku = 4, Tu ≈ 54 s) donne Kp = 2,4, Ti ≈ 27 s et Td ≈ 6,8 s, mais 23 % de dépassement. Avec Kp = 1, Ti = 60 s et Td = 8 s : 1 % de dépassement, 47 s, marge de phase de 71°.",
+      "names": [
+        "Zone",
+        "Régulateur",
+        "Convoyeur"
+      ],
+      "details": [
+        "La zone de préchauffage chauffe les cartes par convection. Sa température répond lentement à la puissance des résistances : c’est un procédé du troisième ordre, avec un gain de 2 °C par % de puissance.",
+        "Le régulateur compare la température mesurée par thermocouple à la consigne et calcule la puissance de chauffe par une loi PID : proportionnelle, intégrale et dérivée.",
+        "Les cartes avancent à vitesse constante dans le four. Un dépassement de température ou une zone mal stabilisée abîme les composants ou donne des soudures froides."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

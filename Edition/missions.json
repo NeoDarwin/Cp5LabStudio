@@ -105,6 +105,13 @@
     "deliver": "Calculez le couple et le courant du moteur, puis le rapport cyclique qui donne 0,8 m/s. Vérifiez que l’ondulation du courant reste sous 0,5 A en choisissant la fréquence de hachage. Expliquez comment le pont en H inverse le sens. Réglez le moteur pas à pas de l’aiguillage pour pivoter de 90° en 0,25 s."
   },
   {
+    "id": "pid",
+    "name": "Four de refusion",
+    "topic": "Régulation PID, réponse indicielle, Bode et marges de stabilité",
+    "job": "Chez un sous-traitant électronique, les cartes passent dans un four de refusion à plusieurs zones. La zone de préchauffage doit passer de 150 à 180 °C au changement de profil. Le régulateur actuel, en action proportionnelle seule, oscille et reste loin de la consigne. Les composants tolèrent au plus 5 % de dépassement, et la zone doit être stabilisée à ± 5 % en moins de 120 s, avec une marge de phase d’au moins 45°.",
+    "deliver": "Mesurez le dépassement, le temps de réponse à 5 % et l’erreur statique sur la réponse indicielle. Expliquez l’effet de chaque action P, I et D. Calculez les réglages de Ziegler-Nichols et montrez leurs limites. Proposez un réglage PID conforme et justifiez-le par les marges de gain et de phase lues sur le diagramme de Bode."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

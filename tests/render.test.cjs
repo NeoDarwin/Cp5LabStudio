@@ -34,7 +34,7 @@ for(const id of ev("catalog.map(c=>c.id)")){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",modulation:"80",antenna:"1,5",conveyor:"0,6",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",modulation:"80",antenna:"1,5",conveyor:"0,6",pid:"7,5",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
@@ -111,6 +111,10 @@ ev('navigate("conveyor");update()');ok(get("metrics").innerHTML.includes('metric
 ev('Object.assign(state.data.conveyor,{alpha:.83,fc:"20",fstep:200});update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Vitesse du tapis')&&get("metrics").innerHTML.includes('metric ok"><label>Ondulation')&&get("metrics").innerHTML.includes('metric ok"><label>Aiguillage'),"α = 0,83, 20 kHz, 200 Hz : conforme");
 ev('state.data.conveyor.dir="-1";update()');ok(/[−-]0,8/.test(get("metrics").innerHTML)&&ev("conveyorCalc(state.data.conveyor).v<0"),"Pont en H : marche arrière");
 ev('state.answers.conveyor={0:"36",1:"37,6",2:"0,3",3:"60",4:"on commande l’autre diagonale de transistors"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM convoyeur");
+ev('navigate("pid");update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Erreur statique')&&get("metrics").innerHTML.includes('metric bad"><label>Dépassement')&&get("pidDetails").innerHTML.includes("6 °C"),"PID : P seul, erreur de 6 °C et dépassement");
+ev('Object.assign(state.data.pid,{mode:"PID",kp:2.4,ti:27,td:7});update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Dépassement')&&get("metrics").innerHTML.includes('metric ok"><label>Erreur statique'),"Ziegler-Nichols : erreur nulle, dépassement excessif");
+ev('Object.assign(state.data.pid,{mode:"PID",kp:1,ti:60,td:8});update()');ok(["Dépassement","Temps de réponse à 5 %","Erreur statique","Marge de phase"].every(l=>get("metrics").innerHTML.includes('metric ok"><label>'+l))&&get("pidDetails").innerHTML.includes("respecté"),"PID 1 / 60 s / 8 s conforme");
+ev('state.answers.pid={0:"6",1:"2,4",2:"50",3:"30",4:"annule l’erreur statique"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM PID");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');

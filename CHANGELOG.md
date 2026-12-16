@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.8.0 — Étape 16 · Mission « Four de refusion » (régulation PID, Bode, marges)
+
+- Nouvelle mission sur une ligne CMS chez un sous-traitant électronique. La zone de préchauffage d’un four de refusion doit passer de 150 à 180 °C avec 5 % de dépassement au plus, être stabilisée en moins de 120 s, et garder une marge de phase d’au moins 45°.
+- Le banc simule le procédé du 3e ordre G(p) = 2/(1 + 15p)³ régulé en P, PI ou PID, avec la dérivée filtrée sur la mesure, une commande limitée et un anti-emballement de l’intégrale. Il mesure le dépassement, le temps de réponse à 5 % et l’erreur statique. Il trace le Bode de la boucle ouverte (gain et phase) avec ωc, la marge de phase et la marge de gain. Un bouton applique les réglages de Ziegler-Nichols.
+- Cours en 4 chapitres (actions P, I, D, réponse indicielle, fonction de transfert et Bode, réglage) avec exemple résolu. Le PDF compte 84 pages.
+- QCM de positionnement : domaine « Régulation PID et stabilité » (18 domaines, 72 questions).
+- Sujets E4 : nouvelle partie ER « Régulation PID d’un procédé thermique » dans trois sites.
+
 ## 4.7.0 — Étape 15 · Mission « Convoyeur de tri » (actionneurs et conversion d’énergie)
 
 - Nouvelle mission dans un centre de tri de colis. Un tapis chargé de 200 kg est entraîné par un moteur à courant continu de 48 V, à travers un hacheur en pont en H, un réducteur de rapport 20 et un tambour. La consigne est de 0,8 m/s ± 5 %. Un aiguillage à moteur pas à pas doit pivoter de 90° en 0,25 s, et une trappe est commandée par servomoteur.

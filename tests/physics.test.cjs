@@ -45,6 +45,9 @@ eq(P.urbanLink({thH:360,thV:20,phi:30,dKm:1.5,n:3.5,zl:80,coax:"rg58",len:15,sf:
 let cv=P.conveyor({alpha:.8341358,mass:200});close(cv.force,88.48,1e-2);close(cv.cm,.24578,1e-5);close(cv.m.i,2.0481,1e-4);close(cv.v,.8,1e-6);close(cv.alphaFor(.8),.8341358,1e-6);eq(P.conveyor({alpha:.5,mass:200,dir:-1}).v<0,true);
 close(P.chopper({alpha:.5,u:48,l:2e-3,f:20e3}).ripple,.3);close(P.chopper({alpha:.75,u:48,l:1,f:1}).mean,36);let dm=P.dcMotor({u:37.6,k:.12,r:.8,torque:.24});close(dm.i,2);close(dm.w,300);close(dm.eta,72/75.2);
 let st=P.stepper({micro:4,f:800});close(st.angle,.45);close(st.rpm,60);close(st.t90,.25);eq(P.servo(1.5),90);eq(P.servo(3),180);eq(P.servo(.5),0);
+let p0=P.pidStep({kp:1});close(p0.final,20,.05);close(p0.error,10,.05);let p1=P.pidStep({kp:1,ti:60,td:8});ok(p1.over<=5&&p1.t5<=120&&Math.abs(p1.error)<=.5,"PID conforme");
+let zn=P.zieglerNichols();close(zn.ku,4);close(zn.tu,54.414,1e-3);close(zn.pid.kp,2.4);ok(P.pidStep(zn.pid).over>15,"Ziegler-Nichols dépasse");
+close(P.pidLoop({kp:4},Math.sqrt(3)/15).mag,1,1e-9);close(P.pidLoop({kp:4},Math.sqrt(3)/15).deg,-180,1e-9);let mP=P.pidMargins({kp:2});close(mP.gm,6.02,.02);ok(mP.pm>20&&mP.pm<35,"Marge de phase en P");ok(P.pidMargins({kp:1,ti:60,td:8}).pm>=45,"Marge de phase PID");ok(!P.pidMargins({kp:4.5}).stable,"Instable au-delà de Ku");
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);

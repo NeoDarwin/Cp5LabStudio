@@ -58,7 +58,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90},{"conveyor",83}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90},{"conveyor",83},{"pid",2}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -195,6 +195,10 @@ namespace CP5LabStudio {
     case "cooling":
      value=Mathf.Round(Slider("Rapport cyclique MLI (%) · ventilateur 12 V",0,100));
      GUILayout.Label($"α = {value} %\nTension moyenne = {value/100f*12:F2} V\nValeur efficace = {Math.Sqrt(value/100.0)*12:F2} V",text);break;
+    case "pid":
+     value=Mathf.Round(Slider("Gain Kp (%/°C) en P seul · procédé 2/(1 + 15p)³, échelon de 30 °C",0,8)*10)/10f;
+     double errP=30/(1+2*value),gmP=value>0?-20*Math.Log10(value/4):999;
+     GUILayout.Label($"Kp = {value:F1} %/°C\nErreur statique = {errP:F2} °C\nMarge de gain = {(gmP>900?"infinie":gmP.ToString("F1")+" dB")} ({(value<4?"stable":"instable : pompage pour Ku = 4")})\nAjoutez l’action intégrale pour annuler l’erreur.",text);break;
     case "conveyor":
      value=Mathf.Round(Slider("Rapport cyclique α (%) · bus 48 V, k = 0,12, R = 0,8 Ω, charge 0,246 N·m",0,100));
      double iC=.246/.12,uC=value/100.0*48,wC=Math.Max(0,(uC-.8*iC)/.12),vC=wC*.05/20;

@@ -1006,6 +1006,47 @@ Quatre transistors forment un H autour du moteur. En commandant T1 et T4, le cou
 Un servomoteur contient un moteur, un réducteur et un capteur de position. Il se place à l’angle commandé par la largeur d’une impulsion répétée toutes les 20 ms : 1 ms pour 0°, 2 ms pour 180°.
 *\theta=180^\circ\times\frac{t_i-1\,\mathrm{ms}}{1\,\mathrm{ms}}
 !Rédigez : couple, courant, α, ondulation, sens du pont, réglage du pas à pas et du servomoteur.
+#pid|Les actions P, I et D
+##Le correcteur PID
+Le régulateur calcule la puissance de chauffe à partir de l’écart ε = consigne − mesure. L’action proportionnelle réagit à l’écart présent, l’action intégrale à l’écart cumulé, l’action dérivée à la vitesse d’évolution.
+*u(t)=K_p\left(\varepsilon(t)+\frac{1}{T_i}\int\varepsilon\,dt+T_d\frac{d\varepsilon}{dt}\right)\qquad C(p)=K_p\left(1+\frac{1}{T_i\,p}+T_d\,p\right)
+##L’erreur statique en P seul
+Avec une action proportionnelle seule, la boucle ne peut chauffer que s’il reste un écart. Pour un procédé de gain statique K, l’erreur finale après un échelon E vaut :
+*\varepsilon_\infty=\frac{E}{1+K\,K_p}
+=\varepsilon_\infty=\frac{30}{1+2\times2}=6\,^\circ\mathrm{C}
+@Action|Effet principal|Défaut
+@P|Réponse plus rapide quand Kp augmente|Erreur statique, dépassement
+@I|Annule l’erreur statique|Ralentit, déstabilise
+@D|Amortit, anticipe|Amplifie le bruit de mesure
+!Dans un régulateur industriel, la dérivée est filtrée et appliquée à la mesure, pour éviter un à-coup de puissance au changement de consigne.
+#pid|Lire une réponse indicielle
+##Les trois critères
+On change brusquement la consigne de 150 à 180 °C et on observe la température. Le dépassement compare le pic à la variation demandée. Le temps de réponse à 5 % est l’instant à partir duquel la mesure reste dans ± 5 % de la valeur finale.
+*D\,\%=\frac{y_{max}-y_\infty}{y_\infty-y_0}\qquad t_{5\%}:\ |y-y_\infty|\leq0{,}05\,|y_\infty-y_0|
+=D\,\%=\frac{189-180}{180-150}=30\,\%
+##Le compromis rapidité-stabilité
+Un correcteur énergique monte vite mais dépasse et oscille ; un correcteur mou ne dépasse pas mais met longtemps à atteindre la consigne. Le cahier des charges fixe les limites : ici 5 % de dépassement, 120 s et 0,5 °C d’erreur.
+!Mesurez toujours sur la même variation de consigne et dans les mêmes conditions : un réglage se compare à un autre, pas dans l’absolu.
+#pid|Fonction de transfert et diagramme de Bode
+##La boucle ouverte
+Le procédé (résistances, air, cartes) se comporte comme trois retards du premier ordre en série. La fonction de transfert en boucle ouverte multiplie le correcteur et le procédé.
+*G(p)=\frac{K}{(1+\tau p)^3}\qquad L(p)=C(p)\,G(p)\qquad H(p)=\frac{L(p)}{1+L(p)}
+##Les marges de stabilité
+La boucle fermée devient instable si |L| vaut 1 quand la phase atteint −180°. On mesure la distance à ce point critique sur le Bode de L : la marge de phase à la pulsation ωc où le gain vaut 0 dB, la marge de gain à la pulsation où la phase vaut −180°.
+*M_\varphi=180^\circ+\arg L(j\omega_c)\qquad M_G=-20\log|L(j\omega_{-180^\circ})|
+=M_\varphi=180^\circ-130^\circ=50^\circ
+!Valeurs usuelles : marge de phase d’au moins 45° et marge de gain d’au moins 6 dB. Une marge de phase faible annonce un fort dépassement.
+#pid|Régler le correcteur
+##La méthode de Ziegler-Nichols
+En P seul, on augmente Kp jusqu’au pompage : c’est le gain critique Ku, avec une période d’oscillation Tu. Pour ce procédé, Ku = 8/K = 4 %/°C et Tu = 2π·τ/√3 ≈ 54,4 s.
+@Correcteur|Kp|Ti|Td
+@P|0,5 Ku|—|—
+@PI|0,45 Ku|Tu/1,2|—
+@PID|0,6 Ku|Tu/2|Tu/8
+##Exemple résolu · Zone de préchauffage
+Ziegler-Nichols donne Kp = 2,4, Ti = 27 s, Td = 6,8 s : la zone répond en 86 s, mais dépasse de 23 % avec une marge de phase de 29°, ce qui est trop pour les composants. En réduisant Kp à 1 et en allongeant Ti à 60 s avec Td = 8 s, on obtient 1 % de dépassement, 47 s de temps de réponse et 71° de marge de phase.
+=M_\varphi\approx71^\circ\geq45^\circ\qquad D\approx1\,\%\leq5\,\%
+!Rédigez : réglage retenu, dépassement, temps de réponse, erreur statique, marges de gain et de phase, conclusion.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

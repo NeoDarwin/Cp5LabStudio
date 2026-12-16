@@ -122,5 +122,21 @@
    return {force,cDrum,cm,ch,m,v:dir*v,speed:v,pBelt:force*v,etaTot:ch.mean*m.i>0?force*v/(ch.mean*m.i):0,alphaFor:vt=>(k*vt*ratio/radius+r*cm/k)/ubus}};
   const stepper=({steps=200,micro=1,f})=>({angle:360/(steps*micro),rpm:60*f/(steps*micro),t90:steps*micro/4/f});
   const servo=pulseMs=>Math.max(0,Math.min(180,180*(pulseMs-1)));
-  return {dcMotor,chopper,conveyor,stepper,servo,beamGain,offAxis,pathLoss,coaxTypes,mismatch,urbanLink,modTypes,snrLin,shannon,modBandwidth,modLink,constellation,noisyConstellation,modSymbols,modWave,ofdmCarriers,ofdmRate,dipole,antennaTilt,serialLine,rcTauFit,fiberTypes,fiberBudget,numAperture,otdr,pwm,nonInverting,linearReg,fanLoop,dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  // Régulation PID d'une zone de four : procédé du 3e ordre G(p) = K/(1 + τp)³, correcteur C(p) = Kp(1 + 1/(Ti·p) + Td·p).
+  // Simulation (Euler) d'un échelon de consigne, dérivée sur la mesure filtrée, commande limitée, anti-emballement de l'intégrale.
+  const pidStep=({kp,ti=Infinity,td=0,K=2,tau=15,step=30,tmax=400,dt=.05,umin=-50,umax=50,nf=10})=>{let x1=0,x2=0,x3=0,integ=0,df=0,yPrev=0,series=[],u=0;
+   for(let k=0,t=0;t<=tmax+1e-9;k++,t=k*dt){const y=x3,e=step-y,dy=(y-yPrev)/dt;yPrev=y;const tf=td>0?td/nf:0;df=tf>0?df+(dy-df)*dt/(tf+dt):0;
+    const raw=kp*(e+(Number.isFinite(ti)?integ/ti:0)-td*df);u=Math.min(umax,Math.max(umin,raw));if(Number.isFinite(ti)&&(raw===u||Math.sign(e)!==Math.sign(raw)))integ+=e*dt;
+    if(k%Math.round(.5/dt)===0)series.push([t,y,u]);x1+=(K*u-x1)*dt/tau;x2+=(x1-x2)*dt/tau;x3+=(x2-x3)*dt/tau}
+   const ys=series.map(p=>p[1]),final=ys[ys.length-1],peak=Math.max(...ys),over=Math.max(0,100*(peak-step)/step);let t5=0;for(let i=series.length-1;i>=0;i--)if(Math.abs(series[i][1]-step)>.05*step){t5=series[Math.min(series.length-1,i+1)][0];break}
+   return {series,final,error:step-final,peak,over,t5,settled:t5<tmax-1}};
+  // Boucle ouverte L(jω) = C(jω)·G(jω), dérivée filtrée Td·p/(1 + Td·p/N) comme dans la simulation ; phase continue (déroulée).
+  const pidLoop=({kp,ti=Infinity,td=0,K=2,tau=15,nf=10},w)=>{const iw=Number.isFinite(ti)?-1/(w*ti):0,dr=td>0?(w*td)/(1+(w*td/nf)**2):0,di=td>0?(w*td)**2/nf/(1+(w*td/nf)**2):0,cr=kp*(1+di),ci=kp*(iw+dr);
+   const mag=K*Math.hypot(cr,ci)/(1+(w*tau)**2)**1.5,arg=Math.atan2(ci,cr)-3*Math.atan(w*tau);return {mag,db:20*Math.log10(mag),deg:arg*180/Math.PI}};
+  const pidMargins=o=>{const bis=(lo,hi,f)=>{for(let k=0;k<60;k++){const m=Math.sqrt(lo*hi);f(m)?hi=m:lo=m}return Math.sqrt(lo*hi)};let wc=null,w180=null,prev=1e-4;
+   for(let e=-4+.01;e<=1;e+=.01){const w=10**e,a=pidLoop(o,prev),b=pidLoop(o,w);
+    if(wc===null&&a.mag>=1&&b.mag<1)wc=bis(prev,w,x=>pidLoop(o,x).mag<1);if(w180===null&&a.deg>-180&&b.deg<=-180)w180=bis(prev,w,x=>pidLoop(o,x).deg<=-180);prev=w}
+   const pm=wc===null?null:180+pidLoop(o,wc).deg,gm=w180===null?Infinity:-pidLoop(o,w180).db;return {wc,w180,pm,gm,stable:(pm===null||pm>0)&&gm>0}};
+  const zieglerNichols=({K=2,tau=15}={})=>{const ku=8/K,wu=Math.sqrt(3)/tau,tu=2*Math.PI/wu;return {ku,tu,pid:{kp:.6*ku,ti:tu/2,td:tu/8},pi:{kp:.45*ku,ti:tu/1.2}}};
+  return {pidStep,pidLoop,pidMargins,zieglerNichols,dcMotor,chopper,conveyor,stepper,servo,beamGain,offAxis,pathLoss,coaxTypes,mismatch,urbanLink,modTypes,snrLin,shannon,modBandwidth,modLink,constellation,noisyConstellation,modSymbols,modWave,ofdmCarriers,ofdmRate,dipole,antennaTilt,serialLine,rcTauFit,fiberTypes,fiberBudget,numAperture,otdr,pwm,nonInverting,linearReg,fanLoop,dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });
