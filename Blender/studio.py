@@ -165,6 +165,31 @@ def campus():
   cyl(x,y,.28,.044,.52,wood);cyl(x,y,.62,.215,.5,'49b57f')
  for x,y,z in anchors:
   wire([(x,y,z+.25),(x,y,z+.57),(.6,y,z+.57),(.6,y,.19),(.6,-1.49,.19)],.035,cyan);cyl(x,y,z+.6,.117,.18,cyan)
+def parking():
+ floor('3d4652')
+ box(0,-.2,.022,6.86,2.1,.02,'2a323d')
+ for i in range(7):box(-3+i*1,-.2,.04,.5,.06,.012,paper)
+ for x in [-2.9,2.9]:box(x,1.3,.04,.06,1.05,.012,paper)
+ box(0,1.35,.04,6.86,.06,.012,yellow)
+ zone('Boucle',(-.6,-.62,.12))
+ box(-.6,-.62,.035,2.35,1.05,.012,'4a5563',bev=0)
+ for k in range(3):
+  e=.06*k;wire([(-1.7+e,-1.07+e,.05),(.5-e,-1.07+e,.05),(.5-e,-.17-e,.05),(-1.7+e,-.17-e,.05),(-1.7+e,-1.07+e,.05)],.028,cyan)
+ wire([(.5,-.62,.05),(1.75,-.62,.05),(1.75,-1.35,.05),(2.3,-1.35,.05),(2.3,-1.35,.35)],.035,cyan)
+ zone('Vehicule',(-1.25,-.2,.9))
+ box(-1.25,-.2,.42,2.1,1.05,.42,red,bev=.16);box(-1.4,-.2,.82,1.2,.92,.42,'c93b40',bev=.14)
+ box(-.78,-.2,.82,.05,.84,.34,'78c4e6',bev=0);box(-2.01,-.2,.82,.05,.84,.3,'78c4e6',bev=0)
+ for x in [-1.92,-.6]:
+  for y in [-.75,.35]:put('C',(x,y,.2),(.42,.42,.2),black,(m.pi/2,0,0))
+ for y in [-.52,.12]:box(-.2,y,.48,.04,.16,.08,yellow,bev=0)
+ zone('Detecteur',(2.3,-1.35,1.05))
+ box(2.3,-1.35,.62,.72,.46,1.2,paper,bev=.08);box(2.3,-1.6,.78,.56,.05,.56,ink)
+ for i in range(3):box(2.12+i*.18,-1.63,.92,.09,.02,.05,[green,yellow,ink][i],bev=0)
+ box(2.3,-1.62,.6,.44,.02,.12,cyan,bev=0)
+ cyl(2.95,-.95,.55,.13,1.1,steel);box(2.95,-.95,1.1,.32,.32,.22,yellow)
+ # barrière levée : extrémité en hauteur (évite l'axe dégénéré d'un bras horizontal selon Y)
+ bar((2.95,-.95,1.12),(2.95,.75,2.3),.11,white,True)
+ for i in range(4):t=.2+.2*i;box(2.95,-.95+1.7*t,1.12+1.18*t,.125,.16,.16,red,bev=0)
 def point(ob,dest):ob.rotation_euler=(Vector(dest)-ob.location).to_track_quat('-Z','Y').to_euler()
 def light(loc,e,c,size):
  b.ops.object.light_add(type='AREA',location=loc);l=b.context.object;l.data.energy=e;l.data.color=c;l.data.shape='DISK';l.data.size=size;point(l,(0,0,.65))
@@ -187,5 +212,5 @@ def make(fun,id,col):
  b.ops.object.camera_add(location=(4.65,-13.6,8.35));cam=b.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=10.6 if id in ['eib','tdr','wifi'] else 9.55;sc.camera=cam;point(cam,(0,0,1.39 if id in ['eib','tdr','wifi'] else 1.12))
  sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
  b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
-for f,id,c in zip([lab,plant,depot,racks,house,campus],['rc','filter','wifi','tdr','eib','campus'],['295176','554a5c','285561','20375a','436662','335678']):
+for f,id,c in zip([lab,plant,depot,racks,house,parking,campus],['rc','filter','wifi','tdr','eib','parking','campus'],['295176','554a5c','285561','20375a','436662','2f6383','335678']):
  if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)

@@ -35,6 +35,13 @@
     "deliver": "Examinez l’octet 188 puis inversez b5. Consignez les deux valeurs hexadécimales et les deux parités. Précisez la limite de ce diagnostic."
   },
   {
+    "id": "parking",
+    "name": "Parking connecté",
+    "topic": "Boucle inductive et oscillateur LC",
+    "job": "À l’entrée du parking, la barrière doit s’ouvrir dès qu’un véhicule s’arrête sur la boucle enterrée, y compris une moto. Le gestionnaire demande de dimensionner la boucle de 4,3 m × 1,5 m et de vérifier sa détection.",
+    "deliver": "Choisissez le nombre de spires qui place L dans la plage du détecteur (80 à 300 µH). Calculez f0 avec 100 nF, puis vérifiez qu’une moto, qui réduit L de 0,2 %, dépasse le seuil de 0,1 % de variation de fréquence."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

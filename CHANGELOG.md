@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 3.5.0 — Étape 3 · Mission « Parking connecté » (boucle inductive)
+
+- Nouvelle mission, thème « acquérir l'information », calquée sur les sujets E4 2025 (IR Q46–Q53, ER Q47–Q60) : boucle de 4,3 m × 1,5 m, L = P·(N² + N), oscillateur LC, détection d'une moto au seuil de 0,1 %.
+- Banc Web : réglages de la boucle, du condensateur, du véhicule et du seuil ; vue de dessus avec état de la barrière, oscilloscope de l'oscillateur LC, fréquence mesurée lors du passage d'un véhicule ; protocole en 4 étapes et 5 questions.
+- Cours : 4 chapitres (capteur, inductance, oscillateur LC, validation de la détection), exercice d'entraînement, 3 questions de vérification ; livret PDF régénéré (44 pages, pagination automatique).
+- Maquette 3D générée par `Blender/studio.py` (chaussée, boucle, voiture, détecteur, barrière) : `parking.blend`, `parking.fbx` pour Unity, vignette et modèle Web.
+- Unity : banc rapide « nombre de spires », choix du banc par identifiant de mission et non plus par position.
+- Moteur physique : `loopL`, `lcFreq`, `loop` et 8 contrôles ; 14 contrôles de rendu ajoutés.
+- Le QCM de positionnement garde ses 7 domaines (code PRONOTE inchangé) ; la tuile de la nouvelle mission affiche « Nouveau » au lieu d'un anneau.
+
 ## 3.4.1 — Image Docker à chaque push
 
 - Le workflow Release s'exécute à chaque push sur `main` et publie l'image `X.Y.Z` (et `X.Y`) avec sa Release.

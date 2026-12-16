@@ -44,7 +44,7 @@ def head(id,title,part):
  txt(left,107,title,size,'B')
  rect(left,789,wide,1,'#D6E4E9')
  txt(left,810,'CP5LabStudio   •   Support étudiant',9,'R',grey)
- txt(W-left,810,'%02d   /   40'%p,9,'B',teal,True)
+ txt(W-left,810,'%02d   /   %d'%(p,sum(map(len,courses.values()))+1),9,'B',teal,True)
  toc.append([1,title,p])
 def pagebody(page,fs,delta,write=False):
  y=122;lead=fs*1.38

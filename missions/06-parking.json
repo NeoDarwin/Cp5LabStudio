@@ -1,0 +1,39 @@
+{
+  "id": "parking",
+  "ordre": 6,
+  "name": "Parking connecté",
+  "topic": "Boucle inductive et oscillateur LC",
+  "role": "Technicien en systèmes connectés",
+  "job": "À l’entrée du parking, la barrière doit s’ouvrir dès qu’un véhicule s’arrête sur la boucle enterrée, y compris une moto. Le gestionnaire demande de dimensionner la boucle de 4,3 m × 1,5 m et de vérifier sa détection.",
+  "deliver": "Choisissez le nombre de spires qui place L dans la plage du détecteur (80 à 300 µH). Calculez f0 avec 100 nF, puis vérifiez qu’une moto, qui réduit L de 0,2 %, dépasse le seuil de 0,1 % de variation de fréquence.",
+  "reference": "CIEL · Acquérir l’information · Capteur inductif, oscillateur LC · E4 2025 IR Q46–Q53 · E4 2025 ER Q47–Q60",
+  "reperes": [
+    {
+      "nom": "Boucle",
+      "detail": "Le câble fait plusieurs tours dans une saignée de la chaussée. Son inductance dépend du périmètre et du nombre de spires."
+    },
+    {
+      "nom": "Véhicule",
+      "detail": "La masse métallique du véhicule crée des courants induits qui réduisent l’inductance de la boucle de quelques dixièmes de pour cent."
+    },
+    {
+      "nom": "Détecteur",
+      "detail": "Le détecteur associe la boucle à un condensateur. Il mesure en permanence la fréquence de l’oscillateur LC et commande la barrière quand elle varie assez."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "De la boucle à l’inductance",
+      "texte": "La boucle est une bobine à N spires posée à plat. Le constructeur donne L = P·(N² + N) en µH, avec P le périmètre en mètres. Pour 4,3 m × 1,5 m et 3 spires, P = 11,6 m et L = 139,2 µH."
+    },
+    {
+      "titre": "Un oscillateur LC",
+      "texte": "Associée à un condensateur C, la boucle forme un circuit résonant de fréquence f0 = 1/(2π√(LC)). Avec 100 nF, on obtient environ 42,7 kHz. On mesure la période sur l’oscillogramme puis f = 1/T."
+    },
+    {
+      "titre": "Détecter un véhicule",
+      "texte": "Un véhicule diminue L. Comme f varie en 1/√L, la fréquence augmente d’environ la moitié de la variation relative de L. Le détecteur compare Δf/f0 à un seuil réglable."
+    }
+  ],
+  "exemple": "Avec 4 spires, L = 232 µH et f0 ≈ 33,0 kHz. Une voiture qui réduit L de 1 % fait monter la fréquence d’environ 0,5 %, soit 166 Hz."
+}

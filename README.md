@@ -1,10 +1,10 @@
-# CP5LabStudio 3.4 · Séance temporaire
+# CP5LabStudio 3.5 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
 ## Première utilisation
 
-Sous Windows x64, récupérez le dossier du dépôt et, depuis la page Releases, l’archive `cp5labstudio-X.Y-amd64.tar` de la version voulue avec son fichier `.sha256`. Placez-les à la racine du dossier. Démarrez Docker Desktop en mode conteneurs Linux. Ouvrez Lancer-CP5Lab.cmd puis utilisez [le laboratoire](http://127.0.0.1:8086/). Les six missions, les cours, les maquettes, les exercices et les TP fonctionnent sans service distant. Les liens Éduscol consultés volontairement nécessitent Internet.
+Sous Windows x64, récupérez le dossier du dépôt et, depuis la page Releases, l’archive `cp5labstudio-X.Y-amd64.tar` de la version voulue avec son fichier `.sha256`. Placez-les à la racine du dossier. Démarrez Docker Desktop en mode conteneurs Linux. Ouvrez Lancer-CP5Lab.cmd puis utilisez [le laboratoire](http://127.0.0.1:8086/). Les sept missions, les cours, les maquettes, les exercices et les TP fonctionnent sans service distant. Les liens Éduscol consultés volontairement nécessitent Internet.
 
 Pour une installation manuelle, ouvrez PowerShell dans le dossier contenant le TAR.
 

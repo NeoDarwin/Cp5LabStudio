@@ -548,6 +548,51 @@ Un intervalle de 625 µs est mesuré sur six cellules. Divisez la durée par six
 ##Formuler une conclusion limitée à la capture
 Dans cet exemple, b5 vaut 1 et la parité attendue est 0. La durée et le codage sont cohérents avec les hypothèses du banc. On ne peut pas en déduire que le luminaire reçoit le bon ordre ni que le circuit de puissance fonctionne.
 !Pour Q51 à Q54, rendez le débit, l’octet dans les deux ordres, la valeur hexadécimale et le contrôle demandé. Sur le banc, générez ensuite un autre octet et recommencez sans regarder le décodeur.
+#parking|Comment une boucle détecte-t-elle un véhicule ?
+##Un capteur enterré
+Sous la chaussée, un câble fait plusieurs tours dans une saignée rectangulaire. Il forme une bobine posée à plat. Le détecteur placé dans l’armoire n’attend pas qu’on appuie sur un bouton. Il surveille en permanence une grandeur électrique de cette bobine.
+##Ce que change un véhicule
+Le courant alternatif de la boucle crée un champ magnétique. La masse métallique d’un véhicule placée au-dessus est le siège de courants induits. Ces courants s’opposent au champ et réduisent l’inductance L de la boucle de quelques dixièmes de pour cent.
+##Pourquoi mesurer une fréquence ?
+Une variation de 0,2 % d’une inductance est difficile à mesurer directement. On associe donc la boucle à un condensateur pour former un oscillateur. Sa fréquence dépend de L, et un compteur mesure une fréquence avec une grande précision.
+!La boucle est un capteur : elle transforme la présence d’un véhicule, grandeur physique, en variation de fréquence, grandeur électrique facile à traiter par un microcontrôleur.
+#parking|Calculer l’inductance de la boucle
+##Le périmètre
+La boucle de l’entrée mesure 4,3 m sur 1,5 m. Un tour de câble parcourt donc le périmètre du rectangle.
+=P=2(a+b)=2\times(4{,}3+1{,}5)=11{,}6\,\mathrm{m}
+##La formule du constructeur
+La documentation du détecteur donne une relation empirique. Elle fournit L en microhenrys quand P est en mètres. Avec N spires, l’inductance croît presque comme le carré du nombre de tours.
+*L=P\,(N^2+N)\quad (\mu\mathrm{H})
+=L=11{,}6\times(3^2+3)=139{,}2\,\mu\mathrm{H}
+##Choisir le nombre de spires
+Le détecteur fonctionne pour une inductance comprise entre 80 et 300 µH. Calculez L pour chaque nombre de spires puis gardez les valeurs admises.
+@Spires N|N² + N|Inductance L|Plage 80–300 µH
+@2|6|69,6 µH|Trop faible
+@3|12|139,2 µH|Admise
+@4|20|232 µH|Admise
+@5|30|348 µH|Trop forte
+!Une formule empirique ne vaut que dans les conditions du constructeur. Notez toujours l’unité attendue : ici P en mètres et L en microhenrys.
+#parking|Calculer la fréquence de l’oscillateur LC
+##Un circuit résonant
+Une bobine et un condensateur échangent de l’énergie, comme un ressort et une masse. L’énergie passe du champ magnétique de la bobine au champ électrique du condensateur. L’oscillation se fait à la fréquence propre du circuit.
+*f_0=\frac{1}{2\pi\sqrt{LC}}
+##Exemple résolu · Boucle de 3 spires
+Avec 3 spires et un condensateur de 100 nF, convertissez d’abord en unités SI : L = 139,2 × 10⁻⁶ H et C = 100 × 10⁻⁹ F.
+=f_0=\frac{1}{2\pi\sqrt{139{,}2\times10^{-6}\times100\times10^{-9}}}\approx42{,}66\,\mathrm{kHz}
+##Mesurer sur l’oscillogramme
+Sur l’écran, mesurez la durée de plusieurs périodes puis divisez par leur nombre. Quatre périodes occupent environ 93,8 µs, donc T ≈ 23,4 µs et f = 1/T ≈ 42,7 kHz.
+=T=\frac{1}{f}\qquad f=\frac{1}{T}
+!La fréquence doit aussi rester dans la plage du détecteur, ici 20 à 100 kHz. Un condensateur plus grand abaisse la fréquence.
+#parking|Valider la détection d’une moto
+##De ΔL à Δf
+La fréquence varie comme l’inverse de la racine de L. Quand L baisse, f augmente. Pour une petite variation, la variation relative de fréquence vaut environ la moitié de celle de L, au signe près.
+*\frac{\Delta f}{f_0}\approx-\frac{1}{2}\,\frac{\Delta L}{L}
+##Comparer au seuil
+Une moto réduit L de 0,2 %. La fréquence augmente donc d’environ 0,1 %. Le détecteur est réglé pour déclencher à partir de 0,1 %.
+=\frac{f_1}{f_0}=\frac{1}{\sqrt{1-0{,}002}}\approx1{,}001\,0
+##Rédiger la conclusion
+La moto est détectée, mais tout juste. Une conclusion de niveau BTS donne la valeur, la compare au seuil et signale la faible marge. On peut proposer un seuil plus sensible, au risque de fausses détections, ou une boucle mieux adaptée aux deux-roues.
+!Pour les questions Q46 à Q53 du sujet IR 2025, enchaînez périmètre, inductance, période lue, fréquence, puis comparaison aux plages du détecteur.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

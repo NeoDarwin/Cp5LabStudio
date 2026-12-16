@@ -29,5 +29,12 @@
   const eib=(value,baud=9600)=>{const bits=bitsLSB(value),parity=bits.reduce((a,b)=>a+b,0)%2;return {bits,parity,frame:[0,...bits,parity,1],quality:bits[5]===1,tb:1/baud,msb:value.toString(2).padStart(8,"0"),hex:value.toString(16).toUpperCase().padStart(2,"0")}};
   // Educational KNX TP1 waveform: idealized active negative pulse, recovery overshoot.
   const eibVoltage=(bit,frac)=>bit===1?29:frac<.333?24:frac<.666?29+5*Math.exp(-4*(frac-.333)):29;
-  return {c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  // Boucle inductive (sujet BTS CIEL 2025) : L = P·(N² + N) en µH, P périmètre en m.
+  const loopL=(length,width,turns)=>2*(length+width)*(turns*turns+turns)*1e-6;
+  const lcFreq=(l,cap)=>1/(2*Math.PI*Math.sqrt(l*cap));
+  const loop=({length,width,turns,cap,drop=0})=>{
+    const perimeter=2*(length+width),l0=loopL(length,width,turns),f0=lcFreq(l0,cap),l1=l0*(1-drop/100),f1=lcFreq(l1,cap);
+    return {perimeter,l0,f0,l1,f1,df:f1-f0,rel:(f1-f0)/f0};
+  };
+  return {loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

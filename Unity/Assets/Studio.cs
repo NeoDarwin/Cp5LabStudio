@@ -51,7 +51,9 @@ namespace CP5LabStudio {
    foreach(var part in parts)bounds.Encapsulate(part.bounds);
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
-   value=new float[]{10,112,60,104,188,0}[i];
+   // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3}};
+   value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
   }
@@ -134,28 +136,32 @@ namespace CP5LabStudio {
   }
   void Experiment(){
    GUILayout.Label("Manipulation rapide",small);
-   switch(index){
-    case 0:
+   switch(missions[index].id){
+    case "rc":
      value=Slider("Résistance (kΩ) · C = 100 nF",1,100);
      double tau=value*.1;
      GUILayout.Label($"R = {value} kΩ\nτ = {tau:F2} ms\nTemps à 95 % = {-Math.Log(.05)*tau:F2} ms\nCoupure = {1000/(2*Math.PI*tau):F2} Hz",text);break;
-    case 1:
+    case "filter":
      value=Slider("Coefficient a en millièmes · b = 1 − a",1,400);
      double a=value/1000.0,b=1-a,g=a/Math.Sqrt(1+b*b-2*b*Math.Cos(.4*Math.PI));
      GUILayout.Label($"a = {a:F3} · b = {b:F3}\nGain à 2 kHz = {g:F5}\nÉchantillonnage à 10 kHz",text);break;
-    case 2:
+    case "wifi":
      value=Slider("Distance à la borne (m) · 2,4 GHz",1,150);
      double power=4-20*Math.Log10(4*Math.PI*value/.125);
      GUILayout.Label($"{value} m\nRéception = {power:F2} dBm\nMarge = {power+74:F2} dB",text);break;
-    case 3:
+    case "tdr":
      value=Slider("Temps aller-retour (ns) · PVF = 0,64",1,320);
      GUILayout.Label($"Δt = {value} ns\nDistance = {value*.096:F3} m",text);break;
-    case 4:
+    case "eib":
      value=Slider("Octet décimal · 9 600 bit/s",0,255);
      int oct=(int)value,parity=0;string bits="";
      for(int j=0;j<8;j++){int bit=(oct>>j)&1;bits+=bit;parity^=bit;}
      GUILayout.Label($"{oct} · 0x{oct:X2}\nOrdre transmis = {bits}\nParité = {parity} · b5 = {bits[5]}",text);break;
-    default:GUILayout.Label("Rassemblez les résultats des cinq bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
+    case "parking":
+     value=Mathf.Round(Slider("Nombre de spires · boucle 4,3 m × 1,5 m · C = 100 nF",1,6));
+     double inductance=11.6*(value*value+value),f0=1/(2*Math.PI*Math.Sqrt(inductance*1e-6*100e-9));
+     GUILayout.Label($"N = {value}\nL = {inductance:F1} µH ({(inductance>=80&&inductance<=300?"dans":"hors de")} la plage 80–300 µH)\nf0 = {f0/1000:F2} kHz\nMoto (L −0,2 %) : Δf = {f0*(1/Math.Sqrt(.998)-1):F1} Hz",text);break;
+    default:GUILayout.Label("Rassemblez les résultats des bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
    }
   }
  }

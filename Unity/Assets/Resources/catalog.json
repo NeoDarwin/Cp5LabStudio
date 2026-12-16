@@ -126,6 +126,31 @@
       ]
     },
     {
+      "id": "parking",
+      "name": "Parking connecté",
+      "topic": "Boucle inductive et oscillateur LC",
+      "role": "Technicien en systèmes connectés",
+      "job": "À l’entrée du parking, la barrière doit s’ouvrir dès qu’un véhicule s’arrête sur la boucle enterrée, y compris une moto. Le gestionnaire demande de dimensionner la boucle de 4,3 m × 1,5 m et de vérifier sa détection.",
+      "example": "Avec 4 spires, L = 232 µH et f0 ≈ 33,0 kHz. Une voiture qui réduit L de 1 % fait monter la fréquence d’environ 0,5 %, soit 166 Hz.",
+      "deliver": "Choisissez le nombre de spires qui place L dans la plage du détecteur (80 à 300 µH). Calculez f0 avec 100 nF, puis vérifiez qu’une moto, qui réduit L de 0,2 %, dépasse le seuil de 0,1 % de variation de fréquence.",
+      "groups": [
+        "Boucle",
+        "Vehicule",
+        "Detecteur"
+      ],
+      "course": "De la boucle à l’inductance\nLa boucle est une bobine à N spires posée à plat. Le constructeur donne L = P·(N² + N) en µH, avec P le périmètre en mètres. Pour 4,3 m × 1,5 m et 3 spires, P = 11,6 m et L = 139,2 µH.\n\nUn oscillateur LC\nAssociée à un condensateur C, la boucle forme un circuit résonant de fréquence f0 = 1/(2π√(LC)). Avec 100 nF, on obtient environ 42,7 kHz. On mesure la période sur l’oscillogramme puis f = 1/T.\n\nDétecter un véhicule\nUn véhicule diminue L. Comme f varie en 1/√L, la fréquence augmente d’environ la moitié de la variation relative de L. Le détecteur compare Δf/f0 à un seuil réglable.\n\nExemple\nAvec 4 spires, L = 232 µH et f0 ≈ 33,0 kHz. Une voiture qui réduit L de 1 % fait monter la fréquence d’environ 0,5 %, soit 166 Hz.",
+      "names": [
+        "Boucle",
+        "Véhicule",
+        "Détecteur"
+      ],
+      "details": [
+        "Le câble fait plusieurs tours dans une saignée de la chaussée. Son inductance dépend du périmètre et du nombre de spires.",
+        "La masse métallique du véhicule crée des courants induits qui réduisent l’inductance de la boucle de quelques dixièmes de pour cent.",
+        "Le détecteur associe la boucle à un condensateur. Il mesure en permanence la fréquence de l’oscillateur LC et commande la barrière quand elle varie assez."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",
