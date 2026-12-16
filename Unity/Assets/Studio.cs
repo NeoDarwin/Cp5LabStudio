@@ -58,7 +58,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -188,6 +188,13 @@ namespace CP5LabStudio {
      value=Mathf.Round(Slider("COP de la climatisation · salle de 20 kW, onduleur 94 %, éclairage 1 kW",1.5f,7f)*10)/10f;
      double pOnd=20/.94,pFroid=pOnd/value,pTot=pOnd+pFroid+1;
      GUILayout.Label($"COP = {value:F1}\nClimatisation = {pFroid:F2} kW · total = {pTot:F2} kW\nPUE = {pTot/20:F2} ({(pTot/20<=1.5?"objectif atteint":"au-dessus de 1,5")})\nCoût annuel = {pTot*8760*.2:F0} €",text);break;
+    case "fiber":
+     value=Mathf.Round(Slider("Longueur de fibre (km) · monomode 1 310 nm, 4 connecteurs, 2 soudures",1,40));
+     double lossF=value*.35+2.2,prF=-5-lossF;
+     GUILayout.Label($"L = {value} km\nPertes = {lossF:F2} dB · reçu = {prF:F2} dBm\nMarge = {prF+20-3:F2} dB ({(prF+20-3>=0?"liaison garantie":"insuffisante")})\nAller-retour OTDR = {2*value*1000*1.468/3e8*1e6:F1} µs",text);break;
+    case "cooling":
+     value=Mathf.Round(Slider("Rapport cyclique MLI (%) · ventilateur 12 V",0,100));
+     GUILayout.Label($"α = {value} %\nTension moyenne = {value/100f*12:F2} V\nValeur efficace = {Math.Sqrt(value/100.0)*12:F2} V",text);break;
     default:GUILayout.Label("Rassemblez les résultats des bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
    }
   }

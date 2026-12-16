@@ -70,6 +70,20 @@
     "deliver": "Calculez le PUE de la salle et son coût annuel, puis proposez une amélioration chiffrée. Établissez le budget PoE du switch et dites si l’on peut ajouter des équipements. Calculez le courant moyen d’un capteur et son autonomie, et vérifiez l’objectif de 5 ans."
   },
   {
+    "id": "fiber",
+    "name": "Liaison inter-bâtiments",
+    "topic": "Fibre optique, bilan et réflectométrie",
+    "job": "Un site industriel relie l’atelier de production au bâtiment administratif par une fibre de 10 km qui longe l’usine. Depuis des travaux de terrassement, le lien 1 Gbit/s décroche. Le responsable réseau demande un bilan optique de la liaison et la localisation du défaut avant de faire intervenir le soudeur.",
+    "deliver": "Établissez le bilan optique (fibre, connecteurs, soudures, marge de vieillissement) et comparez la puissance reçue à la sensibilité du module SFP. Calculez l’ouverture numérique de la fibre. Sur la courbe du réflectomètre, mesurez la position de la cassure avec d = c·Δt/(2n)."
+  },
+  {
+    "id": "cooling",
+    "name": "Baie ventilée",
+    "topic": "MLI, boucle fermée, AOP et alimentation",
+    "job": "Dans un local technique d’usine, une baie réseau de 600 W chauffe l’été. Une carte à microcontrôleur pilote ses ventilateurs 12 V en MLI d’après une sonde de température conditionnée par un AOP. Le constructeur garantit les switchs jusqu’à 40 °C : il faut régler la boucle et vérifier l’alimentation de la carte.",
+    "deliver": "Calculez la tension moyenne appliquée au ventilateur selon le rapport cyclique. Réglez le gain proportionnel pour que la baie se stabilise sous 40 °C et expliquez l’erreur statique. Calculez le gain de l’amplificateur non inverseur et la puissance dissipée par le régulateur linéaire 12 V → 5 V."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

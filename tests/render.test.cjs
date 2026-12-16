@@ -22,7 +22,7 @@ const context=vm.createContext({URLSearchParams,history:{replaceState(){}},locat
 for(const f of ["catalog","lessons","app","visuals","course","bank","local","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
 vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
 const ev=s=>vm.runInContext(s,context);const ok=(c,m)=>{assert.ok(c,m);checks++};
-ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===11,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
+ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===13,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
 for(const k of ['missions','cours','tp']){
  ev('location.hash="#'+k+'";render()');
  const view=get('stage').innerHTML;
@@ -30,17 +30,17 @@ for(const k of ['missions','cours','tp']){
  ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,25','Taux par tuile '+k);
 }
 for(let n=0;n<5;n++)ok(ev('(()=>{let tmp=session.attempts.at(-1).scores[0];session.attempts.at(-1).scores[0]='+n+';const s=remaining(0);session.attempts.at(-1).scores[0]=tmp;return s})()').includes('>'+((4-n)*25)+'%</text>'),'Pourcentage '+n);
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy","campus"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy","fiber","cooling","campus"]){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
 ev('navigate("campus")');ok(get("stage").innerHTML.includes("Vérifier mes décisions"),"Recette");
 ev('location.hash="#carnet";render()');ok(get("stage").innerHTML.includes("Bilan de séance"),"Carnet");
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy"]){
+for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy","fiber","cooling"]){
  ev('navigate("'+id+'")');ok(get("stage").innerHTML.includes("Réglages du banc"),id+" controls");ok(get("metrics").innerHTML.includes("metric strong")===false,id+" result layout");
  const canvas=id==="wifi"?"radioScene":id==="parking"?"loopScene":"scope1";ok(get(canvas).cv.toBuffer("image/png").length>1000,id+" chart drawn");
  if(process.env.SCREENSHOT_DIR)fs.writeFileSync(path.join(process.env.SCREENSHOT_DIR,id+"-chart.png"),get(canvas).cv.toBuffer("image/png"));
@@ -71,6 +71,12 @@ ev('state.answers.coldroom={0:"92,3",1:"12,64",2:"4,88",3:"0,122",4:"Une coupure
 ev('navigate("energy");update()');ok(get("metrics").innerHTML.includes('metric ok"><label>PUE')&&get("metrics").innerHTML.includes("1,47")&&get("metrics").innerHTML.includes('metric ok"><label>Autonomie'),"Énergie : PUE 1,47 et autonomie conforme");ok(get("energyDetails").innerHTML.includes("12,95 W")&&get("energyDetails").innerHTML.includes("29,3 µA"),"PoE et courant moyen");
 ev('state.data.energy.cams=13;state.data.energy.cop=2;state.data.energy.sf="12";update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Budget PoE')&&get("metrics").innerHTML.includes('metric bad"><label>PUE')&&get("metrics").innerHTML.includes('metric bad"><label>Autonomie'),"Dépassements PoE, PUE et autonomie");
 ev('state.answers.energy={0:"1,5",1:"262,8",2:"301,6",3:"29,3",4:"améliorer le COP de la climatisation"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM énergie");
+ev('navigate("fiber");update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Puissance reçue')&&get("scope1-sub").textContent.includes("6,4")&&get("fiberDetails").innerHTML.includes("5,7 dB"),"Fibre : cassure à 6,4 km, pertes 5,7 dB");
+ev('state.data.fiber.fault="none";update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Marge')&&get("metrics").innerHTML.includes("6,3"),"Fibre réparée : marge 6,3 dB");ev('state.data.fiber.type="850";update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Marge'),"Multimode sur 10 km refusé");
+ev('state.answers.fiber={0:"5,7",1:"-10,7",2:"0,24",3:"6,41",4:"n1 > n2 permet la réflexion totale"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM fibre");
+ev('navigate("cooling");update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Température')&&get("metrics").innerHTML.includes("40,9")&&get("metrics").innerHTML.includes('metric bad"><label>Dissipation'),"Baie : 40,9 °C avec Kp = 0,05, régulateur à 3,5 W");
+ev('state.data.cooling.kp=.1;state.data.cooling.iload=.25;update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Température')&&get("metrics").innerHTML.includes('metric ok"><label>Dissipation'),"Kp = 0,1 et carte sobre conformes");ev('state.data.cooling.r2=200;update()');ok(get("coolingDetails").innerHTML.includes("saturée"),"AOP saturé");
+ev('state.answers.cooling={0:"7,2",1:"5,7",2:"2,166",3:"3,5",4:"reste au-dessus de la consigne : erreur statique"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM baie ventilée");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');

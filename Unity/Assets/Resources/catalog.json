@@ -251,6 +251,56 @@
       ]
     },
     {
+      "id": "fiber",
+      "name": "Liaison inter-bâtiments",
+      "topic": "Fibre optique, bilan et réflectométrie",
+      "role": "Technicien réseaux et câblage",
+      "job": "Un site industriel relie l’atelier de production au bâtiment administratif par une fibre de 10 km qui longe l’usine. Depuis des travaux de terrassement, le lien 1 Gbit/s décroche. Le responsable réseau demande un bilan optique de la liaison et la localisation du défaut avant de faire intervenir le soudeur.",
+      "example": "10 km de fibre à 0,35 dB/km, 4 connecteurs et 2 soudures : 3,5 + 2 + 0,2 = 5,7 dB. Avec −5 dBm émis, on reçoit −10,7 dBm ; la marge vaut −10,7 − (−20) − 3 = 6,3 dB.",
+      "deliver": "Établissez le bilan optique (fibre, connecteurs, soudures, marge de vieillissement) et comparez la puissance reçue à la sensibilité du module SFP. Calculez l’ouverture numérique de la fibre. Sur la courbe du réflectomètre, mesurez la position de la cassure avec d = c·Δt/(2n).",
+      "groups": [
+        "Emetteur",
+        "Fibre",
+        "Tiroir"
+      ],
+      "course": "Guider la lumière\nAu-delà de l’angle critique θc = arcsin(n2/n1), la lumière est totalement réfléchie à l’interface cœur-gaine. L’ouverture numérique ON = √(n1² − n2²) fixe le cône d’acceptance à l’entrée de la fibre.\n\nLe bilan optique\nLes pertes de la fibre (dB/km × longueur), des connecteurs et des soudures s’additionnent. La puissance reçue doit dépasser la sensibilité du récepteur avec une marge de vieillissement de 3 dB.\n\nLe réflectomètre optique\nL’OTDR envoie une impulsion et mesure la lumière rétrodiffusée. Une cassure crée un pic de réflexion suivi du bruit ; sa distance vaut d = c·Δt/(2n).\n\nExemple\n10 km de fibre à 0,35 dB/km, 4 connecteurs et 2 soudures : 3,5 + 2 + 0,2 = 5,7 dB. Avec −5 dBm émis, on reçoit −10,7 dBm ; la marge vaut −10,7 − (−20) − 3 = 6,3 dB.",
+      "names": [
+        "Emetteur",
+        "Fibre",
+        "Tiroir"
+      ],
+      "details": [
+        "Le module SFP de l’atelier émet une lumière infrarouge à 1 310 nm avec une puissance de −5 dBm environ. Côté réception, sa sensibilité est de −20 dBm.",
+        "La fibre monomode guide la lumière par réflexion totale entre le cœur, d’indice n1, et la gaine, d’indice n2 un peu plus faible. Elle atténue de 0,35 dB/km à 1 310 nm.",
+        "Dans chaque bâtiment, un tiroir optique raccorde la fibre par des connecteurs (≈ 0,5 dB chacun) et des soudures (≈ 0,1 dB). Le réflectomètre s’y branche pour tester la liaison."
+      ]
+    },
+    {
+      "id": "cooling",
+      "name": "Baie ventilée",
+      "topic": "MLI, boucle fermée, AOP et alimentation",
+      "role": "Technicien de maintenance des systèmes embarqués",
+      "job": "Dans un local technique d’usine, une baie réseau de 600 W chauffe l’été. Une carte à microcontrôleur pilote ses ventilateurs 12 V en MLI d’après une sonde de température conditionnée par un AOP. Le constructeur garantit les switchs jusqu’à 40 °C : il faut régler la boucle et vérifier l’alimentation de la carte.",
+      "example": "Avec α = 0,6 sous 12 V, la tension moyenne vaut 7,2 V. L’AOP avec R1 = 10 kΩ et R2 = 47 kΩ amplifie 5,7 fois. Le régulateur 12 V → 5 V sous 0,5 A dissipe 3,5 W et n’a qu’un rendement de 42 %.",
+      "deliver": "Calculez la tension moyenne appliquée au ventilateur selon le rapport cyclique. Réglez le gain proportionnel pour que la baie se stabilise sous 40 °C et expliquez l’erreur statique. Calculez le gain de l’amplificateur non inverseur et la puissance dissipée par le régulateur linéaire 12 V → 5 V.",
+      "groups": [
+        "Ventilateurs",
+        "Carte",
+        "Alimentation"
+      ],
+      "course": "La commande MLI\nUne tension hachée de rapport cyclique α a pour valeur moyenne α·U. Le ventilateur, par son inertie, ne voit que cette valeur moyenne : faire varier α fait varier la vitesse sans dissiper de puissance dans un transistor.\n\nLa boucle fermée\nLe régulateur mesure, compare à la consigne et corrige. Avec une correction proportionnelle, un gain plus fort réduit l’écart, sans l’annuler : il reste une erreur statique.\n\nAOP et alimentation\nUn amplificateur non inverseur a un gain G = 1 + R2/R1. Un régulateur linéaire dissipe (Ue − Us)·I : de 12 V à 5 V sous 0,5 A, 3,5 W à évacuer par un radiateur.\n\nExemple\nAvec α = 0,6 sous 12 V, la tension moyenne vaut 7,2 V. L’AOP avec R1 = 10 kΩ et R2 = 47 kΩ amplifie 5,7 fois. Le régulateur 12 V → 5 V sous 0,5 A dissipe 3,5 W et n’a qu’un rendement de 42 %.",
+      "names": [
+        "Ventilateurs",
+        "Carte",
+        "Alimentation"
+      ],
+      "details": [
+        "Les ventilateurs 12 V reçoivent une tension hachée à 25 kHz. Leur vitesse suit la tension moyenne α·U, où α est le rapport cyclique.",
+        "Le microcontrôleur compare la température à la consigne et calcule α = Kp·(T − Tc), limité entre 20 % et 100 %. Un AOP non inverseur amplifie la tension de la sonde avant le CAN.",
+        "Un régulateur linéaire abaisse le 12 V de la baie à 5 V pour la carte. Il dissipe la différence de tension multipliée par le courant : il faut le vérifier."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

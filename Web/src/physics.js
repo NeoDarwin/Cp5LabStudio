@@ -65,5 +65,13 @@
   const poeBudget=({cams=0,aps=0,budget=370,camW=15.4,apW=30})=>{const used=cams*camW+aps*apW;return {used,free:budget-used,ratio:used/budget,ok:used<=budget}};
   const poeCable=(p=15.4,v=44,r=20)=>{const i=p/v,loss=r*i*i;return {i,loss,pd:p-loss}};
   const autonomy=({capacity,derate=.8,sleep,tx,ttx,interval})=>{const iavg=(tx*ttx+sleep*1e-3*(interval-ttx))/interval,hours=capacity*derate/iavg;return {iavg,hours,years:hours/8760,duty:ttx/interval}};
-  return {dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  const fiberTypes={"1310":{att:.35,n1:1.468,label:"Monomode OS2 · 1 310 nm"},"1550":{att:.22,n1:1.468,label:"Monomode OS2 · 1 550 nm"},"850":{att:3,n1:1.48,label:"Multimode OM3 · 850 nm"}};
+  const fiberBudget=({pe,sens,km,att,connectors=2,splices=0,conLoss=.5,spliceLoss=.1,aging=3})=>{const fiber=km*att,con=connectors*conLoss,spl=splices*spliceLoss,loss=fiber+con+spl,pr=pe-loss,margin=pr-sens-aging;return {fiber,con,spl,loss,pr,margin,ok:margin>=0,maxKm:Math.max(0,(pe-sens-aging-con-spl)/att)}};
+  const numAperture=(n1,n2)=>{const na=Math.sqrt(Math.max(0,n1*n1-n2*n2));return {na,accept:Math.asin(Math.min(1,na))*180/Math.PI,critical:Math.asin(Math.min(1,n2/n1))*180/Math.PI}};
+  const otdr=(km,n=1.468)=>({v:c/n,delay:2*km*1e3*n/c});
+  const pwm=(duty,u=12)=>({mean:duty*u,rms:Math.sqrt(duty)*u});
+  const nonInverting=(r1,r2)=>1+r2/r1;
+  const linearReg=(ue,us,i)=>({pd:(ue-us)*i,eta:us/ue,pin:ue*i});
+  const fanLoop=({tamb=25,power=600,kp=.1,setpoint=35,rth0=.05,gain=3,tau=120,tmax=900,dt=1,dmin=.2})=>{const rth=d=>rth0/(1+gain*d);let t=tamb,series=[],duty=dmin;for(let k=0;k<=tmax;k+=dt){duty=Math.min(1,Math.max(dmin,kp*(t-setpoint)));const tinf=tamb+power*rth(duty);t+=(tinf-t)*dt/tau;series.push([k,t,duty])}const last=series[series.length-1];return {series,final:last[1],duty:last[2],error:last[1]-setpoint}};
+  return {fiberTypes,fiberBudget,numAperture,otdr,pwm,nonInverting,linearReg,fanLoop,dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

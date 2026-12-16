@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.1.0 — Étape 9 · Missions « Liaison inter-bâtiments » (fibre) et « Baie ventilée » (MLI, AOP, alimentation)
+
+- Nouvelle mission, thème « transporter l'information », sur un site industriel dont la fibre de 10 km entre l'atelier et l'administration décroche après des travaux : réflexion totale et ouverture numérique, bilan optique (fibre, connecteurs, soudures, marge de vieillissement de 3 dB), choix monomode 1 310/1 550 nm ou multimode 850 nm, localisation d'une cassure au réflectomètre (OTDR) par le retard aller-retour.
+- Nouvelle mission, thème « utiliser l'information » (option ER), dans le local technique d'une usine : ventilateurs 12 V commandés en MLI, régulation proportionnelle de la température d'une baie de 600 W (erreur statique, garantie des switchs à 40 °C), conditionnement de la sonde par un AOP non inverseur (gain, saturation), dissipation d'un régulateur linéaire 12 V → 5 V.
+- Bancs Web : coupe de la fibre avec le rayon guidé, trace OTDR et bilan de puissance le long de la liaison ; signal MLI et valeur moyenne, carte de régulation, réponse en température de la baie avec la consigne et la limite.
+- Cours : 8 chapitres, exemples résolus « Liaison de 10 km » et « Baie de 600 W », 2 questions de vérification ; livret PDF régénéré (68 pages).
+- Maquettes 3D `Blender/studio.py` (émetteur, fibre, tiroir optique ; baie, ventilateurs, carte, alimentation) : .blend, .fbx, .glb, vignettes et modèles Web.
+- Unity : bancs rapides « Longueur de la fibre » et « Rapport cyclique ».
+- Moteur physique : `fiberBudget`, `numAperture`, `otdr`, `pwm`, `nonInverting`, `linearReg`, `fanLoop` (143 contrôles) ; 164 contrôles de rendu ; 13 maquettes glTF vérifiées.
+
 ## 4.0.0 — Étape 8 · 3D glTF, three.js embarqué et jumeau numérique Unity WebGL
 
 - Maquettes : les 11 scènes Blender sont exportées en glTF binaire (`Web/models/<id>.glb`, 1,1 Mo au total) par `outils/gltf.py`, appelé aussi par `Blender/studio.py`. Chaque page « Scène 3D » propose le fichier .glb, ouvrable dans n’importe quel logiciel 3D.

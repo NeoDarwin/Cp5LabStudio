@@ -1,0 +1,39 @@
+{
+  "id": "fiber",
+  "ordre": 11,
+  "name": "Liaison inter-bâtiments",
+  "topic": "Fibre optique, bilan et réflectométrie",
+  "role": "Technicien réseaux et câblage",
+  "job": "Un site industriel relie l’atelier de production au bâtiment administratif par une fibre de 10 km qui longe l’usine. Depuis des travaux de terrassement, le lien 1 Gbit/s décroche. Le responsable réseau demande un bilan optique de la liaison et la localisation du défaut avant de faire intervenir le soudeur.",
+  "deliver": "Établissez le bilan optique (fibre, connecteurs, soudures, marge de vieillissement) et comparez la puissance reçue à la sensibilité du module SFP. Calculez l’ouverture numérique de la fibre. Sur la courbe du réflectomètre, mesurez la position de la cassure avec d = c·Δt/(2n).",
+  "reference": "CIEL · Transporter l’information · Support optique : réfraction, réflexion totale, atténuation et réflectométrie",
+  "reperes": [
+    {
+      "nom": "Emetteur",
+      "detail": "Le module SFP de l’atelier émet une lumière infrarouge à 1 310 nm avec une puissance de −5 dBm environ. Côté réception, sa sensibilité est de −20 dBm."
+    },
+    {
+      "nom": "Fibre",
+      "detail": "La fibre monomode guide la lumière par réflexion totale entre le cœur, d’indice n1, et la gaine, d’indice n2 un peu plus faible. Elle atténue de 0,35 dB/km à 1 310 nm."
+    },
+    {
+      "nom": "Tiroir",
+      "detail": "Dans chaque bâtiment, un tiroir optique raccorde la fibre par des connecteurs (≈ 0,5 dB chacun) et des soudures (≈ 0,1 dB). Le réflectomètre s’y branche pour tester la liaison."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "Guider la lumière",
+      "texte": "Au-delà de l’angle critique θc = arcsin(n2/n1), la lumière est totalement réfléchie à l’interface cœur-gaine. L’ouverture numérique ON = √(n1² − n2²) fixe le cône d’acceptance à l’entrée de la fibre."
+    },
+    {
+      "titre": "Le bilan optique",
+      "texte": "Les pertes de la fibre (dB/km × longueur), des connecteurs et des soudures s’additionnent. La puissance reçue doit dépasser la sensibilité du récepteur avec une marge de vieillissement de 3 dB."
+    },
+    {
+      "titre": "Le réflectomètre optique",
+      "texte": "L’OTDR envoie une impulsion et mesure la lumière rétrodiffusée. Une cassure crée un pic de réflexion suivi du bruit ; sa distance vaut d = c·Δt/(2n)."
+    }
+  ],
+  "exemple": "10 km de fibre à 0,35 dB/km, 4 connecteurs et 2 soudures : 3,5 + 2 + 0,2 = 5,7 dB. Avec −5 dBm émis, on reçoit −10,7 dBm ; la marge vaut −10,7 − (−20) − 3 = 6,3 dB."
+}

@@ -10,6 +10,8 @@ const checks={
  lora:["À SF12 et BW = 125 kHz, quelle est la durée d’un symbole LoRa, en ms ?","ms",32.768,0.01,"Ts = 2^SF/BW = 4 096/125 000 s. Convertissez en millisecondes."],
  coldroom:["Un CAN 12 bits de référence 5 V mesure la tension d’un shunt de 250 Ω sur une boucle 4–20 mA calibrée de −50 à +50 °C. Quelle est sa résolution en °C ?","°C",0.031,0.002,"q = 5/4 096 V ; sensibilité = 250 × 0,016/100 = 0,04 V/°C ; résolution = q/sensibilité."],
  energy:["Une salle consomme 45 kW au total pour 30 kW de serveurs. Quel est son PUE ?","",1.5,0.01,"PUE = puissance totale / puissance informatique."],
+ fiber:["Un pic de cassure revient 40 µs après l’impulsion dans une fibre d’indice 1,468. À quelle distance, en km ?","km",4.09,0.03,"d = c·Δt/(2n) avec c = 3 × 10⁸ m/s."],
+ cooling:["Un ventilateur 12 V est commandé en MLI avec α = 0,35. Quelle est la tension moyenne, en V ?","V",4.2,0.05,"Umoy = α·U."],
  campus:["Un équipement doit garder au moins 8 dB de marge. La mesure donne 7,7 dB. Quel est l’écart signé à l’exigence ?","dB",-.3,.001,"Pour une limite basse, retranchez la limite de la mesure. Une valeur négative indique un manque."]
 };
 function equation(i,primary){
@@ -39,6 +41,8 @@ const objectives={
  lora:['CIEL 2025 IR · Q65 à Q69 · ER · Q61 à Q80','Justifier le choix d’un facteur d’étalement par un bilan de liaison chiffré.','Un capteur émet 14 dBm avec une antenne de 0 dBi vers une passerelle de 6 dBi, à 8 km et 868 MHz. La végétation ajoute 35 dB. Quel est le plus petit SF utilisable ? Combien dure une trame de 25 octets à SF10 et quel intervalle impose le rapport cyclique de 1 % ?','FSL = 32,45 + 20 log 868 + 20 log 8 ≈ 109,3 dB, donc PR = 14 − 109,3 − 35 + 6 ≈ −124,3 dBm. SF7 (−123 dBm) échoue ; SF8 (−126 dBm) passe avec 1,7 dB de marge seulement : SF9 ou SF10 sont plus sûrs. À SF10, Ts = 8,192 ms et la trame compte 12,25 + 38 symboles, soit environ 0,41 s ; il faut attendre au moins 41 s entre deux trames.'],
  coldroom:['CIEL · Acquérir l’information · Incertitudes','Dimensionner une chaîne d’acquisition et exprimer un résultat de mesure avec son incertitude.','Un transmetteur 0…+100 °C alimente un shunt de 100 Ω lu par un CAN 10 bits de référence 2,5 V. Calculez le courant et le code à 37 °C, puis la résolution. La sonde de classe A donne ± 0,224 °C et 10 mesures ont un écart type de 0,05 °C : donnez U.','I = 4 + 16 × 0,37 = 9,92 mA, U = 0,992 V, q = 2,5/1 024 ≈ 2,44 mV, N = 406. Sensibilité = 100 × 0,016/100 = 0,016 V/°C, résolution ≈ 0,153 °C. uA = 0,05/√10 ≈ 0,016 °C, uB sonde = 0,224/√3 ≈ 0,129 °C, uB CAN = 0,153/√12 ≈ 0,044 °C ; uc ≈ 0,137 °C et U ≈ 0,27 °C.'],
  energy:['CIEL · Utiliser l’information · Énergie','Chiffrer la consommation d’un système d’information et justifier une mesure de sobriété.','Une salle de 12 kW informatiques a un onduleur à 92 % et une climatisation de COP 2,5 ; l’éclairage consomme 0,5 kW. Calculez le PUE et le coût annuel à 0,20 €/kWh. Un capteur émet 40 mA pendant 0,2 s toutes les 10 min et dort à 10 µA : quelle autonomie avec une pile de 3 600 mAh (80 % utiles) ?','Pond = 12/0,92 ≈ 13,04 kW, Pfroid ≈ 5,22 kW, Ptotale ≈ 18,76 kW, PUE ≈ 1,56 et coût ≈ 18,76 × 8 760 × 0,20 ≈ 32 900 €. Imoy = (40 × 0,2 + 0,010 × 599,8)/600 ≈ 0,0233 mA ; t = 2 880/0,0233 ≈ 123 400 h ≈ 14 ans.'],
+ fiber:['CIEL · Transporter l’information · Support optique','Justifier une liaison optique par un bilan chiffré et localiser un défaut.','Une liaison de 2,5 km en multimode OM3 à 850 nm (3 dB/km) compte 4 connecteurs et 1 soudure. Le SFP émet −6 dBm, sa sensibilité vaut −17 dBm. La liaison fonctionne-t-elle avec 3 dB de marge ? Quelle fibre proposer ?','A = 7,5 + 2 + 0,1 = 9,6 dB, PR = −15,6 dBm, marge = −15,6 + 17 − 3 = −1,6 dB : la liaison n’est pas garantie. En monomode à 1 310 nm, A = 0,875 + 2,1 ≈ 3 dB et la marge vaut 5 dB.'],
+ cooling:['CIEL · Utiliser l’information · Commande et régulation · Option ER','Régler une commande MLI en boucle fermée et dimensionner l’électronique associée.','Une sonde de 10 mV/°C doit couvrir 0 à 60 °C sur un CAN 0–3,3 V. Quel gain maximal pour l’AOP ? Avec R1 = 10 kΩ, quelle R2 normalisée ? La carte consomme 0,3 A sous 5 V à partir de 24 V : puissance dissipée par un régulateur linéaire ?','À 60 °C, la sonde donne 0,6 V ; G ≤ 3,3/0,6 = 5,5. R2 ≤ 45 kΩ : on choisit 39 kΩ (G = 4,9). Pd = (24 − 5) × 0,3 = 5,7 W : il faut un convertisseur à découpage.'],
  campus:['Synthèse · SN 2021 Q35 à Q54','Relier chaque décision à une mesure et rédiger un avis justifié.','Le délai maximal doit rester strictement inférieur à 5 ms. Le banc affiche 5,00 ms et le relevé non arrondi indique 5,003 ms. Quel avis écrivez-vous ?','Le relevé dépasse la limite de 0,003 ms, soit 3 µs. Émettez une réserve, proposez une résistance plus faible à capacité identique, puis demandez une nouvelle mesure du délai et un contrôle des rebonds.']
 };
 function reader(l){
@@ -130,6 +134,16 @@ energy:[
  ["Que signifie un PUE de 2 ?","La salle consomme 2 W pour 1 W utile aux serveurs","Les serveurs sont deux fois plus efficaces","La climatisation consomme 2 kW",0,"PUE = Ptotale/PIT : la moitié de la puissance part dans le froid et les pertes."],
  ["Pourquoi un port PoE classe 3 réserve-t-il 15,4 W pour 12,95 W au terminal ?","Pour couvrir les pertes Joule du câble","Pour charger une batterie","Parce que le switch a un rendement de 84 %",0,"Avec 0,35 A dans 20 Ω de boucle, 2,45 W se perdent dans le câble."],
  ["Doubler l’intervalle entre deux émissions d’un capteur…","augmente l’autonomie, sans la doubler si la veille pèse","divise l’autonomie par deux","ne change rien",0,"La part de l’émission dans le courant moyen diminue, mais le courant de veille reste."]
+],
+fiber:[
+ ["Que se passe-t-il au-delà de l’angle critique ?","La lumière est totalement réfléchie","La lumière sort de la fibre","La lumière est absorbée",0,"Si n1 > n2 et i > θc, il n’y a plus de rayon réfracté."],
+ ["Pourquoi divise-t-on par 2 dans d = c·Δt/(2n) ?","L’impulsion fait un aller-retour","Il y a deux fibres","La lumière va deux fois plus vite",0,"Δt mesure le trajet jusqu’au défaut et le retour."],
+ ["Quelle fibre pour 10 km ?","Monomode","Multimode OM3","Indifférent",0,"À 3 dB/km, 10 km de multimode perdent 30 dB : seule la monomode convient."]
+],
+cooling:[
+ ["Que vaut la tension moyenne d’une MLI de rapport cyclique 0,25 sous 12 V ?","3 V","6 V","12 V",0,"Umoy = α·U = 0,25 × 12 = 3 V."],
+ ["Augmenter Kp dans une correction proportionnelle…","réduit l’erreur statique sans l’annuler","annule l’erreur statique","augmente l’erreur statique",0,"Il faut toujours un écart pour produire la commande."],
+ ["Un régulateur linéaire 12 V → 5 V a un rendement d’environ…","42 %","85 %","100 %",0,"η = Us/Ue = 5/12."]
 ],
 campus:[
  ["Un délai de 4 ms satisfait-il « moins de 4 ms » ?","Oui","Non","Toujours après arrondi",1,"La condition est stricte. Une valeur égale à la limite est refusée."],

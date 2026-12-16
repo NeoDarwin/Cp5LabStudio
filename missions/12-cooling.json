@@ -1,0 +1,39 @@
+{
+  "id": "cooling",
+  "ordre": 12,
+  "name": "Baie ventilée",
+  "topic": "MLI, boucle fermée, AOP et alimentation",
+  "role": "Technicien de maintenance des systèmes embarqués",
+  "job": "Dans un local technique d’usine, une baie réseau de 600 W chauffe l’été. Une carte à microcontrôleur pilote ses ventilateurs 12 V en MLI d’après une sonde de température conditionnée par un AOP. Le constructeur garantit les switchs jusqu’à 40 °C : il faut régler la boucle et vérifier l’alimentation de la carte.",
+  "deliver": "Calculez la tension moyenne appliquée au ventilateur selon le rapport cyclique. Réglez le gain proportionnel pour que la baie se stabilise sous 40 °C et expliquez l’erreur statique. Calculez le gain de l’amplificateur non inverseur et la puissance dissipée par le régulateur linéaire 12 V → 5 V.",
+  "reference": "CIEL · Utiliser l’information · Commande MLI, régulation en boucle fermée · Fonctions électroniques (AOP, alimentation), option ER",
+  "reperes": [
+    {
+      "nom": "Ventilateurs",
+      "detail": "Les ventilateurs 12 V reçoivent une tension hachée à 25 kHz. Leur vitesse suit la tension moyenne α·U, où α est le rapport cyclique."
+    },
+    {
+      "nom": "Carte",
+      "detail": "Le microcontrôleur compare la température à la consigne et calcule α = Kp·(T − Tc), limité entre 20 % et 100 %. Un AOP non inverseur amplifie la tension de la sonde avant le CAN."
+    },
+    {
+      "nom": "Alimentation",
+      "detail": "Un régulateur linéaire abaisse le 12 V de la baie à 5 V pour la carte. Il dissipe la différence de tension multipliée par le courant : il faut le vérifier."
+    }
+  ],
+  "cours": [
+    {
+      "titre": "La commande MLI",
+      "texte": "Une tension hachée de rapport cyclique α a pour valeur moyenne α·U. Le ventilateur, par son inertie, ne voit que cette valeur moyenne : faire varier α fait varier la vitesse sans dissiper de puissance dans un transistor."
+    },
+    {
+      "titre": "La boucle fermée",
+      "texte": "Le régulateur mesure, compare à la consigne et corrige. Avec une correction proportionnelle, un gain plus fort réduit l’écart, sans l’annuler : il reste une erreur statique."
+    },
+    {
+      "titre": "AOP et alimentation",
+      "texte": "Un amplificateur non inverseur a un gain G = 1 + R2/R1. Un régulateur linéaire dissipe (Ue − Us)·I : de 12 V à 5 V sous 0,5 A, 3,5 W à évacuer par un radiateur."
+    }
+  ],
+  "exemple": "Avec α = 0,6 sous 12 V, la tension moyenne vaut 7,2 V. L’AOP avec R1 = 10 kΩ et R2 = 47 kΩ amplifie 5,7 fois. Le régulateur 12 V → 5 V sous 0,5 A dissipe 3,5 W et n’a qu’un rendement de 42 %."
+}

@@ -26,6 +26,10 @@ close(P.dcPower({it:30,eta:1,cop:3,light:5}).pue,1.5);let ey=P.energyYear(30,.2)
 let pb=P.poeBudget({cams:12,aps:6,budget:370});close(pb.used,364.8,1e-9);eq(pb.ok,true);eq(P.poeBudget({cams:13,aps:6,budget:370}).ok,false);close(P.poeBudget({cams:4,aps:8}).used,301.6,1e-9);
 let pc=P.poeCable();close(pc.i,.35);close(pc.loss,2.45,1e-9);close(pc.pd,12.95,1e-9);
 let au=P.autonomy({capacity:2600,sleep:20,tx:45,ttx:.062,interval:300});close(au.iavg*1e3,29.2959,1e-3);close(au.years,8.105,1e-3);ok(P.autonomy({capacity:2600,sleep:20,tx:45,ttx:1.4828,interval:300}).years<1);
+let fb=P.fiberBudget({pe:-5,sens:-20,km:10,att:.35,connectors:4,splices:2});close(fb.loss,5.7,1e-9);close(fb.pr,-10.7,1e-9);close(fb.margin,6.3,1e-9);eq(fb.ok,true);close(fb.maxKm,28,1e-9);eq(P.fiberBudget({pe:-5,sens:-20,km:10,att:3,connectors:4}).ok,false);
+let na=P.numAperture(1.48,1.46);close(na.na,.24249,1e-5);close(na.accept,14.033,1e-3);close(na.critical,80.57,1e-2);close(P.otdr(10,1.5).delay*1e6,100);
+close(P.pwm(.6).mean,7.2,1e-9);close(P.pwm(.25).rms,6);close(P.nonInverting(10,47),5.7);let lr=P.linearReg(12,5,.5);close(lr.pd,3.5);close(lr.eta,5/12);
+let f0=P.fanLoop({kp:0}),f1=P.fanLoop({kp:.1}),f3=P.fanLoop({kp:.3});ok(f0.final>43&&f1.final<f0.final&&f3.final<f1.final&&f3.error>0,"Régulation P : erreur statique décroissante");close(f0.duty,.2);
 let ec=P.lineEcho({d:400,zl:0});close(ec.delay*1e6,4);close(ec.gamma,-1);close(P.lineEcho({d:10,zl:120}).gamma,0);
 close(P.reflection(100,0),-1);close(P.reflection(100,Infinity),1);close(P.reflection(100,100),0);let t=P.tdr({pvf:.64,d:10,z0:100,zl:0});close(t.delay*1e9,104.166667,1e-6);close(t.v,192e6);close(t.v*104e-9/2,9.984);
 let e=P.eib(188);eq(e.bits,[0,0,1,1,1,1,0,1]);eq(e.msb,"10111100");eq(e.hex,"BC");eq(e.parity,1);eq(e.quality,true);close(e.tb*1e6,104.166667,1e-6);eq(P.eib(0).quality,false);eq(P.eib(0).parity,0);eq(P.eibVoltage(1,0.2),29);eq(P.eibVoltage(0,0.1),24);

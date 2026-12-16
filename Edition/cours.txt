@@ -789,6 +789,94 @@ La capacité d’une pile s’exprime en mAh. On n’en garde que 80 % environ p
 ##Le prix d’un grand facteur d’étalement
 À SF12, la trame dure 1,48 s au lieu de 62 ms. Le courant moyen passe à environ 242 µA et l’autonomie tombe sous un an. Un bon bilan de liaison qui permet un SF faible économise donc aussi les piles.
 !Rédigez : courant moyen, capacité utile, autonomie en heures puis en années, comparaison à l’objectif de 5 ans.
+#fiber|Guider la lumière dans une fibre
+##Une liaison insensible aux parasites
+Entre deux bâtiments d’usine, un câble cuivre capterait les perturbations des moteurs et créerait des boucles de masse. La fibre transporte de la lumière dans du verre : elle est insensible aux parasites électromagnétiques et porte sur des kilomètres.
+##La réfraction et l’angle critique
+À l’interface entre deux milieux d’indices n1 et n2, la lumière obéit à la loi de Snell-Descartes. Si n1 > n2 et que l’angle d’incidence dépasse l’angle critique, toute la lumière est réfléchie : c’est la réflexion totale.
+*n_1\sin i_1=n_2\sin i_2\qquad \theta_c=\arcsin\frac{n_2}{n_1}
+=\theta_c=\arcsin\frac{1{,}46}{1{,}48}\approx80{,}6^{\circ}
+##L’ouverture numérique
+Seuls les rayons qui entrent dans un cône d’acceptance sont guidés. L’ouverture numérique mesure ce cône.
+*ON=\sin\theta_a=\sqrt{n_1^{2}-n_2^{2}}
+=ON=\sqrt{1{,}48^{2}-1{,}46^{2}}\approx0{,}24\qquad \theta_a\approx14^{\circ}
+!Une fibre monomode a un cœur de 9 µm et une ouverture faible : elle porte loin, mais le raccordement doit être très précis.
+#fiber|Établir le bilan optique
+##Les pertes s’additionnent
+La lumière s’atténue dans le verre, en dB/km, et à chaque connecteur ou soudure.
+@Élément|Perte typique
+@Fibre monomode à 1 310 nm|0,35 dB/km
+@Fibre monomode à 1 550 nm|0,22 dB/km
+@Fibre multimode OM3 à 850 nm|3 dB/km
+@Connecteur|0,5 dB
+@Soudure par fusion|0,1 dB
+*A=\alpha\,L+n_c\,a_c+n_s\,a_s\qquad P_R=P_E-A
+##Exemple résolu · Liaison de 10 km
+Le SFP émet −5 dBm, sa sensibilité vaut −20 dBm. La liaison compte 10 km de monomode à 1 310 nm, 4 connecteurs et 2 soudures.
+=A=10\times0{,}35+4\times0{,}5+2\times0{,}1=5{,}7\,\mathrm{dB}\qquad P_R=-5-5{,}7=-10{,}7\,\mathrm{dBm}
+=\mathrm{marge}=-10{,}7-(-20)-3=6{,}3\,\mathrm{dB}
+La liaison fonctionne avec 6,3 dB de réserve après la marge de vieillissement de 3 dB.
+!La même liaison en multimode OM3 à 850 nm perdrait 30 dB dans la fibre seule : le multimode se réserve aux distances de quelques centaines de mètres.
+#fiber|Localiser une cassure à l’OTDR
+##Le principe du réflectomètre optique
+Comme le réflectomètre de la mission câblage, l’OTDR envoie une impulsion lumineuse et mesure ce qui revient. La fibre rétrodiffuse un peu de lumière tout au long de son parcours : la trace descend avec la pente de l’atténuation.
+##Lire les événements
+@Événement|Aspect sur la trace
+@Connecteur|Pic de réflexion puis petite marche
+@Soudure|Petite marche sans pic
+@Cassure franche|Pic de réflexion puis bruit de fond
+@Fin de fibre|Pic puis bruit de fond
+##Calculer la distance
+La lumière se propage à c/n dans le cœur et l’impulsion fait un aller-retour.
+*d=\frac{c\,\Delta t}{2\,n}
+=d=\frac{3\times10^{8}\times62{,}7\times10^{-6}}{2\times1{,}468}\approx6\,407\,\mathrm{m}
+!Comparez la distance au plan de pose : une cassure vers 6,4 km sur le tracé des travaux désigne la zone à ouvrir.
+#fiber|Réparer et valider
+##La soudure par fusion
+Le technicien dégage la fibre, la clive proprement, puis aligne et fond les deux extrémités à l’arc électrique. Une soudure correcte ajoute environ 0,1 dB.
+##Le contrôle de recette
+Après réparation, on refait le bilan et la trace OTDR : la nouvelle soudure doit apparaître comme une petite marche et la marge rester positive.
+=A=5{,}7+0{,}1=5{,}8\,\mathrm{dB}\qquad \mathrm{marge}=6{,}2\,\mathrm{dB}
+!Rédigez : pertes calculées, puissance reçue, marge, position du défaut, réparation, nouvelle mesure.
+#cooling|La commande MLI
+##Hacher plutôt que dissiper
+Pour faire varier la vitesse d’un ventilateur, on pourrait placer une résistance en série, mais elle chaufferait. La modulation de largeur d’impulsion (MLI) applique la pleine tension pendant une fraction α de la période, puis rien.
+*U_{moy}=\alpha\,U\qquad \alpha=\frac{t_{on}}{T}
+=U_{moy}=0{,}6\times12=7{,}2\,\mathrm{V}
+##Pourquoi 25 kHz ?
+À 25 kHz, la période vaut 40 µs. Le moteur, par son inertie, ne suit que la valeur moyenne, et la fréquence est au-dessus de ce que l’oreille entend.
+!Le transistor de commande est soit bloqué, soit saturé : il dissipe très peu, contrairement à un réglage linéaire.
+#cooling|La boucle fermée de température
+##Mesurer, comparer, corriger
+En boucle ouverte, les ventilateurs tourneraient à vitesse fixe quelle que soit la chaleur. En boucle fermée, la carte mesure la température, la compare à la consigne Tc et ajuste α.
+*\alpha=K_p\,(T-T_c)\qquad \alpha_{min}\leq\alpha\leq1
+##L’erreur statique
+Avec une correction proportionnelle, il faut un écart T − Tc pour produire une commande. La température se stabilise donc au-dessus de la consigne. Plus Kp est grand, plus l’écart diminue, sans disparaître.
+@Kp (/°C)|Température stabilisée (600 W, 25 °C)|Rapport cyclique
+@0|43,7 °C|20 %
+@0,05|40,9 °C|30 %
+@0,1|38,9 °C|39 %
+@0,3|36,7 °C|52 %
+##Exemple résolu · Baie de 600 W
+L’exploitant exige moins de 40 °C dans la baie, avec une consigne de 35 °C. Avec Kp = 0,05 /°C, la température se stabilise à 40,9 °C : l’écart de 5,9 °C donne α = 0,05 × 5,9 ≈ 0,30. C’est hors tolérance. Avec Kp = 0,1 /°C, on obtient 38,9 °C et α = 0,1 × 3,9 = 0,39 : la baie est conforme.
+=\alpha=0{,}1\times(38{,}9-35)=0{,}39
+!Un gain trop fort rendrait une vraie boucle instable. Une correction intégrale (PI) supprimerait l’erreur statique.
+#cooling|Conditionner la sonde avec un AOP
+##L’amplificateur non inverseur
+La sonde délivre 10 mV/°C, soit 0,38 V à 38 °C : c’est peu face aux 5 V du CAN. Un AOP monté en amplificateur non inverseur multiplie cette tension sans charger la sonde.
+*G=1+\frac{R_2}{R_1}\qquad V_s=G\,V_e
+=G=1+\frac{47}{10}=5{,}7\qquad V_s=5{,}7\times0{,}38\approx2{,}17\,\mathrm{V}
+##Ne pas saturer
+La sortie de l’AOP ne peut pas dépasser son alimentation. Avec G = 15, 38 °C donneraient 5,7 V : la sortie sature à 5 V et le CAN ne voit plus les variations.
+!Choisissez G pour que la température maximale à mesurer reste sous la pleine échelle du CAN.
+#cooling|Alimenter la carte
+##Le régulateur linéaire
+La carte a besoin de 5 V, la baie fournit 12 V. Un régulateur linéaire abaisse la tension en dissipant la différence.
+*P_d=(U_e-U_s)\,I\qquad \eta=\frac{U_s}{U_e}
+=P_d=(12-5)\times0{,}5=3{,}5\,\mathrm{W}\qquad \eta=\frac{5}{12}\approx42\,\%
+##Choisir la solution
+Sans radiateur, un boîtier TO-220 dissipe environ 2 W. Au-delà, il faut un radiateur ou un convertisseur à découpage (buck), dont le rendement dépasse souvent 85 %.
+!Rédigez : courant consommé, puissance dissipée, comparaison à la limite, solution retenue.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.
