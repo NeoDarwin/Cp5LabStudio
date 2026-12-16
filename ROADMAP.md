@@ -18,7 +18,15 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 10 | 4.2.0 | Mesures réelles par Web Serial (ESP32 ou Arduino) et QCM de positionnement étendu aux 14 domaines | Livrée |
 | 11 | 4.3.0 | Fiabilisation : tests en navigateur réel (Playwright) et compilation des croquis Arduino/ESP32 dans la CI, diagramme de rayonnement d’antenne | Livrée |
 | 12 | 4.4.0 | Générateur de sujets d’entraînement E4, option IR ou ER, avec corrigé et barème (voir ci-dessous) | Livrée |
-| 13 | 4.5.0 | Outils enseignant : fiche de séance par mission, vue « classe » sans conservation à partir des codes PRONOTE | À faire |
+| 13 | 4.5.0 | Mission « Télérelève radio » : modulations ASK, FSK, PSK, QAM, constellation, débit, bande occupée, S/B, Shannon, OFDM Wi-Fi 6 | Livrée |
+| 14 | 4.6.0 | Mission antenne et propagation urbaine : angle d’ouverture à −3 dB, modèle de propagation urbain, ROS et adaptation 50 Ω | À faire |
+| 15 | 4.7.0 | Mission convoyeur de tri : moteur à courant continu, hacheur, pont en H, moteur pas à pas, servomoteur | À faire |
+| 16 | 4.8.0 | Mission régulation PID : réponse indicielle, FTBO, Bode, marges de stabilité | À faire |
+| 17 | 4.9.0 | Mission analyse spectrale : FFT, repliement, filtres RIF et actifs du 2e ordre | À faire |
+| 18 | 4.10.0 | Mission mesure de courant : effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance | À faire |
+| 19 | 4.11.0 | Outils enseignant : fiche de séance par mission, vue « classe » sans conservation à partir des codes PRONOTE | À faire |
+
+Les étapes 13 à 18 comblent les écarts au référentiel relevés dans l’analyse de couverture du programme (décembre 2026).
 
 ## Étape 12 · Générateur de sujets E4 (livré en 4.4.0 : `Web/src/sujets.js`, page « Sujets E4 »)
 

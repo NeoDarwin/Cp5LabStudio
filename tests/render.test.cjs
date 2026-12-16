@@ -20,27 +20,27 @@ const get=id=>{if(!els.has(id))els.set(id,new MockElement(id));return els.get(id
 const document={addEventListener(){},querySelector:s=>["#mode","#viewer","#audit","#export"].includes(s)&&!get("stage").innerHTML.includes('id="'+s.slice(1)+'"')?null:get(s.replace(/^#/,"")),querySelectorAll:()=>[],getElementById:get,createElement:()=>new MockElement("created"),body:{appendChild(){}}};
 const context=vm.createContext({URLSearchParams,history:{replaceState(){}},location:{hash:""},window:{Physics:P,devicePixelRatio:1,addEventListener(){},scrollTo(){}},document,localStorage:{getItem:k=>saved[k],setItem:(k,v)=>saved[k]=v},console,URL,Blob,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){}});
 for(const f of ["sujets","catalog","lessons","app","serial","visuals","course","bank","local","epreuve","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
-vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,0,0,0,0,0,0,0,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,1,1,1,1,1,1,1,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
+vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2].concat(Array(domains.length-7).fill(0),[2]));session.draft=quizDraft(1);take([4,3,2,4,3,3].concat(Array(domains.length-7).fill(1),[3]));render();function navigate(id){location.hash="#tp/"+id;render()}',context);
 const ev=s=>vm.runInContext(s,context);const ok=(c,m)=>{assert.ok(c,m);checks++};
-ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===13,"Accueil");ok(!get("stage").innerHTML.includes("remainder new")&&(get("stage").innerHTML.match(/class="remainder"/g)||[]).length===13,"Toutes les missions ont un anneau de positionnement");
+const D=ev("domains.length"),M=ev("catalog.length");ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===M,"Accueil");ok(!get("stage").innerHTML.includes("remainder new")&&(get("stage").innerHTML.match(/class="remainder"/g)||[]).length===M,"Toutes les missions ont un anneau de positionnement");
 for(const k of ['missions','cours','tp']){
  ev('location.hash="#'+k+'";render()');
  const view=get('stage').innerHTML;
- ok((view.match(/class="remainder"/g)||[]).length===13,'Anneaux '+k);
- ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,75,75,75,75,75,75,75,25','Taux par tuile '+k);
+ ok((view.match(/class="remainder"/g)||[]).length===M,'Anneaux '+k);
+ ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')===['25','50','0','25','25'].concat(Array(M-6).fill('75'),['25']).join(','),'Taux par tuile '+k);
 }
 for(let n=0;n<5;n++)ok(ev('(()=>{let tmp=session.attempts.at(-1).scores[0];session.attempts.at(-1).scores[0]='+n+';const s=remaining(0);session.attempts.at(-1).scores[0]=tmp;return s})()').includes('>'+((4-n)*25)+'%</text>'),'Pourcentage '+n);
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy","fiber","cooling","campus"]){
+for(const id of ev("catalog.map(c=>c.id)")){
  ev('location.hash="#cours/'+id+'";render()');ok(get("stage").innerHTML.includes("Exemple résolu"),"Cours "+id);
  const content=get("stage").innerHTML;ok(content.includes("<mfrac>")&&content.includes("CP5LabStudio_Cours.pdf#page="),"MathML et PDF "+id);
  const input=get("tryval");input.value="999";get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="retry","Erreur "+id);
- input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",campus:"−0,3"})[id];
+ input.value=({rc:"5,8",filter:"0,15",wifi:"9",tdr:"10,8",eib:"67",parking:"168",rs485:"−5,3",lora:"32,768",coldroom:"0,031",energy:"1,5",fiber:"4,09",cooling:"4,2",modulation:"80",campus:"−0,3"})[id];
  get("tryform").onsubmit({preventDefault(){}});ok(get("verdict").className==="right","Correction "+id);
 
 }
 ev('navigate("campus")');ok(get("stage").innerHTML.includes("Vérifier mes décisions"),"Recette");
 ev('location.hash="#carnet";render()');ok(get("stage").innerHTML.includes("Bilan de séance"),"Carnet");
-for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy","fiber","cooling"]){
+for(const id of ev("catalog.map(c=>c.id).filter(k=>k!=='campus')")){
  ev('navigate("'+id+'")');ok(get("stage").innerHTML.includes("Réglages du banc"),id+" controls");ok(get("metrics").innerHTML.includes("metric strong")===false,id+" result layout");
  const canvas=id==="wifi"?"radioScene":id==="parking"?"loopScene":"scope1";ok(get(canvas).cv.toBuffer("image/png").length>1000,id+" chart drawn");
  if(process.env.SCREENSHOT_DIR)fs.writeFileSync(path.join(process.env.SCREENSHOT_DIR,id+"-chart.png"),get(canvas).cv.toBuffer("image/png"));
@@ -87,7 +87,7 @@ ev('navigate("coldroom");realLines("coldroom",state.data.coldroom).forEach(l=>re
 ev('navigate("cooling");state.data.cooling.kp=.1;update();realLines("cooling",state.data.cooling).forEach(l=>realFeed(l,false));realDraw()');ok(get("realResult").innerHTML.includes("sous 40 °C")&&get("realResult").innerHTML.includes("α attendu"),"Ventilation réelle : température et rapport cyclique");
 ev('navigate("fiber")');ok(!get("stage").innerHTML.includes('id="realScope"'),"Pas de panneau série hors missions instrumentées");
 ev('const keep=session;clearSession();location.hash="";render()');ok(get("stage").innerHTML.includes('id="skipQ"'),"Bouton Passer le diagnostic");
-ev('session.skipped=true;location.hash="#missions";render()');ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===13&&!get("stage").innerHTML.includes('class="remainder'),"Missions accessibles sans diagnostic");
+ev('session.skipped=true;location.hash="#missions";render()');ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===M&&!get("stage").innerHTML.includes('class="remainder'),"Missions accessibles sans diagnostic");
 ev('location.hash="#progression";render()');ok(get("stage").innerHTML.includes("Faire le diagnostic"),"Progression sans diagnostic");
 ev('location.hash="#tp/rc";render()');ok(get("stage").innerHTML.includes('id="metrics"'),"TP sans diagnostic");
 ev('location.hash="#diagnostic";render()');ok(get("stage").innerHTML.includes("Retour aux missions")&&!get("stage").innerHTML.includes('id="skipQ"'),"Diagnostic repris plus tard");
@@ -98,18 +98,23 @@ ev('const sj=SJ.build("IR-7F3A");sj.parts.forEach(p=>p.qs.forEach(q=>exam.answer
 ev('exam.answers[1]="999";exam.key=true;drawExam()');ok(get("stage").innerHTML.includes('examans wrong')&&get("stage").innerHTML.includes("Corrigé et barème")&&!get("stage").innerHTML.includes("<b>20 / 20</b>"),"Erreur signalée et corrigé affiché");
 ev('location.hash="#sujets/ER-0042";render()');ok(get("stage").innerHTML.includes("Partie D")&&get("stage").innerHTML.includes("Durée 2 h")&&ev('exam.graded===false&&!Object.keys(exam.answers).length'),"Sujet ER en 4 parties, réponses remises à zéro");
 ev('location.hash="#sujets/ZZ-1";render()');ok(get("stage").innerHTML.includes("Nouveau sujet")&&!get("stage").innerHTML.includes("Partie A"),"Code invalide ignoré");
+ev('navigate("modulation");update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Débit binaire')&&get("metrics").innerHTML.includes('metric ok"><label>Marge de S/B')&&get("modDetails").innerHTML.includes("40 kbit/s"),"Modulation : QPSK à 20 kBd insuffisante (40 kbit/s)");
+ev('state.data.modulation.type="qam16";update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Débit binaire')&&get("metrics").innerHTML.includes('metric ok"><label>Bande occupée')&&get("modDetails").innerHTML.includes("57,4 Mbit/s"),"16-QAM retenue, Wi-Fi 6 à 57,4 Mbit/s");
+ev('state.data.modulation.type="qam64";update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Marge de S/B'),"64-QAM trop exigeante à 22 dB");ev('state.data.modulation.rs=30;update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Bande occupée'),"Débordement du canal");
+ev('state.data.modulation.type="fsk";update()');ok(get("modDetails").innerHTML.includes("non utilisée"),"FSK hors Wi-Fi 6");
+ev('state.answers.modulation={0:"6",1:"80",2:"166,5",3:"143,4",4:"augmente le débit de 50 % mais exige un meilleur S/B"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM modulation");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');
-ok(get("stage").innerHTML.includes("29 / 56")&&get("stage").innerHTML.includes("13 / 56")&&get("stage").innerHTML.includes("/ 19")===false,'Progression');
-ok((get("stage").innerHTML.match(/class="remainder compact"/g)||[]).length===14,"Quatorze domaines");
+ok(get("stage").innerHTML.includes((D+15)+" / "+4*D)&&get("stage").innerHTML.includes("13 / "+4*D)&&get("stage").innerHTML.includes("/ 19")===false,'Progression');
+ok((get("stage").innerHTML.match(/class="remainder compact"/g)||[]).length===D,"Un anneau par domaine");
 ok(get('stage').innerHTML.includes('cours/filter?etape='),'Accès ciblé');
-ev('showReport()');ok(get('dialogContent').innerHTML.includes('4 3 2 4 3 3 1 1 1 1 1 1 1 3')&&get('dialogContent').innerHTML.includes('14 scores pour PRONOTE'),'Report des quatorze scores');
+ev('showReport()');ok(get('dialogContent').innerHTML.includes('4 3 2 4 3 3 '+'1 '.repeat(D-7)+'3')&&get('dialogContent').innerHTML.includes(D+' scores pour PRONOTE'),'Report de tous les scores');
 ev('resetView()');ok(ev('session.attempts.length===0 && !session.reference && !state.notes.eib && !Object.keys(practice).length && !real.points.length && exam.code===null'),'Fin de séance');
-ok(ev("baseline('3113122').total===13 && baseline('4 3 2 4 3 3 3').total===22 && !baseline('1111115') && !baseline('123') && baseline('31131220000002').total===15 && !baseline('31131220000002').legacy && baseline('3113122').legacy && baseline('3113122').scores[13]===2 && baseline('3113122').scores[6]===null"),'Reprise manuelle (code 14 chiffres et ancien code 7 chiffres)');
-ev("session.reference=baseline('3113122');session.draft=quizDraft(1);take([4,3,2,4,3,3,1,1,1,1,1,1,1,3]);render()");ok(get('stage').innerHTML.includes('+9 pts')&&get('stage').innerHTML.includes('Départ non mesuré')&&get('stage').innerHTML.includes('13 / 28')&&get('stage').innerHTML.includes('Recopié depuis PRONOTE'),'Comparaison');
-ev('clearSession();session.attempts=[];session.draft={questions:Array(56).fill(["Question",["A","B","C"]]),form:"A",answers:Array(56).fill(null),pos:0};render()');
+ok(ev("baseline('3113122').total===13 && baseline('4 3 2 4 3 3 3').total===22 && !baseline('1111115') && !baseline('123') && baseline('311312'+'0'.repeat(domains.length-7)+'2').total===13 && !baseline('311312'+'0'.repeat(domains.length-7)+'2').legacy && baseline('3113122').legacy && baseline('3113122').scores[domains.length-1]===2 && baseline('3113122').scores[6]===null && baseline('31131220000003').legacy && baseline('31131220000003').total===16 && baseline('31131220000003').scores[domains.length-1]===3 && baseline('31131220000003').scores[domains.length-2]===null"),'Reprise manuelle (code actuel, anciens codes à 7 et 14 chiffres)');
+ev("session.reference=baseline('3113122');session.draft=quizDraft(1);take([4,3,2,4,3,3].concat(Array(domains.length-7).fill(1),[3]));render()");ok(get('stage').innerHTML.includes('+9 pts')&&get('stage').innerHTML.includes('Départ non mesuré')&&get('stage').innerHTML.includes('13 / 28')&&get('stage').innerHTML.includes('Recopié depuis PRONOTE'),'Comparaison');
+ev('clearSession();session.attempts=[];session.draft={questions:Array(4*domains.length).fill(["Question",["A","B","C"]]),form:"A",answers:Array(4*domains.length).fill(null),pos:0};render()');
 ok(get('stage').innerHTML.includes('Mon diagnostic')&&get('stage').innerHTML.includes('name="q3"'),'Diagnostic');
-ev('session.draft.pos=56;render()');
+ev('session.draft.pos=4*domains.length;render()');
 ok(get('stage').innerHTML.includes('id="submitQ" disabled'),'Réponses manquantes');
 console.log(checks+" contrôles de rendu et logique UI hors navigateur PASS");

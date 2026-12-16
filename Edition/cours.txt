@@ -877,6 +877,54 @@ La carte a besoin de 5 V, la baie fournit 12 V. Un régulateur linéaire abaisse
 ##Choisir la solution
 Sans radiateur, un boîtier TO-220 dissipe environ 2 W. Au-delà, il faut un radiateur ou un convertisseur à découpage (buck), dont le rendement dépasse souvent 85 %.
 !Rédigez : courant consommé, puissance dissipée, comparaison à la limite, solution retenue.
+#modulation|Moduler une porteuse
+##Pourquoi moduler ?
+Un signal binaire ne se propage pas tel quel dans l’air. On le confie à une porteuse sinusoïdale de fréquence élevée (ici 450 MHz) dont on fait varier une caractéristique au rythme des bits.
+*s(t)=A\cos(2\pi f_0 t+\varphi)
+##ASK, FSK et PSK
+En ASK, l’amplitude A change : en tout ou rien, la porteuse est présente pour un 1 et absente pour un 0. En FSK, la fréquence passe de f0 − Δf à f0 + Δf : c’est le cas des compteurs d’eau. En PSK, la phase φ change : en BPSK, 0° pour un 1 et 180° pour un 0.
+@Modulation|Grandeur modifiée|Exemple d’usage
+@ASK|Amplitude|Télécommandes, RFID
+@FSK|Fréquence|Compteurs radio, bus KNX RF
+@PSK|Phase|Wi-Fi à bas débit, satellites
+@QAM|Amplitude et phase|Wi-Fi 6, 4G, 5G, câble
+!Une modulation de fréquence ou de phase garde une amplitude constante : elle résiste mieux aux variations de niveau que l’ASK.
+#modulation|Constellations, rapidité et débit
+##Le plan I/Q
+On écrit la porteuse modulée s(t) = I·cos(2πf0t) − Q·sin(2πf0t). Chaque symbole est un point (I, Q) : sa distance à l’origine est l’amplitude, son angle est la phase. L’ensemble des points forme la constellation.
+##Bits par symbole
+Une modulation à M états transporte n bits par symbole. La rapidité de modulation R, en bauds, compte les symboles par seconde ; le débit binaire D compte les bits.
+*n=\log_2 M\qquad D=n\,R
+=M=16\Rightarrow n=4\qquad D=4\times20=80\,\mathrm{kbit/s}
+@Modulation|États M|Bits n|S/B exigé indicatif
+@BPSK|2|1|7 dB
+@QPSK|4|2|10 dB
+@16-QAM|16|4|17 dB
+@64-QAM|64|6|24 dB
+@256-QAM|256|8|30 dB
+@1024-QAM|1 024|10|36 dB
+!Doubler le nombre d’états n’ajoute qu’un bit par symbole, mais rapproche les points : il faut environ 6 dB de S/B en plus pour deux bits de plus.
+#modulation|Bande passante, bruit et Shannon
+##La bande occupée
+Un modem filtre ses symboles pour limiter son spectre. Avec un filtre de retombée β, la bande occupée vaut environ (1 + β)·R : dans un canal de 25 kHz et avec β = 0,25, la rapidité ne peut pas dépasser 20 kBd.
+*B\approx(1+\beta)\,R
+##Le rapport signal sur bruit
+Le S/B compare la puissance du signal à celle du bruit. On l’exprime en décibels. Un S/B de 20 dB signifie un signal 100 fois plus puissant que le bruit.
+*\left(\frac{S}{B}\right)_{dB}=10\log\frac{S}{B}\qquad C=B\log_2\left(1+\frac{S}{B}\right)
+##Exemple résolu · Modem de télérelève
+Il faut 48 kbit/s dans 25 kHz avec un S/B mesuré de 22 dB. Rmax = 20 kBd. En QPSK, D = 40 kbit/s : insuffisant. En 16-QAM, D = 80 kbit/s et 17 dB suffisent : marge de 5 dB. La 64-QAM exigerait 24 dB. La limite de Shannon vaut 25 × log2(1 + 158) ≈ 183 kbit/s.
+=C=25\times\log_2(1+158)\approx183\,\mathrm{kbit/s}
+!Shannon donne une limite qu’aucune modulation ne dépasse. Les systèmes réels s’en approchent avec des codes correcteurs.
+#modulation|OFDM et Wi-Fi 6
+##Partager le canal en sous-porteuses
+L’OFDM répartit les données sur des centaines de sous-porteuses orthogonales, chacune modulée en QAM. Chaque sous-porteuse est lente : les échos d’un entrepôt perturbent moins les symboles, et un intervalle de garde absorbe les retards.
+*D=\frac{N_{sp}\,n\,R_c}{T_s}
+##Débit d’un point d’accès Wi-Fi 6
+Sur 20 MHz, le Wi-Fi 6 utilise 234 sous-porteuses de données. Un symbole dure 12,8 µs plus 0,8 µs de garde, soit 13,6 µs. Le code correcteur de rendement Rc = 5/6 ajoute 1 bit de contrôle pour 5 bits utiles.
+=D=\frac{234\times10\times5/6}{13{,}6\,\mathrm{\mu s}}\approx143{,}4\,\mathrm{Mbit/s}
+##Multiplexage
+Le multiplexage fréquentiel (FDM) partage une bande entre plusieurs canaux ; le multiplexage temporel (TDM) partage le temps entre plusieurs utilisateurs. L’OFDM est un FDM aux sous-porteuses serrées sans interférence entre elles.
+!Rédigez : modulation retenue, n, R, D, bande occupée, S/B exigé et mesuré, comparaison à Shannon.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

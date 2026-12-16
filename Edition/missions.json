@@ -84,6 +84,13 @@
     "deliver": "Calculez la tension moyenne appliquée au ventilateur selon le rapport cyclique. Réglez le gain proportionnel pour que la baie se stabilise sous 40 °C et expliquez l’erreur statique. Calculez le gain de l’amplificateur non inverseur et la puissance dissipée par le régulateur linéaire 12 V → 5 V."
   },
   {
+    "id": "modulation",
+    "name": "Télérelève radio",
+    "topic": "Modulations numériques, débit, bruit et Shannon",
+    "job": "Un syndicat des eaux relève à distance 12 000 compteurs. Dans chaque quartier, un concentrateur collecte les index et les remonte au poste central par un modem radio UHF, dans un canal de 25 kHz attribué par l’ARCEP. Le modem doit écouler 48 kbit/s ; le S/B mesuré au poste central vaut 22 dB. Le magasin du syndicat passe aussi en Wi-Fi 6.",
+    "deliver": "Choisissez la modulation et la rapidité du modem : nombre de bits par symbole, débit binaire, bande occupée par rapport au canal de 25 kHz, et S/B exigé par rapport au S/B mesuré. Comparez à la capacité de Shannon du canal, puis calculez le débit d’un point d’accès Wi-Fi 6 avec la même modulation."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",

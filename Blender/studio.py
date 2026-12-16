@@ -289,6 +289,25 @@ def baie():
  box(1.6,-.9,.35,.8,.55,.7,steel,bev=.05);box(1.6,-1.18,.45,.5,.02,.2,ink,bev=0)
  for j in range(5):box(1.32+j*.14,-.9,.75,.05,.5,.12,'8e9aa6',bev=0)
  wire([(1.6,-.62,.6),(1.55,-.1,.9),(1.5,.25,.9)],.03,red);wire([(-.6,.6,2.5),(.4,.4,2.3),(1.1,.3,1.5)],.025,ink)
+def telereleve():
+ floor('56664f')
+ zone('Compteur',(-2.5,-.2,1.3))
+ box(-2.5,-.2,.12,1.3,1.0,.24,'8e9aa6',bev=.04);box(-2.5,-.2,.26,1.1,.8,.04,ink,bev=0)
+ cyl(-2.7,-.2,.42,.22,.22,blue);cyl(-2.7,-.2,.54,.17,.03,white);dial(-2.7,-.38,.45,.03,.01,cyan)
+ bar((-3.0,-.2,.4),(-2.95,-.2,.4),.08,steel);bar((-2.45,-.2,.4),(-2.0,-.2,.4),.08,steel)
+ box(-2.15,-.2,.5,.22,.14,.28,white,bev=.03);bar((-2.15,-.2,.64),(-2.15,-.2,.95),.025,black);dial(-2.15,-.28,.55,.025,.01,green)
+ zone('Concentrateur',(0,.6,3.2))
+ cyl(0,.6,.08,.35,.16,steel);bar((0,.6,.1),(0,.6,2.9),.11,'aab6c0')
+ box(0,.42,1.6,.5,.24,.62,white,bev=.04);box(0,.29,1.72,.3,.02,.12,cyan,bev=0);dial(.15,.29,1.5,.03,.01,green)
+ bar((0,.6,2.9),(0,.6,3.45),.035,black);bar((-.35,.6,2.7),(.35,.6,2.7),.03,steel);bar((.35,.6,2.7),(.35,.6,3.05),.025,black)
+ zone('Poste',(2.5,.3,2.9))
+ box(2.5,.5,.85,1.7,1.5,1.7,'cfd8df',bev=.06);box(2.5,.5,1.74,1.8,1.6,.08,navy,bev=.02)
+ box(2.2,-.27,.55,.45,.04,1.0,'5c6f80',bev=0);box(2.85,-.27,1.05,.55,.04,.35,ice,bev=0)
+ bar((2.9,.6,1.78),(2.9,.6,2.9),.06,steel)
+ bar((2.9,.25,2.75),(2.9,1.0,2.75),.03,steel)
+ for k in range(5):bar((2.72,.3+k*.16,2.75),(3.08,.3+k*.16,2.75),.02,steel)
+ box(3.2,.95,.55,.5,.35,1.1,black,bev=.03)
+ for j in range(5):box(3.2,.77,.2+j*.2,.42,.02,.1,'2b3d52',bev=0);dial(3.35,.76,.2+j*.2,.015,.01,green)
 def point(ob,dest):ob.rotation_euler=(Vector(dest)-ob.location).to_track_quat('-Z','Y').to_euler()
 def light(loc,e,c,size):
  b.ops.object.light_add(type='AREA',location=loc);l=b.context.object;l.data.energy=e;l.data.color=c;l.data.shape='DISK';l.data.size=size;point(l,(0,0,.65))
@@ -312,5 +331,5 @@ def make(fun,id,col):
  sc.render.engine='CYCLES';sc.cycles.samples=13;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False;sc.render.resolution_x=960;sc.render.resolution_y=546;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.filepath='//../Web/models/'+id+'.png';sc.view_settings.look='AgX - Medium High Contrast'
  b.ops.wm.save_as_mainfile(filepath=base+'/Blender/'+id+'.blend');b.ops.render.render(write_still=True)
  sys.path.insert(0,base+'/outils');import gltf;gltf.export(id)  # Web/models/<id>.glb et .glb.js (visionneuse three.js)
-for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,fiberlink,baie,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','3f5c4a','4a4f63','335678']):
+for f,id,c in zip([lab,plant,depot,racks,house,parking,workshop,reservoir,coldroom,serverroom,fiberlink,baie,telereleve,campus],['rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','modulation','campus'],['295176','554a5c','285561','20375a','436662','2f6383','4a5a6b','3d6650','3b5a73','4f4a63','3f5c4a','4a4f63','3e5a66','335678']):
  if '--' not in sys.argv or id in sys.argv[sys.argv.index('--')+1:]:make(f,id,c)

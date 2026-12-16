@@ -37,6 +37,5 @@ for(const option of ['IR','ER']){
    if(q.unit==='mA')ok(q.ans>=4&&q.ans<=20,'Courant 4–20 mA');}
  }
 }
-ok(['parking','rs485','lora','wifi','tdr','fiber','eib','energy'].every(id=>seen.IR.has(id)),'Toutes les parties IR tirées');
-ok(['parking','lora','energy','rc','filter','coldroom','cooling'].every(id=>seen.ER.has(id)),'Toutes les parties ER tirées');
+for(const o of ['IR','ER'])ok(Object.keys(S.PARTS).filter(id=>S.PARTS[id].options.includes(o)).every(id=>seen[o].has(id)),'Toutes les parties '+o+' tirées');
 console.log(checks+' contrôles du générateur de sujets PASS');

@@ -24,17 +24,19 @@ function submitAttempt(){
  return true
 }
 // Code PRONOTE : un chiffre par domaine. L'ancien code à 7 chiffres (avant 4.2) reste accepté : les domaines ajoutés depuis sont « non mesurés ».
+function oldLengths(){return Object.keys(legacy).map(Number).sort((a,b)=>a-b).map(nb).join(' ou ')}
 function baseline(value){
  const code=value.replace(/[\s-]/g,'');
- if(!/^[0-4]+$/.test(code)||(code.length!==domains.length&&code.length!==legacy.length))return null;
- const digits=Array.from(code,Number),scores=code.length===domains.length?digits:domains.map((_,j)=>{const k=legacy.indexOf(j);return k<0?null:digits[k]});
+ const old=legacy[code.length];
+ if(!/^[0-4]+$/.test(code)||(code.length!==domains.length&&!old))return null;
+ const digits=Array.from(code,Number),scores=code.length===domains.length?digits:domains.map((_,j)=>{const k=old.indexOf(j);return k<0?null:digits[k]});
  return {scores,total:scores.reduce((a,b)=>a+(b??0),0),manual:true,legacy:code.length!==domains.length};
 }
 // Points sur les domaines mesurés dans la référence ; écart calculé sur ces seuls domaines.
 const outOf=a=>4*a.scores.filter(x=>x!=null).length;
 const gain=(a,z)=>a.scores.reduce((s,u,j)=>u==null?s:s+z.scores[j]-u,0);
 const digit=x=>x==null?'—':x;
-const nb=n=>['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'][n]??String(n);
+const nb=n=>['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'][n]??String(n);
 function sessionBanner(){
  const spot=$('#sync');
  if(spot){spot.innerHTML='<button id="finish" type="button" title="Effacer les réponses et le carnet de cet onglet">Fin de séance</button>';
@@ -46,13 +48,13 @@ function sessionBanner(){
 function store(){}
 const infoData='<details class="privacy"><summary>Comment conserver mes résultats ?</summary><p>Les réponses, scores et notes restent en mémoire dans cet onglet. Un rechargement, la fermeture ou « Fin de séance » les efface. Présentez le bilan à votre professeur pour la saisie manuelle dans PRONOTE. Ne saisissez aucun identifiant.</p></details>';
 function referenceBox(){
- return '<details class="privacy sourcebox"><summary>J’ai déjà mes scores de départ dans PRONOTE</summary><p>Pour comparer votre nouveau QCM au diagnostic initial, saisissez les '+nb(domains.length)+' scores sur 4 dans cet ordre. Un ancien code à '+nb(legacy.length)+' chiffres reste accepté.</p><ol>'+domains.map(g=>'<li>'+esc(g[1])+'</li>').join('')+'</ol><div class="row"><label>'+domains.length+' chiffres de 0 à 4 <input id="refCode" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="Ex. '+'31131223122312'.slice(0,domains.length)+'" maxlength="30"></label><button type="button" id="applyRef" class="button">Utiliser ma référence</button></div><p id="refError" role="status"></p><p>Les valeurs sont recopiées à la main. Aucun accès à votre compte PRONOTE.</p></details>'
+ return '<details class="privacy sourcebox"><summary>J’ai déjà mes scores de départ dans PRONOTE</summary><p>Pour comparer votre nouveau QCM au diagnostic initial, saisissez les '+nb(domains.length)+' scores sur 4 dans cet ordre. Un ancien code à '+oldLengths()+' chiffres reste accepté.</p><ol>'+domains.map(g=>'<li>'+esc(g[1])+'</li>').join('')+'</ol><div class="row"><label>'+domains.length+' chiffres de 0 à 4 <input id="refCode" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="Ex. '+'31131223122312'.slice(0,domains.length)+'" maxlength="30"></label><button type="button" id="applyRef" class="button">Utiliser ma référence</button></div><p id="refError" role="status"></p><p>Les valeurs sont recopiées à la main. Aucun accès à votre compte PRONOTE.</p></details>'
 }
 function bindReference(){
  const apply=$('#applyRef');
  if(apply)apply.onclick=()=>{
   const ref=baseline($('#refCode').value);
-  if(!ref){$('#refError').textContent='Il faut '+domains.length+' chiffres de 0 à 4 (ou l’ancien code à '+legacy.length+' chiffres). Une note globale ne suffit pas.';return}
+  if(!ref){$('#refError').textContent='Il faut '+domains.length+' chiffres de 0 à 4 (ou un ancien code à '+oldLengths()+' chiffres). Une note globale ne suffit pas.';return}
   if(session.draft.answers.some(x=>x!=null)&&!window.confirm('Passer à la série B effacera les réponses de cette série. Continuer ?'))return;
   session.reference=ref;session.draft=quizDraft(1);survey();window.scrollTo(0,0)
  };

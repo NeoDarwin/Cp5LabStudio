@@ -301,6 +301,31 @@
       ]
     },
     {
+      "id": "modulation",
+      "name": "Télérelève radio",
+      "topic": "Modulations numériques, débit, bruit et Shannon",
+      "role": "Technicien réseaux d’un syndicat des eaux",
+      "job": "Un syndicat des eaux relève à distance 12 000 compteurs. Dans chaque quartier, un concentrateur collecte les index et les remonte au poste central par un modem radio UHF, dans un canal de 25 kHz attribué par l’ARCEP. Le modem doit écouler 48 kbit/s ; le S/B mesuré au poste central vaut 22 dB. Le magasin du syndicat passe aussi en Wi-Fi 6.",
+      "example": "Canal de 25 kHz, β = 0,25 : la rapidité maximale vaut 25/1,25 = 20 kBd. En QPSK, D = 2 × 20 = 40 kbit/s, insuffisant. En 16-QAM, D = 80 kbit/s : il faut 17 dB de S/B et on en mesure 22, la liaison convient. La 64-QAM exigerait 24 dB.",
+      "deliver": "Choisissez la modulation et la rapidité du modem : nombre de bits par symbole, débit binaire, bande occupée par rapport au canal de 25 kHz, et S/B exigé par rapport au S/B mesuré. Comparez à la capacité de Shannon du canal, puis calculez le débit d’un point d’accès Wi-Fi 6 avec la même modulation.",
+      "groups": [
+        "Compteur",
+        "Concentrateur",
+        "Poste"
+      ],
+      "course": "Moduler une porteuse\nPour transmettre des bits par radio, on fait varier l’amplitude (ASK), la fréquence (FSK) ou la phase (PSK) d’une porteuse sinusoïdale. La QAM combine amplitude et phase : chaque point de la constellation est un symbole.\n\nRapidité et débit\nUne modulation à M états transporte n = log2 M bits par symbole. Le débit binaire vaut D = n·R, où R est la rapidité de modulation en bauds. La bande occupée vaut environ (1 + β)·R.\n\nBruit et capacité\nPlus la constellation est dense, plus les points sont proches et plus il faut un rapport signal sur bruit élevé. La formule de Shannon C = B·log2(1 + S/B) fixe le débit maximal théorique d’un canal.\n\nExemple\nCanal de 25 kHz, β = 0,25 : la rapidité maximale vaut 25/1,25 = 20 kBd. En QPSK, D = 2 × 20 = 40 kbit/s, insuffisant. En 16-QAM, D = 80 kbit/s : il faut 17 dB de S/B et on en mesure 22, la liaison convient. La 64-QAM exigerait 24 dB.",
+      "names": [
+        "Compteur",
+        "Concentrateur",
+        "Poste central"
+      ],
+      "details": [
+        "Chaque compteur d’eau émet son index par radio vers le concentrateur du quartier, en FSK : un bit 0 et un bit 1 sont deux fréquences proches.",
+        "En haut d’un mât, le concentrateur regroupe les index de plusieurs centaines de compteurs et les transmet au poste central par un modem radio UHF dans un canal de 25 kHz.",
+        "Le récepteur du poste central démodule le signal. Son S/B mesuré décide de la modulation possible : plus il y a d’états par symbole, plus il faut un signal propre."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

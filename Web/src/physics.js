@@ -79,5 +79,30 @@
   // Diagramme de rayonnement d'un dipôle λ/2 (ou d'un monopôle λ/4 sur plan de masse, demi-espace supérieur) : θ angle par rapport à l'axe de l'antenne.
   const dipole=theta=>{const s=Math.sin(theta);return Math.abs(s)<1e-9?0:Math.abs(Math.cos(Math.PI/2*Math.cos(theta))/s)};
   const antennaTilt=(tiltDeg,floor=-20)=>{const theta=(90-tiltDeg)*Math.PI/180,f=dipole(theta);return {theta:90-tiltDeg,field:f,db:Math.max(floor,20*Math.log10(Math.max(f,1e-12)))}};
-  return {dipole,antennaTilt,serialLine,rcTauFit,fiberTypes,fiberBudget,numAperture,otdr,pwm,nonInverting,linearReg,fanLoop,dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
+  // Modulations numériques : nombre de bits par symbole, débit, encombrement, constellation, capacité de Shannon, OFDM.
+  // S/B minimal : valeurs indicatives pour un taux d'erreur faible, codage correcteur compris (ordre de grandeur Wi-Fi et modems radio).
+  const modTypes={ask:{label:"ASK (tout ou rien)",bits:1,snr:14,kind:"ask"},fsk:{label:"2-FSK",bits:1,snr:11,kind:"fsk"},bpsk:{label:"BPSK",bits:1,snr:7,kind:"psk"},qpsk:{label:"QPSK",bits:2,snr:10,kind:"psk"},
+   qam16:{label:"16-QAM",bits:4,snr:17,kind:"qam"},qam64:{label:"64-QAM",bits:6,snr:24,kind:"qam"},qam256:{label:"256-QAM",bits:8,snr:30,kind:"qam"},qam1024:{label:"1024-QAM",bits:10,snr:36,kind:"qam"}};
+  const snrLin=dbv=>10**(dbv/10);
+  const shannon=(bw,snrDb)=>bw*Math.log2(1+snrLin(snrDb));
+  // Encombrement : filtre en cosinus surélevé de retombée β ; la FSK ajoute l'excursion 2Δf (Δf = R/2).
+  const modBandwidth=(type,rs,beta=.25)=>modTypes[type].kind==="fsk"?rs+(1+beta)*rs:(1+beta)*rs;
+  const modLink=({type,rs,bw,snr,beta=.25})=>{const m=modTypes[type],rate=m.bits*rs,occ=modBandwidth(type,rs,beta),cap=shannon(bw,snr);
+   return {...m,states:2**m.bits,rate,occ,fits:occ<=bw,cap,eff:rate/occ,margin:snr-m.snr,ok:occ<=bw&&snr>=m.snr,maxRs:m.kind==="fsk"?bw/(2+beta):bw/(1+beta)}};
+  // Constellation normalisée à une énergie moyenne par symbole de 1.
+  const constellation=type=>{const m=modTypes[type];let p;
+   if(m.kind==="ask")p=[[0,0],[1,0]];else if(m.kind==="fsk")p=[];else if(m.kind==="psk")p=Array.from({length:2**m.bits},(_,k)=>[Math.cos(Math.PI*(2*k+(m.bits===2?1:0))/2**m.bits),Math.sin(Math.PI*(2*k+(m.bits===2?1:0))/2**m.bits)]);
+   else{const s=2**(m.bits/2);p=[];for(let i=0;i<s;i++)for(let q=0;q<s;q++)p.push([2*i-s+1,2*q-s+1])}
+   const es=p.length?p.reduce((a,[i,q])=>a+i*i+q*q,0)/p.length:1;return p.map(([i,q])=>[i/Math.sqrt(es),q/Math.sqrt(es)])};
+  // Nuage de points reçus : bruit gaussien de variance Es/(2·S/B) par axe (générateur reproductible).
+  const noisyConstellation=(type,snrDb,n=400,seed=7)=>{const pts=constellation(type);if(!pts.length)return [];let a=seed>>>0;const u=()=>{a=(a*1664525+1013904223)>>>0;return (a+.5)/4294967296};
+   const sd=Math.sqrt(1/(2*snrLin(snrDb))),g=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());return Array.from({length:n},(_,k)=>{const [i,q]=pts[k%pts.length];return [i+sd*g(),q+sd*g()]})};
+  // Signal modulé pour une suite de bits : s(t) = I·cos(2π·fc·t) − Q·sin(2π·fc·t) ; t en durées de symbole, fc = cycles par symbole.
+  const modSymbols=(type,bits)=>{const m=modTypes[type],pts=constellation(type),out=[];for(let k=0;k+m.bits<=bits.length;k+=m.bits){const v=bits.slice(k,k+m.bits).reduce((a,b)=>2*a+b,0);out.push({v,iq:pts[v]||null})}return out};
+  const modWave=(type,bits,t,fc=2)=>{const m=modTypes[type],syms=modSymbols(type,bits),k=Math.min(syms.length-1,Math.max(0,Math.floor(t))),s=syms[k];if(!s)return 0;
+   if(m.kind==="fsk")return Math.sin(2*Math.PI*(s.v?fc+1:fc)*t);const [i,q]=s.iq;return i*Math.cos(2*Math.PI*fc*t)-q*Math.sin(2*Math.PI*fc*t)};
+  // Débit OFDM (Wi-Fi 6, 802.11ax) : sous-porteuses de données × bits × rendement du code / durée de symbole (12,8 µs + 0,8 µs de garde).
+  const ofdmCarriers={"20":234,"40":468,"80":980};
+  const ofdmRate=({width="20",bits,code=5/6,ts=13.6e-6,streams=1})=>({nsc:ofdmCarriers[width],rate:ofdmCarriers[width]*bits*code*streams/ts});
+  return {modTypes,snrLin,shannon,modBandwidth,modLink,constellation,noisyConstellation,modSymbols,modWave,ofdmCarriers,ofdmRate,dipole,antennaTilt,serialLine,rcTauFit,fiberTypes,fiberBudget,numAperture,otdr,pwm,nonInverting,linearReg,fanLoop,dcPower,energyYear,poeBudget,poeCable,autonomy,pt100,pt100Tol,loop420,adc,typeA,acquisition,loraSens,loraSymbol,loraRate,loraAirtime,quarterWave,lora,uartFrame,rs485Levels,baudCheck,lineEcho,loopL,lcFreq,loop,c,db,rc,rcGain,rcStep,digitalGain,threshold,filter,dbm,mw,wavelength,freeLoss,fsl,link,reflection,tdr,bitsLSB,eib,eibVoltage};
 });

@@ -58,7 +58,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -195,6 +195,10 @@ namespace CP5LabStudio {
     case "cooling":
      value=Mathf.Round(Slider("Rapport cyclique MLI (%) · ventilateur 12 V",0,100));
      GUILayout.Label($"α = {value} %\nTension moyenne = {value/100f*12:F2} V\nValeur efficace = {Math.Sqrt(value/100.0)*12:F2} V",text);break;
+    case "modulation":
+     value=Mathf.Round(Slider("Bits par symbole n · canal de 25 kHz, β = 0,25, S/B mesuré 22 dB",1,10));
+     int states=1<<(int)value;double rateM=value*20,snrNeed=value<=1?7:value<=2?10:3*value+5;
+     GUILayout.Label($"n = {value} bit(s) · M = {states} états\nDébit à 20 kBd = {rateM:F0} kbit/s (besoin 48)\nS/B exigé ≈ {snrNeed:F0} dB ({(snrNeed<=22?"accessible":"trop exigeant")})\nShannon : {25*Math.Log(1+Math.Pow(10,2.2),2):F0} kbit/s",text);break;
     default:GUILayout.Label("Rassemblez les résultats des bancs puis ouvrez le TP complet pour rendre votre avis.",text);break;
    }
   }

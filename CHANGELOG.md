@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.5.0 — Étape 13 · Mission « Télérelève radio » (modulations numériques)
+
+- Nouvelle mission, contextualisée dans un syndicat des eaux : 12 000 compteurs relevés à distance, des concentrateurs de quartier reliés au poste central par un modem radio UHF dans un canal de 25 kHz, et un magasin équipé en Wi-Fi 6.
+- Banc : ASK, FSK, BPSK, QPSK, 16-, 64-, 256- et 1024-QAM. Il montre le signal modulé sur 8 symboles, la constellation I/Q avec le nuage de points bruité selon le S/B, et l’efficacité spectrale face à la limite de Shannon. Il calcule le débit D = n·R, la bande occupée (1 + β)·R comparée au canal, la marge de S/B et le débit OFDM d’un point d’accès Wi-Fi 6 (20, 40 ou 80 MHz).
+- Cours : 4 chapitres (moduler une porteuse, constellations et débit, bande passante, bruit et Shannon, OFDM et multiplexage) avec exemple résolu ; PDF de 72 pages.
+- QCM de positionnement : domaine « Modulations numériques » (15 domaines, 60 questions). Les anciens codes PRONOTE à 7 et 14 chiffres restent acceptés.
+- Sujets E4 : nouvelle partie « Choix de la modulation d’une liaison radio » (IR et ER), présente dans les quatre sites. Un code de sujet produit par une version antérieure peut désormais donner un autre sujet.
+- Maquette Blender, glTF et FBX, banc Unity, tests (physique, rendu, sujets) étendus. Les tests de rendu et de session ne dépendent plus du nombre de missions.
+
 ## 4.4.1 — Passer le diagnostic
 
 - Au premier lancement, un bouton « Passer le diagnostic » donne accès aux missions, aux cours, aux TP et aux sujets E4 sans positionnement. Il sert pour une démonstration, une séance ciblée ou un enseignant. Les tuiles n’affichent alors pas d’anneau. La page Progression propose de faire le diagnostic, qui reste accessible à tout moment.

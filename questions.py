@@ -8,10 +8,14 @@ for _l in (Path(__file__).resolve().parent/'Edition/cours.txt').read_text(encodi
 def _page(k):return _order.index(k)+1
 names=[('base','Bases de calcul'),('rc','Circuit RC'),('filter','Filtrage numérique'),('wifi','Liaison Wi-Fi'),('tdr','Réflectométrie'),('eib','Bus EIB / KNX'),
  ('parking','Boucle inductive LC'),('rs485','Bus RS485'),('lora','LoRaWAN et antennes'),('coldroom','Capteurs, CAN et incertitudes'),('energy','Énergie et PoE'),
- ('fiber','Fibre optique'),('cooling','Commande MLI et électronique'),('campus','Synthèse et décision')]
+ ('fiber','Fibre optique'),('cooling','Commande MLI et électronique'),('modulation','Modulations numériques'),('campus','Synthèse et décision')]
 groups=[(k,t,_page(k)) for k,t in names]
-# Ancien code PRONOTE à 7 chiffres : positions des 7 domaines d'origine.
-legacy=[0,1,2,3,4,5,13]
+# Anciens codes PRONOTE : pour chaque ancienne longueur, position dans `names` de chaque chiffre du code.
+# Ajouter ici la liste complète des domaines de la version précédente à chaque nouveau domaine.
+_layouts=[['base','rc','filter','wifi','tdr','eib','campus'],
+ ['base','rc','filter','wifi','tdr','eib','parking','rs485','lora','coldroom','energy','fiber','cooling','campus']]
+_keys=[k for k,_ in names]
+legacy={str(len(l)):[_keys.index(k) for k in l] for l in _layouts}
 # Ligne = étape | objectif | énoncé A | choix 1/2/3 | explication | énoncé B | choix 1/2/3 | explication
 rows = """2|Convertir les préfixes|Combien de secondes représentent 3 ms ?|0,003 s/0,03 s/3 000 s|Milli signifie un millième. Divisez 3 par 1 000.|Combien de secondes représentent 80 µs ?|0,000080 s/0,080 s/0,008 s|Micro signifie un millionième. Divisez 80 par un million.
 1|Isoler une inconnue|Une résistance de 2 kΩ est soumise à 6 V. Quel courant la traverse ?|3 mA/12 mA/3 A|I = U divisé par R, donc 6 divisé par 2 000, en ampères.|Quel courant traverse 4 kΩ sous 8 V ?|2 mA/32 mA/0,5 A|Divisez 8 V par 4 000 Ω pour obtenir 0,002 A.
@@ -65,6 +69,10 @@ rows = """2|Convertir les préfixes|Combien de secondes représentent 3 ms ?|0,0
 2|Exploiter une boucle fermée|α = Kp(T − Tc) avec Kp = 0,1 °C⁻¹, Tc = 35 °C et T = 39 °C. Que vaut α ?|0,4/3,9/0,04|0,1 × (39 − 35) = 0,4.|Avec une correction proportionnelle seule, où se stabilise la température ?|Un peu au-dessus de la consigne/Exactement à la consigne/Sous la consigne|Il faut un écart pour produire une commande : c’est l’erreur statique.
 3|Dimensionner un AOP|Amplificateur non inverseur avec R1 = 10 kΩ et R2 = 30 kΩ. Quel est son gain ?|4/3/0,33|G = 1 + R2 ÷ R1 = 1 + 3.|Gain de 6, entrée de 0,9 V, AOP alimenté en 5 V. Que vaut la sortie ?|Saturée vers 5 V/5,4 V/0,15 V|6 × 0,9 = 5,4 V dépasse l’alimentation : la sortie sature.
 4|Choisir une alimentation|Régulateur linéaire 12 V vers 5 V débitant 0,2 A. Quelle puissance dissipe-t-il ?|1,4 W/2,4 W/1 W|Pd = (12 − 5) × 0,2.|Quel est le rendement d’un régulateur linéaire 12 V vers 3,3 V ?|Environ 27 %/Environ 73 %/Environ 100 %|η = 3,3 ÷ 12 ≈ 0,275.
+1|Reconnaître une modulation|La porteuse garde la même amplitude et la même fréquence, mais sa phase saute de 180° selon le bit. Quelle modulation ?|BPSK/ASK/FSK|Seule la phase change : modulation de phase à deux états.|Un compteur émet sur f0 − Δf pour un 0 et f0 + Δf pour un 1. Quelle modulation ?|FSK/ASK/QPSK|La fréquence change selon le bit : modulation de fréquence.
+2|Calculer un débit binaire|Un modem 64-QAM fonctionne à 10 kBd. Quel est son débit ?|60 kbit·s⁻¹/640 kbit·s⁻¹/10 kbit·s⁻¹|n = log2 64 = 6 ; D = 6 × 10 kBd.|Combien de bits transporte un symbole 256-QAM ?|8/256/16|n = log2 256 = 8.
+3|Appliquer la formule de Shannon|Canal de 10 kHz, S/B de 30 dB. Quelle capacité maximale ?|Environ 100 kbit·s⁻¹/300 kbit·s⁻¹/30 kbit·s⁻¹|S/B = 1 000 ; C = 10 × log2(1 001) ≈ 10 × 10.|Quel rapport de puissances correspond à 20 dB ?|100/20/1 000|10^(20/10) = 100.
+4|Choisir une modulation|Le S/B mesuré vaut 20 dB. 16-QAM exige 17 dB, 64-QAM 24 dB. Que choisir ?|16-QAM/64-QAM/Les deux conviennent|Seule la 16-QAM a un S/B exigé inférieur au S/B mesuré.|Un canal de 25 kHz avec β = 0,25 : quelle rapidité maximale ?|20 kBd/25 kBd/31,25 kBd|R = B ÷ (1 + β) = 25 ÷ 1,25.
 1|Appliquer une limite stricte|Le délai doit être inférieur à 5 ms. On mesure exactement 5 ms. Quel avis donner ?|Non conforme/Conforme/Il faut arrondir|La limite stricte exclut l’égalité.|La marge doit être au moins égale à 6 dB. On mesure 6 dB. Quel avis donner ?|Conforme/Non conforme/Il faut arrondir|La borne est incluse lorsque la consigne dit « au moins ».
 2|Comparer sans arrondir|Le gain maximal vaut 0,1. Le calcul donne 0,10059. Quelle décision prendre ?|Refuser ce réglage/Accepter car on affiche 0,10/Comparer uniquement le gain continu|La valeur avant arrondi dépasse la limite.|Le gain maximal vaut 0,1. On trouve 0,0997. Que conclure pour cette mesure ?|Le seuil est respecté/Le gain est trop élevé/Il faut arrondir à l’entier|La valeur complète est inférieure à la limite.
 3|Justifier un résultat|Quel relevé justifie que la marge respecte une exigence de 6 dB minimum ?|7 dB mesurés, soit 1 dB de réserve/Le voyant est allumé/Le signal semble bon|La mesure avec son unité permet une comparaison chiffrée.|Que présenter pour prouver qu’un délai est inférieur à 5 ms ?|4,7 ms mesurées, soit 0,3 ms de réserve/Le montage semble rapide/Le composant est neuf|Une décision défendable associe mesure, unité et écart à l’exigence.
@@ -76,4 +84,4 @@ for i,row in enumerate(rows):
     variants=[(q,a.split('/'),e),(q2,a2.split('/'),e2)]
     assert all(len(set(opts))==3 for _,opts,_ in variants)
     bank.append(dict(key=key,step=int(step),page=first+int(step)-1,skill=skill,variants=variants))
-assert len(bank)==4*len(groups)==56
+assert len(bank)==4*len(groups)

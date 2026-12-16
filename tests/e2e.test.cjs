@@ -29,9 +29,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   // 1. Diagnostic : 14 domaines, navigation, validation.
   ok(await page.locator('.navigator [data-group]').count()===domains+1,'Diagnostic : un bouton par domaine + vérification');
   await page.locator('.navigator [data-group="7"]').click();
-  ok((await page.locator('.testbody .eyebrow').innerText()).toUpperCase().includes('DOMAINE 8 SUR 14'),'Navigation entre domaines');
+  ok((await page.locator('.testbody .eyebrow').innerText()).toUpperCase().includes('DOMAINE 8 SUR '+domains),'Navigation entre domaines');
   await page.locator('.testbody fieldset').first().locator('input').first().check();
-  ok((await page.locator('.navigator b').first().innerText()).startsWith('1 / 56'),'Réponse comptée');
+  ok((await page.locator('.navigator b').first().innerText()).startsWith('1 / '+4*domains),'Réponse comptée');
   await page.evaluate(()=>{const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<2?k:3);r.pos=4*domains.length;survey()});
   await page.locator('#submitQ').click();await page.waitForFunction(()=>location.hash==='#progression');
 
@@ -41,9 +41,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   ok(plan.width>.9*numbers.width&&skills.width>.9*numbers.width,'Progression : priorité et compétences en pleine largeur');
   ok(plan.y>=numbers.y+numbers.height,'Progression : priorité sous les chiffres clés');
   ok(await page.locator('.domains .skill').count()===domains,'Progression : une ligne par domaine');
-  ok((await page.locator('.numbers').innerText()).includes('28 / 56'),'Progression : score sur 56');
+  ok((await page.locator('.numbers').innerText()).includes((2*domains)+' / '+4*domains),'Progression : score total');
   await page.locator('#pdf').click();
-  ok((await page.locator('#dialogContent').innerText()).includes('14 scores pour PRONOTE'),'Bilan imprimable');
+  ok((await page.locator('#dialogContent').innerText()).includes(domains+' scores pour PRONOTE'),'Bilan imprimable');
   await page.keyboard.press('Escape');
 
   // 3. Chaque mission : scène 3D, cours et TP sans erreur ; instruments réellement dessinés.
@@ -93,7 +93,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   // Passer le diagnostic : accès direct aux sujets.
   const skip=await browser.newPage({viewport:{width:1300,height:900}});skip.on('pageerror',e=>errors.push('pageerror '+e.message));
   await skip.goto(URL_);await skip.click('#skipQ');await skip.waitForSelector('.tile');
-  ok(await skip.locator('.tile').count()===13,'Diagnostic passé : missions affichées');
+  ok(await skip.locator('.tile').count()===await skip.evaluate(()=>catalog.length),'Diagnostic passé : missions affichées');
   await skip.evaluate(()=>{location.hash='#sujets/IR-7F3A'});await skip.waitForSelector('.exampart');ok(true,'Sujets accessibles sans diagnostic');
 
   // 7. Aucune erreur JavaScript ni violation de la politique de sécurité.
