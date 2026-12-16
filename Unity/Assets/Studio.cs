@@ -58,7 +58,7 @@ namespace CP5LabStudio {
    center=bounds.center;
    zoom=1;yaw=20;tilt=27;
    // Valeur de départ du curseur selon la mission (identifiant, pas position dans le catalogue).
-   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90},{"conveyor",83},{"pid",2}};
+   var start=new Dictionary<string,float>{{"rc",10},{"filter",112},{"wifi",60},{"tdr",104},{"eib",188},{"parking",3},{"rs485",104},{"lora",7},{"coldroom",10},{"energy",3},{"fiber",10},{"cooling",60},{"modulation",4},{"antenna",90},{"conveyor",83},{"pid",2},{"spectrum",1000}};
    value=start.TryGetValue(missions[i].id,out var v0)?v0:0;
    cam.rect=new Rect(0,0,.62f,1);
    View();
@@ -195,6 +195,10 @@ namespace CP5LabStudio {
     case "cooling":
      value=Mathf.Round(Slider("Rapport cyclique MLI (%) · ventilateur 12 V",0,100));
      GUILayout.Label($"α = {value} %\nTension moyenne = {value/100f*12:F2} V\nValeur efficace = {Math.Sqrt(value/100.0)*12:F2} V",text);break;
+    case "spectrum":
+     value=Mathf.Round(Slider("Fréquence d’échantillonnage fe (Hz) · N = 1 024 points, engrènement à 641 Hz",400,4000)/50)*50;
+     double fa=Math.Abs(641.3-Math.Round(641.3/value)*value);
+     GUILayout.Label($"fe = {value} Hz · Nyquist = {value/2} Hz\nRésolution Δf = {value/1024:F3} Hz\nRaie d’engrènement vue à {fa:F1} Hz ({(641.3>value/2?"repliée : filtre anti-repliement nécessaire":"non repliée")})\nDéfaut de roulement attendu à 88,3 Hz",text);break;
     case "pid":
      value=Mathf.Round(Slider("Gain Kp (%/°C) en P seul · procédé 2/(1 + 15p)³, échelon de 30 °C",0,8)*10)/10f;
      double errP=30/(1+2*value),gmP=value>0?-20*Math.Log10(value/4):999;

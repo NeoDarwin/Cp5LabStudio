@@ -401,6 +401,31 @@
       ]
     },
     {
+      "id": "spectrum",
+      "name": "Pompe sous surveillance",
+      "topic": "Échantillonnage, repliement, FFT, filtres anti-repliement et RIF",
+      "role": "Technicien de maintenance prédictive",
+      "job": "Dans une station d’épuration, la pompe de relevage P2 tourne à 1 480 tr/min. Un accéléromètre relié à un boîtier d’acquisition surveille ses vibrations. Le boîtier actuel échantillonne à 1 kHz sur 512 points, sans filtre anti-repliement : son spectre montre une raie que personne n’explique. Le service maintenance veut une résolution d’au plus 1 Hz et la détection d’un défaut de roulement avant la casse.",
+      "example": "À 1 480 tr/min, fr = 24,7 Hz ; le défaut de bague externe apparaît à 3,58 × 24,7 ≈ 88,3 Hz et l’engrènement (26 dents) à 641 Hz. Avec fe = 1 kHz, 641 Hz se replie à 1 000 − 641 = 359 Hz. Avec fe = 2 kHz et N = 2 048, Δf ≈ 0,98 Hz et plus aucune raie ne se replie.",
+      "deliver": "Calculez la fréquence de rotation, la fréquence de défaut de bague externe (3,58 fois la rotation) et celle d’engrènement du réducteur. Choisissez fe et N pour une résolution d’au plus 1 Hz, expliquez la raie parasite par le repliement et supprimez-la avec un filtre anti-repliement. Concluez sur l’état du roulement de la pompe P2.",
+      "groups": [
+        "Pompe",
+        "Capteur",
+        "Acquisition"
+      ],
+      "course": "Échantillonner sans se tromper\nLe théorème de Shannon impose fe > 2·fmax. Une composante au-delà de fe/2 ne disparaît pas : elle se replie et apparaît à une fausse fréquence |f − k·fe|. Seul un filtre analogique placé avant l’échantillonnage l’empêche.\n\nLire un spectre FFT\nLa FFT de N échantillons donne N/2 raies espacées de Δf = fe/N, de 0 à fe/2. Pour séparer deux fréquences proches, il faut une durée d’acquisition N/fe suffisante.\n\nDiagnostiquer une machine\nChaque défaut a sa signature : balourd à 1×, désalignement à 2×, aubes à 6×, roulement à une fréquence non entière comme 3,58×. Une raie de roulement qui dépasse le seuil d’alarme annonce une usure.\n\nExemple\nÀ 1 480 tr/min, fr = 24,7 Hz ; le défaut de bague externe apparaît à 3,58 × 24,7 ≈ 88,3 Hz et l’engrènement (26 dents) à 641 Hz. Avec fe = 1 kHz, 641 Hz se replie à 1 000 − 641 = 359 Hz. Avec fe = 2 kHz et N = 2 048, Δf ≈ 0,98 Hz et plus aucune raie ne se replie.",
+      "names": [
+        "Pompe",
+        "Capteur",
+        "Acquisition"
+      ],
+      "details": [
+        "La pompe de relevage tourne à 1 480 tr/min, soit 24,7 Hz. Ses six aubes, son réducteur et ses roulements produisent chacun des vibrations à des fréquences multiples de la rotation.",
+        "L’accéléromètre vissé sur le palier convertit les vibrations en tension. Un filtre passe-bas analogique doit couper les fréquences supérieures à fe/2 avant l’échantillonnage.",
+        "Le boîtier échantillonne le signal à la fréquence fe, calcule la FFT sur N points et envoie le spectre à la supervision. La résolution vaut fe/N."
+      ]
+    },
+    {
       "id": "campus",
       "name": "Campus connecté",
       "topic": "Mission de synthèse",

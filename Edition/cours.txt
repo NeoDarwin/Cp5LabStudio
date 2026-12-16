@@ -1047,6 +1047,50 @@ En P seul, on augmente Kp jusqu’au pompage : c’est le gain critique Ku, avec
 Ziegler-Nichols donne Kp = 2,4, Ti = 27 s, Td = 6,8 s : la zone répond en 86 s, mais dépasse de 23 % avec une marge de phase de 29°, ce qui est trop pour les composants. En réduisant Kp à 1 et en allongeant Ti à 60 s avec Td = 8 s, on obtient 1 % de dépassement, 47 s de temps de réponse et 71° de marge de phase.
 =M_\varphi\approx71^\circ\geq45^\circ\qquad D\approx1\,\%\leq5\,\%
 !Rédigez : réglage retenu, dépassement, temps de réponse, erreur statique, marges de gain et de phase, conclusion.
+#spectrum|Échantillonnage et repliement
+##Le théorème de Shannon
+Pour représenter fidèlement un signal, il faut l’échantillonner à une fréquence fe supérieure au double de sa plus haute fréquence. La moitié de fe s’appelle la fréquence de Nyquist.
+*f_e>2\,f_{max}\qquad f_N=\frac{f_e}{2}
+##Le repliement de spectre
+Une composante de fréquence f supérieure à fe/2 ne disparaît pas : ses échantillons sont identiques à ceux d’une sinusoïde de fréquence plus basse. Elle apparaît dans le spectre à une fausse fréquence.
+*f_a=\left|f-k\,f_e\right|\quad\text{avec }k\text{ l’entier le plus proche de }f/f_e
+=f_a=\left|641-1\,000\right|=359\,\mathrm{Hz}
+!Après l’échantillonnage, rien ne permet de distinguer une raie repliée d’une vraie raie : on la supprime avant le CAN, par un filtre analogique.
+#spectrum|La FFT et la résolution
+##Du signal au spectre
+La FFT (transformée de Fourier rapide) transforme N échantillons en N/2 raies, de 0 à fe/2. Elle exige N puissance de 2 (512, 1 024, 2 048…). L’écart entre deux raies, la résolution, dépend de la durée d’acquisition.
+*\Delta f=\frac{f_e}{N}=\frac{1}{T_{acq}}\qquad T_{acq}=\frac{N}{f_e}
+=\Delta f=\frac{2\,000}{2\,048}\approx0{,}98\,\mathrm{Hz}
+##La fenêtre de pondération
+Un signal coupé brutalement au bout de N points étale ses raies : c’est la fuite spectrale. La fenêtre de Hann atténue progressivement le début et la fin de l’acquisition et concentre chaque raie.
+@fe|N|Δf|Durée
+@1 kHz|512|1,95 Hz|0,51 s
+@1 kHz|1 024|0,98 Hz|1,02 s
+@2 kHz|2 048|0,98 Hz|1,02 s
+@4 kHz|4 096|0,98 Hz|1,02 s
+!Augmenter fe élargit le spectre ; augmenter N à fe fixée affine la résolution.
+#spectrum|Filtres anti-repliement et RIF
+##Le Butterworth du 2e ordre
+Un filtre passe-bas actif de Sallen-Key, avec deux résistances R et deux condensateurs, coupe à fc avec une pente de −40 dB par décade. Avec Q = 0,707, la réponse est la plus plate possible : c’est un Butterworth.
+*\left|H(f)\right|=\frac{1}{\sqrt{\left(1-x^2\right)^2+\left(x/Q\right)^2}}\quad x=\frac{f}{f_c}\qquad f_c=\frac{1}{2\pi R\sqrt{C_1C_2}}\quad Q=\frac{1}{2}\sqrt{\frac{C_1}{C_2}}
+=x=2:\ \left|H\right|=\frac{1}{\sqrt{9+8}}\approx0{,}243\Rightarrow-12{,}3\,\mathrm{dB}
+##Le filtre RIF à moyenne glissante
+Un filtre numérique à réponse impulsionnelle finie calcule chaque sortie à partir des M dernières entrées. La moyenne glissante lisse le signal ; son gain s’annule aux multiples de fe/M.
+*y[n]=\frac{1}{M}\sum_{k=0}^{M-1}x[n-k]
+!Un RIF agit après l’échantillonnage : il ne corrige jamais un repliement.
+#spectrum|Diagnostiquer la pompe
+##Les signatures vibratoires
+La rotation de la pompe fixe la fréquence de référence fr. Chaque organe vibre à un multiple : balourd à 1×, désalignement à 2×, passage des 6 aubes à 6×, engrènement des 26 dents à 26×, défaut de bague externe du roulement à 3,58×.
+@Origine|Rang|Fréquence à 1 480 tr/min
+@Balourd|1×|24,7 Hz
+@Désalignement|2×|49,3 Hz
+@Roulement (bague externe)|3,58×|88,3 Hz
+@Aubes|6×|148 Hz
+@Engrènement|26×|641 Hz
+##Exemple résolu · Pompe P2
+À fe = 1 kHz sans filtre, l’engrènement se replie à 359 Hz : c’est la raie inexpliquée. Avec fe = 2 kHz et N = 2 048, Δf ≈ 0,98 Hz et la raie revient à 641 Hz. La raie de roulement de P2 atteint environ 0,53 mm/s, au-dessus de l’alarme de 0,3 mm/s, alors qu’elle est négligeable sur P1 : il faut planifier le remplacement du roulement.
+=f_r=\frac{1\,480}{60}\approx24{,}7\,\mathrm{Hz}\qquad3{,}58\times24{,}7\approx88{,}3\,\mathrm{Hz}
+!Rédigez : fréquences attendues, réglages fe et N, résolution, origine de la raie parasite, filtre retenu, diagnostic.
 #campus|Quand peut-on déclarer un essai conforme ?
 ##Identifier la décision à prendre
 Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite.

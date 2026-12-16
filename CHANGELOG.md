@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.9.0 — Étape 17 · Mission « Pompe sous surveillance » (échantillonnage, FFT, filtres)
+
+- Nouvelle mission de maintenance prédictive dans une station d’épuration. La pompe de relevage P2 (1 480 tr/min, 6 aubes, réducteur de 26 dents) est surveillée par un accéléromètre. Le boîtier d’origine (1 kHz, 512 points, sans filtre) montre une raie inexpliquée, et l’exploitant veut 1 Hz de résolution et la détection d’un défaut de roulement.
+- Le banc calcule une vraie FFT (radix 2) du signal échantillonné, avec une fenêtre de Hann ou rectangulaire. Il montre le repliement de l’engrènement (641 Hz replié à 358,7 Hz à fe = 1 kHz), un filtre anti-repliement de Butterworth du 2e ordre réglable et un filtre RIF à moyenne glissante. Il permet de comparer une pompe neuve P1 et la pompe P2 usée (raie de bague externe à 88,3 Hz au-dessus de l’alarme).
+- Cours en 4 chapitres (échantillonnage et repliement, FFT et résolution, filtres anti-repliement et RIF, diagnostic) avec exemple résolu. Le PDF compte 88 pages.
+- QCM de positionnement : domaine « Échantillonnage et spectre » (19 domaines, 76 questions).
+- Sujets E4 : nouvelle partie « Surveillance vibratoire et analyse spectrale » (IR et ER) dans les quatre sites.
+
 ## 4.8.0 — Étape 16 · Mission « Four de refusion » (régulation PID, Bode, marges)
 
 - Nouvelle mission sur une ligne CMS chez un sous-traitant électronique. La zone de préchauffage d’un four de refusion doit passer de 150 à 180 °C avec 5 % de dépassement au plus, être stabilisée en moins de 120 s, et garder une marge de phase d’au moins 45°.

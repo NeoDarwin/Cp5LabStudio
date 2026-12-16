@@ -112,6 +112,13 @@
     "deliver": "Mesurez le dépassement, le temps de réponse à 5 % et l’erreur statique sur la réponse indicielle. Expliquez l’effet de chaque action P, I et D. Calculez les réglages de Ziegler-Nichols et montrez leurs limites. Proposez un réglage PID conforme et justifiez-le par les marges de gain et de phase lues sur le diagramme de Bode."
   },
   {
+    "id": "spectrum",
+    "name": "Pompe sous surveillance",
+    "topic": "Échantillonnage, repliement, FFT, filtres anti-repliement et RIF",
+    "job": "Dans une station d’épuration, la pompe de relevage P2 tourne à 1 480 tr/min. Un accéléromètre relié à un boîtier d’acquisition surveille ses vibrations. Le boîtier actuel échantillonne à 1 kHz sur 512 points, sans filtre anti-repliement : son spectre montre une raie que personne n’explique. Le service maintenance veut une résolution d’au plus 1 Hz et la détection d’un défaut de roulement avant la casse.",
+    "deliver": "Calculez la fréquence de rotation, la fréquence de défaut de bague externe (3,58 fois la rotation) et celle d’engrènement du réducteur. Choisissez fe et N pour une résolution d’au plus 1 Hz, expliquez la raie parasite par le repliement et supprimez-la avec un filtre anti-repliement. Concluez sur l’état du roulement de la pompe P2."
+  },
+  {
     "id": "campus",
     "name": "Campus connecté",
     "topic": "Mission de synthèse",
