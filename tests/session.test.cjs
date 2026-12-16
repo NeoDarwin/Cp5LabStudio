@@ -14,17 +14,20 @@ function open(){
  return {run,el,events,loc}
 }
 const t=open();
+assert.equal(t.run('domains.length'),14);assert.equal(t.run('pool.length'),56);assert.equal(t.run('domains.at(-1)[0]'),'campus');
+assert(t.run('domains.every(([k],j)=>k==="base"||catalog.some(m=>m.id===k)) && catalog.every(m=>domains.some(([k])=>k===m.id))'),'Chaque mission a son domaine');
+assert(t.run('pool.every((q,i)=>q.key===domains[i>>2][0] && lessons[q.key][q.step-1] && q.page===pdfPage(q.key)+q.step-1 && q.variants.every(v=>v[1].length===3 && new Set(v[1]).size===3))'),'Questions rattachées au bon chapitre et à la bonne page');
 assert.match(t.el('#stage').innerHTML,/Mon diagnostic/);
 t.el('#refCode').value='3113122';t.el('#applyRef').onclick();
 assert.equal(t.run('session.reference.total'),13);
 assert.equal(t.run('session.draft.form'),'B');
 assert(!t.run('submitAttempt()'));
-t.run('session.draft.answers=session.draft.keys.slice();session.draft.pos=28;survey()');
+t.run('session.draft.answers=session.draft.keys.slice();session.draft.pos=56;survey()');
 t.el('#submitQ').onclick();t.events.hashchange();
-assert.match(t.el('#stage').innerHTML,/28 \/ 28/);
+assert.match(t.el('#stage').innerHTML,/56 \/ 56/);
 assert.match(t.el('#stage').innerHTML,/\+15 pts/);
 t.el('#pdf').onclick();
-assert.match(t.el('#dialogContent').innerHTML,/4 4 4 4 4 4 4/);
+assert.match(t.el('#dialogContent').innerHTML,/Départ · 3 1 1 3 1 2 — — — — — — — 2 &nbsp; \/ &nbsp; Actuel · 4 4 4 4 4 4 4 4 4 4 4 4 4 4/);
 assert.equal(open().run('session.attempts.length'),0);
 t.run('state.notes.rc="test";practice.rc={x:true};extra.note="test"');
 t.el('#finish').onclick();

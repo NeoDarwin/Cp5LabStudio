@@ -18,16 +18,16 @@ class MockElement {
 }
 const get=id=>{if(!els.has(id))els.set(id,new MockElement(id));return els.get(id)};
 const document={addEventListener(){},querySelector:s=>["#mode","#viewer","#audit","#export"].includes(s)&&!get("stage").innerHTML.includes('id="'+s.slice(1)+'"')?null:get(s.replace(/^#/,"")),querySelectorAll:()=>[],getElementById:get,createElement:()=>new MockElement("created"),body:{appendChild(){}}};
-const context=vm.createContext({URLSearchParams,history:{replaceState(){}},location:{hash:""},window:{Physics:P,devicePixelRatio:1,addEventListener(){},scrollTo(){}},document,localStorage:{getItem:k=>saved[k],setItem:(k,v)=>saved[k]=v},console,URL,Blob,setTimeout:()=>0,clearTimeout(){}});
-for(const f of ["catalog","lessons","app","visuals","course","bank","local","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
-vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
+const context=vm.createContext({URLSearchParams,history:{replaceState(){}},location:{hash:""},window:{Physics:P,devicePixelRatio:1,addEventListener(){},scrollTo(){}},document,localStorage:{getItem:k=>saved[k],setItem:(k,v)=>saved[k]=v},console,URL,Blob,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){}});
+for(const f of ["catalog","lessons","app","serial","visuals","course","bank","local","studio","boot"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../Web/src/"+f+".js"),"utf8").replace(/boot\(\)\s*$/, ""),context);
+vm.runInContext('clearSession();function take(sc){const r=session.draft;r.answers=r.keys.map((k,i)=>i%4<sc[i>>2]?k:3);submitAttempt()}take([3,1,1,3,1,2,0,0,0,0,0,0,0,2]);session.draft=quizDraft(1);take([4,3,2,4,3,3,1,1,1,1,1,1,1,3]);render();function navigate(id){location.hash="#tp/"+id;render()}',context);
 const ev=s=>vm.runInContext(s,context);const ok=(c,m)=>{assert.ok(c,m);checks++};
-ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===13,"Accueil");ok(get("stage").innerHTML.includes("remainder new"),"Mission nouvelle sans anneau");
+ok((get("stage").innerHTML.match(/class="tile"/g)||[]).length===13,"Accueil");ok(!get("stage").innerHTML.includes("remainder new")&&(get("stage").innerHTML.match(/class="remainder"/g)||[]).length===13,"Toutes les missions ont un anneau de positionnement");
 for(const k of ['missions','cours','tp']){
  ev('location.hash="#'+k+'";render()');
  const view=get('stage').innerHTML;
- ok((view.match(/class="remainder"/g)||[]).length===6,'Anneaux '+k);
- ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,25','Taux par tuile '+k);
+ ok((view.match(/class="remainder"/g)||[]).length===13,'Anneaux '+k);
+ ok([...view.matchAll(/<text x="32"[^>]+>(\d+)%/g)].map(t=>t[1]).join(',')==='25,50,0,25,25,75,75,75,75,75,75,75,25','Taux par tuile '+k);
 }
 for(let n=0;n<5;n++)ok(ev('(()=>{let tmp=session.attempts.at(-1).scores[0];session.attempts.at(-1).scores[0]='+n+';const s=remaining(0);session.attempts.at(-1).scores[0]=tmp;return s})()').includes('>'+((4-n)*25)+'%</text>'),'Pourcentage '+n);
 for(const id of ["rc","filter","wifi","tdr","eib","parking","rs485","lora","coldroom","energy","fiber","cooling","campus"]){
@@ -77,18 +77,26 @@ ev('state.answers.fiber={0:"5,7",1:"-10,7",2:"0,24",3:"6,41",4:"n1 > n2 permet l
 ev('navigate("cooling");update()');ok(get("metrics").innerHTML.includes('metric bad"><label>Température')&&get("metrics").innerHTML.includes("40,9")&&get("metrics").innerHTML.includes('metric bad"><label>Dissipation'),"Baie : 40,9 °C avec Kp = 0,05, régulateur à 3,5 W");
 ev('state.data.cooling.kp=.1;state.data.cooling.iload=.25;update()');ok(get("metrics").innerHTML.includes('metric ok"><label>Température')&&get("metrics").innerHTML.includes('metric ok"><label>Dissipation'),"Kp = 0,1 et carte sobre conformes");ev('state.data.cooling.r2=200;update()');ok(get("coolingDetails").innerHTML.includes("saturée"),"AOP saturé");
 ev('state.answers.cooling={0:"7,2",1:"5,7",2:"2,166",3:"3,5",4:"reste au-dessus de la consigne : erreur statique"};grade(getMod())');ok(get("quiz-score").innerHTML==="5 / 5","QCM baie ventilée");
+ev('navigate("rc");state.data.rc.r=100000;state.data.rc.cap=1000;update()');ok(get("stage").innerHTML.includes('id="realScope"')&&get("stage").innerHTML.includes("Materiel/arduino/rc_charge")&&get("stage").innerHTML.includes("Simuler une carte"),"Panneau Web Serial RC");
+ok(get("realConnect").disabled!==undefined&&get("stage").innerHTML.includes('id="realConnect" disabled'),"Sans Web Serial : bouton désactivé, simulation possible");
+ev('realLines("rc",state.data.rc).forEach(l=>realFeed(l,false));realDraw()');ok(get("realResult").innerHTML.includes("conforme aux tolérances")&&/τ mesuré[^]*?(99|100|101),\d ms/.test(get("realResult").innerHTML),"RC réel : τ mesuré ≈ 100 ms à 63 %");
+ev('state.data.rc.r=47000;update()');ok(get("realResult").innerHTML.includes("hors tolérance"),"RC réel : écart détecté si le banc ne correspond pas");
+ok(ev('realFeed("# start")===false&&real.points.length===0&&realFeed("12,5;3,2")&&realFeed("abc")===false&&real.points.length===1'),"Lignes série : commentaires, décimales à virgule, rejet");
+ev('navigate("coldroom");realLines("coldroom",state.data.coldroom).forEach(l=>realFeed(l,false));realDraw()');ok(get("realResult").innerHTML.includes("Mesures reçues n")&&/21,\d ± 0,\d °C/.test(get("realResult").innerHTML),"Chambre froide réelle : résultat T ± U");
+ev('navigate("cooling");state.data.cooling.kp=.1;update();realLines("cooling",state.data.cooling).forEach(l=>realFeed(l,false));realDraw()');ok(get("realResult").innerHTML.includes("sous 40 °C")&&get("realResult").innerHTML.includes("α attendu"),"Ventilation réelle : température et rapport cyclique");
+ev('navigate("fiber")');ok(!get("stage").innerHTML.includes('id="realScope"'),"Pas de panneau série hors missions instrumentées");
 ev('navigate("eib");state.data.eib.value=188;update()');ok(get("eibDecode").innerHTML.includes("10111100"),"Eib decoding");ev('state.data.eib.value^=32;update()');ok(get("eibDecode").innerHTML.includes("Non conforme"),"Eib bit check");
 ev('state.mode="assessment";render()');ok(get("metrics").innerHTML.includes("<strong>—</strong>"),"Evaluation masks results");ev('state.mode="guided";state.notes.eib="test";store()');ok(ev('state.notes.eib==="test"'),"Notes");ok(dl.length===0,"Aucun export");
 ev('location.hash="#progression";render()');
-ok(get("stage").innerHTML.includes("22 / 28")&&get("stage").innerHTML.includes("13 / 28"),'Progression');
-ok((get("stage").innerHTML.match(/class="remainder compact"/g)||[]).length===7,"Sept domaines");
+ok(get("stage").innerHTML.includes("29 / 56")&&get("stage").innerHTML.includes("13 / 56")&&get("stage").innerHTML.includes("/ 19")===false,'Progression');
+ok((get("stage").innerHTML.match(/class="remainder compact"/g)||[]).length===14,"Quatorze domaines");
 ok(get('stage').innerHTML.includes('cours/filter?etape='),'Accès ciblé');
-ev('showReport()');ok(get('dialogContent').innerHTML.includes('4 3 2 4 3 3 3'),'Report des sept scores');
-ev('resetView()');ok(ev('session.attempts.length===0 && !session.reference && !state.notes.eib && !Object.keys(practice).length'),'Fin de séance');
-ok(ev("baseline('3113122').total===13 && baseline('4 3 2 4 3 3 3').total===22 && !baseline('1111115') && !baseline('123')"),'Reprise manuelle');
-ev("session.reference=baseline('3113122');session.draft=quizDraft(1);take([4,3,2,4,3,3,3]);render()");ok(get('stage').innerHTML.includes('+9 pts')&&get('stage').innerHTML.includes('Recopié depuis PRONOTE'),'Comparaison');
-ev('clearSession();session.attempts=[];session.draft={questions:Array(28).fill(["Question",["A","B","C"]]),form:"A",answers:Array(28).fill(null),pos:0};render()');
+ev('showReport()');ok(get('dialogContent').innerHTML.includes('4 3 2 4 3 3 1 1 1 1 1 1 1 3')&&get('dialogContent').innerHTML.includes('14 scores pour PRONOTE'),'Report des quatorze scores');
+ev('resetView()');ok(ev('session.attempts.length===0 && !session.reference && !state.notes.eib && !Object.keys(practice).length && !real.points.length'),'Fin de séance');
+ok(ev("baseline('3113122').total===13 && baseline('4 3 2 4 3 3 3').total===22 && !baseline('1111115') && !baseline('123') && baseline('31131220000002').total===15 && !baseline('31131220000002').legacy && baseline('3113122').legacy && baseline('3113122').scores[13]===2 && baseline('3113122').scores[6]===null"),'Reprise manuelle (code 14 chiffres et ancien code 7 chiffres)');
+ev("session.reference=baseline('3113122');session.draft=quizDraft(1);take([4,3,2,4,3,3,1,1,1,1,1,1,1,3]);render()");ok(get('stage').innerHTML.includes('+9 pts')&&get('stage').innerHTML.includes('Départ non mesuré')&&get('stage').innerHTML.includes('13 / 28')&&get('stage').innerHTML.includes('Recopié depuis PRONOTE'),'Comparaison');
+ev('clearSession();session.attempts=[];session.draft={questions:Array(56).fill(["Question",["A","B","C"]]),form:"A",answers:Array(56).fill(null),pos:0};render()');
 ok(get('stage').innerHTML.includes('Mon diagnostic')&&get('stage').innerHTML.includes('name="q3"'),'Diagnostic');
-ev('session.draft.pos=28;render()');
+ev('session.draft.pos=56;render()');
 ok(get('stage').innerHTML.includes('id="submitQ" disabled'),'Réponses manquantes');
 console.log(checks+" contrôles de rendu et logique UI hors navigateur PASS");

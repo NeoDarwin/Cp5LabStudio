@@ -15,7 +15,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 7 | 3.9.0 | Mission « Salle serveurs » (énergie) : puissance et énergie, PUE et COP, budget PoE et pertes Joule, autonomie d’un capteur sur pile | Livrée |
 | 8 | 4.0.0 | 3D glTF et three.js embarqué, jumeau numérique Unity WebGL (build à lancer dans Unity) | Livrée |
 | 9 | 4.1.0 | Fibre optique, boucle fermée (MLI, ventilation), fonctions ER (AOP, alimentation) | Livrée |
-| 10 | 4.2.0 | Mesures réelles par Web Serial (ESP32 ou Arduino) | À faire |
+| 10 | 4.2.0 | Mesures réelles par Web Serial (ESP32 ou Arduino) et QCM de positionnement étendu aux 14 domaines | Livrée |
 
 ## Procédure de livraison d'une étape
 

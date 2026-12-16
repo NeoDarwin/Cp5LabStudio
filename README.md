@@ -1,4 +1,4 @@
-# CP5LabStudio 4.1 · Séance temporaire
+# CP5LabStudio 4.2 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -19,23 +19,27 @@ La version 3.0 utilise habituellement le port 8085. Le nouveau conteneur utilise
 
 ## Séance et réévaluation
 
-1. Au premier diagnostic, répondez aux 28 questions. Sept domaines ont chacun quatre questions. Une bonne réponse vaut un point. Une erreur ou une réponse inconnue vaut zéro.
+1. Au premier diagnostic, répondez aux 56 questions. Quatorze domaines, un par mission plus les bases de calcul, ont chacun quatre questions. Une bonne réponse vaut un point. Une erreur ou une réponse inconnue vaut zéro.
 2. Sur les tuiles, un anneau indique la proportion à acquérir au dernier QCM validé. Trois bonnes réponses sur quatre donnent 25 % restants. Les exercices et les étapes de TP sont distingués du questionnaire.
-3. Dans Progression, révisez les chapitres recommandés. « Me réévaluer » alterne les deux séries. L’autoévaluation reste à confirmer par le professeur. Le score sur 20 vaut 20 × bonnes réponses / 28.
-4. Cliquez sur « Présenter le bilan ». Le professeur peut saisir dans PRONOTE les sept scores de départ puis les résultats ultérieurs. Gardez cet ordre précis.
+3. Dans Progression, révisez les chapitres recommandés. « Me réévaluer » alterne les deux séries. L’autoévaluation reste à confirmer par le professeur. Le score sur 20 vaut 20 × bonnes réponses / 56.
+4. Cliquez sur « Présenter le bilan ». Le professeur peut saisir dans PRONOTE les quatorze scores de départ puis les résultats ultérieurs. Gardez cet ordre précis.
    
-   | Position | Domaine |
-   |---|---|
-   | 1 | Bases de calcul |
-   | 2 | Circuit RC |
-   | 3 | Filtrage numérique |
-   | 4 | Liaison Wi-Fi |
-   | 5 | Réflectométrie |
-   | 6 | Bus EIB / KNX |
-   | 7 | Synthèse et décision |
+   | Position | Domaine | Position | Domaine |
+   |---|---|---|---|
+   | 1 | Bases de calcul | 8 | Bus RS485 |
+   | 2 | Circuit RC | 9 | LoRaWAN et antennes |
+   | 3 | Filtrage numérique | 10 | Capteurs, CAN et incertitudes |
+   | 4 | Liaison Wi-Fi | 11 | Énergie et PoE |
+   | 5 | Réflectométrie | 12 | Fibre optique |
+   | 6 | Bus EIB / KNX | 13 | Commande MLI et électronique |
+   | 7 | Boucle inductive LC | 14 | Synthèse et décision |
 
-5. Lors d’une autre séance, ouvrez « J’ai déjà mes scores de départ dans PRONOTE ». Recopiez les sept chiffres, par exemple 3113122 pour les scores fictifs 3, 1, 1, 3, 1, 2 et 2. Le nouveau QCM sera comparé à cette référence déclarée. Une note globale seule ne permet pas de reconstituer les sept scores.
+5. Lors d’une autre séance, ouvrez « J’ai déjà mes scores de départ dans PRONOTE ». Recopiez les quatorze chiffres, par exemple 31131222222222. Le nouveau QCM sera comparé à cette référence déclarée. Un ancien code à sept chiffres (versions antérieures à 4.2, ordre : bases, RC, filtrage, Wi-Fi, réflectométrie, EIB, synthèse) reste accepté : les sept domaines ajoutés apparaissent alors « non mesurés » et l’évolution est calculée sur les seuls domaines communs. Une note globale seule ne permet pas de reconstituer les scores.
 6. Après report par l’enseignant, cliquez sur « Fin de séance » et fermez tous les onglets du laboratoire. Le rechargement et la fermeture font perdre les réponses, les notes et les réglages. Ne rechargez pas avant d’avoir présenté le bilan.
+
+## Mesures réelles avec une carte ESP32 ou Arduino
+
+Les TP Circuit RC, Chambre froide et Baie ventilée ont un panneau « Mesures réelles ». Dans Chrome ou Edge sur ordinateur, à l’adresse http://localhost:8086, « Connecter la carte » ouvre la liaison série (Web Serial) avec la carte branchée en USB. Les croquis et le câblage sont dans [Materiel/](Materiel/README.md). « Simuler une carte » permet de travailler sans matériel.
 
 ## Limites de conservation et de confidentialité
 

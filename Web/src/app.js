@@ -126,7 +126,7 @@ function bench(m){
  }
  return `<div class="heading"><div><div class="eyebrow">${esc(m.ref)}</div><h1>${esc(m.title)}</h1><p>${esc(m.desc)}</p></div><div class="heading-actions"><button class="button secondary small" id="reset">Référence BTS</button></div></div>
  ${state.mode==="assessment"?'<div class="banner">Mode évaluation : les formules-rappels et les résultats calculés sont masqués. Les instruments restent utilisables. Les réponses sont évaluées en fin de questionnaire.</div>':""}
- <div class="workspace"><div class="left-column"><div id="metrics" class="metric-row"></div>${visual}${state.mode==="guided"?panel("Rappel de cours",`${reminder(m.id)}<p class="muted" style="font-size:12px;margin-bottom:0">${m.topics.join(" · ")}</p>`):""}${state.mode!=="free"?tasks(m)+quiz(m):""}${panel("Cahier de laboratoire",`<label class="muted" for="notes">Observations, calculs et conclusion</label><textarea autocomplete="off" spellcheck="false" class="notes" maxlength="12000" id="notes" placeholder="Décrire les mesures et justifier la conclusion…">${esc(state.notes[m.id]||"")}</textarea>`,"Enregistrement local")}</div>
+ <div class="workspace"><div class="left-column"><div id="metrics" class="metric-row"></div>${visual}${realPanel(m)}${state.mode==="guided"?panel("Rappel de cours",`${reminder(m.id)}<p class="muted" style="font-size:12px;margin-bottom:0">${m.topics.join(" · ")}</p>`):""}${state.mode!=="free"?tasks(m)+quiz(m):""}${panel("Cahier de laboratoire",`<label class="muted" for="notes">Observations, calculs et conclusion</label><textarea autocomplete="off" spellcheck="false" class="notes" maxlength="12000" id="notes" placeholder="Décrire les mesures et justifier la conclusion…">${esc(state.notes[m.id]||"")}</textarea>`,"Enregistrement local")}</div>
  ${panel("Réglages du banc",controlContent(m),"Paramètres actifs","control-panel")}</div>`;
 }
 function bindBench(){
@@ -137,7 +137,7 @@ function bindBench(){
  });
  $("#reset").onclick=()=>{state.data[m.id]={...defaults[m.id]};log("Paramètres de référence");store();render()};
 
- $("#notes").oninput=e=>{state.notes[m.id]=e.target.value;store()};
+ $("#notes").oninput=e=>{state.notes[m.id]=e.target.value;store()};bindReal(m);
  document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{state.checks[m.id]??={};state.checks[m.id][el.dataset.task]=el.checked;el.closest(".task").classList.toggle("complete",el.checked);$("#task-progress").textContent=`${completed(m)} / ${m.tasks.length} étapes réalisées`;$("#task-bar").style.width=100*completed(m)/m.tasks.length+"%";store()});
  document.querySelectorAll("[data-question]").forEach(el=>el.oninput=()=>{state.answers[m.id]??={};state.answers[m.id][el.dataset.question]=el.value;state.scores[m.id]=null;$("#quiz-score")?.classList.add("hidden");const result=$("#qres"+el.dataset.question);result.textContent="";store()});
  if($("#grade"))$("#grade").onclick=()=>grade(m);
@@ -179,6 +179,7 @@ function update(){
  const m=getMod();if(!m)return;
  $("#metrics").innerHTML=measurement(m.id).map(a=>`<div class="metric ${state.mode==="assessment"?"":a.status}"><label>${a.label}</label><strong>${state.mode==="assessment"?"—":typeof a.value==="number"?fr(a.value, m.id==="filter"?4:2):esc(a.value)}</strong><small>${a.unit}</small></div>`).join("");
  switch(m.id){case"rc":drawRC();break;case"filter":drawFilter();break;case"wifi":drawWifi();break;case"tdr":drawTDR();break;case"eib":drawEIB();break;case"parking":drawParking();break;case"rs485":drawRS485();break;case"lora":drawLora();break;case"coldroom":drawColdroom();break;case"energy":drawEnergy();break;case"fiber":drawFiber();break;case"cooling":drawCooling();break}
+ realDraw()
 }
 function surface(id,dark=true){
  const canvas=typeof id==="string"?document.getElementById(id):id;if(!canvas)return null;

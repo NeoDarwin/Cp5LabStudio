@@ -5,3 +5,5 @@
 .hero-vis canvas,.module-graphic canvas{display:block;width:100%}.control-panel #faultControls{display:grid;gap:14px}.control-panel #faultControls.hidden{display:none!important}.ctrl label{margin-bottom:4px}.notes{font-family:inherit}.module-card{transition:transform .15s,border-color .15s}
 button:disabled{cursor:default;opacity:.65}.bit:disabled{opacity:1}.scope,.canvas-light{touch-action:pan-y}
 .canvas-light.schematic{height:158px}.data-table td{text-align:right;font-family:ui-monospace,monospace}.panel-body .data-table{margin-top:8px}
+
+.realbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}#realScope{height:240px}table.real{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}table.real th,table.real td{padding:6px 7px;border-bottom:1px solid #e3eaf0;text-align:left}table.real th{color:#526b81;background:#f4f8fa;width:48%}.realwiring{font-size:12px;margin-top:10px;color:var(--muted)}.realwiring summary{cursor:pointer;font-weight:700;color:#31506c}

@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.2.0 — Étape 10 · QCM de positionnement complet et mesures réelles par Web Serial
+
+- QCM de positionnement : 14 domaines au lieu de 7, soit un domaine par mission plus les bases de calcul (56 questions, séries A et B). Les sept nouveaux domaines couvrent la boucle inductive LC, le bus RS485, LoRaWAN et les antennes, les capteurs et le CAN, l’énergie et le PoE, la fibre optique, et la commande MLI avec l’électronique. Chaque question renvoie au chapitre et à la page du livret, calculée depuis `Edition/cours.txt`. Toutes les tuiles affichent désormais un anneau de positionnement, et la mention « Nouveau » disparaît.
+- Code PRONOTE à 14 chiffres. L’ancien code à 7 chiffres reste accepté : les domaines ajoutés sont affichés « non mesurés » et l’évolution est calculée sur les domaines communs.
+- Mesures réelles : un panneau Web Serial (Chrome ou Edge, localhost) dans les TP Circuit RC (τ mesuré à 63 %, comparé à R·C), Chambre froide (moyenne, uA, uB et T ± U) et Baie ventilée (température stabilisée, erreur statique, α mesuré et α attendu). Il propose aussi « Simuler une carte » pour travailler sans matériel. Les points restent dans l’onglet et « Fin de séance » les efface. Les croquis Arduino et ESP32 (`Materiel/`) ne sont pas compilés par la CI.
+- Correctif : sur la page Progression, la priorité, les compétences et les corrections étaient comprimées dans la grille des chiffres clés (balise non fermée). Le compteur de TP suit maintenant le nombre réel d’étapes au lieu de 19.
+- Tests : `serialLine` et `rcTauFit` (154 contrôles physiques) ; panneau série, analyse des trois missions et codes PRONOTE (172 contrôles de rendu) ; rattachement de chaque question à son chapitre et à sa page.
+
 ## 4.1.0 — Étape 9 · Missions « Liaison inter-bâtiments » (fibre) et « Baie ventilée » (MLI, AOP, alimentation)
 
 - Nouvelle mission, thème « transporter l'information », sur un site industriel dont la fibre de 10 km entre l'atelier et l'administration décroche après des travaux : réflexion totale et ouverture numérique, bilan optique (fibre, connecteurs, soudures, marge de vieillissement de 3 dB), choix monomode 1 310/1 550 nm ou multimode 850 nm, localisation d'une cassure au réflectomètre (OTDR) par le retard aller-retour.

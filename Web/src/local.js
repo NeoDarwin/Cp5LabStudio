@@ -9,7 +9,7 @@ function quizDraft(v=0){
  return {version:v,form:'AB'[v],keys,questions,pos:0,answers:Array(pool.length).fill(null)}
 }
 function clearSession(){
- session={groups:domains,attempts:[],review:[],draft:quizDraft(),reference:null};
+ session={groups:domains,attempts:[],review:[],draft:quizDraft(),reference:null};realReset();
  practice={};resume='';freshState()
 }
 function submitAttempt(){
@@ -23,12 +23,18 @@ function submitAttempt(){
  session.draft=null;
  return true
 }
+// Code PRONOTE : un chiffre par domaine. L'ancien code à 7 chiffres (avant 4.2) reste accepté : les domaines ajoutés depuis sont « non mesurés ».
 function baseline(value){
  const code=value.replace(/[\s-]/g,'');
- if(!/^[0-4]{7}$/.test(code))return null;
- const scores=Array.from(code,Number);
- return {scores,total:scores.reduce((a,b)=>a+b,0),manual:true};
+ if(!/^[0-4]+$/.test(code)||(code.length!==domains.length&&code.length!==legacy.length))return null;
+ const digits=Array.from(code,Number),scores=code.length===domains.length?digits:domains.map((_,j)=>{const k=legacy.indexOf(j);return k<0?null:digits[k]});
+ return {scores,total:scores.reduce((a,b)=>a+(b??0),0),manual:true,legacy:code.length!==domains.length};
 }
+// Points sur les domaines mesurés dans la référence ; écart calculé sur ces seuls domaines.
+const outOf=a=>4*a.scores.filter(x=>x!=null).length;
+const gain=(a,z)=>a.scores.reduce((s,u,j)=>u==null?s:s+z.scores[j]-u,0);
+const digit=x=>x==null?'—':x;
+const nb=n=>['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'][n]??String(n);
 function sessionBanner(){
  const spot=$('#sync');
  if(spot){spot.innerHTML='<button id="finish" type="button" title="Effacer les réponses et le carnet de cet onglet">Fin de séance</button>';
@@ -40,13 +46,13 @@ function sessionBanner(){
 function store(){}
 const infoData='<details class="privacy"><summary>Comment conserver mes résultats ?</summary><p>Les réponses, scores et notes restent en mémoire dans cet onglet. Un rechargement, la fermeture ou « Fin de séance » les efface. Présentez le bilan à votre professeur pour la saisie manuelle dans PRONOTE. Ne saisissez aucun identifiant.</p></details>';
 function referenceBox(){
- return '<details class="privacy sourcebox"><summary>J’ai déjà mes scores de départ dans PRONOTE</summary><p>Pour comparer votre nouveau QCM au diagnostic initial, saisissez les sept scores sur 4 dans cet ordre.</p><ol>'+domains.map(g=>'<li>'+esc(g[1])+'</li>').join('')+'</ol><div class="row"><label>Sept chiffres de 0 à 4 <input id="refCode" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="Ex. 3113122" maxlength="20"></label><button type="button" id="applyRef" class="button">Utiliser ma référence</button></div><p id="refError" role="status"></p><p>Les valeurs sont recopiées à la main. Aucun accès à votre compte PRONOTE.</p></details>'
+ return '<details class="privacy sourcebox"><summary>J’ai déjà mes scores de départ dans PRONOTE</summary><p>Pour comparer votre nouveau QCM au diagnostic initial, saisissez les '+nb(domains.length)+' scores sur 4 dans cet ordre. Un ancien code à '+nb(legacy.length)+' chiffres reste accepté.</p><ol>'+domains.map(g=>'<li>'+esc(g[1])+'</li>').join('')+'</ol><div class="row"><label>'+domains.length+' chiffres de 0 à 4 <input id="refCode" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="Ex. '+'31131223122312'.slice(0,domains.length)+'" maxlength="30"></label><button type="button" id="applyRef" class="button">Utiliser ma référence</button></div><p id="refError" role="status"></p><p>Les valeurs sont recopiées à la main. Aucun accès à votre compte PRONOTE.</p></details>'
 }
 function bindReference(){
  const apply=$('#applyRef');
  if(apply)apply.onclick=()=>{
   const ref=baseline($('#refCode').value);
-  if(!ref){$('#refError').textContent='Il faut sept chiffres de 0 à 4. Une note globale ne suffit pas.';return}
+  if(!ref){$('#refError').textContent='Il faut '+domains.length+' chiffres de 0 à 4 (ou l’ancien code à '+legacy.length+' chiffres). Une note globale ne suffit pas.';return}
   if(session.draft.answers.some(x=>x!=null)&&!window.confirm('Passer à la série B effacera les réponses de cette série. Continuer ?'))return;
   session.reference=ref;session.draft=quizDraft(1);survey();window.scrollTo(0,0)
  };
@@ -67,15 +73,15 @@ function survey(){
  const r=session.draft,first=!session.attempts.length;
  if(!r){jump('progression');return}
  if(first)$('#mast').innerHTML=logoSmall();else{page='progression';header()}
- const g=Math.floor(r.pos/4),N=r.answers.length,n=r.answers.filter(a=>a!=null).length;
+ const G=session.groups.length,g=Math.floor(r.pos/4),N=r.answers.length,n=r.answers.filter(a=>a!=null).length;
  const hero='<div class="welcome"><div><div class="eyebrow">BTS CIEL IR &nbsp; / &nbsp; '+(first&&!session.reference?'Premier lancement':'Nouvel essai')+' · Série '+r.form+'</div><h1>'+(first&&!session.reference?'Mon diagnostic de départ':'Mesurer mes progrès')+'</h1><p>'+(first&&!session.reference?'Répondez sans aide. Vos résultats serviront de référence pour la suite.':'Le premier diagnostic reste votre référence. Seul un essai terminé modifie le bilan. Gardez cet onglet ouvert.')+'</p></div>'+(first?'':link('progression','Retour au suivi','button secondary'))+'</div>';
- const side='<aside class="paper navigator"><b>'+n+' / '+N+' réponses</b><div class="meter"><i style="width:'+100*n/N+'%"></i></div>'+session.groups.map(([,name],i)=>'<button data-group="'+i+'" class="'+(g===i?'sel':'')+'">'+(i+1)+' · '+name+'<span>'+r.answers.slice(4*i,4*i+4).filter(x=>x!=null).length+'/4</span></button>').join('')+'<button data-group="7" class="'+(g===7?'sel':'')+'">Vérification finale</button><p>1 point par bonne réponse. Une erreur ou « Je ne sais pas » vaut 0. La fermeture ou le rechargement de cet onglet efface la séance.</p>'+infoData+'</aside>';
- const body=g===7?'<h2>Vérifier mes réponses</h2><p>'+(n===N?'Les 28 réponses sont renseignées. Vous pouvez encore les modifier avant de valider.':'Il manque '+(N-n)+' réponse(s). Sélectionnez une rubrique pour la compléter.')+'</p>'+session.groups.map(([,name],i)=>'<button data-group="'+i+'" class="verify">'+name+'<b>'+r.answers.slice(i*4,i*4+4).filter(x=>x!=null).length+'/4 &nbsp; Modifier ›</b></button>').join('')+'<p>'+(first&&!session.reference?'Ce premier essai restera la référence de cette séance.':'Le dernier bilan sera actualisé et le précédent restera visible pendant cette séance.')+'</p><button class="button" id="submitQ" '+(n<N?'disabled':'')+'>Valider '+(first&&!session.reference?'mon diagnostic':'mon bilan')+'</button>':
- '<div class="eyebrow">Domaine '+(g+1)+' sur 7</div><h2>'+esc(session.groups[g][1])+'</h2>'+r.questions.slice(4*g,4*g+4).map(([q,opts],j)=>{
+ const side='<aside class="paper navigator"><b>'+n+' / '+N+' réponses</b><div class="meter"><i style="width:'+100*n/N+'%"></i></div>'+session.groups.map(([,name],i)=>'<button data-group="'+i+'" class="'+(g===i?'sel':'')+'">'+(i+1)+' · '+name+'<span>'+r.answers.slice(4*i,4*i+4).filter(x=>x!=null).length+'/4</span></button>').join('')+'<button data-group="'+G+'" class="'+(g===G?'sel':'')+'">Vérification finale</button><p>1 point par bonne réponse. Une erreur ou « Je ne sais pas » vaut 0. La fermeture ou le rechargement de cet onglet efface la séance.</p>'+infoData+'</aside>';
+ const body=g===G?'<h2>Vérifier mes réponses</h2><p>'+(n===N?'Les '+N+' réponses sont renseignées. Vous pouvez encore les modifier avant de valider.':'Il manque '+(N-n)+' réponse(s). Sélectionnez une rubrique pour la compléter.')+'</p>'+session.groups.map(([,name],i)=>'<button data-group="'+i+'" class="verify">'+name+'<b>'+r.answers.slice(i*4,i*4+4).filter(x=>x!=null).length+'/4 &nbsp; Modifier ›</b></button>').join('')+'<p>'+(first&&!session.reference?'Ce premier essai restera la référence de cette séance.':'Le dernier bilan sera actualisé et le précédent restera visible pendant cette séance.')+'</p><button class="button" id="submitQ" '+(n<N?'disabled':'')+'>Valider '+(first&&!session.reference?'mon diagnostic':'mon bilan')+'</button>':
+ '<div class="eyebrow">Domaine '+(g+1)+' sur '+G+'</div><h2>'+esc(session.groups[g][1])+'</h2>'+r.questions.slice(4*g,4*g+4).map(([q,opts],j)=>{
  const i=g*4+j;
  return '<fieldset><legend><span>'+(i+1)+'.</span> '+esc(q)+'</legend><div class="choices">'+[...opts,'Je ne sais pas'].map((a,k)=>'<label><input autocomplete="off" spellcheck="false" type="radio" name="q'+i+'" value="'+k+'" '+(r.answers[i]===k?'checked':'')+'>'+esc(a)+'</label>').join('')+'</div></fieldset>'
- }).join('')+'<div class="nextrow">'+(g?'<button data-group="'+(g-1)+'" class="button secondary">Précédent</button>':'<span></span>')+'<button data-group="'+(g+1)+'" class="button">'+(g===6?'Vérifier mes réponses':'Domaine suivant')+' →</button></div>';
- const note=first?'<div class="sessionTip"><b>Séance temporaire</b> · Gardez cet onglet ouvert. Présentez le bilan avant de le fermer ou de le recharger.'+(session.reference?'<p>Départ recopié depuis PRONOTE · '+session.reference.scores.join(' · ')+' &nbsp; <button id="cancelRef" class="toc">Revenir au premier diagnostic</button></p>':referenceBox())+'</div>':'';
+ }).join('')+'<div class="nextrow">'+(g?'<button data-group="'+(g-1)+'" class="button secondary">Précédent</button>':'<span></span>')+'<button data-group="'+(g+1)+'" class="button">'+(g===G-1?'Vérifier mes réponses':'Domaine suivant')+' →</button></div>';
+ const note=first?'<div class="sessionTip"><b>Séance temporaire</b> · Gardez cet onglet ouvert. Présentez le bilan avant de le fermer ou de le recharger.'+(session.reference?'<p>Départ recopié depuis PRONOTE · '+session.reference.scores.map(digit).join(' · ')+' &nbsp; <button id="cancelRef" class="toc">Revenir au premier diagnostic</button></p>':referenceBox())+'</div>':'';
  drawLocal(hero+note+'<div class="diagnose">'+side+'<article class="paper testbody">'+body+'</article></div>');
  
  bindReference();
@@ -95,7 +101,8 @@ function chapter(q){return lessons[q.key][q.step-1].title}
 function dashboard(){
  const list=session.attempts,a=session.reference||list[0],z=list.at(-1),more=a!==z;
  const wrong=z.bits.map((b,i)=>i).filter(i=>!z.bits[i]).sort((i,j)=>z.scores[i>>2]-z.scores[j>>2]||i-j);
- const cards=[['Diagnostic initial',a.total+' / 28',a.manual?'Recopié depuis PRONOTE':dateOf(a)],['Dernier QCM',z.total+' / 28','Soit '+fr(z.total*20/28,2)+' / 20 à confirmer'],['Évolution',more?plus(z.total-a.total)+' pt'+(Math.abs(z.total-a.total)>1?'s':''):'À mesurer',more?'Sur 28 · depuis le départ':'Après le prochain QCM'],['Travaux pratiques',count()+' / 19','Étapes déclarées réalisées']];
+ const N=pool.length,d=gain(a,z);
+ const cards=[['Diagnostic initial',a.total+' / '+outOf(a),a.manual?'Recopié depuis PRONOTE'+(a.legacy?' (ancien code)':''):dateOf(a)],['Dernier QCM',z.total+' / '+N,'Soit '+fr(z.total*20/N,2)+' / 20 à confirmer'],['Évolution',more?plus(d)+' pt'+(Math.abs(d)>1?'s':''):'À mesurer',more?'Sur '+outOf(a)+' · depuis le départ':'Après le prochain QCM'],['Travaux pratiques',count()+' / '+total,'Étapes déclarées réalisées']];
  const next=wrong.length?session.review[wrong[0]]:null;
  const topic=(q)=>link(target(q),esc(chapter(q))+' ↗','toc');
  const tasks=wrong.map(i=>{let q=session.review[i];return '<details class="fix"><summary>'+esc(q.skill)+' <span>p. '+q.page+'</span></summary><p>'+esc(q.question)+'</p><p>Votre réponse · '+esc(q.given)+'</p><b>Réponse attendue · '+esc(q.right)+'</b><p>'+esc(q.why)+'</p>'+topic(q)+'</details>'});
@@ -104,15 +111,15 @@ function dashboard(){
  const tb=m?completed(m)+'/'+m.tasks.length+' étapes'+(c?' · Quiz '+c.score+'/'+c.total:''):key==='campus'?'Décisions '+(extra.score??'—')+'/5':'Socle commun';
  const k=Object.values(practice[key]||{}).filter(x=>x.ok).length;
  const rec=[...new Set(wrong.filter(i=>i>>2===j).map(i=>session.review[i].step))];
- return '<section class="skill"><div><b>'+esc(title)+'</b><small>'+esc(tb)+'</small></div><div class="cmp"><small>Départ '+u+'/4</small><div class="meter before"><i style="width:'+25*u+'%"></i></div><small>Actuel '+v+'/4 '+(more?'('+plus(v-u)+')':'')+'</small><div class="meter"><i style="width:'+25*v+'%"></i></div></div><div><b class="'+(v<3?'rust':'great')+'">'+band(v)+'</b>'+(key==='base'?'':'<small>Entraînement '+k+'/'+(knowledge[key].length+1)+' réussis</small>')+'</div><div>'+(rec.length?rec.map(step=>{const q=session.review.find(q=>q.key===key&&q.step===step);return '<div>'+topic(q)+'</div>'}).join(''):link(key==='base'?'cours/rc':'tp/'+key,key==='base'?'Passer au circuit RC →':'Confirmer en TP →','toc'))+'</div>'+remaining(j,true)+'</section>'
+ return '<section class="skill"><div><b>'+esc(title)+'</b><small>'+esc(tb)+'</small></div><div class="cmp"><small>Départ '+(u==null?'non mesuré':u+'/4')+'</small><div class="meter before"><i style="width:'+25*(u??0)+'%"></i></div><small>Actuel '+v+'/4 '+(more&&u!=null?'('+plus(v-u)+')':'')+'</small><div class="meter"><i style="width:'+25*v+'%"></i></div></div><div><b class="'+(v<3?'rust':'great')+'">'+band(v)+'</b>'+(key==='base'?'':'<small>Entraînement '+k+'/'+(knowledge[key].length+1)+' réussis</small>')+'</div><div>'+(rec.length?rec.map(step=>{const q=session.review.find(q=>q.key===key&&q.step===step);return '<div>'+topic(q)+'</div>'}).join(''):link(key==='base'?'cours/rc':'tp/'+key,key==='base'?'Passer au circuit RC →':'Confirmer en TP →','toc'))+'</div>'+remaining(j,true)+'</section>'
  }).join('');
- const trail=list.slice().reverse().map((t,i)=>'<tr><td>'+(list.length-i)+' · '+t.form+'</td><td>'+dateOf(t)+'</td><td>'+t.total+'/28</td><td>'+fr(t.total*20/28,2)+'</td><td>'+(t===a?'Départ':plus(t.total-a.total))+'</td></tr>').join('');
+ const trail=list.slice().reverse().map((t,i)=>'<tr><td>'+(list.length-i)+' · '+t.form+'</td><td>'+dateOf(t)+'</td><td>'+t.total+'/'+pool.length+'</td><td>'+fr(t.total*20/pool.length,2)+'</td><td>'+(t===a?'Départ':plus(gain(a,t)))+'</td></tr>').join('');
  const top='<div class="welcome"><div><div class="eyebrow">Suivi individuel · BTS CIEL</div><h1>Ma progression</h1><p>Dernier bilan du '+dateOf(z)+'</p></div><div class="row"><button id="again" class="button secondary">'+(session.draft?'Reprendre le QCM':'Me réévaluer')+'</button><button id="pdf" class="button">'+icon('print')+' Présenter le bilan</button></div></div>';
- drawLocal(top+'<p class="sessionTip">Aucun enregistrement local. Présentez le bilan pour la saisie manuelle dans PRONOTE avant de fermer ou de recharger cet onglet.</p><div class="numbers">'+cards.map(([h,v,sub])=>'<div class="paper"><b>'+h+'</b><strong>'+v+'</strong><small>'+sub+'</small></div>').join('')+
+ drawLocal(top+'<p class="sessionTip">Aucun enregistrement local. Présentez le bilan pour la saisie manuelle dans PRONOTE avant de fermer ou de recharger cet onglet.</p><div class="numbers">'+cards.map(([h,v,sub])=>'<div class="paper"><b>'+h+'</b><strong>'+v+'</strong><small>'+sub+'</small></div>').join('')+'</div>'+
  '<section class="plan"><div><div class="eyebrow">'+(next?'Première priorité · Page '+next.page:'Prochaine mission')+'</div><h2>'+esc(next?next.skill:'Valider les cinq contrôles du campus')+'</h2><p>'+(next?'Relisez « '+esc(chapter(next))+' », puis refaites l’exercice avant de repasser le QCM.':'Tous les items sont réussis. Vérifiez vos acquis en situation.')+'</p></div>'+link(next?target(next):'tp/campus',next?'Ouvrir le chapitre →':'Ouvrir le TP →','button')+'</section>'+
  '<article class="paper domains"><div class="secthead"><h2>Mes compétences</h2>' +link('missions','Voir mes missions →','toc')+'</div><p>Chaque domaine compte quatre questions. Les barres comparent la référence au dernier QCM validé. L’anneau indique la part à acquérir. Chaque réponse manquée représente 25 % du domaine. Les exercices et les TP sont suivis séparément.</p>'+rows+'<p class="fine">0 ou 1 sur 4 · À reprendre &nbsp; / &nbsp; 2 · En cours &nbsp; / &nbsp; 3 · À consolider &nbsp; / &nbsp; 4 · Réussi au QCM. Ces repères demandent une confirmation pratique.</p></article>'+
  (wrong.length?'<article class="paper"><h2>Mes corrections · '+wrong.length+'</h2><p>Les domaines les moins réussis viennent en premier. Ouvrez une ligne pour comprendre l’erreur et retrouver le cours.</p>'+tasks.join('')+'</article>':'')+
- '<article class="paper"><h2>QCM de cette séance</h2><p>Deux séries alternent. Chaque essai comporte 28 questions. Le score sur 20 est un indicateur pour l’enseignant.</p><div class="scrolltab"><table><thead><tr><th>Essai</th><th>Date</th><th>Score</th><th>Sur 20</th><th>Écart / 28</th></tr></thead><tbody>'+trail+'</tbody></table></div></article>'+
+ '<article class="paper"><h2>QCM de cette séance</h2><p>Deux séries alternent. Chaque essai comporte '+pool.length+' questions, quatre par domaine. Le score sur 20 est un indicateur pour l’enseignant.</p><div class="scrolltab"><table><thead><tr><th>Essai</th><th>Date</th><th>Score</th><th>Sur 20</th><th>Écart</th></tr></thead><tbody>'+trail+'</tbody></table></div></article>'+
  '<article class="paper">'+infoData+'</article>');
  $('#again').onclick=()=>{if(!session.draft)session.draft=quizDraft(z.form==='A'?1:0);jump('diagnostic')};
  $('#pdf').onclick=showReport;
@@ -121,12 +128,12 @@ function showReport(){
  const a=session.reference||session.attempts[0],z=session.attempts.at(-1),delta=a!==z;
  const rows=domains.map(([key,title],i)=>{
   const m=modules.find(m=>m.id===key);
-  return '<tr><th>'+esc(title)+'</th><td>'+a.scores[i]+'/4</td><td>'+z.scores[i]+'/4</td><td>'+(delta?plus(z.scores[i]-a.scores[i]):'—')+'</td><td>'+25*(4-z.scores[i])+' %</td><td>'+(m?completed(m)+'/'+m.tasks.length:'—')+'</td></tr>'
+  return '<tr><th>'+esc(title)+'</th><td>'+(a.scores[i]==null?'—':a.scores[i]+'/4')+'</td><td>'+z.scores[i]+'/4</td><td>'+(delta&&a.scores[i]!=null?plus(z.scores[i]-a.scores[i]):'—')+'</td><td>'+25*(4-z.scores[i])+' %</td><td>'+(m?completed(m)+'/'+m.tasks.length:'—')+'</td></tr>'
  }).join('');
  const priorities=session.review.map((q,i)=>({...q,j:i>>2,i})).filter(q=>!z.bits[q.i]).sort((x,y)=>z.scores[x.j]-z.scores[y.j]||x.i-y.i);
- const form='<div class="slip"><div class="eyebrow">CP5LabStudio · BTS CIEL IR · Série '+z.form+' · '+dateOf(z)+'</div><h2>Bilan à présenter à l’enseignant</h2><p>Référence '+(a.manual?'recopiée depuis PRONOTE':'de cette séance')+' · '+a.total+'/28 &nbsp; | &nbsp; Dernier QCM · '+z.total+'/28 &nbsp; | &nbsp; Écart · '+(delta?plus(z.total-a.total):'—')+'</p>'+
- '<div class="scoreline">Score indicatif &nbsp; '+fr(z.total*20/28,2)+' / 20</div><div class="scrolltab"><table><thead><tr><th>Domaine</th><th>Départ</th><th>Actuel</th><th>Écart</th><th>Reste</th><th>TP</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
- '<p><b>Sept scores pour PRONOTE</b><br>Départ · '+a.scores.join(' ')+' &nbsp; / &nbsp; Actuel · '+z.scores.join(' ')+'</p><p>Une bonne réponse vaut un point. Une question manquée représente 25 % de son domaine. Les étapes de TP sont déclarées par l’étudiant et exclues du score.</p><h3>Priorités de révision</h3>'+
+ const form='<div class="slip"><div class="eyebrow">CP5LabStudio · BTS CIEL IR · Série '+z.form+' · '+dateOf(z)+'</div><h2>Bilan à présenter à l’enseignant</h2><p>Référence '+(a.manual?'recopiée depuis PRONOTE':'de cette séance')+' · '+a.total+'/'+outOf(a)+' &nbsp; | &nbsp; Dernier QCM · '+z.total+'/'+pool.length+' &nbsp; | &nbsp; Écart · '+(delta?plus(gain(a,z)):'—')+'</p>'+
+ '<div class="scoreline">Score indicatif &nbsp; '+fr(z.total*20/pool.length,2)+' / 20</div><div class="scrolltab"><table><thead><tr><th>Domaine</th><th>Départ</th><th>Actuel</th><th>Écart</th><th>Reste</th><th>TP</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+ '<p><b>'+domains.length+' scores pour PRONOTE</b><br>Départ · '+a.scores.map(digit).join(' ')+' &nbsp; / &nbsp; Actuel · '+z.scores.join(' ')+'</p><p>Une bonne réponse vaut un point. Une question manquée représente 25 % de son domaine. Les étapes de TP sont déclarées par l’étudiant et exclues du score.</p><h3>Priorités de révision</h3>'+
  (priorities.length?'<ol>'+priorities.slice(0,5).map(q=>'<li>'+esc(domains[q.j][1])+' · '+esc(q.skill)+' · p. '+q.page+'</li>').join('')+'</ol>':'<p>Confirmer les acquis dans le TP de synthèse.</p>')+
  '<h3>Validation de l’enseignant</h3><p>Note retenue &nbsp; ______ / 20 &nbsp; &nbsp; Date &nbsp; ____________ &nbsp; &nbsp; Visa &nbsp; ______________</p><p>Autoévaluation à vérifier. Saisie manuelle dans PRONOTE.</p></div>';
  $('#dialogContent').innerHTML=form+'<div class="noprint"><p>Présentez cet écran au professeur. Imprimer ou enregistrer un PDF crée une copie hors PRONOTE. Pour une conservation exclusivement dans PRONOTE, ne créez pas de copie.</p><button id="printNow" class="button secondary">Imprimer le bilan</button></div>';
