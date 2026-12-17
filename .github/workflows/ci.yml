@@ -29,6 +29,10 @@ jobs:
         run: python -B outils/missions.py --check
       - name: Serveur statique
         run: python -B tests/check.py
+      - name: Bibliothèque des annales E4 (catalogue, import, hors ligne)
+        run: |
+          python -B outils/e4_catalogue.py --check
+          python -B tests/e4_catalogue_check.py
       - name: Dépendances de test
         run: npm ci
       - name: Physique, cours, session, rendu

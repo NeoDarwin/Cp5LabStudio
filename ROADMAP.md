@@ -26,7 +26,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 18 | 4.10.0 | Mission « Départs électriques » : puissances P, Q, S et facteur de puissance, capteur de courant à effet Hall, AOP (suiveur, non inverseur, soustracteur), CAN à approximations successives | Livrée |
 | 19 | 4.11.0 | Annales officielles BTS CIEL et BTS SN adaptées (25 sujets, 357 questions), nouvelles parties du générateur | Livrée |
 | E4-0 | 4.12.0 | Espace E4 · Phase 0 : audit, sauvegarde, plan d’intégration (`docs/e4/`) | Livrée |
-| E4-1 | 4.13.0 | Espace E4 · Phase 1 : bibliothèque documentaire, catalogue des annales, import local | À faire |
+| E4-1 | 4.13.0 | Espace E4 · Phase 1 : bibliothèque documentaire, catalogue des 26 annales E4 (`resources/metadata/annales.json`), import local vérifié, inventaire `docs/e4/INVENTAIRE-ANNALES.md` | Livrée |
 | E4-2 | 4.14.0 | Espace E4 · Phase 2 : dépouillement question par question, classification des notions, statistiques SNIR/CIEL | À faire |
 | E4-3 | 5.0.0 | Espace E4 · Phase 3 : service `e4` (port 8087), profils Compose offline/local/cloud, tableau de bord, lecteur PDF | À faire |
 | E4-4 | 5.1.0 | Espace E4 · Phase 4 : moteur pédagogique déterministe, validation (unités, SymPy), aide en 7 étapes | À faire |

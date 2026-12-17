@@ -65,7 +65,7 @@ Profils Compose : sans option = **offline** (`cp5` + `e4`, aucun LLM, aucune sor
 | Phase | Version | Livrable |
 |---|---|---|
 | 0 | 4.12.0 | Audit, sauvegarde, plan (ce document) |
-| 1 | 4.13.0 | `resources/`, catalogue des annales, outil d'import avec SHA-256, pièces manquantes |
+| 1 | 4.13.0 | `resources/`, catalogue des annales, outil d'import avec SHA-256, pièces manquantes (livrée : [INVENTAIRE-ANNALES.md](INVENTAIRE-ANNALES.md)) |
 | 2 | 4.14.0 | Dépouillement question par question, matrice sujets × notions, statistiques SNIR/CIEL, rapport PDF |
 | 3 | 5.0.0 | Service `e4`, profils, tableau de bord, matrice thermique, lecteur PDF |
 | 4 | 5.1.0 | Briques par notion, graphe des prérequis, aide en 7 étapes, validation SymPy |

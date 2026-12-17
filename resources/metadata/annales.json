@@ -1,0 +1,3023 @@
+{
+ "schema": 1,
+ "genere_le": "2026-12-17",
+ "source": "https://sti.eduscol.education.fr",
+ "recensement": "Liste de départ du catalogue des annales E4 : une entrée par page officielle de sujet sur éduscol STI. Recensement du 17/12/2026 par la recherche du site (« épreuve E4 BTS SN », « épreuve E4 BTS CIEL », « Nouvelle-Calédonie », « remplacement », « sujet zéro »). Aucune session de remplacement ni aucun sujet zéro E4 SN ou CIEL n'y est publié à cette date.",
+ "licence": {
+  "nom": "Creative Commons BY-NC-SA 3.0 FR",
+  "url": "http://creativecommons.org/licenses/by-nc-sa/3.0/fr/",
+  "mention": "Ministère de l'Éducation nationale - Direction générale de l'enseignement scolaire - Certains droits réservés",
+  "constat": "Mention de pied de page du site éduscol STI, relevée sur chaque page de sujet lors de la construction.",
+  "reutilisation": "Copie et diffusion autorisées sans usage commercial, avec attribution (auteur, source, licence) et partage dans les mêmes conditions.",
+  "reserve": "Les documents de tiers reproduits dans les sujets (documentations constructeurs, photographies) restent soumis à leurs propres droits : usage pédagogique interne uniquement, sans extraction ni rediffusion séparée."
+ },
+ "champs_a_venir": {
+  "pages_et_questions_physique": "phase 2 (dépouillement question par question)",
+  "notions": "phase 2 (classification)"
+ },
+ "sujets": [
+  {
+   "id": "CIEL-IR-2025-MET",
+   "diplome": "BTS CIEL",
+   "option": "A - Informatique et réseaux",
+   "session": 2025,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS CIEL 2025 - Métropole - option A - Informatique et réseaux",
+   "reference_eduscol": "node/18615",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-ciel-2025-metropole-option-informatique-et-reseaux",
+   "publie_le": "2025-10-24",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Cybersécurité, Informatique et réseaux, Électronique",
+    "Session 2025",
+    "Option A - Informatique et réseaux",
+    "Épreuve E4 : Étude et conception de réseaux informatiques.",
+    "Système d’affichage des places disponibles dans un parking automobile à plusieurs niveaux",
+    "Présentation du contexte :",
+    "Les commerçants disposant d’un parking souhaitent souvent pouvoir gérer l’accès des véhicules de leurs clients. De nombreux cas nécessitant un accès restreint peuvent se présenter. Dans un centre-ville, par exemple, les places étant souvent rares, cette gestion permet de réserver l’accès du parking aux seuls clients du magasin. Dans les parkings gratuits de grandes surfaces, certaines zones peuvent être ouvertes ou fermées selon le nombre de véhicules à accueillir, des indications visuelles concernant les places disponibles par allée ou par étage sont fréquemment présentes.",
+    "Travail demandé :",
+    "Domaine Professionnel (Durée 4 h 30) :",
+    "Partie 1 : Analyse du système informatique.",
+    "Problématique : l’objectif de cette partie est d’analyser les contraintes du cahier des charges du système afin de comprendre son fonctionnement et de pouvoir en apporter des améliorations en partie 2.",
+    "Partie 2 : Conception du système informatique.",
+    "Afin de faire évoluer son système et répondre aux nouvelles exigences de ses clients, la société Seven-Park décide de modifier son architecture réseau. Cette deuxième partie aborde différents axes de cette évolution.",
+    "L’architecture réseau des parkings doit en outre évoluer pour tenir compte de l’état de l’art et des recommandations de sécurité édictées par la CNIL et l’ANSSI.",
+    "Domaine de la physique (Durée 1 h 30) :",
+    "Le sujet est composé de 3 parties indépendantes :",
+    "Partie 3 : Dimensionnement du détecteur de véhicule.",
+    "L’objectif de cette partie est de valider le fonctionnement optimal du matériel choisi pour la constitution d’une boucle magnétique.",
+    "Partie 4 : Dépannage de la liaison RS485.",
+    "L’objectif de cette partie est de valider la réparation effectuée sur la ligne. Pour cela, les tests effectués sur la ligne ainsi que les chronogrammes qui en résultent sont mis à disposition au fil des questions de cette partie.",
+    "Partie 5 : Amélioration du système de localisation des places vides grâce aux capteurs LoRa.",
+    "L’objectif de cette partie est de valider l’utilisation du capteur de place utilisant la technologie LoRaWan. Pour cela, la documentation du capteur LoRa et des données liées à la propagation des ondes sont mises à disposition au fil des questions de cette partie."
+   ],
+   "parties_physique_annoncees": [
+    "Partie 3 : Dimensionnement du détecteur de véhicule.",
+    "Partie 4 : Dépannage de la liaison RS485.",
+    "Partie 5 : Amélioration du système de localisation des places vides grâce aux capteurs LoRa."
+   ],
+   "competences_annoncees": [
+    "C4 - Analyser un système informatique",
+    "C5 - Concevoir un système informatique"
+   ],
+   "pieces": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - SUJET COMPLET (pdf)",
+     "fichier": "18615-25cielaecri-sujet-complet-ir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-sujet-complet-ir.pdf",
+     "sha256": "c6bd62dd420f9fac85961914f15642011de26ea1c8a07538adec0f44d2b43930",
+     "octets": 6471830
+    },
+    {
+     "type": "presentation",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - presentation(pdf)",
+     "fichier": "18615-25cielaecri-presentation-du-systeme-ir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-presentation-du-systeme-ir.pdf",
+     "sha256": "720267adbbb5870d77a36583ea9b8566a6112ac1e103023dd2dbc8745d9a2579",
+     "octets": 1012392
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - sujet et documentation réponses Domaine professionnel (pdf)",
+     "fichier": "18615-25cielaecri-sujet-et-documents-reponses-domaine-professionnel-ir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-sujet-et-documents-reponses-domaine-professionnel-ir.pdf",
+     "sha256": "64a4d274d1308318dc65d9494e95aa779f8ac9acf5fb38c2d62ce5920b4043ef",
+     "octets": 3130734
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - sujet et documentation réponses Domaine de la physique (pdf)",
+     "fichier": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+     "sha256": "3a7c0e69a05f8fedd6998602fc60bad84472c5e687ac260ef3dee9c77d9bdeae",
+     "octets": 1172785
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - documentation technique(pdf)",
+     "fichier": "18615-25cielaecri-documents-techniques-ir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-documents-techniques-ir.pdf",
+     "sha256": "9cbe0b69383e58c09178ea76dfebfaa63fa1fc87d25322e159ffc61c16b8eaa4",
+     "octets": 2559473
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - SUJET COMPLET (docx)",
+     "fichier": "18615-25cielaecri-sujet-complet-ir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-sujet-complet-ir.docx",
+     "sha256": "c54bb739b9fb5107f339e9936c4c5cb6e240c00e787416e1320234068420c3b0",
+     "octets": 7266871
+    },
+    {
+     "type": "presentation",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - presentation(docx)",
+     "fichier": "18615-25cielaecri-presentation-du-systeme-ir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-presentation-du-systeme-ir.docx",
+     "sha256": "d2d19884ad67ce9e46015ed6180dd246737f9b991c557c862b68a537029b3ef1",
+     "octets": 1297845
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS CIEL 2025 - option A - Métropole -sujet et documentation réponses - Domaine professionnel (docx)",
+     "fichier": "18615-25cielaecri-sujet-et-documents-reponses-domaine-professionnel-ir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-sujet-et-documents-reponses-domaine-professionnel-ir.docx",
+     "sha256": "e54dfe81745762b78915b70fe45906b5bf428985c518e649badd90d27a8f10d8",
+     "octets": 3169149
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - sujet et documentation réponses Domaine de la physique (docx)",
+     "fichier": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.docx",
+     "sha256": "a9e69600748678b8d4fa601399d5307a3952d2dad3e1fe8b213fec5c539c3ed5",
+     "octets": 1024903
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS CIEL 2025 - option A - Métropole - documentation technique(docx)",
+     "fichier": "18615-25cielaecri-documents-techniques-ir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18615/18615-25cielaecri-documents-techniques-ir.docx",
+     "sha256": "82e49c1b387b2134233deac1f73880e35983c917217a8fe3d0a482541390c406",
+     "octets": 1900539
+    }
+   ],
+   "pieces_manquantes": [
+    "corrigé officiel (non publié)"
+   ],
+   "annale_adaptee": "CIEL25-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "CIEL-ER-2025-MET",
+   "diplome": "BTS CIEL",
+   "option": "B - Électronique et réseaux",
+   "session": 2025,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS CIEL 2025 - Métropole - option B : Électronique et réseaux",
+   "reference_eduscol": "node/18617",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-ciel-2025-metropole-option-b-electronique-et-reseaux",
+   "publie_le": "2025-10-24",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Cybersécurité, Informatique et réseaux, Électronique",
+    "Session 2025",
+    "Option B - Electronique et réseaux",
+    "Épreuve E4 : Étude et conception de produits électroniques.",
+    "Borne arrêt-minute.",
+    "Présentation du contexte :",
+    "Le sujet porte sur un équipement urbain destiné aux municipalités dont les centres-villes se trouvent rapidement bloqués par l’afflux de véhicules. La plupart du temps, les automobilistes recherchent une place de stationnement pour une courte durée, afin d’effectuer des achats chez les commerçants du centre-ville.",
+    "Le problème du stationnement en ville pour une courte durée constitue l’un des facteurs aggravants du blocage du trafic routier en ville, et aussi de la pollution générée par ces désagréments. Toute solution permettant de limiter l’émission de polluants en centre-ville est étudiée par les municipalités.",
+    "Une des stratégies pour réduire ce problème est l’équipement de certaines places de parking d’une borne de stationnement arrêt-minute à décompte de temps.",
+    "Travail demandé :",
+    "Domaine Professionnel (Durée 4 h ) :",
+    "Le candidat est positionné dans le rôle d’un technicien chargé d’analyser le système de borne arrêt-minute de la ville de TROYES afin de mettre en évidence des limites. Ensuite, il est chargé de faire évoluer le système de bornes arrêt-minute pour répondre aux trois impératifs abordés dans la partie 2.",
+    "Partie 1 : Analyse de structures matérielles et logicielles.",
+    "L’analyse de la structure matérielle et logicielle de l’installation actuelle permet de valider le choix de la liaison RS485 pour la communication entre les bornes arrêt-minute à décompte de temps dans l’installation actuelle. Elle permet aussi de mettre en évidence la nécessité d’adapter la structure matérielle et logicielle actuelle pour répondre aux nouveaux besoins exprimés par un nouveau cahier des charges.",
+    "Partie 2 : Conception de structures matérielles et logicielles.",
+    "La municipalité a décidé de faire évoluer ses systèmes : Le réseau de communication 3G étant amené à disparaître à l’avenir, un nouvel appel d’offre a été lancé avec un nouveau cahier des charges. La société EXPEMB a choisi de proposer une nouvelle technologie pour l’évolution de la communication des bornes arrêt-minute dans le cadre de l’opération de rénovation (retrofit) menée sur un secteur test.",
+    "Domaine de la physique (Durée 2h) :",
+    "Partie 3 : Détection d’un véhicule par boucle inductive.",
+    "L’objectif de cette partie est de montrer que les valeurs d’inductances et de fréquences sont cohérentes avec les caractéristiques du détecteur.",
+    "Partie 4 : Bilan de liaison.",
+    "L’objectif de cette partie est de valider que le fonctionnement de la transmission est satisfaisant pour une distance maximale de 1 km.",
+    "Partie 5 : Transmission par modulation LoRa.",
+    "L’objectif de cette partie est de valider que le débit est respecté compte tenu des caractéristiques de la transmission LoRa."
+   ],
+   "parties_physique_annoncees": [
+    "Partie 3 : Détection d’un véhicule par boucle inductive.",
+    "Partie 4 : Bilan de liaison.",
+    "Partie 5 : Transmission par modulation LoRa."
+   ],
+   "competences_annoncees": [
+    "C4 - Analyser une structure matérielle et logicielle",
+    "C5 - Concevoir une structure matérielle et logicielle"
+   ],
+   "pieces": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - SUJET COMPLET (pdf)",
+     "fichier": "18617-25cielbecp-sujet-complet-er-b.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-sujet-complet-er-b.pdf",
+     "sha256": "5c87a7a471fc5fdaed00797bb403f30368d4dadec8891d3dfc5b2de751b7eb9a",
+     "octets": 5481060
+    },
+    {
+     "type": "presentation",
+     "intitule": "BTS CIEL 2025 - option B- Métropole - presentation(pdf)",
+     "fichier": "18617-25cielbecp-presentation-du-systeme-er-b.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-presentation-du-systeme-er-b.pdf",
+     "sha256": "7b178d3b4e55e6a5e067c173bcf863f25bfaa5b90044a0b22cf5b9725da5d024",
+     "octets": 633755
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - sujet et documentation réponses Domaine professionnel (pdf)",
+     "fichier": "18617-25cielbecp-sujet-et-documents-reponses-domaine-professionnel-er-b.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-sujet-et-documents-reponses-domaine-professionnel-er-b.pdf",
+     "sha256": "5c54fda6fabe847cb9b2c2ec9969663c7c77208ffdf19a5f3a68cbbd251bfc11",
+     "octets": 3370369
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - sujet et documentation réponses Domaine de la physique (pdf)",
+     "fichier": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+     "sha256": "e7a6f5b29623429b1b1ee3fd047d2e23e0830b2695403b504e6b9a5f811d3f7e",
+     "octets": 1881633
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - documentation technique(pdf)",
+     "fichier": "18617-25cielbecp-documents-techniques-er-b.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-documents-techniques-er-b.pdf",
+     "sha256": "f666a969ef82cd6c3007b1594ad0feecc3acdbbfe9564032a438524478aa291f",
+     "octets": 2093719
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - SUJET COMPLET (docx)",
+     "fichier": "18617-25cielbecp-sujet-complet-er-b.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-sujet-complet-er-b.docx",
+     "sha256": "e5c22de07a46b3a181bbee1a62e26f318b17fa477b86f83fe7953db3c53820e4",
+     "octets": 9763306
+    },
+    {
+     "type": "presentation",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - presentation(docx)",
+     "fichier": "18617-25cielbecp-presentation-du-systeme-er-b.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-presentation-du-systeme-er-b.docx",
+     "sha256": "d618a982c516f5814a00c27a001ffd7cd6f2a893789bf496e1783f8c7b10fd6e",
+     "octets": 704953
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS CIEL 2025 - option B - Métropole -sujet et documentation réponses - Domaine professionnel (docx)",
+     "fichier": "18617-25cielbecp-sujet-et-documents-reponses-domaine-professionnel-er-b.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-sujet-et-documents-reponses-domaine-professionnel-er-b.docx",
+     "sha256": "059d39e3b25d23aa729f506bb8e13b2180a6bbc7308eb0812d9384b21e4441ef",
+     "octets": 6047447
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - sujet et documentation réponses Domaine de la physique (docx)",
+     "fichier": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.docx",
+     "sha256": "2bc724db45fad7d278f0f26b5c82fee2baf481f4b468b04d33098004409005be",
+     "octets": 4449362
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS CIEL 2025 - option B - Métropole - documentation technique(docx)",
+     "fichier": "18617-25cielbecp-documents-techniques-er-b.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18617/18617-25cielbecp-documents-techniques-er-b.docx",
+     "sha256": "7959b6bbba0d28d9bc0e6f160f151a11ea6516392a68de467f61a5623031a0c2",
+     "octets": 3076683
+    }
+   ],
+   "pieces_manquantes": [
+    "corrigé officiel (non publié)"
+   ],
+   "annale_adaptee": "CIEL25-ER",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "CIEL-IR-2026-MET",
+   "diplome": "BTS CIEL",
+   "option": "A - Informatique et réseaux",
+   "session": 2026,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS CIEL 2026 - Métropole - option A - Informatique et réseaux",
+   "reference_eduscol": "node/19391",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-ciel-2026-metropole-option-informatique-et-reseaux",
+   "publie_le": "2026-08-04",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Cybersécurité, Informatique et réseaux, Électronique",
+    "Session 2026",
+    "Option A - Informatique et réseaux",
+    "Épreuve E4 : Étude et conception de réseaux informatiques.",
+    "CISS Cashless Online",
+    "Présentation du contexte :",
+    "La société CISS propose des bornes interactives sur des stands de distribution de boissons et de snacks avec une solution de paiement sans contact appelée Cashless Online. Cette solution est utilisée dans le cadre de festivals, d’évènements sportifs ou culturels…",
+    "Elle permet aux participants de payer leurs consommations durant tout l’évènement avec une monnaie dématérialisée. L’argent est sur un bracelet sans contact.",
+    "L’intérêt de ce principe réside dans l'absence d’échange monétaire ou d’encaissement à partir de carte bancaire en dehors des stands de recharge des bracelets.",
+    "La société CISS et son système Cashless Online sont sollicités pour un festival à Lyon qui se déroulera du 3 au 6 septembre 2026.",
+    "L’entreprise CISS a mené une enquête auprès de tous ses clients sur la satisfaction de son produit et des améliorations possibles.",
+    "Les gestionnaires soulignent souvent qu’à un moment du festival, un stand de distribution se retrouve saturé de festivaliers, au point que les bénévoles ne parviennent plus à suivre le rythme.",
+    "Il est difficile pour les gestionnaires de trouver plus de bénévoles pour tenir les stands de distribution. Ils aimeraient avoir une proposition pour résoudre ce problème.",
+    "L’entreprise CISS a développé un système de distribution de boisson automatique autonome. Le festivalier se sert et règle sans l’intervention d’un bénévole. Le festivalier approche son bracelet du lecteur NFC du terminal. Le système vérifie alors auprès du serveur d’API que le crédit disponible est suffisant. Le festivalier choisit ensuite le volume de boisson souhaité. Le système contrôle automatiquement si la quantité restante le permet (en évaluant le poids du bac). Si c’est le cas, il sert la boisson et débite le montant correspondant.",
+    "Avec l’ajout d’un stand de service autonome, l’intervention d’un technicien de la société est nécessaire pour installer et configurer le dispositif.",
+    "Un nouveau technicien découvre l’ensemble du système. Après une brève présentation faite par son responsable, il est invité à l’explorer d’abord en tant qu’utilisateur.",
+    "Dans un premier temps, il travaille sur l’ancienne version de CASHLESS Online, c’est-à-dire sans le stand autonome, et réalise différents tests pour en comprendre le fonctionnement et en acquérir la maîtrise.",
+    "Dans un second temps, il configure et intègre le stand de service autonome au système CASHLESS.",
+    "Travail demandé :",
+    "Le sujet comporte six parties indépendantes :",
+    "Domaine Professionnel (Durée 4 h 30) :",
+    "Partie 1 : Analyse du système informatique.",
+    "Le technicien crée un compte festivalier sur le site web. Il renseigne ses informations en indiquant entre autres son login et son mot de passe. Bien que ce ne soit pas obligatoire, il saisit les informations d’une carte bancaire, pour pouvoir faire un rechargement en ligne. Il analyse ses interactions avec le système.",
+    "Partie 2 : Conception d’un système informatique.",
+    "À ce stade, le technicien maîtrise pleinement le système Cashless Online. L’ensemble des fonctionnalités est compris et le travail se concentre désormais sur le stand de service autonome.",
+    "Domaine de la physique (Durée 1 h 30) :",
+    "Le responsable d’un festival à Lyon envoie un technicien supérieur afin de vérifier le choix et le bon dimensionnement de différents organes permettant le fonctionnement d’un débit de boisson automatisé (stand de service autonome). Pour cela, le technicien supérieur est en charge de :",
+    "vérifier le débitmètre à impulsions ;",
+    "vérifier le capteur de force permettant de déterminer la masse des fûts de boisson afin de donner l’alerte pour un fût vide ;",
+    "vérifier la transmission de données entre le lecteur et le tag NFC ;",
+    "choisir les antennes permettant la collecte des données du lecteur NFC.",
+    "Partie 3 : Validation du choix du débitmètre.",
+    "L’objectif de cette partie est de valider si les capacités de mesure du débitmètre OF-10 ZZT répondent aux contraintes.",
+    "Partie 4 : Détection des fûts de boisson vides.",
+    "L’objectif de cette partie est de déterminer le nombre en sortie du convertisseur analogique-numérique (associé à un capteur de force ) qui doit permettre de déclencher l’alerte de fût bientôt vide.",
+    "Partie 5 : Caractérisation du protocole de communication NFC.",
+    "L’objectif de cette partie est de vérifier le protocole de communication entre un lecteur NFC et une étiquette (tag) NFC.",
+    "Partie 6 : Choix des antennes.",
+    "L’objectif de cette partie est de faire le choix des antennes Wi-Fi à installer sur le site qui respectent les critères de gain, de fréquence et d’angle d’ouverture."
+   ],
+   "parties_physique_annoncees": [
+    "Partie 3 : Validation du choix du débitmètre.",
+    "Partie 4 : Détection des fûts de boisson vides.",
+    "Partie 5 : Caractérisation du protocole de communication NFC.",
+    "Partie 6 : Choix des antennes."
+   ],
+   "competences_annoncees": [
+    "C4 - Analyser un système informatique",
+    "C5 - Concevoir un système informatique"
+   ],
+   "pieces": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2026 - option A - Métropole - SUJET COMPLET (pdf)",
+     "fichier": "19391-26cielaecri-sujet.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19391/19391-26cielaecri-sujet.pdf",
+     "sha256": "2ec85d0756c519c46e1460b3fbf671f209feee42710e57184d021e99ad8aa9b2",
+     "octets": 5367068
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2026 - option A - Métropole - SUJET COMPLET (docx)",
+     "fichier": "19391-26cielaecri-sujet.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19391/19391-26cielaecri-sujet.docx",
+     "sha256": "7ad85469e40ddf5795eb32137e1494e558f26b806ec2d7eb139863ea14f82ab8",
+     "octets": 2831411
+    }
+   ],
+   "pieces_manquantes": [
+    "corrigé officiel (non publié)"
+   ],
+   "annale_adaptee": "CIEL26-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "CIEL-ER-2026-MET",
+   "diplome": "BTS CIEL",
+   "option": "B - Électronique et réseaux",
+   "session": 2026,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS CIEL 2026 - Métropole - option B : Électronique et réseaux",
+   "reference_eduscol": "node/19389",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-ciel-2026-metropole-option-b-electronique-et-reseaux",
+   "publie_le": "2026-08-04",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Cybersécurité, Informatique et réseaux, Électronique",
+    "Session 2026",
+    "Option B - Electronique et réseaux",
+    "Épreuve E4 : Étude et conception de produits électroniques.",
+    "Machines de transport de piano.",
+    "Présentation du contexte :",
+    "La société Klavier-Roller conçoit et commercialise des machines de transport de piano. Ces machines ont pour objectif de faciliter le transport et l’installation en toute sécurité de ces instruments lourds, encombrants et de grande valeur. Elles sont utilisées pour des livraisons d’instruments neufs ou pour déplacer un piano dans le cadre d’événements musicaux. Les lieux de livraisons sont multiples. La machine est prévue pour s’adapter aux différents parcours et terrains dont les escaliers",
+    "Travail demandé :",
+    "Le sujet comporte cinq parties indépendantes :",
+    "Domaine Professionnel (Durée 4 h ) :",
+    "Le bureau d’étude de la société Klavier-Roller envisage l’amélioration de la machine de transport de piano. Diverses analyses doivent donc être effectuées.",
+    "Le candidat est considéré comme un technicien supérieur au sein du bureau d’étude de la société Klavier-Roller",
+    "Partie 1 : Analyse de structures matérielles et logicielles.",
+    "Le technicien concepteur souhaite valider la conception actuelle par rapport au cahier des charges. L’autonomie annoncée d’un roller est de 1/2 heure minimum dans une pente de 40°.",
+    "Partie 2 : Conception de structures matérielles et logicielles.",
+    "La version actuelle de la machine de transport a été mise en service en 2017. Les retours des clients ont permis de mettre en évidence la nécessité d’apporter des améliorations sur les cinq parties suivantes :",
+    "autonomie de la batterie ;",
+    "indication de l’état de charge batterie ;",
+    "sécurité anti-basculement ;",
+    "sécurité thermique contrôleur moteur ;",
+    "suivi des paramètres d’un roller en vue d’une maintenance prédictive.",
+    "Domaine de la physique (Durée 2h) :",
+    "La société Klavier-Roller produisant le système de levage et de transport de piano a rencontré plusieurs difficultés durant la phase de prototypage dont notamment la destruction des pistes du circuit imprimé lors de la connexion des batteries d’alimentation.",
+    "Par ailleurs, elle souhaite étudier la possibilité de remplacer la télécommande filaire par un système de pilotage HF et ajouter une aide à l’utilisation qui détecterait les obstacles masqués par le système.",
+    "Partie 3 : remplacement de la liaison filaire par une liaison haute fréquence.",
+    "L’objectif de cette partie est de vérifier que la liaison HF respecte le cahier des charges.",
+    "Partie 4 : protection des pistes du PCB .",
+    "L’objectif de cette partie est de vérifier que le courant à la connexion des batteries est limité à 3 A afin d’éviter la destruction des pistes du PCB.",
+    "Partie 5 : détection d’obstacles situés à moins d’un mètre.",
+    "L’objectif de cette partie est d’adapter la plage de détection d’objet, comprise entre 50 cm et 100 cm, à la pleine échelle du CAN afin de détecter correctement les obstacles."
+   ],
+   "parties_physique_annoncees": [
+    "Partie 3 : remplacement de la liaison filaire par une liaison haute fréquence.",
+    "Partie 4 : protection des pistes du PCB .",
+    "Partie 5 : détection d’obstacles situés à moins d’un mètre."
+   ],
+   "competences_annoncees": [
+    "C4 - Analyser une structure matérielle et logicielle",
+    "C5 - Concevoir une structure matérielle et logicielle"
+   ],
+   "pieces": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2026 - option B - Métropole - SUJET COMPLET (pdf)",
+     "fichier": "19389-26cielbecp-sujet.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19389/19389-26cielbecp-sujet.pdf",
+     "sha256": "c8f9b5b6850d7762f83da565a9a67aff1145daa028241811a4cebd869973ec99",
+     "octets": 9320779
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet_complet",
+     "intitule": "BTS CIEL 2026 - option B - Métropole - SUJET COMPLET (docx)",
+     "fichier": "19389-26cielbecp-sujet.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19389/19389-26cielbecp-sujet.docx",
+     "sha256": "c977c5b525cb369b273c7550f9f4d6546cb1bf277c4f2f9362d8bf617db47774",
+     "octets": 6103343
+    }
+   ],
+   "pieces_manquantes": [
+    "corrigé officiel (non publié)"
+   ],
+   "annale_adaptee": "CIEL26-ER",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2024-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2024,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2024 Métropole - Informatique et réseaux",
+   "reference_eduscol": "node/17194",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2024-metropole-informatique-et-reseaux",
+   "publie_le": "2024-08-16",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Systèmes Numériques",
+    "Session 2024",
+    "Option A - Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information.",
+    "Surveillance de la qualité de l’eau en rivière",
+    "Présentation du système :",
+    "Le système support de cette épreuve est un centre de collecte de grandeurs environnementales géré par le service « Environnement » d’une communauté de communes en Bretagne. Ce service est chargé d’alerter la sous-préfecture ou la DDPP « direction départementale de la protection des populations » en cas d’anomalies constatées sur le taux de certaines grandeurs mesurées.",
+    "Un nombre important de grandeurs issues de différents capteurs sont stockées dans une base de données afin de permettre leur exploitation.",
+    "Une attention particulière est donnée à la surveillance de la qualité de l’eau car c’est un enjeu majeur pour toute cette région de tradition agricole. Trois stations de mesure ont été installées pour contrôler les eaux côté mer, les eaux de rivières côté terre et au niveau de la ville de Lannion.",
+    "Ces contrôles permettent de surveiller la pollution pouvant venir de la mer, des eaux fluviales et du ruissellement des eaux de pluies sur des zones contaminées.",
+    "Un bulletin mensuel est édité par le département dans lequel sont listées toutes les informations concernant les régimes hydrologiques, le bilan des débits, le niveau des particules présentes dans les rivières, la circulation des cours d’eau.",
+    "Travail demandé :",
+    "Partie Professionnelle :",
+    "Partie A : Architecture du système.",
+    "Problématique : vérifier à travers les exigences et l’organisation du système que les choix technologiques permettent de véhiculer les informations du capteur jusqu’au serveur applicatif.",
+    "Partie B : Acquisition des mesures.",
+    "Problématique : vérifier que les données issues de la sonde AP-2000 sont correctement récupérées par le microcontrôleur.",
+    "Partie C : Élaboration et envoi du message LoRaWan.",
+    "Problématique : structurer les données envoyées sur LoraWan et vers le serveur TTN.",
+    "Partie D : Récupération et stockage des mesures.",
+    "Problématique : Récupérer et stocker sur le serveur applicatif les données fournies par le serveur TTN.",
+    "Partie E : Configuration de la communication entre le serveur TTN et le Serveur Applicatif",
+    "Problématique : configurer le serveur applicatif afin que le serveur TTN puisse envoyer les données transmises par la passerelle LoRaWan LORIX.",
+    "Partie sciences physiques :",
+    "Partie A : Mesure de la qualité de l’eau.",
+    "Problématique :Vérifier que lors de la transmission le débit et la valeur de la concentration en oxygène correspondent aux valeurs mesurées.",
+    "Partie B : Filtrage des données issues du capteur.",
+    "Problématique : Vérifier que le filtre élimine bien les valeurs aléatoires.",
+    "Partie C : Transmission des données.",
+    "Problématique : Vérifier que le duty cycle est respecté et que le maillage des antennes de réception est suffisant."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Mesure de la qualité de l’eau.",
+    "Partie B : Filtrage des données issues du capteur.",
+    "Partie C : Transmission des données."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "SNIR Métropole 2024 - presentation(pdf)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-presentation-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-presentation-snir.pdf",
+     "sha256": "bf3711c5fbe05c8bde1c1187cf52219df32a7a583dce697a3b65cc56f22cdb80",
+     "octets": 731667
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "SNIR Métropole 2024 - sujet et documentation réponses document élève spécialité (pdf)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-sujet-documents-reponses-professionnel-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-sujet-documents-reponses-professionnel-snir.pdf",
+     "sha256": "422f103ee93840a3c373feefa22e268044f0cae579bde0cfcd33223d25537405",
+     "octets": 1726140
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "SNIR Métropole 2024 - sujet et documentation réponses document élève sciences physiques (pdf)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+     "sha256": "4a53ba0ad9bc731cb2ca9b8710ede9cc257e0bae1e7b7c77f77f371c067337d7",
+     "octets": 1079828
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "SNIR Métropole 2024 - documentation technique(pdf)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-documentation-technique-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-documentation-technique-snir.pdf",
+     "sha256": "6b562f83133a567745d498a141d54a45f778a5db765d9cea03ebe952b45ca116",
+     "octets": 1336464
+    },
+    {
+     "type": "corrige",
+     "intitule": "SNIR Métropole 2024 - éléments de correction spécialité (pdf)",
+     "fichier": "17194-24sn4snir1-correction.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-24sn4snir1-correction.pdf",
+     "sha256": "64afab226c34545ca78eaa7a552bee0c2f785c8acc846c96ac61a01a6d3c3766",
+     "octets": 1551325
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "SNIR Métropole 2024 - presentation(docx)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-presentation-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-presentation-snir.docx",
+     "sha256": "02a04f3ee38bdc0fdb1fb347f739bb74c547dc1159adf8b77a7e2a9c3a80ef03",
+     "octets": 355697
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "SNIR Métropole 2024 - sujet et documentation réponses document élève spécialité (docx)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-sujet-documents-reponses-professionnel-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-sujet-documents-reponses-professionnel-snir.docx",
+     "sha256": "ea24478d25fdd8157468c0f992cc0da65a0c31b30912c56887abdef0ec6c0797",
+     "octets": 1892067
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "SNIR Métropole 2024 - sujet et documentation réponses document élève sciences physiques (docx)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.docx",
+     "sha256": "9e11b9bcdc8e6fbe25737cd8028d0c77e0a6ee810d86eddd8b0315f9d8c98790",
+     "octets": 895980
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "SNIR Métropole 2024 - documentation technique(docx)",
+     "fichier": "17194-bts-sn-2024-e4-metropole-documentation-technique-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-bts-sn-2024-e4-metropole-documentation-technique-snir.docx",
+     "sha256": "39899c7966e6fe66f7245ef22024f1696c3c1e1ae8f3aa9c25723bd94951de68",
+     "octets": 913984
+    },
+    {
+     "type": "archive",
+     "intitule": "SNIR Métropole 2024 - TOUS LES FICHIERS DU SUJET (ZIP)",
+     "fichier": "17194-tous-les-fichiers-du-sujet-zip.zip",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-tous-les-fichiers-du-sujet-zip.zip",
+     "sha256": "72e3bc8d35ba8e7729422a5f9ec808ba64152771726857983ba4c0da00c2ead3",
+     "octets": 7860239
+    },
+    {
+     "type": "corrige",
+     "intitule": "SNIR Métropole 2024 - éléments de correction spécialité (docx)",
+     "fichier": "17194-24sn4snir1-correction.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17194/17194-24sn4snir1-correction.docx",
+     "sha256": "2488a9296693fadcb48f69ae1a3bc6b71901809990ad26794bb6ce17507a784d",
+     "octets": 930448
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN24-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2024-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2024,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2024 Métropole - Électronique et Communications",
+   "reference_eduscol": "node/17195",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2024-metropole-electronique-et-communications",
+   "publie_le": "2024-08-19",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Systèmes Numériques",
+    "Session 2024",
+    "Option B - Électronique et Communications",
+    "Épreuve E4 : Étude d'un système numérique et d'information.",
+    "Électronique embarquée dans un voilier de plaisance",
+    "Présentation du système",
+    "Afin de remplacer les panneaux solaires rigides, une nouvelle technologie de cellules solaires photovoltaïques a été développée : les modules OPV (pour Organic PhotoVoltaic). Ces modules ont la particularité d’être souples, semi-transparents (l’énergie solaire peut-être collectée sur les 2 faces) et légers. Ils peuvent donc s’intégrer là où les autres technologies photovoltaïques ne fonctionnent pas. L’objectif est d’assurer l’autonomie énergétique des bateaux à voile, des bâtiments, des tentes, serres, chapiteaux, des ballons fixes et dirigeables, etc...",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Étude de la chaîne de production et de stockage de l’énergie.",
+    "Problématique : valider le choix des éléments constituant le sous-système « Production et gestion de l’énergie embarquée ».",
+    "Partie B : Évolution du module de monitoring.",
+    "Problématique : valider le choix des structures matérielles et logicielles permettant l’évolution du module de monitoring DC en module de monitoring et datalogging.",
+    "Partie C : Acquisition des données environnementales.",
+    "Problématique : vérifier la compatibilité des éléments constituant le dispositif de mesure des données environnementales.",
+    "Partie sciences physiques :",
+    "Partie A : Alimentation d’une batterie par la voile solaire.",
+    "Problématique : fournir une puissance suffisante pour recharger la batterie.",
+    "Partie B : Portée de la transmission d’un signal AIS.",
+    "Problématique : assurer une communication permettant à un bateau de naviguer en toute sécurité.",
+    "Partie C : Signal radio VHF transportant le signal AIS.",
+    "Problématique : vérifier la conformité du signal AIS."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Alimentation d’une batterie par la voile solaire.",
+    "Partie B : Portée de la transmission d’un signal AIS.",
+    "Partie C : Signal radio VHF transportant le signal AIS."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "EC Métropole 2024 - presentation(pdf)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-presentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-presentation.pdf",
+     "sha256": "f94574a5a85e1984beb567a0e85d889fc0962c5787f625ad7ac9a6bd8491299b",
+     "octets": 943060
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "EC Métropole 2024 - sujet et documentation réponses document élève spécialité (pdf)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-specialite.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-specialite.pdf",
+     "sha256": "e0a148287463060bc4a1ee743d3d33d4f53d5046581d6a8fad977440c697d67f",
+     "octets": 1522369
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "EC Métropole 2024 - sujet et documentation réponses document élève sciences physiques (pdf)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+     "sha256": "9d6190ed055bff0549f3860eb66c05288cec07350004c0e15c69035b61ef62c7",
+     "octets": 2001302
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "EC Métropole 2024 - documentation technique(pdf)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-documentation-technique.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-documentation-technique.pdf",
+     "sha256": "b744db30ea242650a1ac5115b35ad4ba5c0c2b4f4d2469e4001794805302fae1",
+     "octets": 6121814
+    },
+    {
+     "type": "corrige",
+     "intitule": "EC Métropole 2024 - éléments de correction spécialité (pdf)",
+     "fichier": "17195-24sn4snec1-correction.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-24sn4snec1-correction.pdf",
+     "sha256": "526a379bff2cc30db452396ac639b07497a43f33b6848b083143a85fd209f6cc",
+     "octets": 2865994
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "EC Métropole 2024 - presentation(docx)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-presentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-presentation.docx",
+     "sha256": "2a809288627d28f2f8918149aa7e0877ba47cc1a853522360a24111403fed357",
+     "octets": 771558
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "EC Métropole 2024 -sujet et documentation réponses document élève spécialité (docx)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-specialite.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-specialite.docx",
+     "sha256": "8fc41a4f9a0f5a5491184eb9e989e841f110fcaac2f5ab4b09a68175bc55b184",
+     "octets": 950124
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "EC Métropole 2024 - sujet et documentation réponses document élève sciences physiques (docx)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.docx",
+     "sha256": "cfd3bc8f60933acfed1e1c52b789cd87d8ed9f71230464c826fe60bd9620363d",
+     "octets": 2030064
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "EC Métropole 2024 - documentation technique(docx)",
+     "fichier": "17195-bts-sn-2024-e4-metropole-snec-documentation-technique.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-bts-sn-2024-e4-metropole-snec-documentation-technique.docx",
+     "sha256": "289ffba965fba361dd46dcfe9c0a1ed692eec859ddf9d39b049a0ca20579c033",
+     "octets": 5881460
+    },
+    {
+     "type": "archive",
+     "intitule": "EC Métropole 2024 - TOUS LES FICHIERS DU SUJET (ZIP)",
+     "fichier": "17195-tous-les-fichiers-du-sujet-zip.zip",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-tous-les-fichiers-du-sujet-zip.zip",
+     "sha256": "f05577c1d5a9d959b652937134ca5ce3d2bae38ffdec206a1178a17ec4113fa8",
+     "octets": 16738543
+    },
+    {
+     "type": "corrige",
+     "intitule": "EC Métropole 2024 - éléments de correction spécialité (docx)",
+     "fichier": "17195-24sn4snec1-correction.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17195/17195-24sn4snec1-correction.docx",
+     "sha256": "5514b611055ff1cb8ab2f421cb89c7d847751f9d2b2438c56350d9ec2f2886fa",
+     "octets": 2317522
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN24-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2023-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2023,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2023 Métropole Informatique et réseaux",
+   "reference_eduscol": "node/16454",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2023-metropole-informatique-et-reseaux",
+   "publie_le": "2023-12-16",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Systèmes Numériques",
+    "Session 2023",
+    "Option A Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information.",
+    "Système de gestion d’affichage sur panneaux à messages lumineux",
+    "Présentation du système :",
+    "Dans le cadre des marchés publics, Signaux Girod, leader français de la signalisation routière, propose un système d’affichage sur panneaux à messages lumineux (PML) aux communes et agglomérations.",
+    "Ces panneaux sont contrôlés à partir d’un poste de gestion situé dans les services techniques municipaux et connectés à Internet via un modem 4G.",
+    "Dans le cadre d’un marché, une collectivité souhaiterait pouvoir contrôler certains panneaux sur site, sans passer par le poste de gestion ou un équipement spécifique. Cela permettrait notamment de gagner en réactivité lorsqu’une annonce est à diffuser d’urgence. La partie communication du système est réalisée par la société KORTEX psi, spécialiste des solutions d’accès réseaux M2M (Machine To Machine). Elle propose de piloter l’affichage de certains panneaux depuis un téléphone portable par le simple envoi d’un SMS formaté.",
+    "Pour des raisons de sécurité, les panneaux sont accessibles en technologie GPRS/3G/4G par l’intermédiaire d’un modem LM4G (Kortex) via une architecture réseaux sécurisée mettant en œuvre un APN Privé .",
+    "Travail demandé :",
+    "Partie Professionnelle :",
+    "Partie A : Analyse du système.",
+    "Problématique : analyse de l’évolution du système consistant à proposer une solution de contrôle de l’affichage des panneaux par SMS.",
+    "Partie B : Étude de l’architecture du système.",
+    "Problématique : étude de l’architecture du système permettant aux agents de modifier l’affichage des panneaux lumineux en temps réel sur site tout en conservant une vision centralisée pour les services techniques.",
+    "Partie C : Afficher un message sur le PML.",
+    "Problématique : étude du format du SMS à rédiger pour modifier l’affichage sur un PML.",
+    "Partie D : Dialogue entre le routeur et le serveur de gestion.",
+    "Problématique : retransmission des SMS de configuration des messages lumineux au serveur de gestion.",
+    "Partie E : Sauvegarde des messages",
+    "Problématique : stocker les données (messages) sur le serveur.",
+    "Partie sciences physiques :",
+    "Partie A : Numérisation de la température",
+    "Problématiques :",
+    "Un capteur numérique de température, de référence DS18B20, est placé dans un panneau d’affichage afin d’anticiper une défaillance du modem LM-4G, due à une température trop élevée. L’objectif de cette partie est de déterminer le mot binaire correspondant à une valeur de la température non présente dans la documentation technique.",
+    "Partie B : Détection d’un pic de température par filtrage",
+    "Problématique : L’objectif de cette partie est d’étudier le traitement numérique qui permet de détecter une variation « anormale » de température supérieure à 4 °C pour deux mesures effectuées avec un écart de 24 h.",
+    "Partie C : Performances comparées de deux modulations 4G",
+    "Problématique : L’objectif de cette partie est de choisir une modulation qui permet d’avoir un taux d’erreur binaire inférieur à 10-4 pour un rapport signal sur bruit SNRdB de 10 dB."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Numérisation de la température",
+    "Partie B : Détection d’un pic de température par filtrage",
+    "Partie C : Performances comparées de deux modulations 4G"
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "presentation(pdf)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-presentation-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-presentation-snir.pdf",
+     "sha256": "bf69713cbda6603ee30aa6074da77eb0a115450d564e40e3ceceb1dc7795d33d",
+     "octets": 752787
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "sujet document élève spécialité (pdf)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf",
+     "sha256": "aafe02ae93b9c6bd1e7e8825a6fe81f8a5c54d9c24ee430c7f43bc8585865b50",
+     "octets": 761941
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "documentation réponses(pdf)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-sujet-documents-reponses-professionnel-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-sujet-documents-reponses-professionnel-snir.pdf",
+     "sha256": "86e52f85066771d11edd81a2fa19f29ab68984f3b9645dc632dd7dcfc3e9f949",
+     "octets": 755695
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "documentation technique(pdf)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-documentation-technique-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-documentation-technique-snir.pdf",
+     "sha256": "c9cbadbe9a7bd981c946325d62ea05ad05eb9bdc2c069eb600689da340bb639b",
+     "octets": 1673517
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "sujet document élève sciences physiques (pdf)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+     "sha256": "eb17a31b57c4d7a067eef56cf7f8d521489df342a5aceab6597c29cfe12fd8f6",
+     "octets": 1306406
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "presentation(docx)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-presentation-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-presentation-snir.docx",
+     "sha256": "6a1441c2a3668bc42ad0027eb0be0101ef8e2e131cf7043e0d68a2d7b9012be2",
+     "octets": 367159
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "sujet document élève spécialité (docx)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.docx",
+     "sha256": "1f43af1ab7670077683f3272b7eaf6acbcd651a44d0fcd65ee57d1b1fcc49953",
+     "octets": 420529
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "documentation réponses(docx)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-sujet-documents-reponses-professionnel-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-sujet-documents-reponses-professionnel-snir.docx",
+     "sha256": "c191e6135045c9c6313c0f9e5c2ad3d7caa3aee413b26ba80378c4d891042943",
+     "octets": 211519
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "sujet document élève sciences physiques (docx)",
+     "fichier": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16454/16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.docx",
+     "sha256": "b40cfb26267045bfc735eaaf5aa770d08660f789ed677cfe8c7e2f6174a9bc19",
+     "octets": 418948
+    }
+   ],
+   "pieces_manquantes": [
+    "corrigé officiel (non publié)"
+   ],
+   "annale_adaptee": "SN23-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2023-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2023,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2023 Métropole Électronique et Communications",
+   "reference_eduscol": "node/16453",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2023-metropole-electronique-et-communications",
+   "publie_le": "2023-12-16",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Systèmes Numériques",
+    "Session 2023",
+    "Option B Électronique et Communications",
+    "Épreuve E4 : Étude d'un système numérique et d'information.",
+    "RADIO VHF MARINE",
+    "Présentation du système",
+    "L’étude porte sur un équipement de communication radio utilisé dans les navires appelé « radio VHF ». Cet équipement est incontournable et obligatoire pour assurer la sécurité à bord d’un navire. En plus de la radio VHF, les navires sont équipés de nombreux dispositifs électroniques d’aide à la navigation : capteur de vitesse, capteur de profondeur, compas, écrans multifonctions, capteurs moteurs, radar… qui communiquent entre eux.",
+    "Les dernières générations de navires utilisent un bus de communication multiplexé, le bus CAN, normalisé et défini par les normes NMEA2000 et NMEA0183. Cette technologie facilite l’interfaçage de tous les équipements électroniques de bord.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "L’objectif de cette étude est de vérifier que les informations AIS de position du « Victor Hugo » sont bien disponibles sur le bus CAN du navire de pêche « Hermes 1 ».",
+    "Partie A : Codage des informations à transmettre.",
+    "Problématique : Coder les informations de position AIS transmises par le navire « Victor Hugo ».",
+    "Partie B : Analyse du récepteur radio AIS",
+    "Problématique : Vérifier que le récepteur permet d’extraire le signal radio AIS porteur de l’information.",
+    "Partie C : Interface de communication NMEA2000.",
+    "Problématique : Vérifier la conformité de l’interface du bus CAN.",
+    "Partie D : Interprétation d’un message NMEA2000",
+    "Problématique : Décoder l’ID 29 bits de la trame CAN correspondant aux informations AIS puis le PGN d’une trame CAN NMEA2000. Vérifier la bonne réception des valeurs de la longitude et de la latitude dans les trames numériques AIS.",
+    "Partie sciences physiques :",
+    "Partie A : distance maximale de visibilité entre les navires.",
+    "Problématique : L’objectif de cette partie est de valider la condition pour que la navigation soit faite sans danger.",
+    "Partie B :préamplificateur audio.",
+    "Problématique : L’objectif de cette partie est de vérifier que le préamplificateur d’un microphone est compatible avec les fréquences de la voix humaine et possède un gain d’au moins 20 dB.",
+    "Partie C : modulation / démodulation du signal AIS.",
+    "Problématique : L’objectif de cette partie est de vérifier que le système de modulation numérique AIS respecte la réglementation éditée par l’Union Internationale des Télécommunications."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : distance maximale de visibilité entre les navires.",
+    "Partie B :préamplificateur audio.",
+    "Partie C : modulation / démodulation du signal AIS."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "presentation(pdf)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-presentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-presentation.pdf",
+     "sha256": "081f5b1efed2a3403fd914f0f1bc46998530299015fa3297efdc1cffbb6bfa49",
+     "octets": 1414761
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "sujet document élève spécialité (pdf)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-sujet-specialite.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-sujet-specialite.pdf",
+     "sha256": "80221cb238e56c315fc4316e07f24517d3badf3adbe1fcb2da43fafb5eeb83b2",
+     "octets": 845804
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "documentation ressource(pdf)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-documents-reponses.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-documents-reponses.pdf",
+     "sha256": "dc36fd81472b0d557f8fcba1d8acfd4a4b74fa5b5c29e2798f96899cf30fc835",
+     "octets": 1101798
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "documentation technique(pdf)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-documentation-technique.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-documentation-technique.pdf",
+     "sha256": "e42bd080774dcd302d544ad84eb7098d7858835353c0c52dd67fd07f8010d037",
+     "octets": 3063184
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "sujet document élève sciences physiques (pdf)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+     "sha256": "38d475ea6afad18444bdf5b39c00167474579e4ac3ad30de8df47de44efe947d",
+     "octets": 1674055
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "presentation(docx)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-presentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-presentation.docx",
+     "sha256": "b3da33af1782649bf8b056262ff89705000aa3433e535efdb4498540b3485e9a",
+     "octets": 1043702
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "sujet document élève spécialité (docx)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-sujet-specialite.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-sujet-specialite.docx",
+     "sha256": "5fd92038d78f55d417d62bf2f38de605d01553eefae94cdabe665bbfc0351ab4",
+     "octets": 706279
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "documentation reponses(docx)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-documents-reponses.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-documents-reponses.docx",
+     "sha256": "4ba03f6e577c52173a69bbd08e4f7c524ce4413a619f96a5b677062bf48932b3",
+     "octets": 363886
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "sujet document élève sciences physiques (docx)",
+     "fichier": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16453/16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.docx",
+     "sha256": "2343d40b93b6bab00168f876bc0601da61ec2f2a3e8bd1ac79b8f14e19eac8af",
+     "octets": 585213
+    }
+   ],
+   "pieces_manquantes": [
+    "corrigé officiel (non publié)"
+   ],
+   "annale_adaptee": "SN23-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2023-NC",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2023,
+   "lieu": "Nouvelle-Calédonie",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2023 Nouvelle Calédonie Informatique et réseaux",
+   "reference_eduscol": "node/16511",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2023-nouvelle-caledonie-informatique-et-reseaux",
+   "publie_le": "2024-01-09",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Systèmes Numériques",
+    "Option A Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information.",
+    "Système de gestion de spectacles audiovisuels.",
+    "Contexte de l'étude :",
+    "Au cœur des Alpilles, sur le site des Baux de Provence, les carrières de lumières accueillent des spectacles multimédias uniques au monde. Cet ancien site d'extraction de pierres de calcaire blanc (figure 1) a été progressivement transformé pour permettre la projection d'expositions immersives (figure 2).",
+    "Il s'agit de la plus grosse installation multimédia fixe de France avec plus de 90 vidéoprojecteurs, pour une surface de projection murs + sol avoisinant les 7000 m² jusqu’à parfois 16 m de hauteur.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A :",
+    "L’objectif de cette partie est d’analyser les exigences et l’organisation matérielle du système afin d’en comprendre les choix initiaux et à venir.",
+    "Partie B :",
+    "L’objectif de cette partie est d’améliorer le système et son débogage. Elle est relative au cas d’utilisation : « Régler le système de projection ».",
+    "Partie C : Évolution de la base de données des vidéoprojecteurs.",
+    "Avec la technologie des vidéoprojecteurs à lampe utilisée auparavant, il fallait procéder au remplacement des lampes entre trois et cinq fois pendant la durée d’utilisation du vidéoprojecteur.",
+    "Partie D : Infrastructure réseau des équipements.",
+    "Lors de la dernière période de maintenance annuelle (de janvier à début mars), avec le changement des vidéoprojecteurs, une grosse partie de l’infrastructure réseau a été modifiée ; passage de 70 à 25 serveurs de diffusion, réseau 10 Gb/s…",
+    "Partie E : Évolution de l’infrastructure réseau externe.",
+    "Problématique : Cette partie consiste à prévoir l’évolution de la structure externe du réseau.",
+    "Partie sciences physiques",
+    "Partie A : Performance de la transmission par fibre optique.",
+    "L’objectif de cette partie est de déterminer quelle longueur d’onde du signal électromagnétique est la plus adaptée pour transmettre le signal vidéo par fibre optique et si son débit est inférieur à 10 Gbps.",
+    "Partie B : Qualité de l’image projetée par un vidéoprojecteur.",
+    "L’objectif de cette partie est de déterminer si l’image générée par le vidéoprojecteur n°9 est de bonne qualité.",
+    "Partie C : Intérêt de la technologie « edge-blending ».",
+    "L’objectif de cette partie est d’étudier les caractéristiques d’un pixel situé en un point M, dans la bande de chevauchement.",
+    "Partie D : Étude de l’antenne wifi.",
+    "L’objectif de cette partie est de vérifier si la sensibilité du récepteur est suffisante pour permettre la réception du signal et de déterminer si la présence de plusieurs antennes émettrices est nécessaire."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Performance de la transmission par fibre optique.",
+    "Partie B : Qualité de l’image projetée par un vidéoprojecteur.",
+    "Partie C : Intérêt de la technologie « edge-blending ».",
+    "Partie D : Étude de l’antenne wifi."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie présentation SNIR (pdf)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-presentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-presentation.pdf",
+     "sha256": "400359c0bb7abf550ff6618a8920dc83182b371c0777609355b2bcac264f29f9",
+     "octets": 1216393
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet spécialité SNIR (pdf)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-specialite.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-specialite.pdf",
+     "sha256": "14c7008ba4276153ca634412fff4eee418046e800bf3e9cd82cf69a4bc125a08",
+     "octets": 635878
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents réponses spécialité SNIR (pdf)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-specialite.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-specialite.pdf",
+     "sha256": "542f48c74934b662aeb3da9d78441c79bb8f84c38a49fbe3506a6cf4fc77eef9",
+     "octets": 595946
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents technniques SNIR (pdf)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-documentation-technique.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-documentation-technique.pdf",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "octets": 0,
+     "vide": true
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet Sciences physiques SNIR (pdf)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+     "sha256": "12369ab007fe7d8529c1e42f83074b2106811cc539339fbeb221af51efaabec7",
+     "octets": 853574
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents réponses sciences physiques SNIR (pdf)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-sciences-physiques.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-sciences-physiques.pdf",
+     "sha256": "ac7c933ce691e30f3dccf572ce19894a96497faa73d2dd8cbad0a3ff998714a9",
+     "octets": 548608
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie présentation SNIR (docx)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-presentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-presentation.docx",
+     "sha256": "7ae571a6b82a28c30decba57744fcf3070bf04c069c275fb99768d86770e94d2",
+     "octets": 816084
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet spécialité SNIR (docx)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-specialite.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-specialite.docx",
+     "sha256": "e79546ff0bfc545cb62ff590d95286d6136b6773d318166656edb9a1b3b012eb",
+     "octets": 137566
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents réponses spécialité SNIR (docx)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-specialite.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-specialite.docx",
+     "sha256": "99c1c95a0642cbd68c200d357bb510cdc7c4c1ec3510a101d5bfaa29935d4d4c",
+     "octets": 134101
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents technniques SNIR (docx)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-documentation-technique.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-documentation-technique.docx",
+     "sha256": "c933c225fb5634247c897722d01f2888c348a189802d5c4eb10d757ea5df85a7",
+     "octets": 2675063
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet Sciences physiques SNIR (docx)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.docx",
+     "sha256": "6d50c086492474c7aa2b93dda23b3382ba5721c616332ca15f671c1b917bdc10",
+     "octets": 213195
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents réponses sciences physiques SNIR (docx)",
+     "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16511/16511-bts-sn-2023-e4-nouvelle-caledonie-snir-document-reponses-sciences-physiques.docx",
+     "sha256": "3d4bef0247b23fc1ef1f0a31bd65c343bbbd469c888fe899e90d7a388d9552c5",
+     "octets": 248272
+    }
+   ],
+   "pieces_manquantes": [
+    "BTS SN 2023 - E4 - Nouvelle Calédonie documents technniques SNIR (pdf) : PDF publié vide (0 octet), version DOCX disponible",
+    "corrigé officiel (non publié)"
+   ],
+   "annale_adaptee": "SN23-IR-NC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2023-NC",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2023,
+   "lieu": "Nouvelle-Calédonie",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2023 Nouvelle Calédonie Électronique et Communications",
+   "reference_eduscol": "node/16497",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2023-nouvelle-caledonie-electronique-et-communications",
+   "publie_le": "2024-01-06",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et Communications",
+    "Épreuve E4 : Étude d'un système numérique et d'information.",
+    "Centre de stockage 4.0",
+    "Contexte de l'étude :",
+    "Les entreprises marchandes doivent disposer d’entrepôts toujours plus grands pour stocker l’ensemble des références d’articles désirées par les consommateurs. Les commandes passées majoritairement par internet doivent être traitées en un minimum de temps.",
+    "Dans ce secteur, les opérateurs sont fortement sollicités, ce qui mène parfois à des erreurs de livraison et à une perte de temps.",
+    "C’est pour optimiser ces tâches qu’ont été développés les systèmes AS/RS (Automated Storage / Retrieval System) chargés de placer et récupérer chaque item sous le contrôle d’un système numérique de commande centralisé.",
+    "Le concept est d’inverser les rôles : l’opérateur ne bouge plus. Ce sont les articles qui viennent à lui.",
+    "La société DEMATIC conçoit des systèmes complets de ce type.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Définition de l’architecture matérielle de l’installation.",
+    "Nous allons nous attacher à montrer que le bus AS-i est adapté à la gestion du centre de stockage 4.0. L’entrepôt de stockage est divisé en cinq zones. Chaque zone comprend une ou plusieurs mailles AS-i.",
+    "Partie B : Transmission sur le bus AS-i.",
+    "Problématiques :",
+    "investigation au niveau du signal sur le bus et au niveau des informations contenues dans le télégramme.",
+    "reprogrammation de la colonne lumineuse et validation du bon fonctionnement.",
+    "Partie C : La supervision.",
+    "Problématique : montrer que la supervision peut accéder aux données des calculateurs de zone.",
+    "Partie D : Le Shuttle.",
+    "Problématiques :",
+    "valider le choix du codeur.",
+    "établir le nouveau schéma structurel.",
+    "valider l’utilisation du codeur vis-à-vis du logiciel",
+    "Partie sciences physiques",
+    "Partie A : Étude d’une maille du bus AS-i.",
+    "L’objectif de cette partie est de vérifier le respect des critères d’un cahier des charges sur une maille AS-i.",
+    "Partie B : Transmission des signaux sur le bus AS-i",
+    "L’objectif de cette partie est d’étudier l’adaptation du signal informatif.",
+    "Partie C : Visualisation des signaux du bus AS-i.",
+    "L’objectif de cette partie est de valider la structure matérielle du bus AS-i."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Étude d’une maille du bus AS-i.",
+    "Partie B : Transmission des signaux sur le bus AS-i",
+    "Partie C : Visualisation des signaux du bus AS-i."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie présentation SNEC (pdf)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-presentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-presentation.pdf",
+     "sha256": "930274a73a0576216f46e356dbb76edc1ba4b1fd7e61ead3b063ebaa0df70f17",
+     "octets": 1242746
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet spécialité SNEC (pdf)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-specialite.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-specialite.pdf",
+     "sha256": "552974c9961d5e421d593f9021583721cad527df4e200c6faaea5fa12d0dab8d",
+     "octets": 1074612
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet Sciences physiques (pdf)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+     "sha256": "6f1970c3ad8f247aff6d4dd4c10377b03ff851068bef579ff2017ececec05b20",
+     "octets": 1694032
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents technniques SNEC (pdf)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-documentation-technique.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-documentation-technique.pdf",
+     "sha256": "2b7723e16affc02e3f244f17967f22c312eb6ce3ae488418572c9860c9b5b14a",
+     "octets": 981348
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie éléments de correction SNEC (pdf)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-specialite.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-specialite.pdf",
+     "sha256": "932d756efde94315998551a0bb1f51875434a43d0dccf7805e743851f5414fd5",
+     "octets": 1008511
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie éléments de correction SNEC Sciences physiques (pdf)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-sciences-physiques.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-sciences-physiques.pdf",
+     "sha256": "199563c4ef503f56f0c36df5e105677a14b5d932296f264764cbf1c5a9e3877d",
+     "octets": 894184
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie présentation SNEC (docx)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-presentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-presentation.docx",
+     "sha256": "aa0caba497995611c93c0e9687fdb4ed0031cc8913622ff86f8094952cc08014",
+     "octets": 935728
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet spécialité SNEC (docx)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-specialite.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-specialite.docx",
+     "sha256": "3cd33f665ce0c9a1f790bcc48fd3cab4d1af05528f37c2a4a3f2fcbbf1f2fa71",
+     "octets": 299046
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie sujet Sciences physiques (docx)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.docx",
+     "sha256": "471addbd583271fedc05b3cec0a713e1afa61d317edead8a62d8607f97b72276",
+     "octets": 987959
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie documents technniques SNEC (docx)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-documentation-technique.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-documentation-technique.docx",
+     "sha256": "da879df9c50e2d9036806ef052ccd8548bacb056f65be73a674a33db70bac966",
+     "octets": 601109
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie éléments de correction SNEC (docx)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-specialite.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-specialite.docx",
+     "sha256": "13382963fcb4d2962b778c667d2e2d71ca52d4c0257fa7334af4db0e54336a13",
+     "octets": 449793
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2023 - E4 - Nouvelle Calédonie éléments de correction SNEC Sciences physiques (docx)",
+     "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/16497/16497-bts-sn-2023-e4-nouvelle-caledonie-snec-elements-de-correction-sciences-physiques.docx",
+     "sha256": "e6a493d92da818fb66b8b1ed63e560613afeb0df9e2da82e5c1a31ae1422db00",
+     "octets": 382636
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN23-EC-NC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2022-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2022,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2022 Métropole Informatique et réseaux",
+   "reference_eduscol": "node/14728",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2022-metropole-informatique-et-reseaux",
+   "publie_le": "2022-06-06",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option A Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Présentation du système",
+    "Gestion d’éclairage eLIGHT",
+    "Pour de nombreuses structures (supermarchés, entrepôts, open space, …), les coûts liés à l’éclairage sont souvent importants. Dans ces structures, les sources lumineuses sont trop souvent allumées en permanence et à pleine puissance, entrainant une consommation électrique maximale.",
+    "La vocation du concept eLIGHT est de fournir la juste quantité de lumière dont ont besoin les entreprises. La société eLIGHT propose à ses clients un contrat de location pour l’éclairage des locaux. Pour quantifier ce service, elle a introduit une unité : le LU (Light Unit).",
+    "Les entreprises peuvent ainsi acheter de la lumière (des LU) comme elles achètent des kWh d’électricité, des m3 de gaz, ou des forfaits pour x photocopies..",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Analyse du système",
+    "Problématique : l’objectif de cette partie est d’analyser l’architecture du système et de vérifier comment certaines exigences sont satisfaites.",
+    "Partie B : Principe d’envoi d’une commande vers un contrôleur de segment depuis le PC de contrôle/commande",
+    "Problématique : l’objectif de cette partie est d’analyser comment les modules radio RM024 sont mis en œuvre afin d’établir un réseau permettant le dialogue entre le PC de contrôle/commande et les contrôleurs de segments.",
+    "Partie C : Scénario d’éclairage",
+    "Problématique : l’objectif de cette partie est d’étudier la base de données locale (eLightDatabaseLocale de type SQlite) stockée sur le PC de contrôle/commande. Une application située sur le PC de contrôle/commande permet d’élaborer des scénarios d’éclairage à partir du contenu de la base de données locale. Ces scénarios d’éclairage consistent à générer des commandes fixant le flux lumineux à fournir aux différents contrôleurs de segments.",
+    "Partie D : Mise en place du « CALLBACK » SIGFOX",
+    "Problématique : caractériser, par la mesure, les signaux I2S échangés en condition de fonctionnement normal.l’objectif de cette partie est d’étudier le dialogue entre le serveur Sigfox et le serveur eLIGHT. La consommation totale sur 24 heures de chaque local doit être stockée sur le serveur de la société eLIGHT. Le PC de contrôle/commande transmet pour cela la valeur totalLU au serveur Sigfox, via le réseau Sigfox, qui la transmettra à son tour au serveur eLIGHT par le biais d’une requête http appelée « Callback ».",
+    "Partie E : Sauvegarde de la base de données eLight",
+    "Problématique : l’objectif de cette partie est d’étudier la sauvegarde des données sur le serveur eLIGHT. La base de données MySQL installée sur le serveur eLIGHT de type Unix, permet d’enregistrer les grandeurs totalLU. Pour des questions de sécurité, les données de la base sont sauvegardées régulièrement.",
+    "Partie F : Architecture réseau",
+    "Problématique : l’objectif de cette partie est d’étudier l’architecture réseau de la société eLIGHT. Nous traiterons le découpage en sous-réseaux de l’infrastructure de l’entreprise et l’utilisation de VLANs avec les trames 802.1q.",
+    "Partie sciences physiques :",
+    "Partie A : Consigne DALI pour un éclairage adapté",
+    "Problématiques :",
+    "- l’objectif de cette partie est de vérifier que la consigne DALI envoyée à un spot qui éclaire une surface de 30 m2 permet un éclairage suffisant pour un poste de travail occupé par une hôtesse de caisse;",
+    "- détermination de la consigne à envoyer au spot pour obtenir un flux lumineux selon la norme NF EN 12464-1;",
+    "- vérification de la consigne d’éclairage envoyée au spot.",
+    "Partie B : Filtrage numérique des données issues du capteur de luminosité ambiante",
+    "Problématique : la lumière ambiante peut varier rapidement (passage de nuages, ouverture d’une porte…), ce qui est susceptible de provoquer des scintillements désagréables des spots. Pour limiter ce phénomène, un système de filtrage numérique des mesures issues du capteur de luminosité (figure 6) est ajouté afin d’obtenir un temps de réponse minimal de 900 ms.",
+    "Partie C : Transmission radiofréquence entre le PC de contrôle / commande et le contrôleur de segments des spots",
+    "Problématique : le module sans fil RM024 utilisé pour communiquer entre le PC de commande et le contrôleur de segments des spots utilise une modulation FSK (frequency shift keying) à phase continue. L’efficacité spectrale, notée η, doit impérativement être supérieure à 0,4 pour permettre l’envoi des données par étalement spectral. Si l’envoi des données par étalement spectral est possible, il doit aussi respecter les normes européennes."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Consigne DALI pour un éclairage adapté",
+    "Partie B : Filtrage numérique des données issues du capteur de luminosité ambiante",
+    "Partie C : Transmission radiofréquence entre le PC de contrôle / commande et le contrôleur de segments des spots"
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2022 - E4 - Métropole sujet, réponses,technique SNIR (pdf)",
+     "fichier": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/14728/14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+     "sha256": "8f59749358e478500602903df7d4c82f89e2b24959b3835e622a9c67e92fd45a",
+     "octets": 35055855
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2022 - E4 - Métropole éléments de correction SNIR",
+     "fichier": "14728-bts-sn-2022-e4-metropole-elements-de-correction-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/14728/14728-bts-sn-2022-e4-metropole-elements-de-correction-snir.pdf",
+     "sha256": "4ec83a5a30f8fe63197378dfd405fddde9abf4765015d8f60512d8aed04d80ea",
+     "octets": 2457401
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2022 - E4 - Métropole sujet, réponses,technique SNIR (docx)",
+     "fichier": "14728-bts-sn-2022-e4-metropole-sujet-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/14728/14728-bts-sn-2022-e4-metropole-sujet-snir.docx",
+     "sha256": "d8709b55a71a696d1c2f328e25c47d92688fb6085aa930e15d0fa419eecf1b15",
+     "octets": 13226352
+    }
+   ],
+   "pieces_manquantes": [
+    "présentation et documents techniques en fichiers séparés (inclus dans le sujet ou absents)"
+   ],
+   "annale_adaptee": "SN22-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2022-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2022,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2022 Métropole Électronique et Communications",
+   "reference_eduscol": "node/14725",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2022-metropole-electronique-et-communications",
+   "publie_le": "2022-06-05",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et Communications",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Présentation du système",
+    "La radio numérique terrestre : Le système de radiodiffusion DAB+ en France et en Europe",
+    "Avec huit français sur dix qui déclarent écouter la radio au moins une fois par jour, la radiodiffusion hertzienne reste, de loin, le média préféré des français, le plus sollicité quotidiennement et le mieux implanté sur l’ensemble du territoire national. Néanmoins, la radio est le dernier média de masse à ne pas avoir pu finaliser sa « révolution numérique » et prend ainsi le risque de devenir un média vieillissant s’éloignant, petit à petit, des attentes des nouvelles générations, tant en termes de diversité de contenus, que d’usages. La bande FM est saturée partout en France et ne peut plus accueillir de nouveaux éditeurs, c’est également le dernier moyen de diffusion de contenus audio en qualité analogique.",
+    "En Europe, plusieurs pays se sont lancés dans l'aventure de la radio numérique terrestre avec la norme DAB+.",
+    "En France, après plusieurs expérimentations le système de radiodiffusion DAB+ a été officiellement lancé à Paris, Marseille et Nice en juin 2014. À partir de 2018, il a été déployé plus largement pour progressivement couvrir tous les principaux bassins de vie français (ceux de plus de 175 000 habitants) d'ici fin 2021.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Comparatif DAB+ et FM",
+    "Problématique : On se propose dans cette partie de comparer les performances respectives des systèmes de radiodiffusion FM et DAB+.",
+    "Partie B : Antennes",
+    "Problématique : on se propose dans cette partie de valider le choix d’une antenne correspondant au cas d’un émetteur DAB+ couvrant une vallée de montagne.",
+    "Partie C : Étude d’un récepteur utilisant le circuit Si4688",
+    "Partie C1 : Étude du circuit d’alimentation",
+    "Problématique : On se propose de déterminer la conformité des circuits d’alimentation d’un récepteur utilisant le Si4688 dans le cadre d’un dépannage.",
+    "Partie C2 : Bus I2S",
+    "Problématique : caractériser, par la mesure, les signaux I2S échangés en condition de fonctionnement normal.",
+    "Partie C3 : interface microcontrôleur",
+    "Problématique : Valider une fonction logicielle assurant la communication entre le Si4688 et le microcontrôleur.",
+    "Partie sciences physiques :",
+    "Partie A : Étude de la liaison radio",
+    "Problématique : choisir une antenne de réception et son câble coaxial.",
+    "Partie B : Étude de l’interface d’antenne",
+    "Problématique : configurer le récepteur pour sélectionner la bande de fréquence RNT.",
+    "Partie C : Modulation de Radio Numérique Terrestre.",
+    "Problématique : déterminer et valider les performances de la modulation OFDM appliquée au DAB+"
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Étude de la liaison radio",
+    "Partie B : Étude de l’interface d’antenne",
+    "Partie C : Modulation de Radio Numérique Terrestre."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2022 - E4 - Métropole Sujet SNEC (pdf)",
+     "fichier": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/14725/14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+     "sha256": "67e1de59d6832ff00332e4143d934caf89ed6b67faba2ffc1bdf6fbd28de5382",
+     "octets": 23434399
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2022 - E4 - Métropole éléments de correction SNEC",
+     "fichier": "14725-bts-sn-2022-e4-metropole-elements-de-correction-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/14725/14725-bts-sn-2022-e4-metropole-elements-de-correction-snec.pdf",
+     "sha256": "7e7eec34d646e05e400219328754867e16313f720fc67c6681b80c140b6065cf",
+     "octets": 1776324
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2022 - E4 - Métropole Sujet SNEC (docx)",
+     "fichier": "14725-bts-sn-2022-e4-metropole-sujet-snec.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/14725/14725-bts-sn-2022-e4-metropole-sujet-snec.docx",
+     "sha256": "00d252d28fb0ba8c8c4e05efd8781a122a7a6c9341cdd8ce6f5e190718d7fee9",
+     "octets": 6944876
+    }
+   ],
+   "pieces_manquantes": [
+    "présentation et documents techniques en fichiers séparés (inclus dans le sujet ou absents)"
+   ],
+   "annale_adaptee": "SN22-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2021-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2021,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2021 Métropole Informatique et réseaux",
+   "reference_eduscol": "node/13736",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2021-metropole-informatique-et-reseaux",
+   "publie_le": "2021-09-13",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option A Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "La gestion durablea de l’énergie est aujourd’hui une question clé pour nos sociétés. Elle permet de minimiser la consommation d’énergie tout en optimisant le confort dans un bâtiment.",
+    "La Gestion Technique de Bâtiment (GTB) est un système de contrôle et de supervision installé dans des bâtiments tertiaires ou industriels.",
+    "La GTB permet de gérer les installations techniques telles que l'éclairage, le chauffage, la ventilation, la climatisation, les volets/stores ainsi que les installations de sécurité.",
+    "L’interface entre le système technique et l’utilisateur est assurée par un logiciel de supervision. Celui-ci peut être installé sur des serveurs distants (cloud) permettant ainsi un accès depuis un ordinateur de bureau ou un smartphone par un utilisateur autorisé.",
+    "L’un des principaux avantages de la GTB est l’optimisation des dépenses en énergie.",
+    "Le bâtiment support de l’étude est une agence commerciale d’un groupe mondial spécialisé dans les secteurs de l'énergie, de la santé, de l'industrie et du bâtiment. Il a été mis en service en 2014 et son domaine d’activité est le commerce de gros de matériel électrique.",
+    "L’étude se limitera au système permettant de gérer le chauffage, la ventilation et la climatisation (système CVC) ainsi qu’au réseau informatique de l’entreprise.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A. Analyse du système ;",
+    "Partie B. Serveur WEB OZW772 ;",
+    "Partie C. Gestion des utilisateurs et des sessions ;",
+    "Partie D. Réseau WIFI.",
+    "Partie E. Évolution du mode de communication avec le serveur OZW",
+    "Partie sciences physiques",
+    "Partie A : Mesure de la température d’une pièce ;",
+    "Partie B : Filtrage du signal numérique ;",
+    "Partie C : Détermination de la distance maximale entre l’ordinateur et le point d’accès Wifi ;",
+    "Partie D : Défaut sur la ligne de transmission et qualité de la transmission."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Mesure de la température d’une pièce ;",
+    "Partie B : Filtrage du signal numérique ;",
+    "Partie C : Détermination de la distance maximale entre l’ordinateur et le point d’accès Wifi ;",
+    "Partie D : Défaut sur la ligne de transmission et qualité de la transmission."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2021 - E4 - Métropole sujet SNIR (pdf)",
+     "fichier": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13736/13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+     "sha256": "1b51ce0208c87c0606126c655a0122aeb75056a359e01856579248093736c8cd",
+     "octets": 12987402
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2021 - E4 - Métropole éléments de correction",
+     "fichier": "13736-bts-sn-2021-e4-metropole-elements-de-correction.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13736/13736-bts-sn-2021-e4-metropole-elements-de-correction.pdf",
+     "sha256": "d4d0f7e57154554d2ea5c17ac1a03e21e80f36899567584740438cf9600ac7e4",
+     "octets": 12072130
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2021 - E4 - Métropole sujet SNIR.(docx)",
+     "fichier": "13736-bts-sn-2021-e4-metropole-sujet-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13736/13736-bts-sn-2021-e4-metropole-sujet-snir.docx",
+     "sha256": "d32351410e6c76bd3962650622465ccef2a260677dda636e8ca8b0cfbfe0456c",
+     "octets": 19457697
+    }
+   ],
+   "pieces_manquantes": [
+    "présentation et documents techniques en fichiers séparés (inclus dans le sujet ou absents)"
+   ],
+   "annale_adaptee": "SN21-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2021-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2021,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2021 Métropole Électronique et Communications",
+   "reference_eduscol": "node/13732",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2021-metropole-electronique-et-communications",
+   "publie_le": "2021-09-13",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et Communications",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Lorsque des véhicules de l’armée de terre ne sont pas utilisés, ni pour l’entraînement, ni sur des théâtres d’opérations, ils sont stockés dans des sites répartis sur tout le territoire français. Un site peut être un abri traditionnel ou une enceinte à hygrométrie contrôlée (EHC) dont l'hygrométrie et la température sont contrôlées.",
+    "Afin de garantir la bonne préservation du matériel militaire terrestre, le remisage des nouvelles générations de batteries dites étanches (jusqu’à huit sur un char Leclerc) requiert une maintenance préventive rigoureuse.",
+    "L’inconvénient de ces opérations de maintenance est qu’elles nécessitent des interventions humaines. Il existe un risque qu’elles ne soient pas toujours effectuées à temps pour des problèmes de disponibilité du personnel ou du matériel. Le résultat est que les matériels remisés peuvent se trouver indisponibles.",
+    "Une équipe de remisage gère l'entretien d'un ou de plusieurs sites de remisage. Elle ne dispose, au maximum, que de cinq dispositifs de maintien en charge des batteries par site.",
+    "Le besoin d'un outil de supervision a émergé. Cet outil permet d'optimiser l'utilisation des équipements de maintien en charge sur les divers matériels terrestres.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Mise en situation ;",
+    "Partie B : Passerelle-Détecteur de gaz (PDDG) ;",
+    "Partie C : Collecteur de Données EHC ;",
+    "Partie D : Alimentation autonome du collecteur.",
+    "Partie sciences physiques :",
+    "Partie A : mesure de la concentration de dihydrogène dans l’air.",
+    "Partie B : traitement numérique du signal ;",
+    "Partie C : transmission RF des données ;",
+    "Partie D : bilan de liaison."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : mesure de la concentration de dihydrogène dans l’air.",
+    "Partie B : traitement numérique du signal ;",
+    "Partie C : transmission RF des données ;",
+    "Partie D : bilan de liaison."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2021 - E4 - Métropole Sujet SNEC (pdf)",
+     "fichier": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13732/13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+     "sha256": "a8f75ebf572cea77817746ac9566bd8727fd56b1e74307bd130cfd99b5fefceb",
+     "octets": 12468846
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2021 - E4 - Métropole éléments de correction SNEC",
+     "fichier": "13732-bts-sn-2021-e4-metropole-elements-de-correction-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13732/13732-bts-sn-2021-e4-metropole-elements-de-correction-snec.pdf",
+     "sha256": "ef65d8a0871a82ae271c3523904b05f42754d35c5e3b1c730e123635bb9b32ba",
+     "octets": 13543852
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2021 - E4 - Métropole Sujet SNEC (docx)",
+     "fichier": "13732-bts-sn-2021-e4-metropole-sujet-snec.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/13732/13732-bts-sn-2021-e4-metropole-sujet-snec.docx",
+     "sha256": "de35a2b4fe846b9282db24c19816cdb867000aa763513359ba53851fe992e1f8",
+     "octets": 12385824
+    }
+   ],
+   "pieces_manquantes": [
+    "présentation et documents techniques en fichiers séparés (inclus dans le sujet ou absents)"
+   ],
+   "annale_adaptee": "SN21-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2020-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2020,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2020 Métropole Informatique et réseaux",
+   "reference_eduscol": "node/12830",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2020-metropole-informatique-et-reseaux",
+   "publie_le": "2020-12-08",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option A Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "La transition énergétique dans le domaine du transport passe de plus en plus par l’acquisition d’un véhicule électrique, notamment pour les déplacements urbains.",
+    "L’installation de bornes de recharge en nombre suffisant devient une nécessité pour beaucoup de communes en France.",
+    "Les systèmes de recharge sont basés sur un paiement après création d’un compte client. Le client possède alors une carte sans contact RFID.",
+    "Pour les clients occasionnels, un système de paiement via un QRCode et un Smartphone est aussi possible. Le QRcode permet d’identifier la borne de recharge et d’accéder à un site de paiement en ligne.",
+    "Un système de recharge est composé :",
+    "de bornes de recharge ;",
+    "d’un coffret de gestion de la grappe de bornes ;",
+    "d’un Serveur de Supervision du système de recharge.",
+    "L’étude proposée porte sur la communication entre une borne de recharge, le coffret de gestion et le système de supervision.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A. Analyse et spécifications.",
+    "Partie B. Architecture.",
+    "Partie C. Conception et réalisation – C++.",
+    "Partie D. Supervision de système de recharge - Base de données SQL.",
+    "Partie E. Communication Bornes – Supervision.",
+    "Partie F. Réseau.",
+    "Partie sciences physiques",
+    "Partie A : communication entre les bornes de recharge de véhicules électriques.",
+    "Partie B : contrôle de la tension délivrée par une borne de recharge."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : communication entre les bornes de recharge de véhicules électriques.",
+    "Partie B : contrôle de la tension délivrée par une borne de recharge."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2020 - E4 - Métropole présentation SNIR",
+     "fichier": "12830-bts-sn-2020-e4-metropole-presentation-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-presentation-snir.pdf",
+     "sha256": "f50aed08590df195e98f0bf6ccb954b5e4684e770c3486c99c0fe911d6b88307",
+     "octets": 631242
+    },
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Métropole sujet SNIR (pdf)",
+     "fichier": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+     "sha256": "17f0d1d69043645673462be12a0c8066672dca996dca7d7b94b561e3a440edd8",
+     "octets": 2946695
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2020 - E4 - Métropole documents techniques SNIR",
+     "fichier": "12830-bts-sn-2020-e4-metropole-documents-techniques-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-documents-techniques-snir.pdf",
+     "sha256": "2766b6a7e78556e47997bdde672b4b3dac6c93015156cbc63660885e227765cb",
+     "octets": 21793515
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2020 - E4 - Métropole partie pro documents réponses SNIR",
+     "fichier": "12830-bts-sn-2020-e4-metropole-partie-pro-documents-reponses-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-partie-pro-documents-reponses-snir.pdf",
+     "sha256": "1b69ff9407cf36a655c9a0ab202bd77dfd4dfd9aa021d454877c5ff749ba6adb",
+     "octets": 1617664
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2020 - E4 - Métropole partie Physique documents réponses SNIR",
+     "fichier": "12830-bts-sn-2020-e4-metropole-partie-physique-documents-reponses-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-partie-physique-documents-reponses-snir.pdf",
+     "sha256": "750ddd18af422826a2b9d83f158135a9d4e218b0187010d9d0083e5c9b1e821d",
+     "octets": 42162
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2020 - E4 - Métropole partie Physique documents réponses SNIR",
+     "fichier": "12830-bts-sn-2020-e4-metropole-partie-physique-documents-reponses-snir_0.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-partie-physique-documents-reponses-snir_0.pdf",
+     "sha256": "750ddd18af422826a2b9d83f158135a9d4e218b0187010d9d0083e5c9b1e821d",
+     "octets": 42162
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2020 - E4 - Métropole éléments de correction SNIR",
+     "fichier": "12830-bts-sn-2020-e4-metropole-elements-de-correction-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-elements-de-correction-snir.pdf",
+     "sha256": "4fc2b67ef28acef329d4a7bde4ba3e784de3ad3ac3ebcdb8b7fca331a93f3730",
+     "octets": 4063577
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Métropole sujet SNIR (docx)",
+     "fichier": "12830-bts-sn-2020-e4-metropole-sujet-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12830/12830-bts-sn-2020-e4-metropole-sujet-snir.docx",
+     "sha256": "b23f03088c52b442b21396d21587a3689443b31f9b21c0b983656764eebb8d40",
+     "octets": 8681967
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN20-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2020-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2020,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2020 Métropole Électronique et Communications",
+   "reference_eduscol": "node/12836",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2020-metropole-electronique-et-communications-0",
+   "publie_le": "2020-12-09",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et Communications",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Le transit des conteneurs au niveau mondial nécessite un repérage constant de la position de chaque conteneur.",
+    "Cette géolocalisation des conteneurs est suivie à travers une base de données mondiale.",
+    "Lors de son passage par un port maritime, une fois déchargé, le conteneur est repéré sur le terre-plein par lequel il transite. Ce repérage est effectué grâce à la connaissance de la position des engins de manutention portuaire, tels les cavaliers.",
+    "En association avec la base de données mondiale, lors de l’arrivée d’un navire porte-conteneurs, un serveur (poste de coordination) traite les conteneurs à décharger ou à charger, suit les positions instantanées des cavaliers, coordonne les déplacements de chaque conteneur sur le terre-plein, et guide les conducteurs de cavaliers sur les mouvements à assurer.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Repérage des mouvements des conteneurs par GPS.",
+    "Partie B : Configuration du réseau local du cavalier.",
+    "Partie C : Contrôle du déplacement à travers le réseau Ethernet.",
+    "Partie D : Acquisition des coordonnées de géolocalisation.",
+    "Partie E : Évolution du contrôleur d’accès.",
+    "Partie sciences physiques :",
+    "Partie A : Correction de l’erreur de Géolocalisation.",
+    "Partie B : Configuration d’un simulateur d’émission GPS.",
+    "Partie C : Suppression des vibrations."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Correction de l’erreur de Géolocalisation.",
+    "Partie B : Configuration d’un simulateur d’émission GPS.",
+    "Partie C : Suppression des vibrations."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2020 - E4 - Métropole présentation SNEC",
+     "fichier": "12836-bts-sn-2020-e4-metropole-presentation-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12836/12836-bts-sn-2020-e4-metropole-presentation-snec.pdf",
+     "sha256": "e188a15368c24c0b7e736595c7946c2bf0d6691a898e36cb02d1e1500080a700",
+     "octets": 2341621
+    },
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Métropole sujet SNEC (pdf)",
+     "fichier": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12836/12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+     "sha256": "0a722555c7bb26b8ebd0cf685009db2b6dd7c2722ae96db90ffdc186a2119d04",
+     "octets": 2625647
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2020 - E4 - Métropole documents techniques SNEC",
+     "fichier": "12836-bts-sn-2020-e4-metropole-documents-techniques-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12836/12836-bts-sn-2020-e4-metropole-documents-techniques-snec.pdf",
+     "sha256": "2c1d3c100eac1961aee3c087cfe9047f4d763d70ca7bee3f069da7eb2493dea9",
+     "octets": 10191082
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2020 - E4 - Métropole partie pro documents réponses SNEC",
+     "fichier": "12836-bts-sn-2020-e4-metropole-partie-pro-documents-reponses-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12836/12836-bts-sn-2020-e4-metropole-partie-pro-documents-reponses-snec.pdf",
+     "sha256": "54357bc66b4df61eccc39be59dddfe7e030fca917dd9cb584227cda104897245",
+     "octets": 3205726
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2020 - E4 - Métropole partie physique documents réponses SNEC",
+     "fichier": "12836-bts-sn-2020-e4-metropole-partie-physique-documents-reponses-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12836/12836-bts-sn-2020-e4-metropole-partie-physique-documents-reponses-snec.pdf",
+     "sha256": "839afdd39037710961d19263f83246e039439597e2ae07562bf2a7ffa66f0019",
+     "octets": 4619422
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2020 - E4 - Métropole éléments de correction SNEC",
+     "fichier": "12836-bts-sn-2020-e4-metropole-elements-de-correction-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12836/12836-bts-sn-2020-e4-metropole-elements-de-correction-snec.pdf",
+     "sha256": "12989b8b308e3c7887d69d6a38608f36db764f69fb82f62cfdf25e8c0b9f9a73",
+     "octets": 12083745
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Métropole sujet SNEC (docx)",
+     "fichier": "12836-bts-sn-2020-e4-metropole-sujet-snec.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12836/12836-bts-sn-2020-e4-metropole-sujet-snec.docx",
+     "sha256": "8ccb34500b28bddc2a38e3d8278cc9c1c132739e06e10610f3cebd1b2fe67572",
+     "octets": 2806972
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": null,
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2020-NC",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2020,
+   "lieu": "Nouvelle-Calédonie",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2020 Nouvelle Calédonie Informatique et réseaux",
+   "reference_eduscol": "node/12831",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2020-nouvelle-caledonie-informatique-et-reseaux",
+   "publie_le": "2020-12-08",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option A Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Le système étudié permet à un laboratoire de santé d'effectuer des travaux de recherche liés à la périnatalité et aux risques toxiques. Au sein de ce laboratoire, des chercheurs réalisent des thèses sur la problématique de l'exposition de rats aux champs électriques de types radiofréquences (téléphonie mobile). Ce laboratoire se situe dans un hôpital.",
+    "On désire évaluer les réponses physiologiques d’adaptation ou d’évitement de rats exposés aux ondes radiofréquences de type antenne relais.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Analyse du système.",
+    "Partie B : Pilotage du générateur radiofréquence et du commutateur d'antennes.",
+    "Partie C : Dialogue entre les capteurs PIR et l'ordinateur d’expérimentation.",
+    "Partie D : Implémentation de la classe principale de l’application.",
+    "Partie E : Étude de l’infrastructure réseau de l’hôpital.",
+    "Partie F : Mise en place d’un serveur de stockage.",
+    "Partie sciences physiques",
+    "Partie A : validation de l’ensemble « Générateur – Commutateur ».",
+    "Partie B : émission des ondes par les antennes.",
+    "Partie C : détection de présence par capteur infrarouge et transmission de données.",
+    "Partie D : visualisation du rat à l’aide d’une caméra infrarouge."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : validation de l’ensemble « Générateur – Commutateur ».",
+    "Partie B : émission des ondes par les antennes.",
+    "Partie C : détection de présence par capteur infrarouge et transmission de données.",
+    "Partie D : visualisation du rat à l’aide d’une caméra infrarouge."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie présentation SNIR",
+     "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-presentation-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12831/12831-bts-sn-2020-e4-nouvelle-caledonie-presentation-snir.pdf",
+     "sha256": "baa8bf5420053bdac31926b5c977c53cd91735b77eb3b5a95d4cd6b50574b392",
+     "octets": 633564
+    },
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie sujet SNIR (pdf)",
+     "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12831/12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+     "sha256": "5a56c243b5d8c0b91a0244a543805a7bf384fc26922a979490bd5d634b44761c",
+     "octets": 10346701
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie documents techniques SNIR",
+     "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-documents-techniques-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12831/12831-bts-sn-2020-e4-nouvelle-caledonie-documents-techniques-snir.pdf",
+     "sha256": "c198a8fd5c202a0372315fb7b3359b80f5ba2093655deca07fa6a8c5f26a0c16",
+     "octets": 3668608
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie partie pro documents réponses SNIR",
+     "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-partie-pro-documents-reponses-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12831/12831-bts-sn-2020-e4-nouvelle-caledonie-partie-pro-documents-reponses-snir.pdf",
+     "sha256": "63016bb2260179f77bb95c13c83654fd3014cc739c04513630c2a321cb51c183",
+     "octets": 1131743
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie partie Physique documents réponses SNIR",
+     "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-partie-physique-documents-reponses-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12831/12831-bts-sn-2020-e4-nouvelle-caledonie-partie-physique-documents-reponses-snir.pdf",
+     "sha256": "80f68356400658477d64cb9667dd7bf57c68560686a078560833b05c3f0dcd7a",
+     "octets": 17954
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie éléments de correction SNIR",
+     "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-elements-de-correction-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12831/12831-bts-sn-2020-e4-nouvelle-caledonie-elements-de-correction-snir.pdf",
+     "sha256": "7edd5a873d6f5330f2c667bf063f5f6d42374eafdd71e8827bb43e22a4e7147f",
+     "octets": 3544807
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie sujet SNIR (docx)",
+     "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12831/12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.docx",
+     "sha256": "9d0f6ad5a9f72fc61669953f095862c5278d54994fa6f68a227c9a26822dd917",
+     "octets": 11157039
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN20-IR-NC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2020-NC",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2020,
+   "lieu": "Nouvelle-Calédonie",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2020 Nouvelle Calédonie Électronique et Communications",
+   "reference_eduscol": "node/12832",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2020-nouvelle-caledonie-electronique-et-communications",
+   "publie_le": "2020-12-08",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et Communications",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Dans le cadre de recherches en astronomie, les techniciens et les ingénieurs du laboratoire Lagrange de l’université de Nice ont besoin de fabriquer des pièces en plastique sur lesquelles sont fixés des instruments d’optique.",
+    "Ces pièces réalisées par impression 3D peuvent se déformer selon les variations des caractéristiques de l’environnement (température, pression, humidité), ce qui peut entraîner le non-respect du cahier des charges.",
+    "La fabrication est réalisée dans une salle blanche (cf. figure A) dans laquelle une soufflerie permet de contrôler la pression, température et l’humidité de l’atmosphère. Cette salle est munie de capteurs et d’afficheurs.",
+    "L’objet de cette étude est de caractériser le système de soufflerie permettant de générer un flux d’air aux propriétés respectant le cahier des charges de fabrication.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A : Mise en situation.",
+    "Partie B : Régulation de la pression.",
+    "Partie C : Régulation de la température et de l’humidité.",
+    "Partie D : La supervision.",
+    "Partie sciences physiques",
+    "Partie A : Conditionnement du signal de surpression.",
+    "Partie B : Numérisation de la mesure de pression.",
+    "Partie C : Asservissement de pression."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Conditionnement du signal de surpression.",
+    "Partie B : Numérisation de la mesure de pression.",
+    "Partie C : Asservissement de pression."
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie présentation SNEC (pdf)",
+     "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-presentation-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12832/12832-bts-sn-2020-e4-nouvelle-caledonie-presentation-snec.pdf",
+     "sha256": "963c459a2994fecbca5df2e72901f80f410ccf8b712d37870e9e9caba06fd83e",
+     "octets": 5729582
+    },
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie sujet SNEC (pdf)",
+     "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12832/12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+     "sha256": "5b3d55bf26e47445a5f6622e4fc13577a1d0b4a89bf3664bbbb33a61f495371f",
+     "octets": 2697056
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie documents technniques SNEC",
+     "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-documents-technniques-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12832/12832-bts-sn-2020-e4-nouvelle-caledonie-documents-technniques-snec.pdf",
+     "sha256": "d270d713dd575badd688da2821ce0622e0f20e8776d0369832c3c0ac50aa1ecb",
+     "octets": 9846934
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie partie pro documents réponses SNEC",
+     "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-partie-pro-documents-reponses-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12832/12832-bts-sn-2020-e4-nouvelle-caledonie-partie-pro-documents-reponses-snec.pdf",
+     "sha256": "5ecc751e03ea3d134d77647587d90ad30161ffb2e1664e0f87f30834000e0bbf",
+     "octets": 14868956
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie partie physique documents réponses SNEC",
+     "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-partie-physique-documents-reponses-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12832/12832-bts-sn-2020-e4-nouvelle-caledonie-partie-physique-documents-reponses-snec.pdf",
+     "sha256": "215b01a4371bc961fd09f7f060aa92f22afd6acaecf0aaa498962efc787209b0",
+     "octets": 504993
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie éléments de correction SNEC",
+     "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-elements-de-correction-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12832/12832-bts-sn-2020-e4-nouvelle-caledonie-elements-de-correction-snec.pdf",
+     "sha256": "862522a1ce2c844edebc11c324f1b911699e8e1d5ef96ea508cfe71d4edeca38",
+     "octets": 2507900
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2020 - E4 - Nouvelle Calédonie sujet SNEC (docx)",
+     "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12832/12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.docx",
+     "sha256": "2f226370e2c9be55416e9c3c5360ae0e5295138efd5be3259b1761e81ed9bdbe",
+     "octets": 5747525
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN20-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2019-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2019,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2019 Informatique et réseaux",
+   "reference_eduscol": "node/11604",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2019-informatique-et-reseaux",
+   "publie_le": "2019-09-25",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option A Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "La société Airbus a mandaté la société Sopra-Steria afin de développer un système permettant de géolocaliser ses avions lorsqu'ils sont parqués, que leur alimentation est totalement coupée et qu’ils ne communiquent donc plus avec la tour de contrôle. Airbus souhaite proposer ce service de géolocalisation aux aéroports afin qu’ils puissent cartographier de manière précise la position des avions sur le tarmac. Ainsi ils seront en mesure d’améliorer le suivi des avions, d’optimiser la gestion des places de parking et de définir le meilleur chemin pour déplacer l’avion en fonction de son poids et de ses dimensions.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A. Analyse des exigences du système",
+    "Partie B. Optimisation de la flamme",
+    "Partie C. Amélioration du système",
+    "Partie D. Évolution de la base de données du cloud Airbus",
+    "Partie E. Circulation de l'information depuis le cloud Airbus",
+    "Partie F. Analyse de l'application de filtrage sur le serveur de l'aéroport",
+    "Partie sciences physiques",
+    "Partie A : Étude du givre",
+    "Partie B : Filtrage des données issues du capteur",
+    "Partie C : Localisation de l'avion",
+    "Partie D : Autonomie de la flamme"
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Étude du givre",
+    "Partie B : Filtrage des données issues du capteur",
+    "Partie C : Localisation de l'avion",
+    "Partie D : Autonomie de la flamme"
+   ],
+   "competences_annoncees": [
+    "C3. Concevoir",
+    "C3.2 Analyser et compléter un dossier de spécifications techniques.",
+    "C3.4 Valider le choix d’une architecture matérielle/logicielle.",
+    "C3.7 Contribuer à la modélisation de tout ou partie d’un produit.",
+    "C7. Maintenir",
+    "C7.2 Proposer des corrections ou des améliorations."
+   ],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2019- E4 - Présentation SNIR",
+     "fichier": "11604-bts-sn-2019-e4-presentation-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11604/11604-bts-sn-2019-e4-presentation-snir.pdf",
+     "sha256": "d17c589edb673108f193d74ff9aa47e2ab2ebe15234b2fea96d53b5d9cd85196",
+     "octets": 2249257
+    },
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2019- E4 - sujet SNIR (pdf)",
+     "fichier": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11604/11604-bts-sn-2019-e4-sujet-snir.pdf",
+     "sha256": "8e07be64c3645e23da9980201d99e4420329a2c21da07049c9de1c512d1c264d",
+     "octets": 666620
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2019- E4 - documents techniques SNIR",
+     "fichier": "11604-bts-sn-2019-e4-documents-techniques-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11604/11604-bts-sn-2019-e4-documents-techniques-snir.pdf",
+     "sha256": "26d32208df6fdc294ae8d191fe5b78d46a66ed6a0950f0d0c5bc9d359e7bb66c",
+     "octets": 5974865
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2019- E4 - partie pro documents réponses SNIR",
+     "fichier": "11604-bts-sn-2019-e4-partie-pro-documents-reponses-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11604/11604-bts-sn-2019-e4-partie-pro-documents-reponses-snir.pdf",
+     "sha256": "5cde8531ba33c7c7048fb6427b067e44259603f11ce5d940893c8b76a07385d8",
+     "octets": 1788978
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2019- E4 - partie Physique documents réponses SNIR",
+     "fichier": "11604-bts-sn-2019-e4-partie-physique-documents-reponses-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11604/11604-bts-sn-2019-e4-partie-physique-documents-reponses-snir.pdf",
+     "sha256": "523fdede78492fe13e31d58f7b284007f1e52b751ff14b71b0a39046d99fb46d",
+     "octets": 217462
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2019- E4 - éléments de correction SNIR",
+     "fichier": "11604-bts-sn-2019-e4-elements-de-correction-snir.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11604/11604-bts-sn-2019-e4-elements-de-correction-snir.pdf",
+     "sha256": "bc9290f08dac0ea5ea6f70483e0d064a149c80af0f7295f18ee0cd04762ea0b8",
+     "octets": 13952139
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2019- E4 - sujet SNIR (docx)",
+     "fichier": "11604-bts-sn-2019-e4-sujet-snir.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11604/11604-bts-sn-2019-e4-sujet-snir.docx",
+     "sha256": "610aab9dfee02d202c684e6fd369676afb679f4f88e289edf77295654770c9b3",
+     "octets": 1212618
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN19-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2019-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2019,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2019 Électronique et communication",
+   "reference_eduscol": "node/11602",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2019-electronique-et-communication",
+   "publie_le": "2019-09-25",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et communication",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "L'objet étudié est un système de vidéo-surveillance d'un avion sur un aéroport. Un détecteur laser (ALS) balaie la zone à surveiller et compare le signal réfléchi avec une référence. Lorsqu’une différence est détectée, le dispositif LaserBoard envoie les coordonnées de la cible à une caméra dôme PTZ (Pan Tilt Zoom) située sur le toit du bâtiment de supervision. La caméra transmet l'image de l'intrus à un PC situé dans la salle de supervision.",
+    "Travail demandé",
+    "Domaine Professionnel",
+    "Partie A : Définition de l'architecture matérielle système.",
+    "Partie B : Communication détecteur laser - LaserBoard.",
+    "Partie C : Communication LaserBoard - caméra dôme.",
+    "Partie D : Caméra secteur.",
+    "Domaine sciences physiques",
+    "Partie A : Amélioration du fonctionnement de la détection du Laser ALS.",
+    "Partie B : Analyse de la liaison RS485 filaire entre le détecteur Laser et la caméra.",
+    "Partie C : Remplacement de la liaison filaire par un module radio"
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Amélioration du fonctionnement de la détection du Laser ALS.",
+    "Partie B : Analyse de la liaison RS485 filaire entre le détecteur Laser et la caméra.",
+    "Partie C : Remplacement de la liaison filaire par un module radio"
+   ],
+   "competences_annoncees": [],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "BTS SN 2019- E4 - Présentation SNEC",
+     "fichier": "11602-bts-sn-2019-e4-presentation-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11602/11602-bts-sn-2019-e4-presentation-snec.pdf",
+     "sha256": "6433abab8be29e87be069a1e765876cda8e171ccc38ebffa8adfb889a855bfc2",
+     "octets": 1918052
+    },
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2019- E4 - sujet SNEC (pdf)",
+     "fichier": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11602/11602-bts-sn-2019-e4-sujet-snec.pdf",
+     "sha256": "4d6e8c46cc2301fbe86e322d405cec9e7c092f81f1d99b55834dc10ffcab47d5",
+     "octets": 548293
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN 2019- E4 - documents techniques SNEC",
+     "fichier": "11602-bts-sn-2019-e4-documents-techniques-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11602/11602-bts-sn-2019-e4-documents-techniques-snec.pdf",
+     "sha256": "4d90c2e9e6fb3fff230a7a49ce274e1a9f21810f045f1a10265e5598daf7af21",
+     "octets": 6304958
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "BTS SN 2019- E4 - partie pro documents réponses SNEC",
+     "fichier": "11602-bts-sn-2019-e4-partie-pro-documents-reponses-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11602/11602-bts-sn-2019-e4-partie-pro-documents-reponses-snec.pdf",
+     "sha256": "1b16c68516a94c040de854ed04746a2012c59c679df9b6dd87da5b2a774d71c8",
+     "octets": 306378
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "BTS SN 2019- E4 - partie physique documents réponses SNEC",
+     "fichier": "11602-bts-sn-2019-e4-partie-physique-documents-reponses-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11602/11602-bts-sn-2019-e4-partie-physique-documents-reponses-snec.pdf",
+     "sha256": "13840e122a5555de0824e3b380544d3fb29d5786eedc9bf7e0d87a9330014335",
+     "octets": 1731582
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN 2019- E4 - éléments de correction SNEC",
+     "fichier": "11602-bts-sn-2019-e4-elements-de-correction-snec.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11602/11602-bts-sn-2019-e4-elements-de-correction-snec.pdf",
+     "sha256": "dc775994c7128cfd45535bc4a6aeecfe4775e165d889100f437ca128743f57f7",
+     "octets": 1554217
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN 2019- E4 - sujet SNEC (docx)",
+     "fichier": "11602-bts-sn-2019-e4-sujet-snec.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/11602/11602-bts-sn-2019-e4-sujet-snec.docx",
+     "sha256": "f6332a84b30dad2f3d4bdbe74aa27fd090341a31347145cca6789104e4f2c160",
+     "octets": 1160707
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN19-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2018-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2018,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2018 Informatique et réseaux",
+   "reference_eduscol": "node/10176",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2018-informatique-et-reseaux",
+   "publie_le": "2018-09-11",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Le SPC Artois-Picardie est basé à Lille, au sein de la Direction Régionale de l'Environnement de l'Aménagement et du Logement (DREAL). Il collecte les données d'une centaine de stations de mesures réparties sur 11 bassins.",
+    "Les stations sont implantées au bord des rivières. Elles sont équipées d'un ou de plusieurs capteurs pour mesurer le niveau d'eau, la quantité de précipitations, etc. Le débit de la rivière est calculé à partir du niveau d'eau grâce à une courbe de tarage établie par les hydrologues.",
+    "La surveillance des débits des affluents, la quantité de précipitations et les prévisions météorologiques permettent d'anticiper les crues en aval.",
+    "Travail demandé",
+    "Partie Professionnelle :",
+    "Partie A. Spécifications : Les cas d'utilisation",
+    "Partie B. Analyse : Choix d'un capteur de niveau d'eau",
+    "Partie C. Conception : Codage du système numérique de la station de mesures",
+    "Partie D. Intégration : Service Web de collecte",
+    "Partie E. Déploiement Architecture réseau de la DREAL",
+    "Partie sciences physiques",
+    "Partie A : détermination du nombre maximal de messages envoyés par jour",
+    "Partie B : caractéristiques de la modulation employée",
+    "Partie C : détermination de la portée de transmission",
+    "Partie D : synthèse : validation du réseau Sigfox"
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : détermination du nombre maximal de messages envoyés par jour",
+    "Partie B : caractéristiques de la modulation employée",
+    "Partie C : détermination de la portée de transmission",
+    "Partie D : synthèse : validation du réseau Sigfox"
+   ],
+   "competences_annoncees": [],
+   "pieces": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN IR 2018 E4 sujet (pdf)",
+     "fichier": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10176/10176-bts-sn-ir-2018-e4-sujet.pdf",
+     "sha256": "3812d6062f1d89d44b27d05d1525aa029df53b890c75f405b8c0dcf08a13cb02",
+     "octets": 1907320
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN IR 2018 E4.documentation technique",
+     "fichier": "10176-bts-sn-ir-2018-e4documentation-technique.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10176/10176-bts-sn-ir-2018-e4documentation-technique.pdf",
+     "sha256": "8a276a85f9d12d22af63699faac43f87d80bb702b9c09d2ddd6039cc104fb966",
+     "octets": 2274216
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN IR 2018 E4_elements correction",
+     "fichier": "10176-bts-sn-ir-2018-e4-elements-correction.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10176/10176-bts-sn-ir-2018-e4-elements-correction.pdf",
+     "sha256": "de1af6aa27467e53af1c51b2139e2b751d5b651ed43ee91c910249d2936d3a4c",
+     "octets": 912604
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN IR 2018 E4 sujet (docx)",
+     "fichier": "10176-bts-sn-ir-2018-e4-sujet.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10176/10176-bts-sn-ir-2018-e4-sujet.docx",
+     "sha256": "b895f2ab46e10c0eb0241b295e359e6145eb824122166dffbe78a9d06506bd2e",
+     "octets": 2419469
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN18-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2018-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2018,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2018 Électronique et communication",
+   "reference_eduscol": "node/10174",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2018-electronique-et-communication",
+   "publie_le": "2018-09-10",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et communication",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Pour faire des économies d'énergie , une ville de 34 000 habitants veut moderniser son éclairage urbain. Pour cela, elle va changer le type d'ampoule et utiliser du matériel spécialisé avec lequel on peut moduler la puissance d'éclairage en fonction des horaires, des jours (semaine ou week-end) et des saisons. De plus, la nouvelle installation permettra de suivre la consommation en énergie et alertera les services techniques lors de dysfonctionnements. Au total, 3 000 points lumineux sont répartis dans les différentes rues de cette ville.",
+    "Travail demandé",
+    "Domaine Professionnel",
+    "Partie A : Évaluer les économies réalisables et l'intérêt de l'installation.",
+    "Partie B : Proposer une architecture matérielle permettant de réaliser la gestion de l'éclairage urbain dans une partie de la ville.",
+    "Partie C : Étude de la communication CAN entre I'Augier-Box et le Compacto II.",
+    "Partie D : Intégrer des lampadaires autonomes existants dans l'installation.",
+    "Partie E : Étude de la passerelle de communication.",
+    "Domaine sciences physiques",
+    "Partie A : Remplacer les lampes des lampadaires pour un meilleur confort visuel",
+    "Partie B : Transmission radio par modulation LoRa.",
+    "Partie C : Bilan de liaison des modulations LoRa"
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Remplacer les lampes des lampadaires pour un meilleur confort visuel",
+    "Partie B : Transmission radio par modulation LoRa.",
+    "Partie C : Bilan de liaison des modulations LoRa"
+   ],
+   "competences_annoncees": [],
+   "pieces": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN EC 2018 E4 sujet (pdf)",
+     "fichier": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10174/10174-bts-sn-ec-2018-e4-sujet.pdf",
+     "sha256": "55fb29acc08b8dd15f36645a4cb8d1b1fcd967a38ebbfaaae9b8ca9f2c0d75fe",
+     "octets": 3484110
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "BTS SN EC 2018 E4.documentation technique",
+     "fichier": "10174-bts-sn-ec-2018-e4documentation-technique.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10174/10174-bts-sn-ec-2018-e4documentation-technique.pdf",
+     "sha256": "b456092bb1b5debf128a1cac5fe332bb8b03d951f004030fb02063727fa4e3a8",
+     "octets": 2899845
+    },
+    {
+     "type": "corrige",
+     "intitule": "BTS SN EC 2018 E4_elements correction",
+     "fichier": "10174-bts-sn-ec-2018-e4-elements-correction.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10174/10174-bts-sn-ec-2018-e4-elements-correction.pdf",
+     "sha256": "8ab25a2bfc6547b6496fd96accd972691e711947f2d7dfbe5caa619d27198928",
+     "octets": 1116838
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "sujet",
+     "intitule": "BTS SN EC 2018 E4 sujet (docx)",
+     "fichier": "10174-bts-sn-ec-2018-e4-sujet.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/10174/10174-bts-sn-ec-2018-e4-sujet.docx",
+     "sha256": "ab6f2f6eade6a4e97c551243d1dd6ab799d107920389567ab910163bd3c046ca",
+     "octets": 1165589
+    }
+   ],
+   "pieces_manquantes": [],
+   "annale_adaptee": "SN18-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2017-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2017,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2017 Informatique et réseaux",
+   "reference_eduscol": "node/9562",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2017-informatique-et-reseaux",
+   "publie_le": "2018-01-17",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Cette étude porte sur la supervision d’une production d'énergie électrique photovoltaïque, produite sur le toit d'un train régional. Le train est mis en service par une grande compagnie ferroviaire nationale, associée à la région « Pays de la Loire ».",
+    "Cette production d'électricité permet d'alimenter le système d'éclairage à bord du train et le réseau électrique utilisés par les voyageurs (ordinateur portable, tablette, téléphone...), via les prises électriques à bord du train.",
+    "L'objectif de ce système est de minimiser la consommation d'énergie en provenance du réseau d'alimentation ferroviaire standard. Attention, il ne s'agit pas ici d'alimenter la propulsion du train avec l'énergie produite par les panneaux solaires. Ceci est tout à fait impossible !",
+    "Partie Professionnelle :",
+    "Partie A. Analyse du contexte",
+    "Présentation et définition su système",
+    "Partie B. Étude du système de supervision de la production d’énergie",
+    "L'objectif de cette partie est d’analyser et de compléter la spécification technique du système de supervision, notamment à travers la modélisation UML.",
+    "Partie C.Étude de la communication entre le MPPT et le système de supervision",
+    "L'objectif de cette partie est de valider l’architecture de communication sur le bus CAN entre le MPPT et le système de supervision.",
+    "Partie D. Étude des services d'acquisition et de stockage des informations",
+    "Cette partie concerne le processus d’acquisition des mesures de production par le système de supervision et leur enregistrement dans la base de données.",
+    "Partie E. Étude du réseau",
+    "L’objectif de cette partie est de valider l’architecture du réseau.",
+    "Partie sciences physiques",
+    "Partie A : Étude des paramètres influençant le rendement d’un panneau photovoltaïque.",
+    "Partie B : Étude des paramètres permettant la sélection du canal Wi-Fi.",
+    "Partie C : Caractérisation d’une liaison Wi-Fi."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Étude des paramètres influençant le rendement d’un panneau photovoltaïque.",
+    "Partie B : Étude des paramètres permettant la sélection du canal Wi-Fi.",
+    "Partie C : Caractérisation d’une liaison Wi-Fi."
+   ],
+   "competences_annoncees": [],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 1 - Présentation (PDF)",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-1-presentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-1-presentation.pdf",
+     "sha256": "210b254976d0338ad01689afc515086b00368a0b521b2c986335de7c6b5aa3e1",
+     "octets": 1234994
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 6 partie 1 éléments de correction",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-6-partie-1-elements-de-corection.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-6-partie-1-elements-de-corection.pdf",
+     "sha256": "98f9a5a395ba739039b9b09bccbf399bbe0d746e1cdcd4b2ebb42cf8b6b4a822",
+     "octets": 1661216
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 6 partie 2 éléments de correction",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-6-partie-2-elements-de-corection.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-6-partie-2-elements-de-corection.pdf",
+     "sha256": "8f99e003f7e2f1bcc5c3b14e7aedb3a26c549dfa72da980c5d86ac7de8dab8c8",
+     "octets": 297027
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 1 - Présentation (DOCX)",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-1-presentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-1-presentation.docx",
+     "sha256": "64c787c8e980438e1a9d8941f39c4ae075082f3073f49da3304d8d402cda8cdb",
+     "octets": 1466321
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 2 - Partie 1 Domaine professionnel",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-2-partie-1-domaine-professionnel.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-2-partie-1-domaine-professionnel.docx",
+     "sha256": "d56c7e606ed444b470fdd279955eba0f13f57d172bca8bbd07acb72a37aafb69",
+     "octets": 8245879
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 3 - Partie 1 Documents réponse",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-3-partie-1-documents-reponse.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-3-partie-1-documents-reponse.docx",
+     "sha256": "cf8060c17f0a59512e7fdf65ad21cd0d93967498ec3a77b0023c98d72436474e",
+     "octets": 2849384
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 4 - Partie 2 Sciences physiques",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.docx",
+     "sha256": "3d5d5f6a4986bdec2d215412b04f537eae1cb7951a2661a563838530fd0c604c",
+     "octets": 513953
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "Épreuve E4 BTS SN IR 2017 - 5 - Documentation",
+     "fichier": "9562-epreuve-e4-bts-sn-ir-2017-5-documentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9562/9562-epreuve-e4-bts-sn-ir-2017-5-documentation.docx",
+     "sha256": "22ae62b8b43fbd554c3cf51b774d648c3ac26c06d6c6d429b3db9d8ee2e6c933",
+     "octets": 422005
+    }
+   ],
+   "pieces_manquantes": [
+    "sujet de physique en PDF (disponible en DOCX)"
+   ],
+   "annale_adaptee": "SN17-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2017-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2017,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2017 Électronique et communication",
+   "reference_eduscol": "node/9564",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2017-electronique-et-communication",
+   "publie_le": "2018-01-17",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et communication",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Toutes les usines hydroélectriques utilisent une chute d’eau plus ou moins importante. Il est primordial que la sécurité des sites soit garantie en continu. En cas de perte de contrôle ou d’ouverture des vannes, la vague d’eau générée par cet ouvrage pourrait être dangereuse pour la population. Cela engendre que la sécurité de l’usine est prioritaire sur la production en électricité.",
+    "Le diagramme d’exigences résume les différentes contraintes incendies liées à ce type d'installation.",
+    "L’objectif est d’être informé le plus rapidement possible du départ de feu et de pouvoir le situer dans l’usine afin d’identifier rapidement la zone sur laquelle intervenir.",
+    "Travail demandé",
+    "Domaine Professionnel",
+    "Partie A. Définition de l'architecture matérielle du système",
+    "Partie B. Étude d'un capteur de détection de feu",
+    "Partie C. Transmission sur réseau LonWorks",
+    "Domaine sciences physiques",
+    "Partie A : capteur infrarouge de détection de flamme.",
+    "Partie B : suppression de fausses alertes.",
+    "Partie C : ligne de transmission",
+    "Partie D : décodage 100BASE-TX"
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : capteur infrarouge de détection de flamme.",
+    "Partie B : suppression de fausses alertes.",
+    "Partie C : ligne de transmission",
+    "Partie D : décodage 100BASE-TX"
+   ],
+   "competences_annoncees": [],
+   "pieces": [
+    {
+     "type": "presentation",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 1 - Présentation (PDF)",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-1-presentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-1-presentation.pdf",
+     "sha256": "31dcd81bebbc9526641dfb2ea22c93535fac489f4a4975738362aacc0274cbaf",
+     "octets": 554665
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 7 partie 1 éléments de correction",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-7-partie-1-elements-de-corection.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-7-partie-1-elements-de-corection.pdf",
+     "sha256": "b9e34dfbee0219c081600ef8d500779b4d957993da0a94155fe0aca177638c0b",
+     "octets": 915131
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 7 partie 2 éléments de correction",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-7-partie-2-elements-de-corection.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-7-partie-2-elements-de-corection.pdf",
+     "sha256": "68a732fc776ebd0f788cb6242feaaef09a071e778dacc726ee5969c51289520f",
+     "octets": 508798
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "presentation",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 1 - Présentation (DOCX)",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-1-presentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-1-presentation.docx",
+     "sha256": "94f66ae3422481a23a633b42c2029912f17bb5c1322f169bae71d9ed9b77b285",
+     "octets": 243125
+    },
+    {
+     "type": "sujet_professionnel",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 2 partie 1 professionnelle",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-2-partie-1-professionnelle.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-2-partie-1-professionnelle.docx",
+     "sha256": "8804519ca9725f97cdff7f2095f5a67a5913ac54ae8e42e6aec353d2fc44ef5c",
+     "octets": 177689
+    },
+    {
+     "type": "dr_professionnel",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 3 partie 1 documents réponse",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-3-partie-1-documents-reponse.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-3-partie-1-documents-reponse.docx",
+     "sha256": "44d81d3d9968c2d853858d4ca6bcf9e09a5a6e97e78d58922fa00993cd45b598",
+     "octets": 366083
+    },
+    {
+     "type": "sujet_physique",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 4 partie 2 sciences physiques",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.docx",
+     "sha256": "6f9d1087646d00e61cb01781b2530ab15843c0e03876791d0fc444cda2bc1380",
+     "octets": 785294
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 5 partie 2 documents réponse",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-5-partie-2-documents-reponse.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-5-partie-2-documents-reponse.docx",
+     "sha256": "5ec6e0fa8a4dca76f4257462f7df085f348196690b77f155a63d2439a930c1d6",
+     "octets": 227161
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "Épreuve E4 BTS SN EC 2017 - 6 documentation",
+     "fichier": "9564-epreuve-e4-bts-sn-ec-2017-6-documentation.docx",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/9564/9564-epreuve-e4-bts-sn-ec-2017-6-documentation.docx",
+     "sha256": "f5fe2e66f352bf2d5c08e14ae7d12f6a0439b3c8073223e1fb6930d45240c734",
+     "octets": 11048920
+    }
+   ],
+   "pieces_manquantes": [
+    "sujet de physique en PDF (disponible en DOCX)"
+   ],
+   "annale_adaptee": "SN17-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-IR-2016-MET",
+   "diplome": "BTS SN",
+   "option": "IR - Informatique et réseaux",
+   "session": 2016,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2016 Informatique et réseaux",
+   "reference_eduscol": "node/7958",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2016-informatique-et-reseaux",
+   "publie_le": "2016-10-21",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Informatique et réseaux",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Test et Suivi de Cartes Électroniques",
+    "L'entreprise est spécialisée dans la conception, Ia réalisation et la commercialisation de systèmes d'affichage dynamiques.",
+    "Les panneaux d'affichage sont constitués d'une ou plusieurs cartes électroniques.",
+    "Certains de ces panneaux d'affichage peuvent être en service 24h sur 24h et sont, entre autres, utilisés pour sécuriser des zones routières et autoroutières. lls doivent donc assurer une continuité de service maximale.",
+    "Les cartes électroniques composant ces panneaux sont réalisées par des sous-traitants qui font un certain nombre de tests avant de les livrer. Les résultats de ces tests sont transmis à l’entreprise et stockés. Cette dernière réalise et stocke aussi ses propres tests.",
+    "Chaque carte est marquée par un identifiant.",
+    "L'entreprise a pour objectifs de pouvoir assurer la traçabilité des cartes électroniques qu'elle intègre dans ses panneaux d'affichages.",
+    "Dès qu'une carte est montée dans un ensemble, son identifiant est stockée dans Ia base de données de l'entreprise.",
+    "Cela permet de déterminer très rapidement les cartes qui sont montées dans un même système d'affichage, mais aussi de savoir où se trouvent toutes les cartes d'un même lot.",
+    "Sur chaque carte, un code-barres est inscrit sur une étiquette qui est collée avant tropicalisation (application d'un vernis Exemple d'identifiant de carte : spécial qui protège les circuits-imprimés).",
+    "Cet identifiant permet ensuite de savoir quels tests la carte a subi chez le sous-traitant ainsi que dans l'entreprise.",
+    "Une scannette permet de lire les codes-barres collés sur chaque carte.",
+    "Travail demandé",
+    "Domaine Professionnel",
+    "Partie A. Analyse du contexte",
+    "Partie B. Conception",
+    "Partie C. Bus de communication",
+    "Partie D. Base de données",
+    "Partie E. Réseau",
+    "Domaine sciences physiques",
+    "Partie A : Contrôle de la luminosité et tests de colorimétrie.",
+    "Partie B : La carte « contrôle de luminosité ».",
+    "Partie C : Transmission numérique série RS485.",
+    "Partie D : Réglage de l'intensité lumineuse du panneau PMV."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : Contrôle de la luminosité et tests de colorimétrie.",
+    "Partie B : La carte « contrôle de luminosité ».",
+    "Partie C : Transmission numérique série RS485.",
+    "Partie D : Réglage de l'intensité lumineuse du panneau PMV."
+   ],
+   "competences_annoncees": [],
+   "pieces": [
+    {
+     "type": "dr_professionnel",
+     "intitule": "Épreuve E4 BTS SN IR 2016 Partie 1 Documents réponse",
+     "fichier": "7958-epreuve-e4-bts-sn-ir-2016-5-partie-1-documents-reponse.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7958/7958-epreuve-e4-bts-sn-ir-2016-5-partie-1-documents-reponse.pdf",
+     "sha256": "3167c9516b4fcc80b7b36d0a5465933f56d86cfad1a508215b64918ef5c71698",
+     "octets": 2168937
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "Épreuve E4 BTS SN IR 2016 Partie 2 Documents réponse",
+     "fichier": "7958-epreuve-e4-bts-sn-ir-2016-7-partie-2-documents-reponse.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7958/7958-epreuve-e4-bts-sn-ir-2016-7-partie-2-documents-reponse.pdf",
+     "sha256": "ed36dd6662c8b34b004ffe285d20f538ca227e9b965b545284c5a722ce32921a",
+     "octets": 4543339
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "Épreuve E4 BTS SN IR 2016 Documentation.pdf",
+     "fichier": "7958-snir-2016-8-documentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7958/7958-snir-2016-8-documentation.pdf",
+     "sha256": "9f1f3cd1bbd3800c765369e32c3d5c7761a987ed65de21c612ec35a70a06cf2d",
+     "octets": 21281001
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN IR 2016 partie Physique appliquée corrigé",
+     "fichier": "7958-correction-ir-pa.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7958/7958-correction-ir-pa.pdf",
+     "sha256": "7d44b2a13b038d7572dcaf42512bb1fa6ffa0223ee6d885bdbafaca85f8a4a12",
+     "octets": 599159
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN IR 2016 partie Partie professionnelle corrigé",
+     "fichier": "7958-correction-ir-pro.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7958/7958-correction-ir-pro.pdf",
+     "sha256": "345e353e803e3c38125769aceba7a7914c1cfa85ea5026ed53ee06d61392b392",
+     "octets": 300308
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "archive",
+     "intitule": "Épreuve E4 BTS SN IR 2016 Sujet",
+     "fichier": "7958-epreuve-e4-bts-sn-ir-2016-sujet.zip",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7958/7958-epreuve-e4-bts-sn-ir-2016-sujet.zip",
+     "sha256": "9de322bca3e6bd5c4d2a1bfc1a4ec595027ff784cb09700dedc5ab049b36aa63",
+     "octets": 8832982
+    }
+   ],
+   "pieces_manquantes": [
+    "sujet de physique en PDF (disponible seulement dans l'archive ZIP)"
+   ],
+   "annale_adaptee": "SN16-IR",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  },
+  {
+   "id": "SN-EC-2016-MET",
+   "diplome": "BTS SN",
+   "option": "EC - Électronique et communications",
+   "session": 2016,
+   "lieu": "Métropole",
+   "type_sujet": "sujet d'examen",
+   "intitule_officiel": "Épreuve E4 BTS SN 2016 Électronique et communication",
+   "reference_eduscol": "node/7957",
+   "page": "https://sti.eduscol.education.fr/concours_examens/epreuve-e4-bts-sn-2016-electronique-et-communication",
+   "publie_le": "2016-10-21",
+   "publie_par": "Groupe principal",
+   "description_officielle": [
+    "BTS Système Numériques",
+    "Option B Électronique et communication",
+    "Épreuve E4 : Étude d'un système numérique et d'information",
+    "Contexte de l'étude :",
+    "Surveillance de la qualité de service d'une émission de télévision",
+    "Pour s'assurer de la qualité de son service, un diffuseur d'émissions télévisuelles surveille en permanence les performances de la transmission de ses émissions.",
+    "Le studio d'enregistrement fournit l'émission à la régie finale qui transmet celle-ci vers le satellite et vers le système de contrôle de la qualité de service.",
+    "Le satellite réémet l'émission vers la zone de couverture terrestre.",
+    "Le système de mesure de la qualité de !'émission (encadré en pointillés sur le diagramme précédent) reçoit le multiplex émis par le satellite et le signal DVI issu de la régie et affiche sur un mur d'image :",
+    "l'émission générée par la régie finale (image 1080i 25 Hz sur liaison DVI) ;",
+    "l'émission reçue via l'antenne parabolique et le démodulateur numérique (image 1080i 25 Hz liaison DVI) ;",
+    "les données techniques sur la qualité de réception générées par un système de mesure de la qualité de réception.",
+    "Le système de mesure de la qualité de réception est réalisé par :",
+    "un mesureur de champ affichant le diagramme de constellation et les données techniques de la transmission via le satellite et fournissant les résultats sous la forme d'une image analogique au format RGB ;",
+    "un PC vidéo numérique générant l'image de l'évolution temporelle du débit de la chaîne et du multiplex (via une liaison DVI).",
+    "Travail demandé",
+    "Domaine Professionnel",
+    "Partie A. Définition de l'architecture matérielle du système",
+    "Partie B. Configuration d'un module « Image Gateway »",
+    "Partie C. Supervision du système",
+    "Domaine sciences physiques",
+    "Partie A : affichage sur les cubes d'images.",
+    "Partie B : intégration d'une source d'image via une liaison satellite.",
+    "Partie C : qualité de la réception et débit binaire.",
+    "Partie D : standard vidéo pour la diffusion."
+   ],
+   "parties_physique_annoncees": [
+    "Partie A : affichage sur les cubes d'images.",
+    "Partie B : intégration d'une source d'image via une liaison satellite.",
+    "Partie C : qualité de la réception et débit binaire.",
+    "Partie D : standard vidéo pour la diffusion."
+   ],
+   "competences_annoncees": [],
+   "pieces": [
+    {
+     "type": "dr_professionnel",
+     "intitule": "Épreuve E4 BTS SN EC 2016 Partie 1 Documents réponse",
+     "fichier": "7957-epreuve-e4-bts-sn-ec-2016-5-partie-1-documents-reponse.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7957/7957-epreuve-e4-bts-sn-ec-2016-5-partie-1-documents-reponse.pdf",
+     "sha256": "158c48738ce8ef4b04dae3eb170405076a8c02db774764eb3c1f6cd58aa30184",
+     "octets": 6834617
+    },
+    {
+     "type": "dr_physique",
+     "intitule": "Épreuve E4 BTS SN EC 2016 Partie 2 Documents réponse",
+     "fichier": "7957-epreuve-e4-bts-sn-ec-2016-7-partie-2-documents-reponse.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7957/7957-epreuve-e4-bts-sn-ec-2016-7-partie-2-documents-reponse.pdf",
+     "sha256": "455fbaf98cf36a4caf3034866d7898dbc605c3a5e955bee52f22a7dbaa3fc096",
+     "octets": 3887696
+    },
+    {
+     "type": "documents_techniques",
+     "intitule": "Épreuve E4 BTS SN EC 2016 Documentation",
+     "fichier": "7957-epreuve-e4-bts-sn-ec-2016-8-documentation.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7957/7957-epreuve-e4-bts-sn-ec-2016-8-documentation.pdf",
+     "sha256": "7de94c075c35f27b94a1bd48337b7245598d2596fb8f947328e8cb57e516d0d1",
+     "octets": 1210387
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN EC 2016 partie physique appliquée corrigé",
+     "fichier": "7957-correction-ec-pa.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7957/7957-correction-ec-pa.pdf",
+     "sha256": "aafe214342cd3df50b51299341223462437dca1b9a37d7433c43d7cfc91505e1",
+     "octets": 275536
+    },
+    {
+     "type": "corrige",
+     "intitule": "Épreuve E4 BTS SN EC 2016 partie professionnelle corrigé",
+     "fichier": "7957-correction-ec-pro.pdf",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7957/7957-correction-ec-pro.pdf",
+     "sha256": "187ec488df6dcc2eaa671fd6e01b93b9189d276dffe291d1957fcd624b951c26",
+     "octets": 375221
+    }
+   ],
+   "autres_formats": [
+    {
+     "type": "archive",
+     "intitule": "Épreuve E4 BTS SN EC 2016 Sujet",
+     "fichier": "7957-epreuve-e4-bts-sn-ec-2016-sujet.zip",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/7957/7957-epreuve-e4-bts-sn-ec-2016-sujet.zip",
+     "sha256": "d0876aa4273c9f30080aec2365fcef9a8723836809b51119442d953c2ab4bf34",
+     "octets": 10304384
+    }
+   ],
+   "pieces_manquantes": [
+    "sujet de physique en PDF (disponible seulement dans l'archive ZIP)"
+   ],
+   "annale_adaptee": "SN16-EC",
+   "pages_et_questions_physique": null,
+   "notions": null,
+   "licence": "CC BY-NC-SA 3.0 FR"
+  }
+ ]
+}

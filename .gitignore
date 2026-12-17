@@ -25,3 +25,10 @@ Thumbs.db
 /cp5labstudio-*-amd64.tar
 /cp5labstudio-*-amd64.tar.sha256
 Edition/*.svg
+# Annales et corrigés importés localement (outils/e4_import.py) : jamais versionnés ni intégrés à l'image.
+/resources/annales/*
+!/resources/annales/README.md
+/resources/corrections/*
+!/resources/corrections/README.md
+*.part
+*.dl

@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.13.0 — Espace E4 · Phase 1 : bibliothèque documentaire des annales
+
+- Recensement sur éduscol STI des sujets E4 publiés de 2016 à 2026 : 26 sujets d'examen (BTS SN IR et EC 2016-2024 Métropole, Nouvelle-Calédonie 2020 et 2023 ; BTS CIEL options A et B 2025-2026). Aucun sujet zéro ni sujet de session de remplacement n'est publié. Le sujet BTS SN EC 2020 Métropole, absent des annales adaptées, est désormais référencé.
+- Catalogue `resources/metadata/annales.json` construit uniquement à partir des pages officielles (`outils/e4_catalogue.py --build`) : référence éduscol, date de publication, contexte, parties de physique et compétences annoncées, 111 pièces PDF classées (sujet, présentation, documents techniques, documents réponses, corrigé) avec empreinte SHA-256, autres formats, licence CC BY-NC-SA 3.0 FR et lien avec l'annale adaptée.
+- Pièces manquantes signalées explicitement : aucun corrigé publié pour CIEL 2025 et 2026, SN 2023 Métropole (IR et EC) et SN 2023 Nouvelle-Calédonie IR ; sujet de physique 2016 seulement dans l'archive ZIP, 2017 seulement en DOCX ; documents techniques SN IR 2023 Nouvelle-Calédonie publiés vides en PDF (DOCX disponible).
+- Inventaire lisible : [docs/e4/INVENTAIRE-ANNALES.md](docs/e4/INVENTAIRE-ANNALES.md).
+- Import local : `Importer-Annales.cmd` (Windows, Docker Desktop, volume `cp5-ressources`) ou `outils/e4_import.py` (`telecharger`, `importer` un dossier de fichiers téléchargés à la main, `verifier` hors ligne). Les corrigés sont rangés à part dans `corrections/`. Seuls les fichiers dont l'empreinte figure au catalogue sont acceptés. Les PDF ne sont ni versionnés ni intégrés à l'image.
+- CI : contrôle du catalogue et 151 contrôles hors ligne de la bibliothèque.
+- Aucune modification de l'application : le laboratoire est identique à la 4.12.0.
+
 ## 4.12.0 — Espace E4 · Phase 0 : audit, sauvegarde et plan d’intégration
 
 - Audit de la v4.11.0 et plan d’intégration de l’espace de préparation à l’épreuve E4 (bibliothèque des annales, statistiques, moteur sans LLM, LLM local et cloud, mode enseignant) : [docs/e4/AUDIT-ET-PLAN.md](docs/e4/AUDIT-ET-PLAN.md).
