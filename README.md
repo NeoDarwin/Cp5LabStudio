@@ -1,4 +1,4 @@
-# CP5LabStudio 4.10 · Séance temporaire
+# CP5LabStudio 4.11 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -47,7 +47,9 @@ Le bouton « Passer le diagnostic » permet d’accéder directement aux mission
 
 ## Sujets d’entraînement E4
 
-Le menu « Sujets E4 » génère un sujet d’entraînement au format de l’épreuve : option IR (1 h 30, 3 parties) ou ER (2 h, 4 parties). Un site industriel fictif sert de fil conducteur, avec des documents techniques et un barème sur 20. Le code du sujet, par exemple `IR-7F3A`, redonne exactement le même sujet : distribuez le code ou imprimez le sujet, puis retrouvez le corrigé détaillé avec ce code. L’élève peut saisir ses réponses et obtenir une note indicative ; les justifications restent à évaluer. Les sujets sont générés et ne reproduisent aucun sujet officiel.
+Le menu « Sujets E4 » génère un sujet d’entraînement au format de l’épreuve : option IR (1 h 30, 3 parties) ou ER (2 h, 4 parties). Un site industriel fictif sert de fil conducteur, avec des documents techniques et un barème sur 20. Le code du sujet, par exemple `IR-7F3A`, redonne exactement le même sujet : distribuez le code ou imprimez le sujet, puis retrouvez le corrigé détaillé avec ce code. L’élève peut saisir ses réponses et obtenir une note indicative ; les justifications restent à évaluer. Les sujets générés ne reproduisent aucun sujet officiel.
+
+La même page propose les annales officielles adaptées : les sujets E4 de physique du BTS CIEL (2025, 2026) et du BTS Systèmes numériques (2016 à 2024), avec leur contexte industriel, un corrigé détaillé et un lien vers l’original sur éduscol STI (licence CC BY-NC-SA 3.0 FR). Ouvrez une annale par son code, par exemple `CIEL25-IR` ou `SN24-EC`. Les données lues sur des figures sont reprises dans l’énoncé ; les questions de tracé ou de rédaction libre ne sont pas reprises.
 
 ## Mesures réelles avec une carte ESP32 ou Arduino
 

@@ -84,7 +84,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   // 6. Téléphone : pas de débordement horizontal.
   const phone=await open({width:390,height:844});
   await phone.evaluate(()=>{const r=session.draft;r.answers=r.keys.slice();submitAttempt();location.hash='#progression'});await phone.waitForTimeout(300);
-  for(const h of ['#progression','#missions','#tp/cooling','#cours/fiber','#sujets/IR-7F3A']){
+  for(const h of ['#progression','#missions','#tp/cooling','#cours/fiber','#sujets/IR-7F3A','#sujets/CIEL26-ER','#sujets/SN19-IR']){
    await phone.evaluate(h=>{location.hash=h},h);await phone.waitForTimeout(250);
    const over=await phone.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
    ok(over<=1,'Mobile sans débordement '+h+' ('+over+' px)');

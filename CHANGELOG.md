@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.11.0 — Annales officielles BTS CIEL et BTS SN, nouvelles parties de sujets
+
+- La page « Sujets E4 » propose 25 annales officielles de l’épreuve E4 de physique, adaptées en format interactif (357 questions) : les 4 sujets BTS CIEL (2025 et 2026, options IR et ER) et les 21 sujets BTS Systèmes numériques (options IR et EC) de 2016 à 2024, Nouvelle-Calédonie 2020 et 2023 comprises, qui couvrent le référentiel CIEL.
+- Chaque annale garde le système industriel du sujet original (parking, borne de recharge, voile solaire, DAB+, éclairage public, chambre propre…), ses données et ses questions calculables, avec un corrigé détaillé, un barème ramené sur 20, la saisie des réponses et la note indicative. Un lien ouvre le sujet original sur éduscol STI.
+- Code d’annale : `CIEL25-IR`, `CIEL26-ER`, `SN24-EC`, `SN23-IR-NC`… à saisir dans le champ « Code » ou à choisir dans le tableau des annales.
+- Les valeurs lues sur des figures sont données dans l’énoncé. Pour les sujets sans corrigé publié (CIEL 2025-2026, SN 2023 IR), certaines valeurs sont fixées pour l’entraînement. Les questions de schéma, de tracé ou de rédaction libre ne sont pas reprises.
+- Sources : sujets et corrigés publiés sur sti.eduscol.education.fr, licence CC BY-NC-SA 3.0 FR.
+- Générateur de sujets : six nouvelles parties issues des thèmes récurrents des annales, contextualisées dans les quatre sites : pesage par jauges de contrainte et CAN 24 bits, débitmètre à impulsions, filtre numérique du premier ordre, sonde 1-Wire (complément à 2), éclairage LED et vision industrielle (photon, Wien, éclairement), liaison satellite de secours (bilan, LNB). Ajouter ces parties modifie les sujets obtenus avec les codes générés par les versions précédentes.
+
 ## 4.10.0 — Étape 18 · Mission « Départs électriques » (Hall, AOP, CAN SAR, puissances)
 
 - Nouvelle mission dans un centre de données. Un départ monophasé 230 V protégé par un disjoncteur de 32 A (80 % au plus, soit 25,6 A) alimente une baie de 5,5 kW. Un capteur à effet Hall (40 mV/A, 2,5 V au repos) doit être raccordé au CAN 12 bits 0–3,3 V d’un microcontrôleur.

@@ -22,6 +22,7 @@ Le port 8085 correspond à la version 3.0 avec stockage local. Cette installatio
 | Web | Version étudiante, dix-neuf missions, QCM, anneaux, exercices, carnet et support de cours |
 | missions | Source unique des missions, un fichier JSON par mission |
 | questions.py et regenerer.py | Séries A et B et génération du fichier Web/src/bank.js |
+| Web/src/annales.js | Annales officielles E4 adaptées (BTS CIEL 2025-2026, BTS SN 2016-2024) : `window.Annales`, une entrée `add({...})` par sujet (système, parties, questions `num`/`txt`, lien éduscol) ; construites par `Subjects.build(code)` |
 | Web/src/sujets.js | Générateur de sujets E4 : une partie par mission (`PARTS`), sites industriels (`SITES`), graine, barème ; testé par `tests/sujets.test.cjs` sur 3 000 sujets |
 | Materiel | Croquis Arduino et ESP32 des mesures réelles (Web Serial), voir Materiel/README.md |
 | server.py | Serveur statique sans API de collecte |

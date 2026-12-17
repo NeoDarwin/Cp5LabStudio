@@ -39,4 +39,22 @@ for(const option of ['IR','ER']){
  }
 }
 for(const o of ['IR','ER'])ok(Object.keys(S.PARTS).filter(id=>S.PARTS[id].options.includes(o)).every(id=>seen[o].has(id)),'Toutes les parties '+o+' tirées');
+// Annales officielles adaptées (BTS CIEL et BTS SN) : chaque annale se construit, barème sur 20, réponses valides.
+const A=require('../Web/src/annales.js');
+ok(A.LIST.length>=25&&new Set(A.LIST.map(a=>a.id)).size===A.LIST.length,'Annales : identifiants uniques');
+for(const d of ['BTS CIEL','BTS SN'])ok(A.LIST.some(a=>a.diplome===d),'Annales '+d);
+for(const a of A.LIST){
+ const s=S.build(a.id),low=S.build(a.id.toLowerCase());
+ ok(s&&s.annale&&s.code===a.id&&low&&low.code===a.id,'Annale construite '+a.id);
+ ok(Math.abs(s.total-20)<1e-9&&s.questions>=8,'Annale sur 20 '+a.id);
+ ok(/^https:\/\/sti\.eduscol\.education\.fr\/.+\.pdf$/.test(a.source)&&a.session>=2016&&a.desc.length>40,'Source éduscol '+a.id);
+ ok(!/NaN|undefined|Infinity|\[object/.test(JSON.stringify(s)),'Annale sans valeur invalide '+a.id);
+ for(const p of s.parts)for(const q of p.qs){
+  ok(q.pts>0&&q.sol.length>2,'Annale '+a.id+' Q'+q.n+' notée et corrigée');
+  if(q.type==='num'){ok(Number.isFinite(q.ans)&&S.check(q,S.fr(q.ans,q.dig+1))===true,'Annale '+a.id+' Q'+q.n+' réponse acceptée');
+   ok(S.check(q,String(q.ans*1.3+(q.ans>=0?2:-2)))===false,'Annale '+a.id+' Q'+q.n+' réponse fausse refusée');}
+  else ok(S.check(q,q.expect)===true,'Annale '+a.id+' Q'+q.n+' réponse textuelle');
+ }
+}
+ok(S.build('IR-7F3A').annale===undefined&&S.build('ZZ-0000')===null,'Codes générés et annales distincts');
 console.log(checks+' contrôles du générateur de sujets PASS');

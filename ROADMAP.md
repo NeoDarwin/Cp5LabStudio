@@ -54,6 +54,10 @@ Les étapes 13 à 18 comblent les écarts au référentiel relevés dans l’ana
 4. Vues sujet et corrigé imprimables.
 5. Tests.
 
+## Annales officielles (livré en 4.11.0 : `Web/src/annales.js`)
+
+À la demande de l’enseignant, la page « Sujets E4 » intègre les 25 sujets officiels de physique E4 du BTS CIEL (2025, 2026) et du BTS SN (2016 à 2024, dont Nouvelle-Calédonie), adaptés en questions calculables avec corrigé, et six nouvelles parties du générateur tirées de leurs thèmes récurrents. Pour ajouter une session : télécharger sujet et corrigé sur sti.eduscol.education.fr, ajouter une entrée `add({...})` dans annales.js (les tests vérifient barème, réponses et source).
+
 ## Procédure de livraison d'une étape
 
 1. `python -B outils/version.py X.Y.0`
