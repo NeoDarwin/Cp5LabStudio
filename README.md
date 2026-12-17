@@ -1,19 +1,19 @@
-# CP5LabStudio 4.11 · Séance temporaire
+# CP5LabStudio 4.12 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
 ## Première utilisation
 
-Sous Windows x64, récupérez le dossier du dépôt et, depuis la page Releases, l’archive `cp5labstudio-X.Y-amd64.tar` de la version voulue avec son fichier `.sha256`. Placez-les à la racine du dossier. Démarrez Docker Desktop en mode conteneurs Linux. Ouvrez Lancer-CP5Lab.cmd puis utilisez [le laboratoire](http://127.0.0.1:8086/). Les sept missions, les cours, les maquettes, les exercices et les TP fonctionnent sans service distant. Les liens Éduscol consultés volontairement nécessitent Internet.
+Sous Windows x64, récupérez le dossier du dépôt et, depuis la page Releases, l’archive `cp5labstudio-X.Y-amd64.tar` de la version voulue avec son fichier `.sha256`. Placez-les à la racine du dossier. Démarrez Docker Desktop en mode conteneurs Linux. Ouvrez Lancer-CP5Lab.cmd puis utilisez [le laboratoire](http://127.0.0.1:8086/). Les missions, les cours, les maquettes, les exercices et les TP fonctionnent sans service distant. Les liens Éduscol consultés volontairement nécessitent Internet.
 
 Pour une installation manuelle, ouvrez PowerShell dans le dossier contenant le TAR.
 
 ```powershell
-docker load -i cp5labstudio-3.2-amd64.tar
-docker run -d --name cp5lab32 --pull=never --read-only --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8086:8080 neodarwin/cp5labstudio:3.2
+docker load -i cp5labstudio-4.12-amd64.tar
+docker run -d --name cp5lab412 --pull=never --read-only --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8086:8080 neodarwin/cp5labstudio:4.12
 ```
 
-Démarrez ensuite le serveur avec `docker start cp5lab32` puis ouvrez le navigateur. Pour arrêter, utilisez `docker stop cp5lab32`. Toutes les versions 3.x utilisent le port 8086 : arrêtez l’ancienne version avant de lancer la nouvelle. Docker relance le serveur de cours. Une nouvelle page commence une séance vierge. Arrêter Docker ne ferme pas un onglet déjà ouvert.
+Remplacez 4.12 et 412 par la version voulue. Démarrez ensuite le serveur avec `docker start cp5lab412` puis ouvrez le navigateur. Pour arrêter, utilisez `docker stop cp5lab412`. Toutes les versions depuis la 3.2 utilisent le port 8086 : arrêtez l’ancienne version avant de lancer la nouvelle. Docker relance le serveur de cours. Une nouvelle page commence une séance vierge. Arrêter Docker ne ferme pas un onglet déjà ouvert.
 
 La version 3.0 utilise habituellement le port 8085. Le nouveau conteneur utilise 8086 pour éviter toute confusion et ne monte aucun volume. Les résultats existants de la 3.0 et son volume cp5-parcours ne sont ni transférés ni supprimés. Si nécessaire, reportez les résultats utiles dans PRONOTE, puis appliquez la procédure d’effacement convenue avec l’établissement pour les anciens volumes et fichiers. Vérifiez aussi les anciens exports et sauvegardes. Évitez de distribuer les deux versions ensemble.
 
@@ -23,7 +23,7 @@ Le bouton « Passer le diagnostic » permet d’accéder directement aux mission
 
 1. Au premier diagnostic, répondez aux 80 questions. Vingt domaines, un par mission plus les bases de calcul, ont chacun quatre questions. Une bonne réponse vaut un point. Une erreur ou une réponse inconnue vaut zéro.
 2. Sur les tuiles, un anneau indique la proportion à acquérir au dernier QCM validé. Trois bonnes réponses sur quatre donnent 25 % restants. Les exercices et les étapes de TP sont distingués du questionnaire.
-3. Dans Progression, révisez les chapitres recommandés. « Me réévaluer » alterne les deux séries. L’autoévaluation reste à confirmer par le professeur. Le score sur 20 vaut 20 × bonnes réponses / 56.
+3. Dans Progression, révisez les chapitres recommandés. « Me réévaluer » alterne les deux séries. L’autoévaluation reste à confirmer par le professeur. Le score sur 20 vaut 20 × bonnes réponses / 80.
 4. Cliquez sur « Présenter le bilan ». Le professeur peut saisir dans PRONOTE les vingt scores de départ puis les résultats ultérieurs. Gardez cet ordre précis.
    
    | Position | Domaine | Position | Domaine |

@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.12.0 — Espace E4 · Phase 0 : audit, sauvegarde et plan d’intégration
+
+- Audit de la v4.11.0 et plan d’intégration de l’espace de préparation à l’épreuve E4 (bibliothèque des annales, statistiques, moteur sans LLM, LLM local et cloud, mode enseignant) : [docs/e4/AUDIT-ET-PLAN.md](docs/e4/AUDIT-ET-PLAN.md).
+- Tests de référence de non-régression consignés ; sauvegarde Git de la v4.11.0 et de tous les tags.
+- Feuille de route : phases E4-0 à E4-9 (4.12.0 à 5.6.0), doublon de l’étape 18 retiré, étape 19 (annales, 4.11.0) corrigée.
+- README : nombre de missions, barème du QCM (80 questions) et commandes d’installation à jour.
+- Aucune modification de l’application : le laboratoire est identique à la 4.11.0.
+
 ## 4.11.0 — Annales officielles BTS CIEL et BTS SN, nouvelles parties de sujets
 
 - La page « Sujets E4 » propose 25 annales officielles de l’épreuve E4 de physique, adaptées en format interactif (357 questions) : les 4 sujets BTS CIEL (2025 et 2026, options IR et ER) et les 21 sujets BTS Systèmes numériques (options IR et EC) de 2016 à 2024, Nouvelle-Calédonie 2020 et 2023 comprises, qui couvrent le référentiel CIEL.

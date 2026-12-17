@@ -24,8 +24,19 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 16 | 4.8.0 | Mission « Four de refusion » : actions P, I, D, réponse indicielle, Ziegler-Nichols, FTBO, Bode, marges de gain et de phase | Livrée |
 | 17 | 4.9.0 | Mission « Pompe sous surveillance » : Shannon, repliement, FFT et résolution, fenêtre de Hann, Butterworth du 2e ordre (Sallen-Key), RIF à moyenne glissante | Livrée |
 | 18 | 4.10.0 | Mission « Départs électriques » : puissances P, Q, S et facteur de puissance, capteur de courant à effet Hall, AOP (suiveur, non inverseur, soustracteur), CAN à approximations successives | Livrée |
-| 18 | 4.10.0 | Mission mesure de courant : effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance | À faire |
-| 19 | 4.11.0 | Outils enseignant : fiche de séance par mission, vue « classe » sans conservation à partir des codes PRONOTE | À faire |
+| 19 | 4.11.0 | Annales officielles BTS CIEL et BTS SN adaptées (25 sujets, 357 questions), nouvelles parties du générateur | Livrée |
+| E4-0 | 4.12.0 | Espace E4 · Phase 0 : audit, sauvegarde, plan d’intégration (`docs/e4/`) | Livrée |
+| E4-1 | 4.13.0 | Espace E4 · Phase 1 : bibliothèque documentaire, catalogue des annales, import local | À faire |
+| E4-2 | 4.14.0 | Espace E4 · Phase 2 : dépouillement question par question, classification des notions, statistiques SNIR/CIEL | À faire |
+| E4-3 | 5.0.0 | Espace E4 · Phase 3 : service `e4` (port 8087), profils Compose offline/local/cloud, tableau de bord, lecteur PDF | À faire |
+| E4-4 | 5.1.0 | Espace E4 · Phase 4 : moteur pédagogique déterministe, validation (unités, SymPy), aide en 7 étapes | À faire |
+| E4-5 | 5.2.0 | Espace E4 · Phase 5 : positionnement, parcours personnalisé, bilan PDF pour PRONOTE | À faire |
+| E4-6 | 5.3.0 | Espace E4 · Phase 6 : LLM local (Ollama) et RAG avec citations | À faire |
+| E4-7 | 5.4.0 | Espace E4 · Phase 7 : LLM cloud (OpenAI, Anthropic), activation, plafonds, compteurs | À faire |
+| E4-8 | 5.5.0 | Espace E4 · Phase 8 : mode enseignant, sujets blancs, mode examen, exports PDF | À faire |
+| E4-9 | 5.6.0 | Espace E4 · Phase 9 : recette, manuels, documentation, maintenance | À faire |
+
+Outils enseignant (ancienne étape 19) : repris par la phase 8 de l’espace E4. Le plan détaillé est dans [docs/e4/AUDIT-ET-PLAN.md](docs/e4/AUDIT-ET-PLAN.md).
 
 Les étapes 13 à 18 comblent les écarts au référentiel relevés dans l’analyse de couverture du programme (décembre 2026).
 
