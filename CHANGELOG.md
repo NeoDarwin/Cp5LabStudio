@@ -2,6 +2,11 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.0.1 — Correctif de construction de l’image
+
+- L’image 5.0.0 n’a pas pu être construite : `.dockerignore` excluait les fichiers du service E4 (`e4/`, `outils/e4_stats.py`, `resources/`). Ils sont désormais inclus ; la 5.0.1 remplace la 5.0.0, qui n’a pas été publiée.
+- Test en navigateur de l’espace E4 : attente explicite du rendu de la liste filtrée après le clic sur la matrice.
+
 ## 5.0.0 — Espace E4 · Phase 3 : service e4 et tableau de bord
 
 - Nouveau service `e4` (`e4/serveur.py`, bibliothèque standard Python), dans la même image, sur le port 8087 : `Lancer-E4.cmd` ou `docker compose up -d e4`. Lecture seule : GET et HEAD uniquement, 405 sinon, 403 hors localhost, CSP stricte sans script en ligne, conteneur en lecture seule sans privilège, aucun LLM, aucune donnée d’élève.

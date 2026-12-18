@@ -46,7 +46,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await page.locator('table.carte tr',{has:page.locator('a',{hasText:/^SN-IR-2024-MET$/})}).locator('td').nth(j).click();
   await page.waitForFunction(()=>location.hash.startsWith('#questions/'));
   ok(await page.evaluate(()=>location.hash)===`#questions/SN-IR-2024-MET/${n}`,'Lien matrice → questions');
-  ok(await page.locator('.liste-q li').count()===D.matrice.valeurs[i][j],'Questions filtrées par sujet et notion');
+  await page.waitForFunction(k=>document.querySelectorAll('.liste-q li').length===k,D.matrice.valeurs[i][j],{timeout:5000}).catch(()=>{});
+  ok(await page.locator('.liste-q li').count()===D.matrice.valeurs[i][j],'Questions filtrées par sujet et notion : '+await page.locator('.liste-q li').count()+' ≠ '+D.matrice.valeurs[i][j]);
 
   // Fiche question : corrigé masqué jusqu'au clic, marqué « à vérifier ».
   await page.goto(BASE+'#questions/SN-IR-2024-MET/*');await page.waitForSelector('.detail .panel');

@@ -3,3 +3,11 @@
 !Web/**
 !server.py
 !VERSION
+!e4/
+!e4/**
+!outils/e4_stats.py
+!resources/metadata/annales.json
+!resources/metadata/questions.json
+!resources/metadata/reponses-corrigees.json
+!resources/referentiel/
+!resources/referentiel/**
