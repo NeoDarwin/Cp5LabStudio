@@ -1,0 +1,794 @@
+[
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 2,
+    "contexte": "Un détecteur repère les flammes par leur rayonnement infrarouge.",
+    "enonce_resume": "Lire la plage de nombres d’onde au maximum d’absorbance.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "cm⁻¹"
+    ],
+    "reponse_corrige": "2 300 à 2 400 cm⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 2,
+    "contexte": "Un détecteur repère les flammes par leur rayonnement infrarouge.",
+    "enonce_resume": "Convertir cette plage en longueurs d’onde.",
+    "type": "calcul",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "λ = 1/σ"
+    ],
+    "grandeurs_unites": [
+      "µm",
+      "cm⁻¹"
+    ],
+    "reponse_corrige": "4,17 à 4,35 µm.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q44",
+    "page": 2,
+    "contexte": "Un détecteur repère les flammes par leur rayonnement infrarouge.",
+    "enonce_resume": "Nommer la bande infrarouge correspondante.",
+    "type": "lecture_document",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µm"
+    ],
+    "reponse_corrige": "Infrarouge ondes moyennes.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q45",
+    "page": 3,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Identifier le filtre analogique.",
+    "type": "lecture_document",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bande.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q46",
+    "page": 3,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Construire la bande à −3 dB et déterminer le facteur de qualité sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "facteur de qualité",
+      "fréquence de coupure"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "Q = f₀/Δf"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "dB"
+    ],
+    "reponse_corrige": "Q = 10/(16 − 6) = 1.",
+    "difficulte": 2,
+    "prerequis": [
+      "largeur de bande à −3 dB",
+      "courbe de gain"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q47",
+    "page": 3,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Établir la récurrence entre échantillons d’entrée et de sortie.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = (xₙ − xₙ₋₂ + 5,094yₙ₋₁ − 2,149yₙ₋₂)/4,149"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "yₙ = (xₙ − xₙ₋₂ + 5,094 yₙ₋₁ − 2,149 yₙ₋₂)/4,149.",
+    "difficulte": 3,
+    "prerequis": [
+      "équation de récurrence",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q48",
+    "page": 4,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Identifier le filtre numérique par sa réponse fréquentielle.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bande, atténuation aux basses et hautes fréquences.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q49",
+    "page": 4,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Évaluer la stabilité à partir de la réponse impulsionnelle.",
+    "type": "justification",
+    "notions": [
+      "réponse impulsionnelle",
+      "stabilité"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Réponse tendant vers 0, filtre stable.",
+    "difficulte": 1,
+    "prerequis": [
+      "impulsion unité",
+      "réponse impulsionnelle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 4,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Justifier la stabilité avec les deux pôles.",
+    "type": "justification",
+    "notions": [
+      "stabilité",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "module(z) = √(Re² + Im²)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Les deux modules valent 0,72 < 1, filtre stable.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse impulsionnelle",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 5,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Tracer les limites sur DR-SP2 et déduire le coefficient de qualité numérique.",
+    "type": "trace",
+    "notions": [
+      "facteur de qualité",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Q′ = f₀/Δf"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Q′ = 10/(16 − 6) = 1.",
+    "difficulte": 2,
+    "prerequis": [
+      "largeur de bande à −3 dB",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 5,
+    "contexte": "Le filtrage du scintillement des flammes doit réduire les fausses alertes.",
+    "enonce_resume": "Vérifier le rejet des parasites et la détection des flammes.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Amplification nulle à 0 et 50 Hz, 7 à 15 Hz dans la bande, cahier des charges rempli.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q53",
+    "page": 6,
+    "contexte": "La paire torsadée transporte les données du détecteur.",
+    "enonce_resume": "Déduire l’impédance caractéristique des chronogrammes.",
+    "type": "justification",
+    "notions": [
+      "adaptation d’impédance",
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "104 Ω, ligne adaptée sans réflexion figure 10.",
+    "difficulte": 2,
+    "prerequis": [
+      "impédance caractéristique",
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q54",
+    "page": 6,
+    "contexte": "La paire torsadée transporte les données du détecteur.",
+    "enonce_resume": "Mesurer la vitesse de propagation sur le relevé pertinent.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation",
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "v = 2L/Δt"
+    ],
+    "grandeurs_unites": [
+      "ns",
+      "m",
+      "m/s"
+    ],
+    "reponse_corrige": "2 × 10⁸ m/s.",
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance",
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q55",
+    "page": 6,
+    "contexte": "La paire torsadée transporte les données du détecteur.",
+    "enonce_resume": "Confronter vitesse et impédance aux données SP1.",
+    "type": "justification",
+    "notions": [
+      "temps de propagation",
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Ω",
+      "m/s"
+    ],
+    "reponse_corrige": "Zc dans 100 ± 15 Ω et v = 0,75 v₀.",
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance",
+      "impédance caractéristique"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le corrigé cite la vitesse nominale sans détailler sa comparaison avec Q54."
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q56",
+    "page": 7,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Expliquer l’avantage du MLT-3 sur le NRZ pour une suite de 1.",
+    "type": "justification",
+    "notions": [
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Risque de désynchronisation de l’horloge en NRZ.",
+    "difficulte": 1,
+    "prerequis": [
+      "transitions logiques"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q57",
+    "page": 7,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Mesurer la fréquence fondamentale du signal de repos.",
+    "type": "calcul",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "f₁ = 1/T₁"
+    ],
+    "grandeurs_unites": [
+      "ns",
+      "MHz"
+    ],
+    "reponse_corrige": "32 ns, 31,25 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q58",
+    "page": 7,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Vérifier avec SP1 les pertes sur 25 m pour l’harmonique 3.",
+    "type": "justification",
+    "notions": [
+      "harmoniques",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "f₃ = 3f₁"
+    ],
+    "grandeurs_unites": [
+      "MHz",
+      "dB",
+      "m"
+    ],
+    "reponse_corrige": "95 MHz, 2,6 dB à 3,3 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence fondamentale",
+      "rapport de puissances"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Fréquence reproduite telle qu’imprimée dans le corrigé."
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q59",
+    "page": 7,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Lire la période bit et en déduire l’horloge.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "fᵦ = 1/Tᵦ"
+    ],
+    "grandeurs_unites": [
+      "ns",
+      "MHz"
+    ],
+    "reponse_corrige": "8 ns, 125 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q60",
+    "page": 7,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Décoder le signal Ethernet du DR-SP3.",
+    "type": "lecture_document",
+    "notions": [
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "11010101110011111010000111011 (DR-SP3, p. 4).",
+    "difficulte": 2,
+    "prerequis": [
+      "transitions logiques"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Lecture des cases du graphique, repère manuscrit Q60."
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q61",
+    "page": 8,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Compléter les deux suites du générateur sur DR-SP4.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "brouillage de données"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "bₖ = bₖ₋₉ + bₖ₋₁₁",
+      "b′ₖ = bₖ mod 2"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "Pour k de 11 à 20, bₖ = 0 3 8 3 8 1 6 0 7 0 et b′ₖ = 0 1 0 1 0 1 0 0 1 0.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence",
+      "opérations binaires"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q62",
+    "page": 8,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Débrouiller les données bit à bit sur DR-SP5.",
+    "type": "calcul",
+    "notions": [
+      "brouillage de données"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "eₖ = dₖ XOR b′ₖ"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "eₖ = 1 0 0 0 0 1 1 1 1 0 0 1 0 0 0 1 0 0.",
+    "difficulte": 1,
+    "prerequis": [
+      "opérations binaires"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q63",
+    "page": 9,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Comparer les maxima de puissance des figures 14 et 15.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "brouillage de données"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "mW",
+      "µW"
+    ],
+    "reponse_corrige": "Sans brouillage 4 mW, avec brouillage 60 µW.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "opérations binaires"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q64",
+    "page": 9,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Comparer les fréquences maximales des deux spectres.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "brouillage de données"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "Sans brouillage 94 MHz, avec brouillage 45 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "opérations binaires"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q65",
+    "page": 9,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Conclure sur le bénéfice du brouillage.",
+    "type": "justification",
+    "notions": [
+      "brouillage de données",
+      "compatibilité électromagnétique"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Moins de perturbations électromagnétiques, puissance et fréquence maximales réduites.",
+    "difficulte": 1,
+    "prerequis": [
+      "opérations binaires",
+      "rayonnement parasite"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q66",
+    "page": 10,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Calculer le débit utile pour 125 Mbit/s avant décodage.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Du = D × 4/5"
+    ],
+    "grandeurs_unites": [
+      "Mbit/s"
+    ],
+    "reponse_corrige": "100 Mbps.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "transitions logiques"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2017-MET",
+    "fichier_source": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q67",
+    "page": 10,
+    "contexte": "La transmission Ethernet 100BASE-TX utilise un codage MLT-3 et un brouillage.",
+    "enonce_resume": "Identifier l’inconvénient du codage.",
+    "type": "justification",
+    "notions": [
+      "débit binaire",
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Diminution du débit de transmission.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "transitions logiques"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

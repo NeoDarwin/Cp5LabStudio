@@ -1,0 +1,814 @@
+[
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 8,
+    "contexte": "Un cavalier porte-conteneurs doit localiser précisément les conteneurs par GPS.",
+    "enonce_resume": "Tracer et orienter sur DR-SP1 les trajets des ondes des satellites S1 et S2 vers P.",
+    "type": "trace",
+    "notions": [
+      "ondes électromagnétiques",
+      "géolocalisation par satellite"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Deux trajectoires rectilignes vers P.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité",
+      "coordonnées et distances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q44",
+    "page": 8,
+    "contexte": "Un cavalier porte-conteneurs doit localiser précisément les conteneurs par GPS.",
+    "enonce_resume": "Calculer la première distance au kilomètre près.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation",
+      "géolocalisation par satellite"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "d₁ = cΔt₁"
+    ],
+    "grandeurs_unites": [
+      "km"
+    ],
+    "reponse_corrige": "22 010 kN.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance",
+      "coordonnées et distances"
+    ],
+    "confiance": "basse",
+    "remarque": "Unité affichée « kN » dans le PDF du corrigé p. 10 pour une distance demandée en km, anomalie de police possible."
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q45",
+    "page": 8,
+    "contexte": "Un cavalier porte-conteneurs doit localiser précisément les conteneurs par GPS.",
+    "enonce_resume": "Mesurer la seconde distance et calculer son retard.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation",
+      "géolocalisation par satellite"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Δt₂ = d₂/c"
+    ],
+    "grandeurs_unites": [
+      "cm",
+      "km",
+      "s"
+    ],
+    "reponse_corrige": "8,45 cm soit 25 350 km, Δt₂ = 84,5 Ns.",
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance",
+      "coordonnées et distances"
+    ],
+    "confiance": "basse",
+    "remarque": "Le corrigé p. 10 affiche « Ns » pour le retard. Le préfixe est incertain."
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q46",
+    "page": 9,
+    "contexte": "Un cavalier porte-conteneurs doit localiser précisément les conteneurs par GPS.",
+    "enonce_resume": "Vérifier la position donnée pour le conteneur 1a.",
+    "type": "justification",
+    "notions": [
+      "géolocalisation par satellite"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Position 2b au lieu de 1a, erreur de pointage.",
+    "difficulte": 1,
+    "prerequis": [
+      "coordonnées et distances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q47",
+    "page": 9,
+    "contexte": "Un cavalier porte-conteneurs doit localiser précisément les conteneurs par GPS.",
+    "enonce_resume": "Marquer la lecture et relever l’erreur de latitude à 40°.",
+    "type": "trace",
+    "notions": [
+      "géolocalisation par satellite",
+      "incertitude de mesure"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": "0,52 × 10⁻⁴.",
+    "difficulte": 2,
+    "prerequis": [
+      "coordonnées et distances",
+      "écart absolu"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q48",
+    "page": 9,
+    "contexte": "Un cavalier porte-conteneurs doit localiser précisément les conteneurs par GPS.",
+    "enonce_resume": "Calculer l’erreur de latitude de la référence.",
+    "type": "calcul",
+    "notions": [
+      "géolocalisation par satellite",
+      "incertitude de mesure"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [
+      "Δαref = αmes − αref"
+    ],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": "0,00005.",
+    "difficulte": 1,
+    "prerequis": [
+      "coordonnées et distances",
+      "écart absolu"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q49",
+    "page": 9,
+    "contexte": "Un cavalier porte-conteneurs doit localiser précisément les conteneurs par GPS.",
+    "enonce_resume": "Proposer puis vérifier une correction de latitude.",
+    "type": "justification",
+    "notions": [
+      "géolocalisation par satellite",
+      "incertitude de mesure"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [
+      "α = αmes − Δαref"
+    ],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": "Retirer l’erreur de référence à chaque mesure, la position correspond au conteneur.",
+    "difficulte": 2,
+    "prerequis": [
+      "coordonnées et distances",
+      "écart absolu"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 11,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Vérifier le débit du message de navigation.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tb"
+    ],
+    "grandeurs_unites": [
+      "ms",
+      "bit/s"
+    ],
+    "reponse_corrige": "20 ms, 50 bps.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 11,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Déterminer le diviseur de fréquence.",
+    "type": "calcul",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "NM = fhorloge/DBM"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "204 600.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 11,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Tracer le résultat du OU exclusif sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "brouillage de données"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "dₖ = C/A XOR message"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "1 0 1 1 0 1 0 1 0 0 (p. 14).",
+    "difficulte": 2,
+    "prerequis": [
+      "opérations binaires"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q53",
+    "page": 11,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Déduire le débit des données combinées.",
+    "type": "justification",
+    "notions": [
+      "débit binaire",
+      "brouillage de données"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Mbit/s"
+    ],
+    "reponse_corrige": "1,023 Mbits/s, identique au code C/A.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "opérations binaires"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q54",
+    "page": 12,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Tracer les symboles aₖ sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "+1 −1 +1 +1 −1 +1 −1 +1 −1 −1.",
+    "difficulte": 1,
+    "prerequis": [
+      "transitions logiques"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q55",
+    "page": 12,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Déterminer la rapidité de modulation.",
+    "type": "calcul",
+    "notions": [
+      "rapidité de modulation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "R = 1/Ts"
+    ],
+    "grandeurs_unites": [
+      "MBd"
+    ],
+    "reponse_corrige": "1,023 MBauds.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 13,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Construire la modulation sur DR-SP4 à partir des deux porteuses.",
+    "type": "trace",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "m(t) = aₖ p(t)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Alternance de p et −p suivant le signe des symboles, tracé p. 15.",
+    "difficulte": 2,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q57",
+    "page": 13,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Flécher les lobes principaux des signaux modulant et modulé avec et sans pseudo-code.",
+    "type": "trace",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": "Sans code 0,05 et 0,1 kHz, avec code 1 023 et 2 046 kHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q58",
+    "page": 13,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Choisir la modulation la plus résistante aux perturbations.",
+    "type": "justification",
+    "notions": [
+      "étalement de spectre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Avec pseudo-code, bande passante la plus large.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q59",
+    "page": 13,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Choisir la nature et la coupure du filtre conservant le lobe principal.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "fréquence de coupure"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "fc = Bi = R"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "Passe-bas, 1,023 MHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "courbe de gain"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q60",
+    "page": 13,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Relever la porteuse modulée.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "GHz"
+    ],
+    "reponse_corrige": "1,57542 GHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q61",
+    "page": 13,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Relever le niveau du signal.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm"
+    ],
+    "reponse_corrige": "−61 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q62",
+    "page": 13,
+    "contexte": "Un simulateur reproduit le signal de navigation GPS.",
+    "enonce_resume": "Compléter les trois réglages du générateur sur DR-SP7.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "GHz",
+      "MHz",
+      "dBm"
+    ],
+    "reponse_corrige": "1,57542 GHz, environ 2 MHz, −61 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q63",
+    "page": 14,
+    "contexte": "Les vibrations perturbent la position GPS du cavalier.",
+    "enonce_resume": "Justifier l’intervalle de traitement de l’outil de conception.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Tₑ = 1/fₑ"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "s"
+    ],
+    "reponse_corrige": "5 Hz, période 0,2 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q64",
+    "page": 14,
+    "contexte": "Les vibrations perturbent la position GPS du cavalier.",
+    "enonce_resume": "Vérifier le critère de Shannon.",
+    "type": "justification",
+    "notions": [
+      "critère de Shannon"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fₑ > 2fmax"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "5 Hz pour 2 Hz maximum, validé.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence maximale du signal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q65",
+    "page": 15,
+    "contexte": "Les vibrations perturbent la position GPS du cavalier.",
+    "enonce_resume": "Écrire la relation de récurrence de la figure 12.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "sₙ = a₀eₙ + a₁eₙ₋₁ + a₂eₙ₋₂ + b₁sₙ₋₁ + b₂sₙ₋₂"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "sₙ = a₀eₙ + a₁eₙ₋₁ + a₂eₙ₋₂ + b₁sₙ₋₁ + b₂sₙ₋₂.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q66",
+    "page": 15,
+    "contexte": "Les vibrations perturbent la position GPS du cavalier.",
+    "enonce_resume": "Justifier la récursivité.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif, utilisation de sₙ₋₁ et sₙ₋₂.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q67",
+    "page": 15,
+    "contexte": "Les vibrations perturbent la position GPS du cavalier.",
+    "enonce_resume": "Justifier la stabilité.",
+    "type": "justification",
+    "notions": [
+      "stabilité",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Stabilisation au 16e échantillon.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse impulsionnelle",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q68",
+    "page": 15,
+    "contexte": "Les vibrations perturbent la position GPS du cavalier.",
+    "enonce_resume": "Lire l’atténuation à 2 Hz sur le diagramme de Bode.",
+    "type": "lecture_document",
+    "notions": [
+      "atténuation",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB",
+      "Hz"
+    ],
+    "reponse_corrige": "Gain −40 dB.",
+    "difficulte": 1,
+    "prerequis": [
+      "rapport de puissances",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-MET",
+    "fichier_source": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q69",
+    "page": 15,
+    "contexte": "Les vibrations perturbent la position GPS du cavalier.",
+    "enonce_resume": "Vérifier l’erreur de position après filtrage.",
+    "type": "justification",
+    "notions": [
+      "atténuation",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "G = 20 log₁₀(As/Ae)"
+    ],
+    "grandeurs_unites": [
+      "mm",
+      "cm"
+    ],
+    "reponse_corrige": "Atténuation par 100, 5 mm pour 1 cm demandé.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

@@ -1,0 +1,710 @@
+[
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q31",
+    "page": 2,
+    "contexte": "La régie des Carrières de Lumières envoie des images aux projecteurs par fibre optique.",
+    "enonce_resume": "Lire l’atténuation linéique à 0,6 µm sur SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "fibre optique",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB/km",
+      "µm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "atténuation linéique",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q32",
+    "page": 2,
+    "contexte": "La régie des Carrières de Lumières envoie des images aux projecteurs par fibre optique.",
+    "enonce_resume": "Calculer la perte pour 70 % de puissance transmise puis la longueur maximale L₁.",
+    "type": "calcul",
+    "notions": [
+      "fibre optique",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 10 log₁₀(Pe/Ps)",
+      "L = A/Al"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "km"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "atténuation linéique",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q33",
+    "page": 2,
+    "contexte": "La régie des Carrières de Lumières envoie des images aux projecteurs par fibre optique.",
+    "enonce_resume": "Déterminer la portée à 1 300 nm pour la même perte.",
+    "type": "calcul",
+    "notions": [
+      "fibre optique",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "L₂ = A/Al"
+    ],
+    "grandeurs_unites": [
+      "nm",
+      "km"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "atténuation linéique",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q34",
+    "page": 2,
+    "contexte": "La régie des Carrières de Lumières envoie des images aux projecteurs par fibre optique.",
+    "enonce_resume": "Justifier l’inadéquation de 0,6 µm aux distances de projection.",
+    "type": "justification",
+    "notions": [
+      "fibre optique",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µm",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "atténuation linéique",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q35",
+    "page": 2,
+    "contexte": "La régie des Carrières de Lumières envoie des images aux projecteurs par fibre optique.",
+    "enonce_resume": "Justifier les 24 bits d’un pixel RVB.",
+    "type": "justification",
+    "notions": [
+      "colorimétrie",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "n = 3 × 8"
+    ],
+    "grandeurs_unites": [
+      "bit",
+      "octet"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q36",
+    "page": 2,
+    "contexte": "La régie des Carrières de Lumières envoie des images aux projecteurs par fibre optique.",
+    "enonce_resume": "Calculer le débit à 25 images de 2,3 mégapixels par seconde.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "D = Npixels × n × fimages"
+    ],
+    "grandeurs_unites": [
+      "bit/s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q37",
+    "page": 2,
+    "contexte": "La régie des Carrières de Lumières envoie des images aux projecteurs par fibre optique.",
+    "enonce_resume": "Valider la transmission à 1 300 nm selon les deux critères étudiés.",
+    "type": "justification",
+    "notions": [
+      "fibre optique",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm",
+      "bit/s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "atténuation linéique",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q38",
+    "page": 3,
+    "contexte": "Le public observe l’image du projecteur 9 sur une hauteur de 6,50 m.",
+    "enonce_resume": "Relever la résolution de projection sur SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "pixel"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 24."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q39",
+    "page": 3,
+    "contexte": "Le public observe l’image du projecteur 9 sur une hauteur de 6,50 m.",
+    "enonce_resume": "Déterminer la largeur de l’image 9 avec SP3.",
+    "type": "lecture_document",
+    "notions": [
+      "champ de vision"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "trigonométrie"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 25."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q40",
+    "page": 3,
+    "contexte": "Le public observe l’image du projecteur 9 sur une hauteur de 6,50 m.",
+    "enonce_resume": "Calculer les deux dimensions du pixel projeté et identifier sa forme.",
+    "type": "calcul",
+    "notions": [
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "px = L/Nx",
+      "py = H/Ny"
+    ],
+    "grandeurs_unites": [
+      "mm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 24 et 25."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q41",
+    "page": 3,
+    "contexte": "Le public observe l’image du projecteur 9 sur une hauteur de 6,50 m.",
+    "enonce_resume": "Calculer l’angle sous lequel un pixel de 5,4 mm est vu à 4 m et juger sa visibilité.",
+    "type": "justification",
+    "notions": [
+      "résolution angulaire",
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "α ≈ h/d (petits angles en radians)"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "mm",
+      "rad"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "longueur d’arc",
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q42",
+    "page": 3,
+    "contexte": "Le public observe l’image du projecteur 9 sur une hauteur de 6,50 m.",
+    "enonce_resume": "Reprendre le test de pixellisation pour une définition WQXGA de 2 560 × 1 600.",
+    "type": "justification",
+    "notions": [
+      "résolution angulaire",
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "h = H/Ny",
+      "α ≈ h/d (petits angles en radians)"
+    ],
+    "grandeurs_unites": [
+      "pixel",
+      "rad"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "longueur d’arc",
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q43",
+    "page": 4,
+    "contexte": "Les projections 8 et 9 se superposent sur une bande de l’œuvre.",
+    "enonce_resume": "Calculer les coordonnées chromatiques du mélange M selon le document 4.",
+    "type": "calcul",
+    "notions": [
+      "colorimétrie",
+      "luminance"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "xM = Σ(xᵢLᵢ/yᵢ)/Σ(Lᵢ/yᵢ)",
+      "yM = ΣLᵢ/Σ(Lᵢ/yᵢ)"
+    ],
+    "grandeurs_unites": [
+      "cd/m²"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 3,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q44",
+    "page": 5,
+    "contexte": "Les projections 8 et 9 se superposent sur une bande de l’œuvre.",
+    "enonce_resume": "Construire M et l’intersection S du rayon WM avec le contour du diagramme CIE.",
+    "type": "trace",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q45",
+    "page": 5,
+    "contexte": "Les projections 8 et 9 se superposent sur une bande de l’œuvre.",
+    "enonce_resume": "Lire la longueur d’onde dominante et la teinte du mélange.",
+    "type": "lecture_document",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q46",
+    "page": 5,
+    "contexte": "Les projections 8 et 9 se superposent sur une bande de l’œuvre.",
+    "enonce_resume": "Déterminer la saturation du mélange.",
+    "type": "calcul",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Tsat = WM/WS"
+    ],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q47",
+    "page": 5,
+    "contexte": "Les projections 8 et 9 se superposent sur une bande de l’œuvre.",
+    "enonce_resume": "Calculer la luminance en M et expliquer la visibilité du chevauchement.",
+    "type": "justification",
+    "notions": [
+      "luminance"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "LM = L₈ + L₉"
+    ],
+    "grandeurs_unites": [
+      "cd/m²"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q48",
+    "page": 5,
+    "contexte": "Les projections 8 et 9 se superposent sur une bande de l’œuvre.",
+    "enonce_resume": "Expliquer le principe et l’intérêt du fondu des bords en trois à cinq lignes.",
+    "type": "justification",
+    "notions": [
+      "luminance"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q49",
+    "page": 6,
+    "contexte": "La commande Wi-Fi doit couvrir la zone des vidéoprojecteurs.",
+    "enonce_resume": "Classer l’émission à 2,4 GHz dans le spectre du document 6.",
+    "type": "calcul",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "λ = c/f"
+    ],
+    "grandeurs_unites": [
+      "GHz",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q50",
+    "page": 6,
+    "contexte": "La commande Wi-Fi doit couvrir la zone des vidéoprojecteurs.",
+    "enonce_resume": "Relever le gain de l’antenne HG2409P sur SP4.",
+    "type": "lecture_document",
+    "notions": [
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 26."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q51",
+    "page": 6,
+    "contexte": "La commande Wi-Fi doit couvrir la zone des vidéoprojecteurs.",
+    "enonce_resume": "Établir le bilan du document 7 et comparer à la sensibilité de −80 dBm.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Pr = Pe + Ge + Gr − FSL − Le − Lr"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB",
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 26."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q52",
+    "page": 7,
+    "contexte": "La commande Wi-Fi doit couvrir la zone des vidéoprojecteurs.",
+    "enonce_resume": "Construire et mesurer l’ouverture horizontale à −3 dB sur le document réponse.",
+    "type": "trace",
+    "notions": [
+      "diagramme de rayonnement"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "coordonnées polaires"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Corrigé absent du dossier. L’énoncé cite DR-SP2, la page de réponse Q52 est marquée DR-SP3."
+  },
+  {
+    "sujet": "SN-IR-2023-NC",
+    "fichier_source": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+    "partie": "D",
+    "question": "Q53",
+    "page": 7,
+    "contexte": "La commande Wi-Fi doit couvrir la zone des vidéoprojecteurs.",
+    "enonce_resume": "Justifier si une seule antenne couvre les projecteurs du document 8.",
+    "type": "justification",
+    "notions": [
+      "diagramme de rayonnement"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "coordonnées polaires"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  }
+]

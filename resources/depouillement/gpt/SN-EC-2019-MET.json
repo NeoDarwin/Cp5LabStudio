@@ -1,0 +1,992 @@
+[
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 8,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Classer le rayonnement du laser.",
+    "type": "lecture_document",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": "905 nm, infrarouge.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 8,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Vérifier le pas angulaire de deux mesures successives.",
+    "type": "calcul",
+    "notions": [
+      "résolution angulaire"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "φ = 2π/N"
+    ],
+    "grandeurs_unites": [
+      "mrad"
+    ],
+    "reponse_corrige": "1 mrad pour 6 000 points.",
+    "difficulte": 1,
+    "prerequis": [
+      "longueur d’arc"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q44",
+    "page": 8,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Évaluer la largeur limite d’un objet entre deux rayons à 125 m.",
+    "type": "calcul",
+    "notions": [
+      "résolution angulaire"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "L = Rφ"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "cm"
+    ],
+    "reponse_corrige": "Arc de 12,5 cm. Largeur inférieure à 13,1 cm, 12,5 cm accepté.",
+    "difficulte": 2,
+    "prerequis": [
+      "longueur d’arc"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Deux valeurs admises dans le corrigé."
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q45",
+    "page": 9,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Exprimer puis calculer le retard entre échos réel et de référence.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Δθ = 2 M₂M/c"
+    ],
+    "grandeurs_unites": [
+      "ns",
+      "m"
+    ],
+    "reponse_corrige": "Δθ = 2 M₂M/c = 166,7 ns.",
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q46",
+    "page": 9,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Repérer et compter les intrusions avant traitement sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "détection de seuil"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "ns"
+    ],
+    "reponse_corrige": "3 objets, petit objet, humain et petit animal.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q47",
+    "page": 10,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Justifier la récursivité éventuelle du filtre.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Non récursif, seules les entrées interviennent.",
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q48",
+    "page": 10,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Discuter la stabilité.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "stabilité"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Stable car RIF.",
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante",
+      "réponse impulsionnelle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q49",
+    "page": 10,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Déterminer les échantillons de la réponse impulsionnelle et leur effet.",
+    "type": "calcul",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = Σᵢ₌₀⁷ xₙ₋ᵢ/8"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "1/8 de n = 0 à 7 puis 0, impulsion atténuée et élargie.",
+    "difficulte": 2,
+    "prerequis": [
+      "moyenne glissante",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q50",
+    "page": 10,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Calculer les deux valeurs manquantes du DR-SP2.",
+    "type": "calcul",
+    "notions": [
+      "filtre à réponse impulsionnelle finie"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = Σᵢ₌₀⁷ xₙ₋ᵢ/8"
+    ],
+    "grandeurs_unites": [
+      "ns"
+    ],
+    "reponse_corrige": "y₈ = 24,375 ns et y₁₀ = 47,5 ns.",
+    "difficulte": 2,
+    "prerequis": [
+      "moyenne glissante"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q51",
+    "page": 10,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Localiser et compter les détections après filtrage sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "détection de seuil"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "ns"
+    ],
+    "reponse_corrige": "Un seul objet, au pic central.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q52",
+    "page": 10,
+    "contexte": "Un laser à balayage surveille les intrusions et doit limiter les fausses alertes.",
+    "enonce_resume": "Conclure sur le filtrage des intrusions.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "détection de seuil"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Moins de fausses alertes en réduisant l’importance des petits objets.",
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q53",
+    "page": 12,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Déterminer la charge adaptée.",
+    "type": "lecture_document",
+    "notions": [
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "RL = Rc"
+    ],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "120 Ω.",
+    "difficulte": 1,
+    "prerequis": [
+      "impédance caractéristique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q54",
+    "page": 12,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Expliquer l’intérêt de l’adaptation.",
+    "type": "justification",
+    "notions": [
+      "adaptation d’impédance",
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Éviter la réflexion sur la charge.",
+    "difficulte": 1,
+    "prerequis": [
+      "impédance caractéristique",
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q55",
+    "page": 12,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Mesurer la vitesse à partir de la figure 5.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "v = L/Δt"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "ns",
+      "m/s"
+    ],
+    "reponse_corrige": "2,04 × 10⁸ m·s⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 12,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Retrouver la célérité constructeur.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "v = 0,66c"
+    ],
+    "grandeurs_unites": [
+      "m/s"
+    ],
+    "reponse_corrige": "1,98 × 10⁸ m·s⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q57",
+    "page": 12,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Comparer les vitesses au regard de la tolérance.",
+    "type": "justification",
+    "notions": [
+      "tolérance",
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Mesures et incertitudes",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "ε = 100 abs(vmes − vconstr)/vconstr"
+    ],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": "3 %, inférieur à 5 %, compatible.",
+    "difficulte": 2,
+    "prerequis": [
+      "écart relatif",
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q58",
+    "page": 13,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Comparer l’atténuation mesurée et la spécification du câble.",
+    "type": "calcul",
+    "notions": [
+      "atténuation",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 20 log₁₀(Ve/Vs)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "m"
+    ],
+    "reponse_corrige": "3,94 dB, constructeur 1,97 dB pour 100 m soit 3,94 dB pour 200 m.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q59",
+    "page": 13,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Vérifier l’amplitude reçue pour une entrée de 4 V.",
+    "type": "calcul",
+    "notions": [
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Vs = Ve × 10^(−A/20)"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "dB"
+    ],
+    "reponse_corrige": "2,54 V.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q60",
+    "page": 13,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Examiner les trois critères du cahier des charges.",
+    "type": "justification",
+    "notions": [
+      "atténuation",
+      "temps de propagation",
+      "tolérance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "ns",
+      "V",
+      "%"
+    ],
+    "reponse_corrige": "980 ns, excursion de 5 V supérieure à 4 V, écarts inférieurs à 5 %, trois critères vérifiés.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "vitesse et distance",
+      "écart relatif"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q61",
+    "page": 14,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Exprimer et calculer la distance au défaut.",
+    "type": "calcul",
+    "notions": [
+      "réflexion sur une ligne",
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "D = Δt vconstr/2"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "s"
+    ],
+    "reponse_corrige": "144,5 m.",
+    "difficulte": 2,
+    "prerequis": [
+      "onde incidente et onde réfléchie",
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q62",
+    "page": 14,
+    "contexte": "La liaison RS485 de surveillance utilise une paire torsadée de 200 m.",
+    "enonce_resume": "Identifier le défaut par le signe de l’écho.",
+    "type": "justification",
+    "notions": [
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Court-circuit, signaux de signes opposés.",
+    "difficulte": 1,
+    "prerequis": [
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q63",
+    "page": 15,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Relever la porteuse théorique du canal 3.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "GHz"
+    ],
+    "reponse_corrige": "2,43 GHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q64",
+    "page": 15,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Déterminer la largeur maximale sans chevauchement.",
+    "type": "calcul",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "BWmax = Δfcanaux"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "10 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q65",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Identifier la modulation par la constellation.",
+    "type": "lecture_document",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "BPSK, deux points déphasés de π.",
+    "difficulte": 1,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q66",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Préciser le nombre de bits par symbole.",
+    "type": "calcul",
+    "notions": [
+      "valence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "n = log₂(M)"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "1 bit par symbole.",
+    "difficulte": 1,
+    "prerequis": [
+      "codage binaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q67",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Reporter la fréquence centrale du canal 3 sur DR-SP4.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "GHz"
+    ],
+    "reponse_corrige": "2,430 GHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q68",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Mesurer graphiquement la largeur du lobe principal.",
+    "type": "trace",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": "18 kHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q69",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Relier largeur, rapidité et débit et compléter DR-SP4.",
+    "type": "calcul",
+    "notions": [
+      "rapidité de modulation",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "BW = 2R",
+      "D = R"
+    ],
+    "grandeurs_unites": [
+      "kHz",
+      "kBd",
+      "kbit/s"
+    ],
+    "reponse_corrige": "BW = 2R, D = R, 9 kbaud et 9 kbit·s⁻¹.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un symbole",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q70",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Vérifier la largeur disponible.",
+    "type": "justification",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kHz",
+      "MHz"
+    ],
+    "reponse_corrige": "18 kHz très inférieur à 10 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q71",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Déterminer le gain maximal relatif à l’isotrope.",
+    "type": "lecture_document",
+    "notions": [
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBi"
+    ],
+    "reponse_corrige": "9 dBi.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q72",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Construire l’ouverture à −3 dB sur DR-SP5.",
+    "type": "trace",
+    "notions": [
+      "diagramme de rayonnement"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°",
+      "dB"
+    ],
+    "reponse_corrige": "68°.",
+    "difficulte": 2,
+    "prerequis": [
+      "coordonnées polaires"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q73",
+    "page": 16,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Vérifier la portée annoncée après conversion en mètres.",
+    "type": "justification",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "d(m) = 0,3048 d(ft)"
+    ],
+    "grandeurs_unites": [
+      "ft",
+      "m"
+    ],
+    "reponse_corrige": "Plus de 2 500 pieds soit plus de 762 m, supérieur à 200 m.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2019-MET",
+    "fichier_source": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q74",
+    "page": 17,
+    "contexte": "Une liaison radio est envisagée pour transmettre la commande PTZ sur 200 m.",
+    "enonce_resume": "Compléter DR-SP6 et vérifier la portée maximale avec la marge requise.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Prmin = Sr + 15 dB",
+      "Ap = Pe + Ge + Gr − Prmin"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB",
+      "km"
+    ],
+    "reponse_corrige": "Pe = 18,1 dBm, Prmin = −70 dBm, Ap = 106,1 dB, dmax = 2 km, supérieur à 200 m.",
+    "difficulte": 3,
+    "prerequis": [
+      "addition des gains et pertes",
+      "logarithme décimal"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le signe de Gr dans le texte p. 9 diffère du bilan graphique p. 13."
+  }
+]

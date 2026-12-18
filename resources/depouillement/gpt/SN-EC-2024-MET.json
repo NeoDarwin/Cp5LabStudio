@@ -1,0 +1,861 @@
+[
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 2,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Repérer le courant de court-circuit sur DR-SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "conversion photovoltaïque"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "A"
+    ],
+    "reponse_corrige": "0,125 A.",
+    "difficulte": 1,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 3,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Exprimer puis calculer la tension du module avec batterie et diode anti-retour.",
+    "type": "calcul",
+    "notions": [
+      "loi des mailles",
+      "conversion photovoltaïque"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "UM = UAK + UBat"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "13 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "orientation des tensions",
+      "fonctionnement d’une cellule solaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q44",
+    "page": 3,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Construire le courant et la puissance au point de fonctionnement direct.",
+    "type": "trace",
+    "notions": [
+      "conversion photovoltaïque",
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "A",
+      "W"
+    ],
+    "reponse_corrige": "0,125 ≈ 0,13 A et environ 1,6 W.",
+    "difficulte": 2,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q45",
+    "page": 3,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Vérifier la puissance par le calcul.",
+    "type": "calcul",
+    "notions": [
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "PMd = UMd IMd"
+    ],
+    "grandeurs_unites": [
+      "W",
+      "V",
+      "A"
+    ],
+    "reponse_corrige": "1,625 W proche de 1,6 W.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q46",
+    "page": 3,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Repérer graphiquement le maximum de puissance avec MPPT.",
+    "type": "trace",
+    "notions": [
+      "conversion photovoltaïque",
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "W"
+    ],
+    "reponse_corrige": "5,25 W.",
+    "difficulte": 1,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q47",
+    "page": 3,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Comparer le rapport d’efficacité du MPPT au minimum requis.",
+    "type": "justification",
+    "notions": [
+      "conversion photovoltaïque",
+      "rendement"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement",
+      "Chaîne d’action"
+    ],
+    "competences": [],
+    "formules": [
+      "η = (PMmax − PMd)/PMmax"
+    ],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": "70 % > 60 %, validé.",
+    "difficulte": 2,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "puissances utile et absorbée"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q48",
+    "page": 4,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Identifier et justifier le schéma des quatre modules parmi A, B et C.",
+    "type": "qcm",
+    "notions": [
+      "conversion photovoltaïque"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "A"
+    ],
+    "reponse_corrige": "Proposition C, courant de court-circuit quadruplé.",
+    "difficulte": 2,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q49",
+    "page": 4,
+    "contexte": "La voile solaire d’un voilier alimente une batterie avec ou sans chargeur MPPT.",
+    "enonce_resume": "Vérifier la puissance fournie par la voile.",
+    "type": "justification",
+    "notions": [
+      "conversion photovoltaïque",
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "W"
+    ],
+    "reponse_corrige": "P > 20 W, conforme.",
+    "difficulte": 1,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 5,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Convertir la puissance émise et compléter DR-SP2.",
+    "type": "calcul",
+    "notions": [
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Pe(dBm) = 10 log₁₀(Pe/1 mW)"
+    ],
+    "grandeurs_unites": [
+      "W",
+      "dBm"
+    ],
+    "reponse_corrige": "33 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 5,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Calculer la perte du câble de 18 m à la fréquence adaptée.",
+    "type": "calcul",
+    "notions": [
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Acâble = αL"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "dB"
+    ],
+    "reponse_corrige": "3,6 dB à 160 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 6,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Déterminer la PIRE sur DR-SP2.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PIRE = Pe − Acâble + Ge"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dBi",
+      "dB"
+    ],
+    "reponse_corrige": "32,4 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le texte p. 10 imprime −3 dans l’application numérique, le schéma p. 13 indique un gain de +3 dBi."
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q53",
+    "page": 6,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Déterminer le niveau minimal à l’antenne à partir de la figure 6 et du bilan.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Prmin = S + M − Gr + Acâble"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "S + 15 = −92 dBm, Prmin = −91,4 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q54",
+    "page": 6,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Vérifier l’atténuation admissible de propagation.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Amax = PIRE − Prmin"
+    ],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": "123,8 dB.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q55",
+    "page": 7,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Lire et évaluer la portée initiale avec une antenne à 9 m.",
+    "type": "lecture_document",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m",
+      "km"
+    ],
+    "reponse_corrige": "11,3 km < 15 km, insuffisante.",
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 7,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Déterminer la portée pour une sensibilité améliorée à −111 dBm.",
+    "type": "lecture_document",
+    "notions": [
+      "sensibilité du récepteur",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm",
+      "km"
+    ],
+    "reponse_corrige": "127,8 dB, 14 km.",
+    "difficulte": 2,
+    "prerequis": [
+      "seuil de réception",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q57",
+    "page": 7,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Lire la portée pour une antenne à 18 m.",
+    "type": "lecture_document",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m",
+      "km"
+    ],
+    "reponse_corrige": "15,5 km.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q58",
+    "page": 7,
+    "contexte": "Le voilier doit recevoir les messages AIS à 15 km.",
+    "enonce_resume": "Retenir les solutions satisfaisant la portée demandée.",
+    "type": "justification",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "km",
+      "m"
+    ],
+    "reponse_corrige": "Solution 2, antenne à 18 m.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q59",
+    "page": 8,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Compléter le chronogramme NRZI sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "Niveau −1 entre 0 et 7Tb puis +1 à partir de 7Tb, tracé p. 14.",
+    "difficulte": 2,
+    "prerequis": [
+      "transitions logiques"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q60",
+    "page": 8,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Choisir le signal MSK et justifier.",
+    "type": "qcm",
+    "notions": [
+      "modulation de fréquence",
+      "déphasage"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Signal a), période variable sans discontinuité de phase.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence porteuse",
+      "décalage temporel"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q61",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Calculer l’indice MSK du canal B.",
+    "type": "calcul",
+    "notions": [
+      "modulation de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "µ = (F₁ − F₀)/D"
+    ],
+    "grandeurs_unites": [
+      "MHz",
+      "bit/s"
+    ],
+    "reponse_corrige": "0,50.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q62",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Vérifier la récursivité du filtre de mise en forme.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Non récursif, aucune dépendance aux sorties antérieures.",
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q63",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Évaluer sa stabilité.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "stabilité"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Stable car non récursif.",
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante",
+      "réponse impulsionnelle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q64",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Compléter DR-SP4 et justifier les deux premiers termes de la réponse impulsionnelle.",
+    "type": "calcul",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "Yₙ = Σ aₖ Xₙ₋ₖ"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Y₀ = 0,00158 X₀, Y₁ = 0,0046 X₀. De n = 0 à 8, 0,00158 / 0,0046 / 0,0116 / 0,0254 / 0,0482 / 0,0794 / 0,113 / 0,14 / 0,151 puis symétrie jusqu’à n = 16.",
+    "difficulte": 2,
+    "prerequis": [
+      "moyenne glissante",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q65",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Identifier le filtre à partir du gain.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bas, basses fréquences transmises et hautes atténuées.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q66",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Construire la bande à −3 dB et vérifier sa largeur sur DR-SP5.",
+    "type": "trace",
+    "notions": [
+      "fréquence de coupure",
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fc = xc Fe",
+      "Fe = 8D"
+    ],
+    "grandeurs_unites": [
+      "kHz",
+      "Hz"
+    ],
+    "reponse_corrige": "xc = 0,05, fc = 3 840 Hz, BP = 3,84 kHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "courbe de gain",
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q67",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Calculer le produit de la bande par la durée du bit.",
+    "type": "calcul",
+    "notions": [
+      "bande passante",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "BP Tb = BP/D"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "s"
+    ],
+    "reponse_corrige": "0,40.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q68",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Mesurer graphiquement B₃₀ sur DR-SP5.",
+    "type": "trace",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "B₃₀ = f₂ − f₁"
+    ],
+    "grandeurs_unites": [
+      "kHz",
+      "dB"
+    ],
+    "reponse_corrige": "20 kHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2024-MET",
+    "fichier_source": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q69",
+    "page": 9,
+    "contexte": "La trame AIS est codée en NRZI puis modulée sur la radio VHF.",
+    "enonce_resume": "Vérifier les deux exigences de modulation.",
+    "type": "justification",
+    "notions": [
+      "bande passante",
+      "modulation de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": "Be < 25 kHz et BP Tb = 0,4 à l’émission, deux critères satisfaits.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites",
+      "fréquence porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

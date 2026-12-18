@@ -32,6 +32,12 @@ def load():
 
 def pct(a, b): return round(100 * a / b, 1) if b else None
 
+def fines_rows(qs, nsuj):
+    c = Counter(t for q in qs for t in q.get('notions_fines', []))
+    suj = {t: len({q['sujet'] for q in qs if t in q.get('notions_fines', [])}) for t in c}
+    return [{'notion_fine': t, 'questions': v, 'sujets': suj[t], 'pct_sujets': pct(suj[t], nsuj)}
+            for t, v in sorted(c.items(), key=lambda kv: (-suj[kv[0]], -kv[1], kv[0]))]
+
 def compute():
     cat, qd, notions = load()
     Q = qd['questions']
@@ -56,7 +62,8 @@ def compute():
                        'taux_couverture_sujets': pct(len(dep), len(S)), 'questions': len(qs),
                        'questions_classees': sum(1 for q in qs if q['notion_principale']),
                        'questions_validees': sum(1 for q in qs if q.get('statut') == 'validé'),
-                       'sujets_avec_bareme_par_question': 0, 'notions': rows})
+                       'accord_lectures': {k: sum(1 for q in qs if q.get('accord_lectures') == k) for k in ('concordant', 'partiel', 'désaccord')},
+                       'sujets_avec_bareme_par_question': 0, 'notions': rows, 'notions_fines': fines_rows(qs, len(dep))})
     sujets = [s['id'] for s in cat]
     matrix = {s: Counter(q['notion_principale'] for q in Q if q['sujet'] == s and q['notion_principale']) for s in sujets}
     sn = {r['notion']: r for r in corpus[0]['notions']}; ci = {r['notion']: r for r in corpus[1]['notions']}
@@ -66,11 +73,15 @@ def compute():
                    for n in notions]
     comparaison.sort(key=lambda r: -abs(r['ecart_points']))
     return {'schema': 1, 'source': 'resources/metadata/questions.json', 'questions_date': qd['genere_le'],
-            'statut': f"Classement {('validé' if all(q.get('statut') == 'validé' for q in Q) else 'proposé (automatique), non validé par l’enseignant')} : les dénombrements sont exacts pour ce classement.",
+            'statut': (f"Classement {('validé' if all(q.get('statut') == 'validé' for q in Q) else 'proposé, non entièrement validé par l’enseignant')} "
+                       f"({sum(1 for q in Q if q.get('statut') == 'validé')}/{len(Q)} questions validées) ; méthode : {qd['classement']['regles'].split('.')[0]}. "
+                       "Les dénombrements sont exacts pour ce classement."),
             'definitions': {'pct_sujets_notion_principale': 'part des sujets dépouillés contenant au moins une question dont c’est la notion principale',
                             'pct_sujets_notion_presente': 'même calcul en comptant aussi les notions secondaires',
                             'questions_notion_principale': 'nombre de questions dont c’est la notion principale',
                             'pct_questions': 'part de ces questions parmi toutes les questions de physique du corpus',
+                            'accord_lectures': 'comparaison de la lecture GPT (enseignant) et de la lecture par mots-clés (CP5) : concordant, partiel ou désaccord',
+                            'notions_fines': 'vocabulaire détaillé du dépouillement GPT (une notion comptée une fois par question)',
                             'poids_bareme': 'non calculable : aucun barème par question n’est publié (sujets ni corrigés)'},
             'avertissement': 'La fréquence d’une notion dans les annales décrit les sujets passés ; elle ne mesure pas son importance dans le référentiel du BTS CIEL. Le corpus CIEL ne compte que 4 sujets : ses pourcentages varient de 25 points par sujet.',
             'corpus': corpus, 'comparaison_SN_CIEL': comparaison,
@@ -92,12 +103,20 @@ def render_md(st, notions):
          '## Couverture du corpus', '', '| Corpus | Sujets publiés | Sujets dépouillés | Couverture | Questions | Classées | Validées |', '|---|---|---|---|---|---|---|']
     for c in st['corpus']:
         L.append(f"| {c['corpus']} | {c['sujets_publies']} | {c['sujets_depouilles']} | {c['taux_couverture_sujets']} % | {c['questions']} | {c['questions_classees']} | {c['questions_validees']} |")
+    L += ['', '## Double lecture', '', 'Accord entre la lecture GPT (notion retenue) et la lecture par mots-clés de CP5.', '',
+          '| Corpus | Concordant | Partiel | Désaccord |', '|---|---|---|---|']
+    for c in st['corpus']:
+        a = c['accord_lectures']; L.append(f"| {c['corpus']} | {a['concordant']} | {a['partiel']} | {a['désaccord']} |")
     for c in st['corpus'][:4]:
         L += ['', f"## {c['corpus']}", '', f"Dénominateurs : {c['sujets_depouilles']} sujets, {c['questions']} questions.", '',
               '| Notion | Sujets (notion principale) | % sujets | % sujets (avec secondaires) | Questions | % questions |', '|---|---|---|---|---|---|']
         for r in c['notions']:
             if r['questions_notion_presente']:
                 L.append(f"| {r['notion']} {r['libelle']} | {r['sujets_notion_principale']}/{c['sujets_depouilles']} | {r['pct_sujets_notion_principale']} % | {r['pct_sujets_notion_presente']} % | {r['questions_notion_principale']}/{c['questions']} | {r['pct_questions']} % |")
+    for c in (st['corpus'][2],):
+        L += ['', f"## Notions fines les plus fréquentes : {c['corpus']}", '', f"Les 25 premières sur {len(c['notions_fines'])}. Dénominateur : {c['sujets_depouilles']} sujets.", '',
+              '| Notion fine | Sujets | % sujets | Questions |', '|---|---|---|---|']
+        L += [f"| {r['notion_fine']} | {r['sujets']}/{c['sujets_depouilles']} | {r['pct_sujets']} % | {r['questions']} |" for r in c['notions_fines'][:25]]
     L += ['', '## Comparaison BTS SN et BTS CIEL', '', 'Écart en points de pourcentage de sujets (CIEL − SN), trié par écart absolu. Dénominateurs : 22 sujets SN, 4 sujets CIEL.', '',
           '| Notion | % sujets SN | % sujets CIEL | Écart |', '|---|---|---|---|']
     for r in st['comparaison_SN_CIEL']:
@@ -130,12 +149,17 @@ def render_pdf(st, notions):
     rows = [['Corpus', 'Sujets publiés', 'Dépouillés', 'Couverture', 'Questions', 'Classées', 'Validées']]
     rows += [[c['corpus'], c['sujets_publies'], c['sujets_depouilles'], f"{c['taux_couverture_sujets']} %", c['questions'], c['questions_classees'], c['questions_validees']] for c in st['corpus']]
     E += [Paragraph('Couverture du corpus', h2), Table(rows, style=ts)]
+    rows = [['Corpus', 'Concordant', 'Partiel', 'Désaccord']] + [[c['corpus'], c['accord_lectures']['concordant'], c['accord_lectures']['partiel'], c['accord_lectures']['désaccord']] for c in st['corpus']]
+    E += [Spacer(1, 6), Paragraph('Double lecture : lecture GPT de l’enseignant et lecture par mots-clés de CP5', h2), Table(rows, style=ts)]
     for c in st['corpus'][:4]:
         rows = [['Notion', 'Thème CIEL', 'Sujets (principale)', '% sujets', '% avec secondaires', 'Questions', '% questions']]
         rows += [[Paragraph(f"{r['notion']} {r['libelle']}", small), r['theme_ciel'], f"{r['sujets_notion_principale']}/{c['sujets_depouilles']}", f"{r['pct_sujets_notion_principale']} %",
                   f"{r['pct_sujets_notion_presente']} %", f"{r['questions_notion_principale']}/{c['questions']}", f"{r['pct_questions']} %"] for r in c['notions'] if r['questions_notion_presente']]
         E += [PageBreak(), Paragraph(c['corpus'], h2), Paragraph(f"Dénominateurs : {c['sujets_depouilles']} sujets, {c['questions']} questions de physique.", body), Spacer(1, 4),
               Table(rows, style=ts, colWidths=[8 * cm, 4.3 * cm, 3 * cm, 2.2 * cm, 3 * cm, 2.4 * cm, 2.4 * cm], repeatRows=1)]
+    c = st['corpus'][2]
+    rows = [['Notion fine', 'Sujets', '% sujets', 'Questions']] + [[r['notion_fine'], f"{r['sujets']}/{c['sujets_depouilles']}", f"{r['pct_sujets']} %", r['questions']] for r in c['notions_fines'][:30]]
+    E += [PageBreak(), Paragraph(f"Notions fines les plus fréquentes : {c['corpus']}", h2), Table(rows, style=ts, colWidths=[9 * cm, 3 * cm, 3 * cm, 3 * cm], repeatRows=1)]
     rows = [['Notion', '% sujets SN (22)', '% sujets CIEL (4)', 'Écart (points)']]
     rows += [[Paragraph(f"{r['notion']} {r['libelle']}", small), f"{r['pct_sujets_SN']} %", f"{r['pct_sujets_CIEL']} %", f"{r['ecart_points']:+}"] for r in st['comparaison_SN_CIEL'] if r['pct_sujets_SN'] or r['pct_sujets_CIEL']]
     E += [PageBreak(), Paragraph('Comparaison BTS SN et BTS CIEL', h2), Table(rows, style=ts, colWidths=[10 * cm, 4 * cm, 4 * cm, 4 * cm], repeatRows=1)]

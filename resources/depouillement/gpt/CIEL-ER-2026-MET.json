@@ -1,0 +1,1065 @@
+[
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q50",
+    "page": 26,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Préciser la nature des ondes de la liaison HF.",
+    "type": "justification",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q51",
+    "page": 26,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Calculer la longueur d’onde dans l’air.",
+    "type": "calcul",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "λ = c/f"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "MHz",
+      "m/s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q52",
+    "page": 26,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Dimensionner le fouet quart d’onde en réception.",
+    "type": "calcul",
+    "notions": [
+      "ondes électromagnétiques",
+      "antenne quart d’onde"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "L = λ/4"
+    ],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité",
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q53",
+    "page": 26,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Vérifier la limite d’encombrement de 20 cm.",
+    "type": "justification",
+    "notions": [
+      "antenne quart d’onde"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "cm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q54",
+    "page": 26,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Repérer graphiquement la coupure à −3 dB sur le document réponse.",
+    "type": "trace",
+    "notions": [
+      "fréquence de coupure",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "G(fc) = Gmax − 3 dB"
+    ],
+    "grandeurs_unites": [
+      "kHz",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "courbe de gain",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q55",
+    "page": 26,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Identifier le type de filtrage à partir de la courbe de gain.",
+    "type": "lecture_document",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q56",
+    "page": 27,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Justifier la stabilité du filtre gaussien d’après la réponse de la figure 21.",
+    "type": "justification",
+    "notions": [
+      "stabilité"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "réponse impulsionnelle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q57",
+    "page": 27,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Reporter la fréquence de la porteuse sur le document réponse.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q58",
+    "page": 27,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Lire le niveau émis en dBm et le convertir en watts.",
+    "type": "calcul",
+    "notions": [
+      "analyse spectrale",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "P(W) = 10^((PdBm − 30)/10)"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "W"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q59",
+    "page": 27,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Vérifier graphiquement que la largeur à −3 dB est voisine de 615 kHz.",
+    "type": "trace",
+    "notions": [
+      "bande passante",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "B = f₂ − f₁"
+    ],
+    "grandeurs_unites": [
+      "kHz",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquences limites",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q60",
+    "page": 28,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Identifier les fréquences basse et haute de la GFSK figure 22.",
+    "type": "lecture_document",
+    "notions": [
+      "modulation de fréquence",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence porteuse",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q61",
+    "page": 28,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Calculer la rapidité avec une excursion de 60 kHz.",
+    "type": "calcul",
+    "notions": [
+      "modulation de fréquence",
+      "rapidité de modulation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "B = 2(R + ΔF)"
+    ],
+    "grandeurs_unites": [
+      "kBd",
+      "kHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence porteuse",
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q62",
+    "page": 28,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Calculer les pertes à 10 m.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 32,4 + 20 log₁₀(F) + 20 log₁₀(D)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "MHz",
+      "km"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q63",
+    "page": 28,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Déduire le niveau reçu en dBm.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Pᵣ = Pₑ − A"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "3",
+    "question": "Q64",
+    "page": 28,
+    "contexte": "La commande du Klavier-Roller passe d’un câble à une liaison GFSK à 433 MHz.",
+    "enonce_resume": "Valider la liaison au regard de la portée, de la rapidité et de la taille de l’antenne.",
+    "type": "justification",
+    "notions": [
+      "bilan de liaison",
+      "rapidité de modulation",
+      "antenne quart d’onde"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm",
+      "kBd",
+      "cm",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 3,
+    "prerequis": [
+      "addition des gains et pertes",
+      "durée d’un symbole",
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q65",
+    "page": 30,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Estimer le pic à la connexion sur la voie 1 de la figure 24.",
+    "type": "lecture_document",
+    "notions": [
+      "oscilloscope",
+      "charge d’un condensateur"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "A"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "échelles de temps et de tension",
+      "capacité et tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q66",
+    "page": 30,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Mesurer le courant de charge après le pic.",
+    "type": "lecture_document",
+    "notions": [
+      "oscilloscope",
+      "charge d’un condensateur"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "A"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "échelles de temps et de tension",
+      "capacité et tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q67",
+    "page": 30,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Vérifier l’énergie annoncée de 1,15 J pour les quatre condensateurs sous 24 V.",
+    "type": "calcul",
+    "notions": [
+      "charge d’un condensateur"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "E = Σ(Cᵢ U²/2)"
+    ],
+    "grandeurs_unites": [
+      "J",
+      "V",
+      "F"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "capacité et tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q68",
+    "page": 30,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Comparer l’énergie à celle de vaporisation de la piste pour expliquer sa destruction.",
+    "type": "justification",
+    "notions": [
+      "charge d’un condensateur",
+      "énergie thermique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "J",
+      "mJ"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "capacité et tension",
+      "bilan d’énergie"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q69",
+    "page": 31,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Justifier l’ordre un du filtre Anti-Sparks.",
+    "type": "justification",
+    "notions": [
+      "réponse indicielle du premier ordre",
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "régime transitoire",
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q70",
+    "page": 31,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Déterminer l’amplification statique sur la réponse à un échelon de 24 V.",
+    "type": "lecture_document",
+    "notions": [
+      "réponse indicielle du premier ordre",
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "T₀ = ΔUs(∞)/ΔUe"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "régime transitoire",
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q71",
+    "page": 31,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Construire graphiquement la constante de temps sur le document réponse.",
+    "type": "trace",
+    "notions": [
+      "réponse indicielle du premier ordre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "régime transitoire"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q72",
+    "page": 31,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Déterminer le temps de réponse à 5 %.",
+    "type": "calcul",
+    "notions": [
+      "réponse indicielle du premier ordre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "tᵣ₅% ≈ 3τ"
+    ],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "régime transitoire"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q73",
+    "page": 32,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Mesurer le nouveau courant maximal figure 26.",
+    "type": "lecture_document",
+    "notions": [
+      "oscilloscope",
+      "charge d’un condensateur"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "mA"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "échelles de temps et de tension",
+      "capacité et tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "4",
+    "question": "Q74",
+    "page": 32,
+    "contexte": "La connexion des batteries du roller provoque une pointe de courant dans les pistes du circuit imprimé.",
+    "enonce_resume": "Comparer ce maximum à la limite IPC-2152 indiquée et valider la protection.",
+    "type": "justification",
+    "notions": [
+      "charge d’un condensateur"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "A",
+      "mA"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "capacité et tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q75",
+    "page": 33,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Justifier le choix du 2Y0A02 selon la plage et l’encombrement.",
+    "type": "justification",
+    "notions": [
+      "capteur de distance"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "cm",
+      "mm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "étendue de mesure"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q76",
+    "page": 33,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Nommer le domaine spectral de l’onde du capteur.",
+    "type": "lecture_document",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q77",
+    "page": 33,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Différencier sa propagation de celle des ultrasons du URM09.",
+    "type": "justification",
+    "notions": [
+      "ondes électromagnétiques",
+      "ondes acoustiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité",
+      "milieu de propagation"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q78",
+    "page": 34,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Relever les tensions du capteur à 50 et 100 cm.",
+    "type": "lecture_document",
+    "notions": [
+      "capteur de distance",
+      "courbe d’étalonnage"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "cm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "étendue de mesure",
+      "lecture graphique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q79",
+    "page": 34,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Déterminer le décalage à soustraire pour obtenir zéro à 100 cm.",
+    "type": "calcul",
+    "notions": [
+      "décalage de tension"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Vd100 − Voffset = 0"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "soustraction de tensions"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q80",
+    "page": 34,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Calculer la tension corrigée à 50 cm.",
+    "type": "calcul",
+    "notions": [
+      "décalage de tension"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "V′d50 = Vd50 − Voffset"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "soustraction de tensions"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q81",
+    "page": 34,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Déterminer le gain donnant 3,20 V à 50 cm.",
+    "type": "calcul",
+    "notions": [
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 3,20 V/V′d50"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q82",
+    "page": 36,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Dimensionner RG pour une amplification de 4,70 selon la figure 29.",
+    "type": "calcul",
+    "notions": [
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 1 + 100 kΩ/RG"
+    ],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q83",
+    "page": 36,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Calculer la référence du pont R8-R9 à deux chiffres significatifs.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "Vref = Ualim Rbas/(Rhaut + Rbas)"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "résistances en série"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2026-MET",
+    "fichier_source": "19389-26cielbecp-sujet.pdf",
+    "partie": "5",
+    "question": "Q84",
+    "page": 36,
+    "contexte": "Un capteur protège le piano des obstacles entre 50 et 100 cm lors des déplacements.",
+    "enonce_resume": "Vérifier sur la courbe de la figure 31 l’adéquation du conditionnement à la plage demandée.",
+    "type": "justification",
+    "notions": [
+      "courbe d’étalonnage",
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "cm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "lecture graphique",
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  }
+]

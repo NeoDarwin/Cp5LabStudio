@@ -1,0 +1,439 @@
+{
+ "schema": 1,
+ "source": "resources/depouillement/gpt/notions.txt (vocabulaire du dépouillement GPT réalisé par l’enseignant)",
+ "statut": "proposé : rattachement des notions fines aux 26 notions de resources/referentiel/notions.json rédigé par Claude, à valider par l'enseignant",
+ "notions_fines": [
+  {
+   "libelle": "adaptation d’impédance",
+   "notion": "N15"
+  },
+  {
+   "libelle": "amplification",
+   "notion": "N20"
+  },
+  {
+   "libelle": "analyse spectrale",
+   "notion": "N07"
+  },
+  {
+   "libelle": "antenne quart d’onde",
+   "notion": "N17"
+  },
+  {
+   "libelle": "association de résistances",
+   "notion": "N02"
+  },
+  {
+   "libelle": "atténuation",
+   "notion": "N13"
+  },
+  {
+   "libelle": "autonomie énergétique",
+   "notion": "N14"
+  },
+  {
+   "libelle": "bande passante",
+   "notion": "N09"
+  },
+  {
+   "libelle": "bilan de liaison",
+   "notion": "N13"
+  },
+  {
+   "libelle": "brouillage de données",
+   "notion": "N16"
+  },
+  {
+   "libelle": "capteur de distance",
+   "notion": "N12"
+  },
+  {
+   "libelle": "capteur de gaz",
+   "notion": "N12"
+  },
+  {
+   "libelle": "capteur de pression",
+   "notion": "N12"
+  },
+  {
+   "libelle": "capteur d’image",
+   "notion": "N12"
+  },
+  {
+   "libelle": "capteur inductif",
+   "notion": "N12"
+  },
+  {
+   "libelle": "champ de vision",
+   "notion": "N25"
+  },
+  {
+   "libelle": "champ électrique",
+   "notion": "N17"
+  },
+  {
+   "libelle": "charge d’un condensateur",
+   "notion": "N04"
+  },
+  {
+   "libelle": "codage binaire signé",
+   "notion": "N11"
+  },
+  {
+   "libelle": "codage en ligne",
+   "notion": "N16"
+  },
+  {
+   "libelle": "colorimétrie",
+   "notion": "N25"
+  },
+  {
+   "libelle": "compatibilité électromagnétique",
+   "notion": "N17"
+  },
+  {
+   "libelle": "concentration en oxygène dissous",
+   "notion": "N12"
+  },
+  {
+   "libelle": "constante de temps RC",
+   "notion": "N04"
+  },
+  {
+   "libelle": "conversion analogique-numérique",
+   "notion": "N11"
+  },
+  {
+   "libelle": "conversion numérique-analogique",
+   "notion": "N11"
+  },
+  {
+   "libelle": "conversion photovoltaïque",
+   "notion": "N14"
+  },
+  {
+   "libelle": "correcteur proportionnel intégral",
+   "notion": "N22"
+  },
+  {
+   "libelle": "courbe d’étalonnage",
+   "notion": "N12"
+  },
+  {
+   "libelle": "critère de Shannon",
+   "notion": "N11"
+  },
+  {
+   "libelle": "diagramme de rayonnement",
+   "notion": "N17"
+  },
+  {
+   "libelle": "diviseur de tension",
+   "notion": "N02"
+  },
+  {
+   "libelle": "débit binaire",
+   "notion": "N16"
+  },
+  {
+   "libelle": "débit volumique",
+   "notion": "N26"
+  },
+  {
+   "libelle": "décalage de tension",
+   "notion": "N12"
+  },
+  {
+   "libelle": "décibels",
+   "notion": "N01"
+  },
+  {
+   "libelle": "déphasage",
+   "notion": "N06"
+  },
+  {
+   "libelle": "détection de seuil",
+   "notion": "N20"
+  },
+  {
+   "libelle": "efficacité spectrale",
+   "notion": "N16"
+  },
+  {
+   "libelle": "facteur de qualité",
+   "notion": "N19"
+  },
+  {
+   "libelle": "fibre optique",
+   "notion": "N18"
+  },
+  {
+   "libelle": "filtrage optique",
+   "notion": "N25"
+  },
+  {
+   "libelle": "filtre numérique récursif",
+   "notion": "N10"
+  },
+  {
+   "libelle": "filtre à réponse impulsionnelle finie",
+   "notion": "N10"
+  },
+  {
+   "libelle": "fréquence de coupure",
+   "notion": "N10"
+  },
+  {
+   "libelle": "gain d’antenne",
+   "notion": "N17"
+  },
+  {
+   "libelle": "géolocalisation par satellite",
+   "notion": "N13"
+  },
+  {
+   "libelle": "harmoniques",
+   "notion": "N07"
+  },
+  {
+   "libelle": "humidité relative",
+   "notion": "N12"
+  },
+  {
+   "libelle": "incertitude de mesure",
+   "notion": "N23"
+  },
+  {
+   "libelle": "inductance",
+   "notion": "N19"
+  },
+  {
+   "libelle": "influence de la température",
+   "notion": "N12"
+  },
+  {
+   "libelle": "intégrateur numérique",
+   "notion": "N10"
+  },
+  {
+   "libelle": "localisation par RSSI",
+   "notion": "N13"
+  },
+  {
+   "libelle": "loi de Wien",
+   "notion": "N25"
+  },
+  {
+   "libelle": "loi des mailles",
+   "notion": "N02"
+  },
+  {
+   "libelle": "loi d’Ohm",
+   "notion": "N03"
+  },
+  {
+   "libelle": "luminance",
+   "notion": "N25"
+  },
+  {
+   "libelle": "mesures électriques",
+   "notion": "N23"
+  },
+  {
+   "libelle": "modulation OFDM",
+   "notion": "N16"
+  },
+  {
+   "libelle": "modulation de fréquence",
+   "notion": "N16"
+  },
+  {
+   "libelle": "modulation de phase",
+   "notion": "N16"
+  },
+  {
+   "libelle": "modulation d’amplitude en quadrature",
+   "notion": "N16"
+  },
+  {
+   "libelle": "nature d’un filtre",
+   "notion": "N10"
+  },
+  {
+   "libelle": "ondes acoustiques",
+   "notion": "N26"
+  },
+  {
+   "libelle": "ondes électromagnétiques",
+   "notion": "N17"
+  },
+  {
+   "libelle": "oscilloscope",
+   "notion": "N06"
+  },
+  {
+   "libelle": "performances d’un asservissement",
+   "notion": "N22"
+  },
+  {
+   "libelle": "pertes en espace libre",
+   "notion": "N13"
+  },
+  {
+   "libelle": "photorésistance",
+   "notion": "N12"
+  },
+  {
+   "libelle": "pont de Wheatstone",
+   "notion": "N12"
+  },
+  {
+   "libelle": "portée en visibilité directe",
+   "notion": "N13"
+  },
+  {
+   "libelle": "puissance électrique",
+   "notion": "N14"
+  },
+  {
+   "libelle": "période et fréquence",
+   "notion": "N06"
+  },
+  {
+   "libelle": "rapidité de modulation",
+   "notion": "N16"
+  },
+  {
+   "libelle": "rapport cyclique",
+   "notion": "N06"
+  },
+  {
+   "libelle": "rapport signal sur bruit",
+   "notion": "N13"
+  },
+  {
+   "libelle": "rendement",
+   "notion": "N14"
+  },
+  {
+   "libelle": "repliement spectral",
+   "notion": "N11"
+  },
+  {
+   "libelle": "réflexion sur une ligne",
+   "notion": "N15"
+  },
+  {
+   "libelle": "réponse impulsionnelle",
+   "notion": "N10"
+  },
+  {
+   "libelle": "réponse indicielle du premier ordre",
+   "notion": "N04"
+  },
+  {
+   "libelle": "résolution angulaire",
+   "notion": "N25"
+  },
+  {
+   "libelle": "résonance LC",
+   "notion": "N19"
+  },
+  {
+   "libelle": "sensibilité du récepteur",
+   "notion": "N13"
+  },
+  {
+   "libelle": "sensibilité d’un capteur",
+   "notion": "N12"
+  },
+  {
+   "libelle": "signal sinusoïdal",
+   "notion": "N06"
+  },
+  {
+   "libelle": "sonde de température",
+   "notion": "N12"
+  },
+  {
+   "libelle": "sous-échantillonnage vidéo",
+   "notion": "N11"
+  },
+  {
+   "libelle": "stabilité",
+   "notion": "N22"
+  },
+  {
+   "libelle": "taux d’erreur binaire",
+   "notion": "N16"
+  },
+  {
+   "libelle": "temps de propagation",
+   "notion": "N13"
+  },
+  {
+   "libelle": "temps de réponse",
+   "notion": "N22"
+  },
+  {
+   "libelle": "tolérance",
+   "notion": "N23"
+  },
+  {
+   "libelle": "trame série",
+   "notion": "N24"
+  },
+  {
+   "libelle": "transformée en z",
+   "notion": "N10"
+  },
+  {
+   "libelle": "transmission différentielle",
+   "notion": "N24"
+  },
+  {
+   "libelle": "transposition de fréquence",
+   "notion": "N16"
+  },
+  {
+   "libelle": "valence",
+   "notion": "N26"
+  },
+  {
+   "libelle": "valeur efficace",
+   "notion": "N06"
+  },
+  {
+   "libelle": "valeur moyenne",
+   "notion": "N06"
+  },
+  {
+   "libelle": "échantillonnage",
+   "notion": "N11"
+  },
+  {
+   "libelle": "éclairement lumineux",
+   "notion": "N25"
+  },
+  {
+   "libelle": "énergie d’un photon",
+   "notion": "N25"
+  },
+  {
+   "libelle": "énergie thermique",
+   "notion": "N26"
+  },
+  {
+   "libelle": "énergie électrique",
+   "notion": "N14"
+  },
+  {
+   "libelle": "étalement de spectre",
+   "notion": "N16"
+  },
+  {
+   "libelle": "étendue de mesure",
+   "notion": "N12"
+  }
+ ]
+}

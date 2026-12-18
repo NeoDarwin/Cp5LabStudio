@@ -1,0 +1,600 @@
+[
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q36",
+    "page": 15,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Calculer l’écart d’énergie des niveaux du sodium en eV puis en joules.",
+    "type": "calcul",
+    "notions": [
+      "énergie d’un photon"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔE = E₁ − E₀"
+    ],
+    "grandeurs_unites": [
+      "eV",
+      "J"
+    ],
+    "reponse_corrige": "2,11 eV, 3,376 × 10⁻¹⁹ J.",
+    "difficulte": 1,
+    "prerequis": [
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q37",
+    "page": 15,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Vérifier la longueur d’onde émise.",
+    "type": "calcul",
+    "notions": [
+      "énergie d’un photon"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "λ = hc/ΔE"
+    ],
+    "grandeurs_unites": [
+      "nm",
+      "J"
+    ],
+    "reponse_corrige": "589 nm.",
+    "difficulte": 2,
+    "prerequis": [
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q38",
+    "page": 15,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Identifier la couleur dominante.",
+    "type": "lecture_document",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": "Jaune.",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q39",
+    "page": 15,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Construire H puis l’intersection S du rayon WH avec le contour CIE.",
+    "type": "trace",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "W, H et S alignés, S sur le contour spectral (p. 10).",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q40",
+    "page": 15,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Calculer la saturation sur DR-SP1.",
+    "type": "calcul",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Tsat = 100 WH/WS"
+    ],
+    "grandeurs_unites": [
+      "%",
+      "cm"
+    ],
+    "reponse_corrige": "4,8 cm/5,6 cm = 86 %.",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q41",
+    "page": 16,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Vérifier la teinte de A sous LED avec le diagramme et la figure 2.",
+    "type": "justification",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": "555 nm, vert.",
+    "difficulte": 2,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 16,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Construire les directions de teinte de A et B pour chaque éclairage.",
+    "type": "trace",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Même teinte sous HPS par alignement, teintes différentes sous LED.",
+    "difficulte": 2,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 16,
+    "contexte": "Le remplacement de lampes au sodium HPS par des LED dépend du rendu des couleurs.",
+    "enonce_resume": "Justifier le changement de lampes.",
+    "type": "justification",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Teintes distinctes sous LED, bon indice de rendu des couleurs.",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q44",
+    "page": 17,
+    "contexte": "Le technicien compare les liaisons radio LoRa et FSK.",
+    "enonce_resume": "Reporter la porteuse sur DR-SP2 à six chiffres.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "869,525 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q45",
+    "page": 17,
+    "contexte": "Le technicien compare les liaisons radio LoRa et FSK.",
+    "enonce_resume": "Mesurer l’encombrement LoRa sur DR-SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": "3,2 carreaux × 37,5 kHz = 120 kHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q46",
+    "page": 17,
+    "contexte": "Le technicien compare les liaisons radio LoRa et FSK.",
+    "enonce_resume": "Calculer le débit utile.",
+    "type": "calcul",
+    "notions": [
+      "étalement de spectre",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = CR × SF × BW/2^SF"
+    ],
+    "grandeurs_unites": [
+      "bit/s",
+      "Hz"
+    ],
+    "reponse_corrige": "1 875 bits/s.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un symbole",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q47",
+    "page": 17,
+    "contexte": "Le technicien compare les liaisons radio LoRa et FSK.",
+    "enonce_resume": "Comparer les largeurs à débit égal pour Δf de 62,5 kHz.",
+    "type": "calcul",
+    "notions": [
+      "modulation de fréquence",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "BW = 2(D + Δf)"
+    ],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": "128,8 kHz, largeur LoRa inférieure.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence porteuse",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q48",
+    "page": 18,
+    "contexte": "Le technicien compare les liaisons radio LoRa et FSK.",
+    "enonce_resume": "Lire les sensibilités à 1 875 bit/s sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "sensibilité du récepteur",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm",
+      "bit/s"
+    ],
+    "reponse_corrige": "LoRa −129 dBm, FSK −121 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "seuil de réception",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q49",
+    "page": 18,
+    "contexte": "Le technicien compare les liaisons radio LoRa et FSK.",
+    "enonce_resume": "Déterminer graphiquement les rapports signal sur bruit au même débit.",
+    "type": "trace",
+    "notions": [
+      "rapport signal sur bruit"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "SNR = S(dBm) − N(dBm)"
+    ],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": "LoRa −4 dB, FSK +4 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "niveaux de puissance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 18,
+    "contexte": "Le technicien compare les liaisons radio LoRa et FSK.",
+    "enonce_resume": "Expliquer la particularité de LoRa en présence de bruit.",
+    "type": "justification",
+    "notions": [
+      "étalement de spectre",
+      "rapport signal sur bruit"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": "Signal récupérable avec un rapport négatif, bruit supérieur au signal.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un symbole",
+      "niveaux de puissance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q51",
+    "page": 19,
+    "contexte": "Le module LoRa utilise des antennes Wi-Fi en milieu urbain.",
+    "enonce_resume": "Calculer le gain à 869,525 MHz.",
+    "type": "calcul",
+    "notions": [
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Gi = −185,6 + 20 log₁₀(f)"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "dBi"
+    ],
+    "reponse_corrige": "−6,8 dBi.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q52",
+    "page": 19,
+    "contexte": "Le module LoRa utilise des antennes Wi-Fi en milieu urbain.",
+    "enonce_resume": "Compléter le gain de propagation et les deux niveaux en réception à 100 m.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Gpropa = −40 log₁₀(d) − 4",
+      "Pr = Pe + Ge + Gpropa + Gr"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBm",
+      "m"
+    ],
+    "reponse_corrige": "−84 dB, −70,8 dBm captés, −77,6 dBm reçus.",
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q53",
+    "page": 19,
+    "contexte": "Le module LoRa utilise des antennes Wi-Fi en milieu urbain.",
+    "enonce_resume": "Relever le niveau minimal du module.",
+    "type": "lecture_document",
+    "notions": [
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm"
+    ],
+    "reponse_corrige": "−142 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q54",
+    "page": 19,
+    "contexte": "Le module LoRa utilise des antennes Wi-Fi en milieu urbain.",
+    "enonce_resume": "En déduire la portée théorique LoRa.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Gpropa = −40 log₁₀(d) − 4"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "dB"
+    ],
+    "reponse_corrige": "4 074 m.",
+    "difficulte": 3,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2018-MET",
+    "fichier_source": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q55",
+    "page": 19,
+    "contexte": "Le module LoRa utilise des antennes Wi-Fi en milieu urbain.",
+    "enonce_resume": "Comparer cette portée à la FSK.",
+    "type": "justification",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "km"
+    ],
+    "reponse_corrige": "Supérieure à la FSK limitée à 1 km.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

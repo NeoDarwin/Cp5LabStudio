@@ -27,7 +27,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | 19 | 4.11.0 | Annales officielles BTS CIEL et BTS SN adaptées (25 sujets, 357 questions), nouvelles parties du générateur | Livrée |
 | E4-0 | 4.12.0 | Espace E4 · Phase 0 : audit, sauvegarde, plan d’intégration (`docs/e4/`) | Livrée |
 | E4-1 | 4.13.0 | Espace E4 · Phase 1 : bibliothèque documentaire, catalogue des 26 annales E4 (`resources/metadata/annales.json`), import local vérifié, inventaire `docs/e4/INVENTAIRE-ANNALES.md` | Livrée |
-| E4-2 | 4.14.0 | Espace E4 · Phase 2 : dépouillement des 680 questions de physique, taxonomie de 26 notions avec graphe des prérequis, classement proposé, statistiques SN/CIEL, matrice et rapport PDF (`docs/e4/STATISTIQUES.md`) | Livrée |
+| E4-2 | 4.14.0 | Espace E4 · Phase 2 : dépouillement des 680 questions de physique, taxonomie de 26 notions avec graphe des prérequis, classement proposé, statistiques SN/CIEL, matrice et rapport PDF (`docs/e4/STATISTIQUES.md`). 4.15.0 : double lecture avec le dépouillement GPT de l'enseignant, arbitrage des désaccords | Livrée |
 | E4-3 | 5.0.0 | Espace E4 · Phase 3 : service `e4` (port 8087), profils Compose offline/local/cloud, tableau de bord, lecteur PDF | À faire |
 | E4-4 | 5.1.0 | Espace E4 · Phase 4 : moteur pédagogique déterministe, validation (unités, SymPy), aide en 7 étapes | À faire |
 | E4-5 | 5.2.0 | Espace E4 · Phase 5 : positionnement, parcours personnalisé, bilan PDF pour PRONOTE | À faire |

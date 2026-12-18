@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.15.0 — Espace E4 : double lecture du dépouillement (GPT + mots-clés)
+
+- Le dépouillement réalisé par l'enseignant avec GPT est intégré comme seconde lecture (`resources/depouillement/gpt/`, copie fidèle avec empreintes SHA-256). Il relève exactement les mêmes 680 questions, aux mêmes pages, que le dépouillement de la 4.14 : la numérotation et le repérage sont confirmés par deux lectures indépendantes.
+- La notion GPT, rattachée aux 26 notions (`resources/referentiel/notions-fines.json`, 108 notions fines, rattachement proposé à valider), devient la notion retenue. La lecture par mots-clés est conservée (`lecture_mots_cles`) et comparée (`accord_lectures`) : 339 questions concordantes, 156 partielles, 185 en désaccord. Sur 30 désaccords relus, la lecture GPT était juste 17 fois, les mots-clés 3 fois. Type de question, formules, grandeurs et unités, résumé et difficulté proviennent de la lecture GPT.
+- Statistiques corrigées : les mots-clés surévaluaient « Signaux périodiques » (N06) et sous-évaluaient les modulations (N16) et l'analyse spectrale (N07). BTS SN : N16 dans 20 sujets sur 22, N13 dans 19, N10 dans 18. Nouvelles sections : accord des deux lectures et notions fines les plus fréquentes (STATISTIQUES.md et rapport PDF).
+- Réponses des corrigés officiels transcrites (489) rangées à part dans `resources/metadata/reponses-corrigees.json`, à l'état « à vérifier », jamais présentées comme vérifiées ; aucune réponse pour les 7 sujets sans corrigé publié. Les 8 anomalies relevées dans les corrigés officiels sont documentées (`VERIFICATION_8_QUESTIONS.md`).
+- Arbitrage par l'enseignant : `outils/e4_depouillement.py exporter` écrit un tableau pour Excel (désaccords en tête) et `arbitrer` applique la colonne `decision_enseignant` (code de notion, `gpt` ou `cp5`) ; les questions arbitrées passent « validé » et ne sont plus modifiées. Un code inconnu fait échouer l'arbitrage sans rien modifier.
+- CI : 1 551 contrôles du dépouillement, dont la reproductibilité de la fusion et l'absence de réponse pour les sujets sans corrigé.
+- Aucune modification de l'application : le laboratoire est identique à la 4.14.1.
+
 ## 4.14.1 — CI : contrôle de l'outil d'import sans réseau
 
 - L'étape de CI ajoutée en 4.13.2 téléchargeait un sujet depuis éduscol : le site ne répond pas toujours aux serveurs de GitHub (délai dépassé), ce qui rendait la CI aléatoire. L'outil d'import est désormais exécuté dans l'image construite, par le même chemin qu'`Importer-Annales.cmd`, sans réseau (`--network none`) : rangement refusé d'un fichier inconnu, vérification du volume et écriture de l'attribution. Le téléchargement réel reste vérifié lors de la construction du catalogue et de la recette sur poste.

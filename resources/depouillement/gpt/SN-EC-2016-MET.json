@@ -1,0 +1,783 @@
+[
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 1,
+    "contexte": "La calibration des cubes d’images modifie les couleurs reproductibles.",
+    "enonce_resume": "Reporter les primaires RVB avant et après calibration et tracer les contours sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Deux triangles de chromaticité superposés, DR-SP1 p. 1.",
+    "difficulte": 2,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 1,
+    "contexte": "La calibration des cubes d’images modifie les couleurs reproductibles.",
+    "enonce_resume": "Expliquer l’intérêt de cette calibration.",
+    "type": "justification",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Ensemble des couleurs reproductibles plus important.",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q44",
+    "page": 2,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Relever la résistance d’entrée du récepteur dans SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "75 Ω.",
+    "difficulte": 1,
+    "prerequis": [
+      "impédance caractéristique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q45",
+    "page": 2,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Préciser l’impédance nécessaire à l’adaptation.",
+    "type": "justification",
+    "notions": [
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Zc = RE1"
+    ],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "RE1 = Zc.",
+    "difficulte": 1,
+    "prerequis": [
+      "impédance caractéristique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q46",
+    "page": 3,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Calculer la résistance équivalente des deux appareils en parallèle.",
+    "type": "calcul",
+    "notions": [
+      "association de résistances"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "1/RAB = 1/R₁ + 1/R₂"
+    ],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "75 // 75 = 37,5 Ω.",
+    "difficulte": 1,
+    "prerequis": [
+      "loi d’Ohm"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q47",
+    "page": 3,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Expliquer le besoin d’un répartiteur.",
+    "type": "justification",
+    "notions": [
+      "adaptation d’impédance",
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Désadaptation et réflexions, répartiteur nécessaire pour adapter les impédances.",
+    "difficulte": 2,
+    "prerequis": [
+      "impédance caractéristique",
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q48",
+    "page": 4,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Dimensionner la résistance du répartiteur adapté.",
+    "type": "calcul",
+    "notions": [
+      "adaptation d’impédance",
+      "association de résistances"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "R′AB = (3RT + Zc)/2",
+      "R′AB = Zc"
+    ],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "RT = 25 Ω.",
+    "difficulte": 2,
+    "prerequis": [
+      "impédance caractéristique",
+      "loi d’Ohm"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Notation RAB à distinguer du montage sans répartiteur de Q46."
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q49",
+    "page": 4,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Compléter les niveaux à la parabole et au LNB sur DR-SP2.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Pᵣ = PIRE − L",
+      "PPA = Pᵣ + G"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "−125 dBm puis −86,2 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 4,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Calculer la fréquence transposée en sortie du LNB.",
+    "type": "calcul",
+    "notions": [
+      "transposition de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "fBIS = fsat − fOL"
+    ],
+    "grandeurs_unites": [
+      "GHz"
+    ],
+    "reponse_corrige": "1,840 GHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "oscillateur local"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 5,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Vérifier les pertes annoncées de 7,3 dB sur les 25 m de coaxial avec SP2.",
+    "type": "calcul",
+    "notions": [
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "A = αL"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "m"
+    ],
+    "reponse_corrige": "29/4 ≈ 7,3 dB.",
+    "difficulte": 1,
+    "prerequis": [
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 5,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Compléter les niveaux extrêmes de sortie du répartiteur sur DR-SP2.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Psortie = PLNB − Lc − Lr"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "−49,5 dBm à −37,5 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q53",
+    "page": 5,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Comparer ces niveaux à la plage d’entrée du récepteur.",
+    "type": "justification",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm"
+    ],
+    "reponse_corrige": "Compatibles avec −65 dBm à −25 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q54",
+    "page": 5,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Lire les marqueurs des transpondeurs TPKB4 et TPKC4.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBµV"
+    ],
+    "reponse_corrige": "59,6 dBµV et 68,2 dBµV.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q55",
+    "page": 5,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Convertir les deux niveaux en tensions efficaces.",
+    "type": "calcul",
+    "notions": [
+      "décibels",
+      "valeur efficace"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "U = 1 µV × 10^(N/20)"
+    ],
+    "grandeurs_unites": [
+      "µV",
+      "mV"
+    ],
+    "reponse_corrige": "955 µV = 0,955 mV et 2 570 µV = 2,57 mV.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal",
+      "tension alternative"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 5,
+    "contexte": "Une liaison satellite alimente un récepteur vidéo et un mesureur de champ.",
+    "enonce_resume": "Comparer les tensions à la plage donnée dans SP1.",
+    "type": "justification",
+    "notions": [
+      "valeur efficace"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µV",
+      "mV"
+    ],
+    "reponse_corrige": "Les deux sont entre 154 µV et 15,4 mV.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension alternative"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q57",
+    "page": 7,
+    "contexte": "Le technicien compare la réception et les débits de deux transpondeurs DVB.",
+    "enonce_resume": "Lire le bBER et qualifier chaque réception sur la figure 5.",
+    "type": "lecture_document",
+    "notions": [
+      "taux d’erreur binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "KB4 3 × 10⁻⁵, bonne. KC4 5 × 10⁻³, perturbée.",
+    "difficulte": 2,
+    "prerequis": [
+      "proportions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q58",
+    "page": 7,
+    "contexte": "Le technicien compare la réception et les débits de deux transpondeurs DVB.",
+    "enonce_resume": "Déterminer les erreurs sur un million de bits.",
+    "type": "calcul",
+    "notions": [
+      "taux d’erreur binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "n = BER × N"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "KB4 30 et KC4 5 000.",
+    "difficulte": 1,
+    "prerequis": [
+      "proportions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q59",
+    "page": 7,
+    "contexte": "Le technicien compare la réception et les débits de deux transpondeurs DVB.",
+    "enonce_resume": "Calculer le débit brut de TPKB4 avec la figure 5.",
+    "type": "calcul",
+    "notions": [
+      "rapidité de modulation",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 2Rₛ"
+    ],
+    "grandeurs_unites": [
+      "MBd",
+      "Mbit/s"
+    ],
+    "reponse_corrige": "20 Mbauds, 40 Mbit·s⁻¹.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un symbole",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q60",
+    "page": 7,
+    "contexte": "Le technicien compare la réception et les débits de deux transpondeurs DVB.",
+    "enonce_resume": "Calculer le débit utile DVB-S avec η égal à 0,614.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Du = ηD"
+    ],
+    "grandeurs_unites": [
+      "Mbit/s"
+    ],
+    "reponse_corrige": "24,6 Mbit·s⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q61",
+    "page": 7,
+    "contexte": "Le technicien compare la réception et les débits de deux transpondeurs DVB.",
+    "enonce_resume": "Identifier la modulation de TPKC4 figure 5.",
+    "type": "lecture_document",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "8PSK.",
+    "difficulte": 1,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q62",
+    "page": 7,
+    "contexte": "Le technicien compare la réception et les débits de deux transpondeurs DVB.",
+    "enonce_resume": "Déterminer le nombre de bits par symbole.",
+    "type": "calcul",
+    "notions": [
+      "valence",
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "n = log₂(M)"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "3 bits par symbole.",
+    "difficulte": 1,
+    "prerequis": [
+      "codage binaire",
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q63",
+    "page": 7,
+    "contexte": "Le technicien compare la réception et les débits de deux transpondeurs DVB.",
+    "enonce_resume": "Comparer au débit utile DVB-S2 de 89,85 Mbit/s et conclure.",
+    "type": "justification",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Mbit/s"
+    ],
+    "reponse_corrige": "DuKC4 > DuKB4, le DVB-S2 transmet davantage de données par seconde.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "D",
+    "question": "Q64",
+    "page": 9,
+    "contexte": "La diffusion vidéo impose de choisir un format de numérisation des couleurs.",
+    "enonce_resume": "Déterminer la fréquence minimale d’échantillonnage de la luminance.",
+    "type": "calcul",
+    "notions": [
+      "critère de Shannon"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fₑmin = 2 fmax"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "12 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence maximale du signal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "D",
+    "question": "Q65",
+    "page": 9,
+    "contexte": "La diffusion vidéo impose de choisir un format de numérisation des couleurs.",
+    "enonce_resume": "Vérifier la compatibilité de 13,5 MHz avec les deux fréquences ligne.",
+    "type": "justification",
+    "notions": [
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fₑ/FL ∈ ℕ"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "fₑ/FL1 = 864 et fₑ/FL2 = 858.",
+    "difficulte": 2,
+    "prerequis": [
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "D",
+    "question": "Q66",
+    "page": 9,
+    "contexte": "La diffusion vidéo impose de choisir un format de numérisation des couleurs.",
+    "enonce_resume": "Calculer les débits vidéo 4:4:4 et 4:2:2 sur 10 bits par composante.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "sous-échantillonnage vidéo"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "D = Σ nᵢ fₑᵢ"
+    ],
+    "grandeurs_unites": [
+      "Mbit/s",
+      "MHz",
+      "bit"
+    ],
+    "reponse_corrige": "DRVB = 405 Mbit/s, D422 = 270 Mbit/s.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "luminance et chrominance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN EC 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "D",
+    "question": "Q67",
+    "page": 9,
+    "contexte": "La diffusion vidéo impose de choisir un format de numérisation des couleurs.",
+    "enonce_resume": "Justifier l’intérêt de YCrCb face au RVB.",
+    "type": "justification",
+    "notions": [
+      "sous-échantillonnage vidéo",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "À nombre de pixels égal, débit et bande passante plus faibles.",
+    "difficulte": 2,
+    "prerequis": [
+      "luminance et chrominance",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

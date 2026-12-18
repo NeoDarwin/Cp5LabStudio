@@ -2,12 +2,14 @@
  "schema": 1,
  "source": "resources/metadata/questions.json",
  "questions_date": "2026-12-18",
- "statut": "Classement proposé (automatique), non validé par l’enseignant : les dénombrements sont exacts pour ce classement.",
+ "statut": "Classement proposé, non entièrement validé par l’enseignant (0/680 questions validées) ; méthode : Double lecture : notion GPT de l'enseignant comparée aux mots-clés CP5. Les dénombrements sont exacts pour ce classement.",
  "definitions": {
   "pct_sujets_notion_principale": "part des sujets dépouillés contenant au moins une question dont c’est la notion principale",
   "pct_sujets_notion_presente": "même calcul en comptant aussi les notions secondaires",
   "questions_notion_principale": "nombre de questions dont c’est la notion principale",
   "pct_questions": "part de ces questions parmi toutes les questions de physique du corpus",
+  "accord_lectures": "comparaison de la lecture GPT (enseignant) et de la lecture par mots-clés (CP5) : concordant, partiel ou désaccord",
+  "notions_fines": "vocabulaire détaillé du dépouillement GPT (une notion comptée une fois par question)",
   "poids_bareme": "non calculable : aucun barème par question n’est publié (sujets ni corrigés)"
  },
  "avertissement": "La fréquence d’une notion dans les annales décrit les sujets passés ; elle ne mesure pas son importance dans le référentiel du BTS CIEL. Le corpus CIEL ne compte que 4 sujets : ses pourcentages varient de 25 points par sujet.",
@@ -18,86 +20,104 @@
    "sujets_depouilles": 22,
    "taux_couverture_sujets": 100.0,
    "questions": 564,
-   "questions_classees": 562,
+   "questions_classees": 564,
    "questions_validees": 0,
+   "accord_lectures": {
+    "concordant": 283,
+    "partiel": 133,
+    "désaccord": 148
+   },
    "sujets_avec_bareme_par_question": 0,
    "notions": [
     {
-     "notion": "N10",
-     "libelle": "Filtrage analogique et numérique",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 19,
-     "pct_sujets_notion_principale": 86.4,
-     "sujets_notion_presente": 19,
-     "pct_sujets_notion_presente": 86.4,
-     "questions_notion_principale": 95,
-     "pct_questions": 16.8,
-     "questions_notion_presente": 118,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N06",
-     "libelle": "Signaux périodiques et représentation temporelle",
+     "notion": "N16",
+     "libelle": "Modulations et codage du signal",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 19,
-     "pct_sujets_notion_principale": 86.4,
-     "sujets_notion_presente": 21,
-     "pct_sujets_notion_presente": 95.5,
-     "questions_notion_principale": 50,
-     "pct_questions": 8.9,
-     "questions_notion_presente": 76,
+     "sujets_notion_principale": 20,
+     "pct_sujets_notion_principale": 90.9,
+     "sujets_notion_presente": 20,
+     "pct_sujets_notion_presente": 90.9,
+     "questions_notion_principale": 86,
+     "pct_questions": 15.2,
+     "questions_notion_presente": 100,
      "poids_bareme": null
     },
     {
      "notion": "N13",
      "libelle": "Transmission de l’information, propagation et bilans de liaison",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 18,
-     "pct_sujets_notion_principale": 81.8,
-     "sujets_notion_presente": 19,
-     "pct_sujets_notion_presente": 86.4,
-     "questions_notion_principale": 82,
-     "pct_questions": 14.5,
-     "questions_notion_presente": 107,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N16",
-     "libelle": "Modulations et codage du signal",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 14,
-     "pct_sujets_notion_principale": 63.6,
+     "sujets_notion_principale": 19,
+     "pct_sujets_notion_principale": 86.4,
      "sujets_notion_presente": 20,
      "pct_sujets_notion_presente": 90.9,
-     "questions_notion_principale": 68,
-     "pct_questions": 12.1,
-     "questions_notion_presente": 112,
+     "questions_notion_principale": 86,
+     "pct_questions": 15.2,
+     "questions_notion_presente": 111,
      "poids_bareme": null
     },
     {
-     "notion": "N24",
-     "libelle": "Liaisons séries, bus et trames",
+     "notion": "N10",
+     "libelle": "Filtrage analogique et numérique",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 18,
+     "pct_sujets_notion_principale": 81.8,
+     "sujets_notion_presente": 18,
+     "pct_sujets_notion_presente": 81.8,
+     "questions_notion_principale": 89,
+     "pct_questions": 15.8,
+     "questions_notion_presente": 104,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N07",
+     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 16,
+     "pct_sujets_notion_principale": 72.7,
+     "sujets_notion_presente": 17,
+     "pct_sujets_notion_presente": 77.3,
+     "questions_notion_principale": 30,
+     "pct_questions": 5.3,
+     "questions_notion_presente": 36,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N06",
+     "libelle": "Signaux périodiques et représentation temporelle",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 14,
-     "pct_sujets_notion_principale": 63.6,
-     "sujets_notion_presente": 15,
-     "pct_sujets_notion_presente": 68.2,
-     "questions_notion_principale": 29,
-     "pct_questions": 5.1,
-     "questions_notion_presente": 68,
+     "sujets_notion_principale": 11,
+     "pct_sujets_notion_principale": 50.0,
+     "sujets_notion_presente": 14,
+     "pct_sujets_notion_presente": 63.6,
+     "questions_notion_principale": 20,
+     "pct_questions": 3.5,
+     "questions_notion_presente": 40,
      "poids_bareme": null
     },
     {
-     "notion": "N26",
-     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
+     "notion": "N12",
+     "libelle": "Capteurs et conditionnement du signal",
      "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 10,
      "pct_sujets_notion_principale": 45.5,
-     "sujets_notion_presente": 14,
-     "pct_sujets_notion_presente": 63.6,
-     "questions_notion_principale": 29,
-     "pct_questions": 5.1,
-     "questions_notion_presente": 67,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 54.5,
+     "questions_notion_principale": 31,
+     "pct_questions": 5.5,
+     "questions_notion_presente": 44,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N11",
+     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 10,
+     "pct_sujets_notion_principale": 45.5,
+     "sujets_notion_presente": 13,
+     "pct_sujets_notion_presente": 59.1,
+     "questions_notion_principale": 25,
+     "pct_questions": 4.4,
+     "questions_notion_presente": 38,
      "poids_bareme": null
     },
     {
@@ -106,50 +126,11 @@
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 10,
      "pct_sujets_notion_principale": 45.5,
-     "sujets_notion_presente": 16,
-     "pct_sujets_notion_presente": 72.7,
-     "questions_notion_principale": 25,
-     "pct_questions": 4.4,
-     "questions_notion_presente": 52,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N01",
-     "libelle": "Grandeurs physiques, unités et décibels",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 10,
-     "pct_sujets_notion_principale": 45.5,
-     "sujets_notion_presente": 14,
-     "pct_sujets_notion_presente": 63.6,
-     "questions_notion_principale": 14,
-     "pct_questions": 2.5,
-     "questions_notion_presente": 19,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N11",
-     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 9,
-     "pct_sujets_notion_principale": 40.9,
-     "sujets_notion_presente": 14,
-     "pct_sujets_notion_presente": 63.6,
-     "questions_notion_principale": 18,
-     "pct_questions": 3.2,
-     "questions_notion_presente": 30,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N07",
-     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 9,
-     "pct_sujets_notion_principale": 40.9,
-     "sujets_notion_presente": 13,
-     "pct_sujets_notion_presente": 59.1,
-     "questions_notion_principale": 13,
-     "pct_questions": 2.3,
-     "questions_notion_presente": 27,
+     "sujets_notion_presente": 17,
+     "pct_sujets_notion_presente": 77.3,
+     "questions_notion_principale": 24,
+     "pct_questions": 4.3,
+     "questions_notion_presente": 36,
      "poids_bareme": null
     },
     {
@@ -158,11 +139,24 @@
      "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 8,
      "pct_sujets_notion_principale": 36.4,
-     "sujets_notion_presente": 9,
-     "pct_sujets_notion_presente": 40.9,
-     "questions_notion_principale": 35,
-     "pct_questions": 6.2,
-     "questions_notion_presente": 57,
+     "sujets_notion_presente": 8,
+     "pct_sujets_notion_presente": 36.4,
+     "questions_notion_principale": 36,
+     "pct_questions": 6.4,
+     "questions_notion_presente": 38,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N24",
+     "libelle": "Liaisons séries, bus et trames",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 8,
+     "pct_sujets_notion_principale": 36.4,
+     "sujets_notion_presente": 8,
+     "pct_sujets_notion_presente": 36.4,
+     "questions_notion_principale": 17,
+     "pct_questions": 3.0,
+     "questions_notion_presente": 23,
      "poids_bareme": null
     },
     {
@@ -171,63 +165,89 @@
      "theme_ciel": "Traiter l’information",
      "sujets_notion_principale": 8,
      "pct_sujets_notion_principale": 36.4,
-     "sujets_notion_presente": 15,
-     "pct_sujets_notion_presente": 68.2,
-     "questions_notion_principale": 11,
-     "pct_questions": 2.0,
-     "questions_notion_presente": 27,
+     "sujets_notion_presente": 14,
+     "pct_sujets_notion_presente": 63.6,
+     "questions_notion_principale": 16,
+     "pct_questions": 2.8,
+     "questions_notion_presente": 37,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N22",
+     "libelle": "Asservissement et régulation",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 8,
+     "pct_sujets_notion_principale": 36.4,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 54.5,
+     "questions_notion_principale": 14,
+     "pct_questions": 2.5,
+     "questions_notion_presente": 20,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N02",
+     "libelle": "Lois de Kirchhoff et diviseurs",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 8,
+     "pct_sujets_notion_principale": 36.4,
+     "sujets_notion_presente": 8,
+     "pct_sujets_notion_presente": 36.4,
+     "questions_notion_principale": 12,
+     "pct_questions": 2.1,
+     "questions_notion_presente": 13,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N01",
+     "libelle": "Grandeurs physiques, unités et décibels",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 31.8,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 54.5,
+     "questions_notion_principale": 7,
+     "pct_questions": 1.2,
+     "questions_notion_presente": 17,
      "poids_bareme": null
     },
     {
      "notion": "N14",
      "libelle": "Puissance, énergie et autonomie",
      "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 7,
-     "pct_sujets_notion_principale": 31.8,
-     "sujets_notion_presente": 14,
-     "pct_sujets_notion_presente": 63.6,
-     "questions_notion_principale": 31,
-     "pct_questions": 5.5,
-     "questions_notion_presente": 47,
+     "sujets_notion_principale": 6,
+     "pct_sujets_notion_principale": 27.3,
+     "sujets_notion_presente": 6,
+     "pct_sujets_notion_presente": 27.3,
+     "questions_notion_principale": 23,
+     "pct_questions": 4.1,
+     "questions_notion_presente": 27,
      "poids_bareme": null
     },
     {
      "notion": "N15",
      "libelle": "Lignes de transmission et réflectométrie",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 22.7,
+     "sujets_notion_principale": 6,
+     "pct_sujets_notion_principale": 27.3,
      "sujets_notion_presente": 7,
      "pct_sujets_notion_presente": 31.8,
-     "questions_notion_principale": 13,
-     "pct_questions": 2.3,
-     "questions_notion_presente": 21,
+     "questions_notion_principale": 15,
+     "pct_questions": 2.7,
+     "questions_notion_presente": 20,
      "poids_bareme": null
     },
     {
-     "notion": "N12",
-     "libelle": "Capteurs et conditionnement du signal",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 22.7,
-     "sujets_notion_presente": 7,
-     "pct_sujets_notion_presente": 31.8,
-     "questions_notion_principale": 12,
-     "pct_questions": 2.1,
-     "questions_notion_presente": 36,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N03",
-     "libelle": "Circuits électriques et dipôles",
+     "notion": "N20",
+     "libelle": "Amplificateur opérationnel",
      "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 5,
      "pct_sujets_notion_principale": 22.7,
-     "sujets_notion_presente": 9,
-     "pct_sujets_notion_presente": 40.9,
-     "questions_notion_principale": 9,
-     "pct_questions": 1.6,
-     "questions_notion_presente": 18,
+     "sujets_notion_presente": 6,
+     "pct_sujets_notion_presente": 27.3,
+     "questions_notion_principale": 10,
+     "pct_questions": 1.8,
+     "questions_notion_presente": 14,
      "poids_bareme": null
     },
     {
@@ -236,76 +256,50 @@
      "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 4,
      "pct_sujets_notion_principale": 18.2,
+     "sujets_notion_presente": 5,
+     "pct_sujets_notion_presente": 22.7,
+     "questions_notion_principale": 7,
+     "pct_questions": 1.2,
+     "questions_notion_presente": 12,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N26",
+     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 18.2,
      "sujets_notion_presente": 4,
      "pct_sujets_notion_presente": 18.2,
-     "questions_notion_principale": 10,
-     "pct_questions": 1.8,
-     "questions_notion_presente": 13,
+     "questions_notion_principale": 4,
+     "pct_questions": 0.7,
+     "questions_notion_presente": 4,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N19",
+     "libelle": "Oscillateurs, résonance et circuits LC",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 2,
+     "pct_sujets_notion_principale": 9.1,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 9.1,
+     "questions_notion_principale": 3,
+     "pct_questions": 0.5,
+     "questions_notion_presente": 3,
      "poids_bareme": null
     },
     {
      "notion": "N04",
      "libelle": "Régimes transitoires et circuits RC",
      "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 13.6,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 13.6,
-     "questions_notion_principale": 4,
-     "pct_questions": 0.7,
-     "questions_notion_presente": 5,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N22",
-     "libelle": "Asservissement et régulation",
-     "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 2,
      "pct_sujets_notion_principale": 9.1,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 9.1,
-     "questions_notion_principale": 4,
-     "pct_questions": 0.7,
-     "questions_notion_presente": 12,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N02",
-     "libelle": "Lois de Kirchhoff et diviseurs",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 9.1,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 13.6,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.5,
-     "questions_notion_presente": 9,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N20",
-     "libelle": "Amplificateur opérationnel",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 9.1,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 9.1,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 18.2,
      "questions_notion_principale": 2,
      "pct_questions": 0.4,
-     "questions_notion_presente": 2,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N21",
-     "libelle": "Électronique de puissance, alimentation et actionneurs",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 9.1,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 13.6,
-     "questions_notion_principale": 2,
-     "pct_questions": 0.4,
-     "questions_notion_presente": 11,
+     "questions_notion_presente": 8,
      "poids_bareme": null
     },
     {
@@ -316,9 +310,22 @@
      "pct_sujets_notion_principale": 4.5,
      "sujets_notion_presente": 1,
      "pct_sujets_notion_presente": 4.5,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.5,
-     "questions_notion_presente": 6,
+     "questions_notion_principale": 5,
+     "pct_questions": 0.9,
+     "questions_notion_presente": 5,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N03",
+     "libelle": "Circuits électriques et dipôles",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 1,
+     "pct_sujets_notion_principale": 4.5,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 9.1,
+     "questions_notion_principale": 2,
+     "pct_questions": 0.4,
+     "questions_notion_presente": 4,
      "poids_bareme": null
     },
     {
@@ -348,17 +355,619 @@
      "poids_bareme": null
     },
     {
-     "notion": "N19",
-     "libelle": "Oscillateurs, résonance et circuits LC",
+     "notion": "N21",
+     "libelle": "Électronique de puissance, alimentation et actionneurs",
      "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 0,
      "pct_sujets_notion_principale": 0.0,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 4.5,
+     "sujets_notion_presente": 0,
+     "pct_sujets_notion_presente": 0.0,
      "questions_notion_principale": 0,
      "pct_questions": 0.0,
-     "questions_notion_presente": 1,
+     "questions_notion_presente": 0,
      "poids_bareme": null
+    }
+   ],
+   "notions_fines": [
+    {
+     "notion_fine": "débit binaire",
+     "questions": 37,
+     "sujets": 15,
+     "pct_sujets": 68.2
+    },
+    {
+     "notion_fine": "analyse spectrale",
+     "questions": 31,
+     "sujets": 15,
+     "pct_sujets": 68.2
+    },
+    {
+     "notion_fine": "nature d’un filtre",
+     "questions": 28,
+     "sujets": 15,
+     "pct_sujets": 68.2
+    },
+    {
+     "notion_fine": "bande passante",
+     "questions": 37,
+     "sujets": 14,
+     "pct_sujets": 63.6
+    },
+    {
+     "notion_fine": "atténuation",
+     "questions": 25,
+     "sujets": 14,
+     "pct_sujets": 63.6
+    },
+    {
+     "notion_fine": "bilan de liaison",
+     "questions": 40,
+     "sujets": 13,
+     "pct_sujets": 59.1
+    },
+    {
+     "notion_fine": "filtre numérique récursif",
+     "questions": 34,
+     "sujets": 12,
+     "pct_sujets": 54.5
+    },
+    {
+     "notion_fine": "transformée en z",
+     "questions": 20,
+     "sujets": 12,
+     "pct_sujets": 54.5
+    },
+    {
+     "notion_fine": "décibels",
+     "questions": 17,
+     "sujets": 12,
+     "pct_sujets": 54.5
+    },
+    {
+     "notion_fine": "échantillonnage",
+     "questions": 17,
+     "sujets": 12,
+     "pct_sujets": 54.5
+    },
+    {
+     "notion_fine": "fréquence de coupure",
+     "questions": 12,
+     "sujets": 11,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "stabilité",
+     "questions": 12,
+     "sujets": 11,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "gain d’antenne",
+     "questions": 14,
+     "sujets": 10,
+     "pct_sujets": 45.5
+    },
+    {
+     "notion_fine": "ondes électromagnétiques",
+     "questions": 14,
+     "sujets": 9,
+     "pct_sujets": 40.9
+    },
+    {
+     "notion_fine": "sensibilité du récepteur",
+     "questions": 13,
+     "sujets": 9,
+     "pct_sujets": 40.9
+    },
+    {
+     "notion_fine": "trame série",
+     "questions": 17,
+     "sujets": 8,
+     "pct_sujets": 36.4
+    },
+    {
+     "notion_fine": "modulation de phase",
+     "questions": 14,
+     "sujets": 8,
+     "pct_sujets": 36.4
+    },
+    {
+     "notion_fine": "pertes en espace libre",
+     "questions": 12,
+     "sujets": 8,
+     "pct_sujets": 36.4
+    },
+    {
+     "notion_fine": "réponse impulsionnelle",
+     "questions": 11,
+     "sujets": 8,
+     "pct_sujets": 36.4
+    },
+    {
+     "notion_fine": "temps de propagation",
+     "questions": 20,
+     "sujets": 7,
+     "pct_sujets": 31.8
+    },
+    {
+     "notion_fine": "oscilloscope",
+     "questions": 9,
+     "sujets": 7,
+     "pct_sujets": 31.8
+    },
+    {
+     "notion_fine": "puissance électrique",
+     "questions": 15,
+     "sujets": 6,
+     "pct_sujets": 27.3
+    },
+    {
+     "notion_fine": "adaptation d’impédance",
+     "questions": 12,
+     "sujets": 6,
+     "pct_sujets": 27.3
+    },
+    {
+     "notion_fine": "codage en ligne",
+     "questions": 11,
+     "sujets": 6,
+     "pct_sujets": 27.3
+    },
+    {
+     "notion_fine": "période et fréquence",
+     "questions": 9,
+     "sujets": 6,
+     "pct_sujets": 27.3
+    },
+    {
+     "notion_fine": "harmoniques",
+     "questions": 6,
+     "sujets": 6,
+     "pct_sujets": 27.3
+    },
+    {
+     "notion_fine": "réflexion sur une ligne",
+     "questions": 11,
+     "sujets": 5,
+     "pct_sujets": 22.7
+    },
+    {
+     "notion_fine": "conversion analogique-numérique",
+     "questions": 10,
+     "sujets": 5,
+     "pct_sujets": 22.7
+    },
+    {
+     "notion_fine": "diviseur de tension",
+     "questions": 9,
+     "sujets": 5,
+     "pct_sujets": 22.7
+    },
+    {
+     "notion_fine": "colorimétrie",
+     "questions": 17,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "filtre à réponse impulsionnelle finie",
+     "questions": 16,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "modulation de fréquence",
+     "questions": 10,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "taux d’erreur binaire",
+     "questions": 9,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "détection de seuil",
+     "questions": 8,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "rapport signal sur bruit",
+     "questions": 8,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "étalement de spectre",
+     "questions": 6,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "critère de Shannon",
+     "questions": 5,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "rapidité de modulation",
+     "questions": 5,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "courbe d’étalonnage",
+     "questions": 4,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "valence",
+     "questions": 4,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "valeur moyenne",
+     "questions": 4,
+     "sujets": 4,
+     "pct_sujets": 18.2
+    },
+    {
+     "notion_fine": "capteur d’image",
+     "questions": 10,
+     "sujets": 3,
+     "pct_sujets": 13.6
+    },
+    {
+     "notion_fine": "incertitude de mesure",
+     "questions": 8,
+     "sujets": 3,
+     "pct_sujets": 13.6
+    },
+    {
+     "notion_fine": "valeur efficace",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 13.6
+    },
+    {
+     "notion_fine": "déphasage",
+     "questions": 5,
+     "sujets": 3,
+     "pct_sujets": 13.6
+    },
+    {
+     "notion_fine": "réponse indicielle du premier ordre",
+     "questions": 5,
+     "sujets": 3,
+     "pct_sujets": 13.6
+    },
+    {
+     "notion_fine": "compatibilité électromagnétique",
+     "questions": 4,
+     "sujets": 3,
+     "pct_sujets": 13.6
+    },
+    {
+     "notion_fine": "conversion photovoltaïque",
+     "questions": 14,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "brouillage de données",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "sonde de température",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "amplification",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "rapport cyclique",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "transmission différentielle",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "énergie d’un photon",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "loi d’Ohm",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "résolution angulaire",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "signal sinusoïdal",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "champ de vision",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "diagramme de rayonnement",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "facteur de qualité",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "tolérance",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "transposition de fréquence",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "loi des mailles",
+     "questions": 2,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "rendement",
+     "questions": 2,
+     "sujets": 2,
+     "pct_sujets": 9.1
+    },
+    {
+     "notion_fine": "géolocalisation par satellite",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "modulation OFDM",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "humidité relative",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "intégrateur numérique",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "capteur de pression",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "fibre optique",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "localisation par RSSI",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "pont de Wheatstone",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "portée en visibilité directe",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "modulation d’amplitude en quadrature",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "performances d’un asservissement",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "éclairement lumineux",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "concentration en oxygène dissous",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "luminance",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "photorésistance",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "sensibilité d’un capteur",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "énergie électrique",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "association de résistances",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "capteur de gaz",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "codage binaire signé",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "constante de temps RC",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "conversion numérique-analogique",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "correcteur proportionnel intégral",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "efficacité spectrale",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "influence de la température",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "repliement spectral",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "sous-échantillonnage vidéo",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "temps de réponse",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "autonomie énergétique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "champ électrique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "charge d’un condensateur",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "décalage de tension",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "filtrage optique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "loi de Wien",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "mesures électriques",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
+    },
+    {
+     "notion_fine": "étendue de mesure",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 4.5
     }
    ]
   },
@@ -370,21 +979,13 @@
    "questions": 116,
    "questions_classees": 116,
    "questions_validees": 0,
+   "accord_lectures": {
+    "concordant": 56,
+    "partiel": 23,
+    "désaccord": 37
+   },
    "sujets_avec_bareme_par_question": 0,
    "notions": [
-    {
-     "notion": "N06",
-     "libelle": "Signaux périodiques et représentation temporelle",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 100.0,
-     "sujets_notion_presente": 4,
-     "pct_sujets_notion_presente": 100.0,
-     "questions_notion_principale": 17,
-     "pct_questions": 14.7,
-     "questions_notion_presente": 31,
-     "poids_bareme": null
-    },
     {
      "notion": "N13",
      "libelle": "Transmission de l’information, propagation et bilans de liaison",
@@ -393,35 +994,35 @@
      "pct_sujets_notion_principale": 100.0,
      "sujets_notion_presente": 4,
      "pct_sujets_notion_presente": 100.0,
-     "questions_notion_principale": 12,
-     "pct_questions": 10.3,
-     "questions_notion_presente": 16,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N12",
-     "libelle": "Capteurs et conditionnement du signal",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 75.0,
-     "sujets_notion_presente": 4,
-     "pct_sujets_notion_presente": 100.0,
-     "questions_notion_principale": 15,
-     "pct_questions": 12.9,
-     "questions_notion_presente": 17,
+     "questions_notion_principale": 18,
+     "pct_questions": 15.5,
+     "questions_notion_presente": 19,
      "poids_bareme": null
     },
     {
      "notion": "N16",
      "libelle": "Modulations et codage du signal",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 75.0,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 75.0,
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 100.0,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 100.0,
+     "questions_notion_principale": 12,
+     "pct_questions": 10.3,
+     "questions_notion_presente": 14,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N12",
+     "libelle": "Capteurs et conditionnement du signal",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 100.0,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 100.0,
      "questions_notion_principale": 10,
      "pct_questions": 8.6,
-     "questions_notion_presente": 12,
+     "questions_notion_presente": 14,
      "poids_bareme": null
     },
     {
@@ -432,9 +1033,35 @@
      "pct_sujets_notion_principale": 75.0,
      "sujets_notion_presente": 3,
      "pct_sujets_notion_presente": 75.0,
-     "questions_notion_principale": 9,
-     "pct_questions": 7.8,
-     "questions_notion_presente": 14,
+     "questions_notion_principale": 11,
+     "pct_questions": 9.5,
+     "questions_notion_presente": 15,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N06",
+     "libelle": "Signaux périodiques et représentation temporelle",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 3,
+     "pct_sujets_notion_principale": 75.0,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 100.0,
+     "questions_notion_principale": 8,
+     "pct_questions": 6.9,
+     "questions_notion_presente": 19,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N07",
+     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 3,
+     "pct_sujets_notion_principale": 75.0,
+     "sujets_notion_presente": 3,
+     "pct_sujets_notion_presente": 75.0,
+     "questions_notion_principale": 5,
+     "pct_questions": 4.3,
+     "questions_notion_presente": 8,
      "poids_bareme": null
     },
     {
@@ -445,9 +1072,22 @@
      "pct_sujets_notion_principale": 50.0,
      "sujets_notion_presente": 2,
      "pct_sujets_notion_presente": 50.0,
-     "questions_notion_principale": 15,
-     "pct_questions": 12.9,
-     "questions_notion_presente": 18,
+     "questions_notion_principale": 13,
+     "pct_questions": 11.2,
+     "questions_notion_presente": 14,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N26",
+     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 2,
+     "pct_sujets_notion_principale": 50.0,
+     "sujets_notion_presente": 3,
+     "pct_sujets_notion_presente": 75.0,
+     "questions_notion_principale": 7,
+     "pct_questions": 6.0,
+     "questions_notion_presente": 9,
      "poids_bareme": null
     },
     {
@@ -456,24 +1096,37 @@
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 2,
      "pct_sujets_notion_principale": 50.0,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 75.0,
-     "questions_notion_principale": 12,
-     "pct_questions": 10.3,
-     "questions_notion_presente": 16,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 50.0,
+     "questions_notion_principale": 6,
+     "pct_questions": 5.2,
+     "questions_notion_presente": 6,
      "poids_bareme": null
     },
     {
-     "notion": "N01",
-     "libelle": "Grandeurs physiques, unités et décibels",
+     "notion": "N15",
+     "libelle": "Lignes de transmission et réflectométrie",
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 2,
      "pct_sujets_notion_principale": 50.0,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 75.0,
-     "questions_notion_principale": 4,
-     "pct_questions": 3.4,
-     "questions_notion_presente": 8,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 50.0,
+     "questions_notion_principale": 5,
+     "pct_questions": 4.3,
+     "questions_notion_presente": 6,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N20",
+     "libelle": "Amplificateur opérationnel",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 2,
+     "pct_sujets_notion_principale": 50.0,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 50.0,
+     "questions_notion_principale": 3,
+     "pct_questions": 2.6,
+     "questions_notion_presente": 4,
      "poids_bareme": null
     },
     {
@@ -484,9 +1137,22 @@
      "pct_sujets_notion_principale": 50.0,
      "sujets_notion_presente": 2,
      "pct_sujets_notion_presente": 50.0,
-     "questions_notion_principale": 4,
-     "pct_questions": 3.4,
-     "questions_notion_presente": 4,
+     "questions_notion_principale": 2,
+     "pct_questions": 1.7,
+     "questions_notion_presente": 3,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N09",
+     "libelle": "Fonctions de transfert et diagrammes de Bode",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 2,
+     "pct_sujets_notion_principale": 50.0,
+     "sujets_notion_presente": 3,
+     "pct_sujets_notion_presente": 75.0,
+     "questions_notion_principale": 2,
+     "pct_questions": 1.7,
+     "questions_notion_presente": 5,
      "poids_bareme": null
     },
     {
@@ -497,8 +1163,21 @@
      "pct_sujets_notion_principale": 25.0,
      "sujets_notion_presente": 1,
      "pct_sujets_notion_presente": 25.0,
-     "questions_notion_principale": 4,
-     "pct_questions": 3.4,
+     "questions_notion_principale": 7,
+     "pct_questions": 6.0,
+     "questions_notion_presente": 10,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N11",
+     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 1,
+     "pct_sujets_notion_principale": 25.0,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 50.0,
+     "questions_notion_principale": 3,
+     "pct_questions": 2.6,
      "questions_notion_presente": 4,
      "poids_bareme": null
     },
@@ -510,53 +1189,27 @@
      "pct_sujets_notion_principale": 25.0,
      "sujets_notion_presente": 1,
      "pct_sujets_notion_presente": 25.0,
-     "questions_notion_principale": 4,
-     "pct_questions": 3.4,
-     "questions_notion_presente": 5,
+     "questions_notion_principale": 2,
+     "pct_questions": 1.7,
+     "questions_notion_presente": 3,
      "poids_bareme": null
     },
     {
-     "notion": "N11",
-     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 1,
-     "pct_sujets_notion_principale": 25.0,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 50.0,
-     "questions_notion_principale": 4,
-     "pct_questions": 3.4,
-     "questions_notion_presente": 5,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N14",
-     "libelle": "Puissance, énergie et autonomie",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 1,
-     "pct_sujets_notion_principale": 25.0,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 50.0,
-     "questions_notion_principale": 4,
-     "pct_questions": 3.4,
-     "questions_notion_presente": 5,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N15",
-     "libelle": "Lignes de transmission et réflectométrie",
+     "notion": "N01",
+     "libelle": "Grandeurs physiques, unités et décibels",
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 1,
      "pct_sujets_notion_principale": 25.0,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 50.0,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 100.0,
      "questions_notion_principale": 1,
      "pct_questions": 0.9,
-     "questions_notion_presente": 2,
+     "questions_notion_presente": 7,
      "poids_bareme": null
     },
     {
-     "notion": "N20",
-     "libelle": "Amplificateur opérationnel",
+     "notion": "N22",
+     "libelle": "Asservissement et régulation",
      "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 1,
      "pct_sujets_notion_principale": 25.0,
@@ -564,7 +1217,7 @@
      "pct_sujets_notion_presente": 25.0,
      "questions_notion_principale": 1,
      "pct_questions": 0.9,
-     "questions_notion_presente": 3,
+     "questions_notion_presente": 1,
      "poids_bareme": null
     },
     {
@@ -573,11 +1226,11 @@
      "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 0,
      "pct_sujets_notion_principale": 0.0,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 25.0,
+     "sujets_notion_presente": 0,
+     "pct_sujets_notion_presente": 0.0,
      "questions_notion_principale": 0,
      "pct_questions": 0.0,
-     "questions_notion_presente": 1,
+     "questions_notion_presente": 0,
      "poids_bareme": null
     },
     {
@@ -594,19 +1247,6 @@
      "poids_bareme": null
     },
     {
-     "notion": "N07",
-     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 0,
-     "pct_sujets_notion_principale": 0.0,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 50.0,
-     "questions_notion_principale": 0,
-     "pct_questions": 0.0,
-     "questions_notion_presente": 2,
-     "poids_bareme": null
-    },
-    {
      "notion": "N08",
      "libelle": "Transformée de Laplace",
      "theme_ciel": "Traiter l’information",
@@ -620,16 +1260,16 @@
      "poids_bareme": null
     },
     {
-     "notion": "N09",
-     "libelle": "Fonctions de transfert et diagrammes de Bode",
-     "theme_ciel": "Traiter l’information",
+     "notion": "N14",
+     "libelle": "Puissance, énergie et autonomie",
+     "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 0,
      "pct_sujets_notion_principale": 0.0,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 50.0,
+     "sujets_notion_presente": 0,
+     "pct_sujets_notion_presente": 0.0,
      "questions_notion_principale": 0,
      "pct_questions": 0.0,
-     "questions_notion_presente": 2,
+     "questions_notion_presente": 0,
      "poids_bareme": null
     },
     {
@@ -659,29 +1299,16 @@
      "poids_bareme": null
     },
     {
-     "notion": "N22",
-     "libelle": "Asservissement et régulation",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 0,
-     "pct_sujets_notion_principale": 0.0,
-     "sujets_notion_presente": 0,
-     "pct_sujets_notion_presente": 0.0,
-     "questions_notion_principale": 0,
-     "pct_questions": 0.0,
-     "questions_notion_presente": 0,
-     "poids_bareme": null
-    },
-    {
      "notion": "N23",
      "libelle": "Mesure et incertitudes",
      "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 0,
      "pct_sujets_notion_principale": 0.0,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 25.0,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 50.0,
      "questions_notion_principale": 0,
      "pct_questions": 0.0,
-     "questions_notion_presente": 1,
+     "questions_notion_presente": 2,
      "poids_bareme": null
     },
     {
@@ -696,19 +1323,272 @@
      "pct_questions": 0.0,
      "questions_notion_presente": 0,
      "poids_bareme": null
+    }
+   ],
+   "notions_fines": [
+    {
+     "notion_fine": "bilan de liaison",
+     "questions": 14,
+     "sujets": 4,
+     "pct_sujets": 100.0
     },
     {
-     "notion": "N26",
-     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 0,
-     "pct_sujets_notion_principale": 0.0,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 25.0,
-     "questions_notion_principale": 0,
-     "pct_questions": 0.0,
-     "questions_notion_presente": 1,
-     "poids_bareme": null
+     "notion_fine": "oscilloscope",
+     "questions": 12,
+     "sujets": 4,
+     "pct_sujets": 100.0
+    },
+    {
+     "notion_fine": "décibels",
+     "questions": 7,
+     "sujets": 4,
+     "pct_sujets": 100.0
+    },
+    {
+     "notion_fine": "période et fréquence",
+     "questions": 9,
+     "sujets": 3,
+     "pct_sujets": 75.0
+    },
+    {
+     "notion_fine": "analyse spectrale",
+     "questions": 8,
+     "sujets": 3,
+     "pct_sujets": 75.0
+    },
+    {
+     "notion_fine": "débit binaire",
+     "questions": 8,
+     "sujets": 3,
+     "pct_sujets": 75.0
+    },
+    {
+     "notion_fine": "sensibilité du récepteur",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 75.0
+    },
+    {
+     "notion_fine": "bande passante",
+     "questions": 5,
+     "sujets": 3,
+     "pct_sujets": 75.0
+    },
+    {
+     "notion_fine": "pertes en espace libre",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 75.0
+    },
+    {
+     "notion_fine": "inductance",
+     "questions": 10,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "gain d’antenne",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "résonance LC",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "capteur inductif",
+     "questions": 5,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "amplification",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "conversion analogique-numérique",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "atténuation",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "diagramme de rayonnement",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "sensibilité d’un capteur",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "trame série",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "diviseur de tension",
+     "questions": 2,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "tolérance",
+     "questions": 2,
+     "sujets": 2,
+     "pct_sujets": 50.0
+    },
+    {
+     "notion_fine": "charge d’un condensateur",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "débit volumique",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "ondes électromagnétiques",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "réflexion sur une ligne",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "réponse indicielle du premier ordre",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "étalement de spectre",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "antenne quart d’onde",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "transmission différentielle",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "capteur de distance",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "courbe d’étalonnage",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "décalage de tension",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "modulation de fréquence",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "nature d’un filtre",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "pont de Wheatstone",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "rapidité de modulation",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "adaptation d’impédance",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "fréquence de coupure",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "loi des mailles",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "ondes acoustiques",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "stabilité",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "temps de propagation",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "valence",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
+    },
+    {
+     "notion_fine": "énergie thermique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 25.0
     }
    ]
   },
@@ -718,138 +1598,182 @@
    "sujets_depouilles": 13,
    "taux_couverture_sujets": 100.0,
    "questions": 321,
-   "questions_classees": 319,
+   "questions_classees": 321,
    "questions_validees": 0,
+   "accord_lectures": {
+    "concordant": 154,
+    "partiel": 81,
+    "désaccord": 86
+   },
    "sujets_avec_bareme_par_question": 0,
    "notions": [
+    {
+     "notion": "N16",
+     "libelle": "Modulations et codage du signal",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 12,
+     "pct_sujets_notion_principale": 92.3,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 92.3,
+     "questions_notion_principale": 37,
+     "pct_questions": 11.5,
+     "questions_notion_presente": 43,
+     "poids_bareme": null
+    },
     {
      "notion": "N13",
      "libelle": "Transmission de l’information, propagation et bilans de liaison",
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 11,
      "pct_sujets_notion_principale": 84.6,
-     "sujets_notion_presente": 11,
-     "pct_sujets_notion_presente": 84.6,
-     "questions_notion_principale": 46,
-     "pct_questions": 14.3,
-     "questions_notion_presente": 61,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N06",
-     "libelle": "Signaux périodiques et représentation temporelle",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 11,
-     "pct_sujets_notion_principale": 84.6,
      "sujets_notion_presente": 12,
      "pct_sujets_notion_presente": 92.3,
-     "questions_notion_principale": 34,
-     "pct_questions": 10.6,
-     "questions_notion_presente": 51,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N10",
-     "libelle": "Filtrage analogique et numérique",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 10,
-     "pct_sujets_notion_principale": 76.9,
-     "sujets_notion_presente": 10,
-     "pct_sujets_notion_presente": 76.9,
-     "questions_notion_principale": 55,
-     "pct_questions": 17.1,
-     "questions_notion_presente": 67,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N24",
-     "libelle": "Liaisons séries, bus et trames",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 10,
-     "pct_sujets_notion_principale": 76.9,
-     "sujets_notion_presente": 10,
-     "pct_sujets_notion_presente": 76.9,
-     "questions_notion_principale": 25,
-     "pct_questions": 7.8,
-     "questions_notion_presente": 39,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N17",
-     "libelle": "Antennes et propagation des ondes",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 8,
-     "pct_sujets_notion_principale": 61.5,
-     "sujets_notion_presente": 9,
-     "pct_sujets_notion_presente": 69.2,
-     "questions_notion_principale": 21,
-     "pct_questions": 6.5,
-     "questions_notion_presente": 32,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N16",
-     "libelle": "Modulations et codage du signal",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 10,
-     "pct_sujets_notion_presente": 76.9,
-     "questions_notion_principale": 18,
-     "pct_questions": 5.6,
-     "questions_notion_presente": 36,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N26",
-     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 8,
-     "pct_sujets_notion_presente": 61.5,
-     "questions_notion_principale": 15,
-     "pct_questions": 4.7,
-     "questions_notion_presente": 33,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N11",
-     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 9,
-     "pct_sujets_notion_presente": 69.2,
-     "questions_notion_principale": 14,
-     "pct_questions": 4.4,
-     "questions_notion_presente": 20,
+     "questions_notion_principale": 44,
+     "pct_questions": 13.7,
+     "questions_notion_presente": 60,
      "poids_bareme": null
     },
     {
      "notion": "N12",
      "libelle": "Capteurs et conditionnement du signal",
      "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 7,
-     "pct_sujets_notion_presente": 53.8,
-     "questions_notion_principale": 14,
-     "pct_questions": 4.4,
-     "questions_notion_presente": 32,
+     "sujets_notion_principale": 10,
+     "pct_sujets_notion_principale": 76.9,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 92.3,
+     "questions_notion_principale": 24,
+     "pct_questions": 7.5,
+     "questions_notion_presente": 37,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N10",
+     "libelle": "Filtrage analogique et numérique",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 9,
+     "pct_sujets_notion_principale": 69.2,
+     "sujets_notion_presente": 9,
+     "pct_sujets_notion_presente": 69.2,
+     "questions_notion_principale": 49,
+     "pct_questions": 15.3,
+     "questions_notion_presente": 59,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N24",
+     "libelle": "Liaisons séries, bus et trames",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 9,
+     "pct_sujets_notion_principale": 69.2,
+     "sujets_notion_presente": 9,
+     "pct_sujets_notion_presente": 69.2,
+     "questions_notion_principale": 19,
+     "pct_questions": 5.9,
+     "questions_notion_presente": 24,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N06",
+     "libelle": "Signaux périodiques et représentation temporelle",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 53.8,
+     "sujets_notion_presente": 9,
+     "pct_sujets_notion_presente": 69.2,
+     "questions_notion_principale": 17,
+     "pct_questions": 5.3,
+     "questions_notion_presente": 39,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N11",
+     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 53.8,
+     "sujets_notion_presente": 9,
+     "pct_sujets_notion_presente": 69.2,
+     "questions_notion_principale": 15,
+     "pct_questions": 4.7,
+     "questions_notion_presente": 25,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N07",
+     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 53.8,
+     "sujets_notion_presente": 8,
+     "pct_sujets_notion_presente": 61.5,
+     "questions_notion_principale": 11,
+     "pct_questions": 3.4,
+     "questions_notion_presente": 14,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N17",
+     "libelle": "Antennes et propagation des ondes",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 6,
+     "pct_sujets_notion_principale": 46.2,
+     "sujets_notion_presente": 9,
+     "pct_sujets_notion_presente": 69.2,
+     "questions_notion_principale": 13,
+     "pct_questions": 4.0,
+     "questions_notion_presente": 20,
      "poids_bareme": null
     },
     {
      "notion": "N25",
      "libelle": "Optique, lumière et photométrie",
      "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 30.8,
+     "sujets_notion_principale": 5,
+     "pct_sujets_notion_principale": 38.5,
      "sujets_notion_presente": 5,
      "pct_sujets_notion_presente": 38.5,
-     "questions_notion_principale": 23,
-     "pct_questions": 7.2,
-     "questions_notion_presente": 35,
+     "questions_notion_principale": 24,
+     "pct_questions": 7.5,
+     "questions_notion_presente": 26,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N22",
+     "libelle": "Asservissement et régulation",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 5,
+     "pct_sujets_notion_principale": 38.5,
+     "sujets_notion_presente": 6,
+     "pct_sujets_notion_presente": 46.2,
+     "questions_notion_principale": 7,
+     "pct_questions": 2.2,
+     "questions_notion_presente": 8,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N14",
+     "libelle": "Puissance, énergie et autonomie",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 30.8,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 30.8,
+     "questions_notion_principale": 14,
+     "pct_questions": 4.4,
+     "questions_notion_presente": 17,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N02",
+     "libelle": "Lois de Kirchhoff et diviseurs",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 30.8,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 30.8,
+     "questions_notion_principale": 7,
+     "pct_questions": 2.2,
+     "questions_notion_presente": 8,
      "poids_bareme": null
     },
     {
@@ -858,49 +1782,10 @@
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 4,
      "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 6,
-     "pct_sujets_notion_presente": 46.2,
-     "questions_notion_principale": 5,
-     "pct_questions": 1.6,
-     "questions_notion_presente": 8,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N09",
-     "libelle": "Fonctions de transfert et diagrammes de Bode",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 7,
-     "pct_sujets_notion_presente": 53.8,
-     "questions_notion_principale": 5,
-     "pct_questions": 1.6,
-     "questions_notion_presente": 13,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N14",
-     "libelle": "Puissance, énergie et autonomie",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 23.1,
      "sujets_notion_presente": 8,
      "pct_sujets_notion_presente": 61.5,
-     "questions_notion_principale": 13,
-     "pct_questions": 4.0,
-     "questions_notion_presente": 23,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N07",
-     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 23.1,
-     "sujets_notion_presente": 7,
-     "pct_sujets_notion_presente": 53.8,
-     "questions_notion_principale": 5,
-     "pct_questions": 1.6,
+     "questions_notion_principale": 4,
+     "pct_questions": 1.2,
      "questions_notion_presente": 11,
      "poids_bareme": null
     },
@@ -908,64 +1793,64 @@
      "notion": "N15",
      "libelle": "Lignes de transmission et réflectométrie",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 23.1,
+     "sujets_notion_principale": 3,
+     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 30.8,
      "questions_notion_principale": 8,
      "pct_questions": 2.5,
      "questions_notion_presente": 12,
      "poids_bareme": null
     },
     {
-     "notion": "N02",
-     "libelle": "Lois de Kirchhoff et diviseurs",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 15.4,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.9,
-     "questions_notion_presente": 3,
+     "notion": "N09",
+     "libelle": "Fonctions de transfert et diagrammes de Bode",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 3,
+     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_presente": 5,
+     "pct_sujets_notion_presente": 38.5,
+     "questions_notion_principale": 6,
+     "pct_questions": 1.9,
+     "questions_notion_presente": 9,
      "poids_bareme": null
     },
     {
-     "notion": "N03",
-     "libelle": "Circuits électriques et dipôles",
-     "theme_ciel": "Utiliser l’information",
+     "notion": "N23",
+     "libelle": "Mesure et incertitudes",
+     "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 2,
      "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 4,
-     "pct_sujets_notion_presente": 30.8,
-     "questions_notion_principale": 2,
-     "pct_questions": 0.6,
-     "questions_notion_presente": 6,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N04",
-     "libelle": "Régimes transitoires et circuits RC",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 15.4,
-     "questions_notion_principale": 2,
-     "pct_questions": 0.6,
-     "questions_notion_presente": 3,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N19",
-     "libelle": "Oscillateurs, résonance et circuits LC",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 1,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 15.4,
+     "sujets_notion_presente": 3,
+     "pct_sujets_notion_presente": 23.1,
      "questions_notion_principale": 5,
      "pct_questions": 1.6,
+     "questions_notion_presente": 7,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N20",
+     "libelle": "Amplificateur opérationnel",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 2,
+     "pct_sujets_notion_principale": 15.4,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 15.4,
+     "questions_notion_principale": 2,
+     "pct_questions": 0.6,
+     "questions_notion_presente": 2,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N26",
+     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 1,
+     "pct_sujets_notion_principale": 7.7,
+     "sujets_notion_presente": 1,
+     "pct_sujets_notion_presente": 7.7,
+     "questions_notion_principale": 6,
+     "pct_questions": 1.9,
      "questions_notion_presente": 6,
      "poids_bareme": null
     },
@@ -977,48 +1862,48 @@
      "pct_sujets_notion_principale": 7.7,
      "sujets_notion_presente": 1,
      "pct_sujets_notion_presente": 7.7,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.9,
-     "questions_notion_presente": 6,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N21",
-     "libelle": "Électronique de puissance, alimentation et actionneurs",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 1,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 7.7,
-     "questions_notion_principale": 1,
-     "pct_questions": 0.3,
-     "questions_notion_presente": 1,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N22",
-     "libelle": "Asservissement et régulation",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 1,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 7.7,
-     "questions_notion_principale": 1,
-     "pct_questions": 0.3,
+     "questions_notion_principale": 5,
+     "pct_questions": 1.6,
      "questions_notion_presente": 5,
      "poids_bareme": null
     },
     {
-     "notion": "N23",
-     "libelle": "Mesure et incertitudes",
-     "theme_ciel": "Acquérir l’information",
+     "notion": "N19",
+     "libelle": "Oscillateurs, résonance et circuits LC",
+     "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 1,
      "pct_sujets_notion_principale": 7.7,
      "sujets_notion_presente": 1,
      "pct_sujets_notion_presente": 7.7,
-     "questions_notion_principale": 1,
-     "pct_questions": 0.3,
-     "questions_notion_presente": 3,
+     "questions_notion_principale": 4,
+     "pct_questions": 1.2,
+     "questions_notion_presente": 4,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N03",
+     "libelle": "Circuits électriques et dipôles",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 0,
+     "pct_sujets_notion_principale": 0.0,
+     "sujets_notion_presente": 1,
+     "pct_sujets_notion_presente": 7.7,
+     "questions_notion_principale": 0,
+     "pct_questions": 0.0,
+     "questions_notion_presente": 1,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N04",
+     "libelle": "Régimes transitoires et circuits RC",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 0,
+     "pct_sujets_notion_principale": 0.0,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 15.4,
+     "questions_notion_principale": 0,
+     "pct_questions": 0.0,
+     "questions_notion_presente": 4,
      "poids_bareme": null
     },
     {
@@ -1048,8 +1933,8 @@
      "poids_bareme": null
     },
     {
-     "notion": "N20",
-     "libelle": "Amplificateur opérationnel",
+     "notion": "N21",
+     "libelle": "Électronique de puissance, alimentation et actionneurs",
      "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 0,
      "pct_sujets_notion_principale": 0.0,
@@ -1059,6 +1944,536 @@
      "pct_questions": 0.0,
      "questions_notion_presente": 0,
      "poids_bareme": null
+    }
+   ],
+   "notions_fines": [
+    {
+     "notion_fine": "bilan de liaison",
+     "questions": 27,
+     "sujets": 9,
+     "pct_sujets": 69.2
+    },
+    {
+     "notion_fine": "trame série",
+     "questions": 19,
+     "sujets": 9,
+     "pct_sujets": 69.2
+    },
+    {
+     "notion_fine": "filtre numérique récursif",
+     "questions": 25,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "débit binaire",
+     "questions": 22,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "nature d’un filtre",
+     "questions": 16,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "oscilloscope",
+     "questions": 15,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "transformée en z",
+     "questions": 13,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "pertes en espace libre",
+     "questions": 12,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "décibels",
+     "questions": 11,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "échantillonnage",
+     "questions": 10,
+     "sujets": 7,
+     "pct_sujets": 53.8
+    },
+    {
+     "notion_fine": "atténuation",
+     "questions": 12,
+     "sujets": 6,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "analyse spectrale",
+     "questions": 11,
+     "sujets": 6,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "sensibilité du récepteur",
+     "questions": 9,
+     "sujets": 6,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "stabilité",
+     "questions": 6,
+     "sujets": 6,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "période et fréquence",
+     "questions": 10,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "bande passante",
+     "questions": 9,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "gain d’antenne",
+     "questions": 9,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "ondes électromagnétiques",
+     "questions": 7,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "conversion analogique-numérique",
+     "questions": 10,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "puissance électrique",
+     "questions": 9,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "diviseur de tension",
+     "questions": 7,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "réponse impulsionnelle",
+     "questions": 7,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "fréquence de coupure",
+     "questions": 5,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "capteur d’image",
+     "questions": 10,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "réflexion sur une ligne",
+     "questions": 10,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "modulation de phase",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "temps de propagation",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "courbe d’étalonnage",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "harmoniques",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "valeur moyenne",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "colorimétrie",
+     "questions": 9,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "sonde de température",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "rapport cyclique",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "incertitude de mesure",
+     "questions": 5,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "taux d’erreur binaire",
+     "questions": 5,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "transmission différentielle",
+     "questions": 5,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "rapport signal sur bruit",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "signal sinusoïdal",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "valeur efficace",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "champ de vision",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "diagramme de rayonnement",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "réponse indicielle du premier ordre",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "adaptation d’impédance",
+     "questions": 2,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "conversion photovoltaïque",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "débit volumique",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "humidité relative",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "fibre optique",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "filtre à réponse impulsionnelle finie",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "localisation par RSSI",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "inductance",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "modulation d’amplitude en quadrature",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "éclairement lumineux",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "énergie d’un photon",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "concentration en oxygène dissous",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "luminance",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "modulation de fréquence",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "photorésistance",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "énergie électrique",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "codage binaire signé",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "conversion numérique-analogique",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "critère de Shannon",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "efficacité spectrale",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "influence de la température",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "pont de Wheatstone",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "résolution angulaire",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "temps de réponse",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "transposition de fréquence",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "étalement de spectre",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "amplification",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "autonomie énergétique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "capteur inductif",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "champ électrique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "charge d’un condensateur",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "codage en ligne",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "compatibilité électromagnétique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "décalage de tension",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "déphasage",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "détection de seuil",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "filtrage optique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "loi de Wien",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "loi des mailles",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "loi d’Ohm",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "mesures électriques",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "rendement",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "résonance LC",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "sensibilité d’un capteur",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "tolérance",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "étendue de mesure",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
     }
    ]
   },
@@ -1070,6 +2485,11 @@
    "questions": 359,
    "questions_classees": 359,
    "questions_validees": 0,
+   "accord_lectures": {
+    "concordant": 185,
+    "partiel": 75,
+    "désaccord": 99
+   },
    "sujets_avec_bareme_par_question": 0,
    "notions": [
     {
@@ -1078,37 +2498,37 @@
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 12,
      "pct_sujets_notion_principale": 92.3,
-     "sujets_notion_presente": 13,
-     "pct_sujets_notion_presente": 100.0,
-     "questions_notion_principale": 60,
-     "pct_questions": 16.7,
-     "questions_notion_presente": 88,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N06",
-     "libelle": "Signaux périodiques et représentation temporelle",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 12,
-     "pct_sujets_notion_principale": 92.3,
-     "sujets_notion_presente": 13,
-     "pct_sujets_notion_presente": 100.0,
-     "questions_notion_principale": 33,
-     "pct_questions": 9.2,
-     "questions_notion_presente": 56,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 92.3,
+     "questions_notion_principale": 61,
+     "pct_questions": 17.0,
+     "questions_notion_presente": 71,
      "poids_bareme": null
     },
     {
      "notion": "N13",
      "libelle": "Transmission de l’information, propagation et bilans de liaison",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 11,
-     "pct_sujets_notion_principale": 84.6,
+     "sujets_notion_principale": 12,
+     "pct_sujets_notion_principale": 92.3,
      "sujets_notion_presente": 12,
      "pct_sujets_notion_presente": 92.3,
-     "questions_notion_principale": 48,
-     "pct_questions": 13.4,
-     "questions_notion_presente": 62,
+     "questions_notion_principale": 60,
+     "pct_questions": 16.7,
+     "questions_notion_presente": 70,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N07",
+     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 12,
+     "pct_sujets_notion_principale": 92.3,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 92.3,
+     "questions_notion_principale": 24,
+     "pct_questions": 6.7,
+     "questions_notion_presente": 30,
      "poids_bareme": null
     },
     {
@@ -1119,61 +2539,87 @@
      "pct_sujets_notion_principale": 76.9,
      "sujets_notion_presente": 10,
      "pct_sujets_notion_presente": 76.9,
-     "questions_notion_principale": 44,
-     "pct_questions": 12.3,
-     "questions_notion_presente": 56,
+     "questions_notion_principale": 42,
+     "pct_questions": 11.7,
+     "questions_notion_presente": 48,
      "poids_bareme": null
     },
     {
-     "notion": "N01",
-     "libelle": "Grandeurs physiques, unités et décibels",
+     "notion": "N17",
+     "libelle": "Antennes et propagation des ondes",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 8,
-     "pct_sujets_notion_principale": 61.5,
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 53.8,
      "sujets_notion_presente": 11,
      "pct_sujets_notion_presente": 84.6,
-     "questions_notion_principale": 13,
-     "pct_questions": 3.6,
-     "questions_notion_presente": 19,
+     "questions_notion_principale": 22,
+     "pct_questions": 6.1,
+     "questions_notion_presente": 31,
      "poids_bareme": null
     },
     {
-     "notion": "N24",
-     "libelle": "Liaisons séries, bus et trames",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 6,
-     "pct_sujets_notion_principale": 46.2,
-     "sujets_notion_presente": 8,
-     "pct_sujets_notion_presente": 61.5,
-     "questions_notion_principale": 16,
-     "pct_questions": 4.5,
-     "questions_notion_presente": 45,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N07",
-     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+     "notion": "N09",
+     "libelle": "Fonctions de transfert et diagrammes de Bode",
      "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 6,
-     "pct_sujets_notion_principale": 46.2,
-     "sujets_notion_presente": 8,
-     "pct_sujets_notion_presente": 61.5,
-     "questions_notion_principale": 8,
-     "pct_questions": 2.2,
-     "questions_notion_presente": 18,
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 53.8,
+     "sujets_notion_presente": 12,
+     "pct_sujets_notion_presente": 92.3,
+     "questions_notion_principale": 12,
+     "pct_questions": 3.3,
+     "questions_notion_presente": 33,
      "poids_bareme": null
     },
     {
-     "notion": "N14",
-     "libelle": "Puissance, énergie et autonomie",
+     "notion": "N06",
+     "libelle": "Signaux périodiques et représentation temporelle",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 53.8,
+     "sujets_notion_presente": 9,
+     "pct_sujets_notion_presente": 69.2,
+     "questions_notion_principale": 11,
+     "pct_questions": 3.1,
+     "questions_notion_presente": 20,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N02",
+     "libelle": "Lois de Kirchhoff et diviseurs",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 6,
+     "pct_sujets_notion_principale": 46.2,
+     "sujets_notion_presente": 6,
+     "pct_sujets_notion_presente": 46.2,
+     "questions_notion_principale": 7,
+     "pct_questions": 1.9,
+     "questions_notion_presente": 8,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N15",
+     "libelle": "Lignes de transmission et réflectométrie",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 5,
+     "pct_sujets_notion_principale": 38.5,
+     "sujets_notion_presente": 5,
+     "pct_sujets_notion_presente": 38.5,
+     "questions_notion_principale": 12,
+     "pct_questions": 3.3,
+     "questions_notion_presente": 14,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N20",
+     "libelle": "Amplificateur opérationnel",
      "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 5,
      "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 8,
-     "pct_sujets_notion_presente": 61.5,
-     "questions_notion_principale": 22,
-     "pct_questions": 6.1,
-     "questions_notion_presente": 29,
+     "sujets_notion_presente": 6,
+     "pct_sujets_notion_presente": 46.2,
+     "questions_notion_principale": 11,
+     "pct_questions": 3.1,
+     "questions_notion_presente": 16,
      "poids_bareme": null
     },
     {
@@ -1182,193 +2628,154 @@
      "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 5,
      "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 7,
-     "pct_sujets_notion_presente": 53.8,
-     "questions_notion_principale": 14,
-     "pct_questions": 3.9,
-     "questions_notion_presente": 35,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N17",
-     "libelle": "Antennes et propagation des ondes",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 10,
-     "pct_sujets_notion_presente": 76.9,
-     "questions_notion_principale": 13,
-     "pct_questions": 3.6,
-     "questions_notion_presente": 34,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N11",
-     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 7,
-     "pct_sujets_notion_presente": 53.8,
-     "questions_notion_principale": 8,
-     "pct_questions": 2.2,
-     "questions_notion_presente": 15,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N25",
-     "libelle": "Optique, lumière et photométrie",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 4,
-     "pct_sujets_notion_presente": 30.8,
-     "questions_notion_principale": 12,
-     "pct_questions": 3.3,
-     "questions_notion_presente": 22,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N09",
-     "libelle": "Fonctions de transfert et diagrammes de Bode",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 10,
-     "pct_sujets_notion_presente": 76.9,
-     "questions_notion_principale": 6,
-     "pct_questions": 1.7,
-     "questions_notion_presente": 16,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N15",
-     "libelle": "Lignes de transmission et réflectométrie",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 30.8,
      "sujets_notion_presente": 6,
      "pct_sujets_notion_presente": 46.2,
-     "questions_notion_principale": 6,
-     "pct_questions": 1.7,
-     "questions_notion_presente": 11,
+     "questions_notion_principale": 5,
+     "pct_questions": 1.4,
+     "questions_notion_presente": 7,
      "poids_bareme": null
     },
     {
      "notion": "N12",
      "libelle": "Capteurs et conditionnement du signal",
      "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 30.8,
      "sujets_notion_presente": 4,
      "pct_sujets_notion_presente": 30.8,
-     "questions_notion_principale": 13,
-     "pct_questions": 3.6,
+     "questions_notion_principale": 17,
+     "pct_questions": 4.7,
      "questions_notion_presente": 21,
      "poids_bareme": null
     },
     {
-     "notion": "N23",
-     "libelle": "Mesure et incertitudes",
+     "notion": "N11",
+     "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
      "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 23.1,
-     "sujets_notion_presente": 4,
-     "pct_sujets_notion_presente": 30.8,
-     "questions_notion_principale": 9,
-     "pct_questions": 2.5,
-     "questions_notion_presente": 11,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N03",
-     "libelle": "Circuits électriques et dipôles",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 30.8,
      "sujets_notion_presente": 6,
      "pct_sujets_notion_presente": 46.2,
-     "questions_notion_principale": 7,
-     "pct_questions": 1.9,
-     "questions_notion_presente": 13,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N20",
-     "libelle": "Amplificateur opérationnel",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 3,
-     "pct_sujets_notion_principale": 23.1,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 23.1,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.8,
-     "questions_notion_presente": 5,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N04",
-     "libelle": "Régimes transitoires et circuits RC",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 15.4,
-     "questions_notion_principale": 6,
-     "pct_questions": 1.7,
-     "questions_notion_presente": 6,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N02",
-     "libelle": "Lois de Kirchhoff et diviseurs",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 23.1,
-     "questions_notion_principale": 4,
-     "pct_questions": 1.1,
-     "questions_notion_presente": 10,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N19",
-     "libelle": "Oscillateurs, résonance et circuits LC",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 1,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 7.7,
-     "questions_notion_principale": 10,
-     "pct_questions": 2.8,
-     "questions_notion_presente": 13,
+     "questions_notion_principale": 13,
+     "pct_questions": 3.6,
+     "questions_notion_presente": 17,
      "poids_bareme": null
     },
     {
      "notion": "N22",
      "libelle": "Asservissement et régulation",
      "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 1,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 1,
-     "pct_sujets_notion_presente": 7.7,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.8,
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 30.8,
+     "sujets_notion_presente": 7,
+     "pct_sujets_notion_presente": 53.8,
+     "questions_notion_principale": 8,
+     "pct_questions": 2.2,
+     "questions_notion_presente": 13,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N01",
+     "libelle": "Grandeurs physiques, unités et décibels",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 30.8,
+     "sujets_notion_presente": 8,
+     "pct_sujets_notion_presente": 61.5,
+     "questions_notion_principale": 4,
+     "pct_questions": 1.1,
+     "questions_notion_presente": 13,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N19",
+     "libelle": "Oscillateurs, résonance et circuits LC",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 3,
+     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_presente": 3,
+     "pct_sujets_notion_presente": 23.1,
+     "questions_notion_principale": 12,
+     "pct_questions": 3.3,
+     "questions_notion_presente": 13,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N25",
+     "libelle": "Optique, lumière et photométrie",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 3,
+     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_presente": 3,
+     "pct_sujets_notion_presente": 23.1,
+     "questions_notion_principale": 12,
+     "pct_questions": 3.3,
+     "questions_notion_presente": 12,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N04",
+     "libelle": "Régimes transitoires et circuits RC",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 3,
+     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_presente": 3,
+     "pct_sujets_notion_presente": 23.1,
+     "questions_notion_principale": 9,
+     "pct_questions": 2.5,
+     "questions_notion_presente": 14,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N14",
+     "libelle": "Puissance, énergie et autonomie",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 2,
+     "pct_sujets_notion_principale": 15.4,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 15.4,
+     "questions_notion_principale": 9,
+     "pct_questions": 2.5,
+     "questions_notion_presente": 10,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N23",
+     "libelle": "Mesure et incertitudes",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 2,
+     "pct_sujets_notion_principale": 15.4,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 30.8,
+     "questions_notion_principale": 2,
+     "pct_questions": 0.6,
      "questions_notion_presente": 7,
      "poids_bareme": null
     },
     {
-     "notion": "N21",
-     "libelle": "Électronique de puissance, alimentation et actionneurs",
+     "notion": "N24",
+     "libelle": "Liaisons séries, bus et trames",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 1,
+     "pct_sujets_notion_principale": 7.7,
+     "sujets_notion_presente": 1,
+     "pct_sujets_notion_presente": 7.7,
+     "questions_notion_principale": 4,
+     "pct_questions": 1.1,
+     "questions_notion_presente": 5,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N03",
+     "libelle": "Circuits électriques et dipôles",
      "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 1,
      "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 15.4,
-     "questions_notion_principale": 1,
-     "pct_questions": 0.3,
-     "questions_notion_presente": 10,
+     "sujets_notion_presente": 1,
+     "pct_sujets_notion_presente": 7.7,
+     "questions_notion_principale": 2,
+     "pct_questions": 0.6,
+     "questions_notion_presente": 3,
      "poids_bareme": null
     },
     {
@@ -1409,6 +2816,513 @@
      "pct_questions": 0.0,
      "questions_notion_presente": 0,
      "poids_bareme": null
+    },
+    {
+     "notion": "N21",
+     "libelle": "Électronique de puissance, alimentation et actionneurs",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 0,
+     "pct_sujets_notion_principale": 0.0,
+     "sujets_notion_presente": 0,
+     "pct_sujets_notion_presente": 0.0,
+     "questions_notion_principale": 0,
+     "pct_questions": 0.0,
+     "questions_notion_presente": 0,
+     "poids_bareme": null
+    }
+   ],
+   "notions_fines": [
+    {
+     "notion_fine": "bande passante",
+     "questions": 33,
+     "sujets": 12,
+     "pct_sujets": 92.3
+    },
+    {
+     "notion_fine": "analyse spectrale",
+     "questions": 28,
+     "sujets": 12,
+     "pct_sujets": 92.3
+    },
+    {
+     "notion_fine": "débit binaire",
+     "questions": 23,
+     "sujets": 10,
+     "pct_sujets": 76.9
+    },
+    {
+     "notion_fine": "atténuation",
+     "questions": 16,
+     "sujets": 10,
+     "pct_sujets": 76.9
+    },
+    {
+     "notion_fine": "bilan de liaison",
+     "questions": 27,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "nature d’un filtre",
+     "questions": 14,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "décibels",
+     "questions": 13,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "fréquence de coupure",
+     "questions": 8,
+     "sujets": 8,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "gain d’antenne",
+     "questions": 11,
+     "sujets": 7,
+     "pct_sujets": 53.8
+    },
+    {
+     "notion_fine": "sensibilité du récepteur",
+     "questions": 10,
+     "sujets": 6,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "stabilité",
+     "questions": 7,
+     "sujets": 6,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "temps de propagation",
+     "questions": 15,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "ondes électromagnétiques",
+     "questions": 12,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "adaptation d’impédance",
+     "questions": 11,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "codage en ligne",
+     "questions": 10,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "modulation de phase",
+     "questions": 8,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "rapidité de modulation",
+     "questions": 7,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "échantillonnage",
+     "questions": 7,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "valence",
+     "questions": 5,
+     "sujets": 5,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "filtre numérique récursif",
+     "questions": 9,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "modulation de fréquence",
+     "questions": 9,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "période et fréquence",
+     "questions": 8,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "étalement de spectre",
+     "questions": 8,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "transformée en z",
+     "questions": 7,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "réponse impulsionnelle",
+     "questions": 4,
+     "sujets": 4,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "filtre à réponse impulsionnelle finie",
+     "questions": 11,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "amplification",
+     "questions": 9,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "détection de seuil",
+     "questions": 7,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "oscilloscope",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "réflexion sur une ligne",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "conversion analogique-numérique",
+     "questions": 4,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "diviseur de tension",
+     "questions": 4,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "tolérance",
+     "questions": 4,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "critère de Shannon",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "harmoniques",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "pertes en espace libre",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "colorimétrie",
+     "questions": 8,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "brouillage de données",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "puissance électrique",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "réponse indicielle du premier ordre",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "sensibilité d’un capteur",
+     "questions": 5,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "déphasage",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "rapport signal sur bruit",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "taux d’erreur binaire",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "compatibilité électromagnétique",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "courbe d’étalonnage",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "diagramme de rayonnement",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "facteur de qualité",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "loi des mailles",
+     "questions": 2,
+     "sujets": 2,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "conversion photovoltaïque",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "géolocalisation par satellite",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "modulation OFDM",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "charge d’un condensateur",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "inductance",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "intégrateur numérique",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "capteur de pression",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "pont de Wheatstone",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "portée en visibilité directe",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "résonance LC",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "capteur inductif",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "performances d’un asservissement",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "transmission différentielle",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "antenne quart d’onde",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "incertitude de mesure",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "loi d’Ohm",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "association de résistances",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "capteur de distance",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "capteur de gaz",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "constante de temps RC",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "correcteur proportionnel intégral",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "décalage de tension",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "repliement spectral",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "résolution angulaire",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "sous-échantillonnage vidéo",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "valeur efficace",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "énergie d’un photon",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "ondes acoustiques",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "rendement",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "trame série",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "transposition de fréquence",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "valeur moyenne",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "énergie thermique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 7.7
     }
    ]
   },
@@ -1418,73 +3332,91 @@
    "sujets_depouilles": 26,
    "taux_couverture_sujets": 100.0,
    "questions": 680,
-   "questions_classees": 678,
+   "questions_classees": 680,
    "questions_validees": 0,
+   "accord_lectures": {
+    "concordant": 339,
+    "partiel": 156,
+    "désaccord": 185
+   },
    "sujets_avec_bareme_par_question": 0,
    "notions": [
     {
-     "notion": "N06",
-     "libelle": "Signaux périodiques et représentation temporelle",
+     "notion": "N16",
+     "libelle": "Modulations et codage du signal",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 23,
-     "pct_sujets_notion_principale": 88.5,
-     "sujets_notion_presente": 25,
-     "pct_sujets_notion_presente": 96.2,
-     "questions_notion_principale": 67,
-     "pct_questions": 9.9,
-     "questions_notion_presente": 107,
+     "sujets_notion_principale": 24,
+     "pct_sujets_notion_principale": 92.3,
+     "sujets_notion_presente": 24,
+     "pct_sujets_notion_presente": 92.3,
+     "questions_notion_principale": 98,
+     "pct_questions": 14.4,
+     "questions_notion_presente": 114,
      "poids_bareme": null
     },
     {
      "notion": "N13",
      "libelle": "Transmission de l’information, propagation et bilans de liaison",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 22,
-     "pct_sujets_notion_principale": 84.6,
-     "sujets_notion_presente": 23,
-     "pct_sujets_notion_presente": 88.5,
-     "questions_notion_principale": 94,
-     "pct_questions": 13.8,
-     "questions_notion_presente": 123,
+     "sujets_notion_principale": 23,
+     "pct_sujets_notion_principale": 88.5,
+     "sujets_notion_presente": 24,
+     "pct_sujets_notion_presente": 92.3,
+     "questions_notion_principale": 104,
+     "pct_questions": 15.3,
+     "questions_notion_presente": 130,
      "poids_bareme": null
     },
     {
      "notion": "N10",
      "libelle": "Filtrage analogique et numérique",
      "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 20,
-     "pct_sujets_notion_principale": 76.9,
+     "sujets_notion_principale": 19,
+     "pct_sujets_notion_principale": 73.1,
+     "sujets_notion_presente": 19,
+     "pct_sujets_notion_presente": 73.1,
+     "questions_notion_principale": 91,
+     "pct_questions": 13.4,
+     "questions_notion_presente": 107,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N07",
+     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 19,
+     "pct_sujets_notion_principale": 73.1,
      "sujets_notion_presente": 20,
      "pct_sujets_notion_presente": 76.9,
-     "questions_notion_principale": 99,
-     "pct_questions": 14.6,
-     "questions_notion_presente": 123,
+     "questions_notion_principale": 35,
+     "pct_questions": 5.1,
+     "questions_notion_presente": 44,
      "poids_bareme": null
     },
     {
-     "notion": "N16",
-     "libelle": "Modulations et codage du signal",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 17,
-     "pct_sujets_notion_principale": 65.4,
-     "sujets_notion_presente": 23,
-     "pct_sujets_notion_presente": 88.5,
-     "questions_notion_principale": 78,
-     "pct_questions": 11.5,
-     "questions_notion_presente": 124,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N24",
-     "libelle": "Liaisons séries, bus et trames",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 16,
-     "pct_sujets_notion_principale": 61.5,
-     "sujets_notion_presente": 18,
-     "pct_sujets_notion_presente": 69.2,
+     "notion": "N12",
+     "libelle": "Capteurs et conditionnement du signal",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 14,
+     "pct_sujets_notion_principale": 53.8,
+     "sujets_notion_presente": 16,
+     "pct_sujets_notion_presente": 61.5,
      "questions_notion_principale": 41,
      "pct_questions": 6.0,
-     "questions_notion_presente": 84,
+     "questions_notion_presente": 58,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N06",
+     "libelle": "Signaux périodiques et représentation temporelle",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 14,
+     "pct_sujets_notion_principale": 53.8,
+     "sujets_notion_presente": 18,
+     "pct_sujets_notion_presente": 69.2,
+     "questions_notion_principale": 28,
+     "pct_questions": 4.1,
+     "questions_notion_presente": 59,
      "poids_bareme": null
     },
     {
@@ -1493,76 +3425,76 @@
      "theme_ciel": "Transporter l’information",
      "sujets_notion_principale": 13,
      "pct_sujets_notion_principale": 50.0,
-     "sujets_notion_presente": 19,
-     "pct_sujets_notion_presente": 73.1,
-     "questions_notion_principale": 34,
-     "pct_questions": 5.0,
-     "questions_notion_presente": 66,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N01",
-     "libelle": "Grandeurs physiques, unités et décibels",
-     "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 12,
-     "pct_sujets_notion_principale": 46.2,
-     "sujets_notion_presente": 17,
-     "pct_sujets_notion_presente": 65.4,
-     "questions_notion_principale": 18,
-     "pct_questions": 2.6,
-     "questions_notion_presente": 27,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N26",
-     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 10,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 15,
-     "pct_sujets_notion_presente": 57.7,
-     "questions_notion_principale": 29,
-     "pct_questions": 4.3,
-     "questions_notion_presente": 68,
+     "sujets_notion_presente": 20,
+     "pct_sujets_notion_presente": 76.9,
+     "questions_notion_principale": 35,
+     "pct_questions": 5.1,
+     "questions_notion_presente": 51,
      "poids_bareme": null
     },
     {
      "notion": "N11",
      "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
      "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 10,
-     "pct_sujets_notion_principale": 38.5,
-     "sujets_notion_presente": 16,
-     "pct_sujets_notion_presente": 61.5,
-     "questions_notion_principale": 22,
-     "pct_questions": 3.2,
-     "questions_notion_presente": 35,
+     "sujets_notion_principale": 11,
+     "pct_sujets_notion_principale": 42.3,
+     "sujets_notion_presente": 15,
+     "pct_sujets_notion_presente": 57.7,
+     "questions_notion_principale": 28,
+     "pct_questions": 4.1,
+     "questions_notion_presente": 42,
      "poids_bareme": null
     },
     {
-     "notion": "N07",
-     "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 9,
-     "pct_sujets_notion_principale": 34.6,
-     "sujets_notion_presente": 15,
-     "pct_sujets_notion_presente": 57.7,
-     "questions_notion_principale": 13,
-     "pct_questions": 1.9,
+     "notion": "N24",
+     "libelle": "Liaisons séries, bus et trames",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 10,
+     "pct_sujets_notion_principale": 38.5,
+     "sujets_notion_presente": 10,
+     "pct_sujets_notion_presente": 38.5,
+     "questions_notion_principale": 23,
+     "pct_questions": 3.4,
      "questions_notion_presente": 29,
      "poids_bareme": null
     },
     {
-     "notion": "N14",
-     "libelle": "Puissance, énergie et autonomie",
+     "notion": "N09",
+     "libelle": "Fonctions de transfert et diagrammes de Bode",
+     "theme_ciel": "Traiter l’information",
+     "sujets_notion_principale": 10,
+     "pct_sujets_notion_principale": 38.5,
+     "sujets_notion_presente": 17,
+     "pct_sujets_notion_presente": 65.4,
+     "questions_notion_principale": 18,
+     "pct_questions": 2.6,
+     "questions_notion_presente": 42,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N02",
+     "libelle": "Lois de Kirchhoff et diviseurs",
      "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 8,
-     "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 16,
-     "pct_sujets_notion_presente": 61.5,
-     "questions_notion_principale": 35,
-     "pct_questions": 5.1,
-     "questions_notion_presente": 52,
+     "sujets_notion_principale": 10,
+     "pct_sujets_notion_principale": 38.5,
+     "sujets_notion_presente": 10,
+     "pct_sujets_notion_presente": 38.5,
+     "questions_notion_principale": 14,
+     "pct_questions": 2.1,
+     "questions_notion_presente": 16,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N22",
+     "libelle": "Asservissement et régulation",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 9,
+     "pct_sujets_notion_principale": 34.6,
+     "sujets_notion_presente": 13,
+     "pct_sujets_notion_presente": 50.0,
+     "questions_notion_principale": 15,
+     "pct_questions": 2.2,
+     "questions_notion_presente": 21,
      "poids_bareme": null
     },
     {
@@ -1571,63 +3503,89 @@
      "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 8,
      "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 9,
-     "pct_sujets_notion_presente": 34.6,
-     "questions_notion_principale": 35,
-     "pct_questions": 5.1,
-     "questions_notion_presente": 57,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N12",
-     "libelle": "Capteurs et conditionnement du signal",
-     "theme_ciel": "Acquérir l’information",
-     "sujets_notion_principale": 8,
-     "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 11,
-     "pct_sujets_notion_presente": 42.3,
-     "questions_notion_principale": 27,
-     "pct_questions": 4.0,
-     "questions_notion_presente": 53,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N09",
-     "libelle": "Fonctions de transfert et diagrammes de Bode",
-     "theme_ciel": "Traiter l’information",
-     "sujets_notion_principale": 8,
-     "pct_sujets_notion_principale": 30.8,
-     "sujets_notion_presente": 17,
-     "pct_sujets_notion_presente": 65.4,
-     "questions_notion_principale": 11,
-     "pct_questions": 1.6,
-     "questions_notion_presente": 29,
+     "sujets_notion_presente": 8,
+     "pct_sujets_notion_presente": 30.8,
+     "questions_notion_principale": 36,
+     "pct_questions": 5.3,
+     "questions_notion_presente": 38,
      "poids_bareme": null
     },
     {
      "notion": "N15",
      "libelle": "Lignes de transmission et réflectométrie",
      "theme_ciel": "Transporter l’information",
-     "sujets_notion_principale": 6,
-     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_principale": 8,
+     "pct_sujets_notion_principale": 30.8,
      "sujets_notion_presente": 9,
      "pct_sujets_notion_presente": 34.6,
-     "questions_notion_principale": 14,
-     "pct_questions": 2.1,
-     "questions_notion_presente": 23,
+     "questions_notion_principale": 20,
+     "pct_questions": 2.9,
+     "questions_notion_presente": 26,
      "poids_bareme": null
     },
     {
-     "notion": "N03",
-     "libelle": "Circuits électriques et dipôles",
+     "notion": "N01",
+     "libelle": "Grandeurs physiques, unités et décibels",
+     "theme_ciel": "Transporter l’information",
+     "sujets_notion_principale": 8,
+     "pct_sujets_notion_principale": 30.8,
+     "sujets_notion_presente": 16,
+     "pct_sujets_notion_presente": 61.5,
+     "questions_notion_principale": 8,
+     "pct_questions": 1.2,
+     "questions_notion_presente": 24,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N20",
+     "libelle": "Amplificateur opérationnel",
      "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 5,
-     "pct_sujets_notion_principale": 19.2,
-     "sujets_notion_presente": 10,
-     "pct_sujets_notion_presente": 38.5,
-     "questions_notion_principale": 9,
-     "pct_questions": 1.3,
-     "questions_notion_presente": 19,
+     "sujets_notion_principale": 7,
+     "pct_sujets_notion_principale": 26.9,
+     "sujets_notion_presente": 8,
+     "pct_sujets_notion_presente": 30.8,
+     "questions_notion_principale": 13,
+     "pct_questions": 1.9,
+     "questions_notion_presente": 18,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N14",
+     "libelle": "Puissance, énergie et autonomie",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 6,
+     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_presente": 6,
+     "pct_sujets_notion_presente": 23.1,
+     "questions_notion_principale": 23,
+     "pct_questions": 3.4,
+     "questions_notion_presente": 27,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N26",
+     "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
+     "theme_ciel": "Acquérir l’information",
+     "sujets_notion_principale": 6,
+     "pct_sujets_notion_principale": 23.1,
+     "sujets_notion_presente": 7,
+     "pct_sujets_notion_presente": 26.9,
+     "questions_notion_principale": 11,
+     "pct_questions": 1.6,
+     "questions_notion_presente": 13,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N19",
+     "libelle": "Oscillateurs, résonance et circuits LC",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 4,
+     "pct_sujets_notion_principale": 15.4,
+     "sujets_notion_presente": 4,
+     "pct_sujets_notion_presente": 15.4,
+     "questions_notion_principale": 16,
+     "pct_questions": 2.4,
+     "questions_notion_presente": 17,
      "poids_bareme": null
     },
     {
@@ -1636,10 +3594,10 @@
      "theme_ciel": "Acquérir l’information",
      "sujets_notion_principale": 4,
      "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 5,
-     "pct_sujets_notion_presente": 19.2,
-     "questions_notion_principale": 10,
-     "pct_questions": 1.5,
+     "sujets_notion_presente": 7,
+     "pct_sujets_notion_presente": 26.9,
+     "questions_notion_principale": 7,
+     "pct_questions": 1.0,
      "questions_notion_presente": 14,
      "poids_bareme": null
     },
@@ -1647,78 +3605,13 @@
      "notion": "N04",
      "libelle": "Régimes transitoires et circuits RC",
      "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 4,
-     "pct_sujets_notion_presente": 15.4,
-     "questions_notion_principale": 8,
-     "pct_questions": 1.2,
-     "questions_notion_presente": 9,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N02",
-     "libelle": "Lois de Kirchhoff et diviseurs",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 4,
-     "pct_sujets_notion_principale": 15.4,
-     "sujets_notion_presente": 5,
-     "pct_sujets_notion_presente": 19.2,
-     "questions_notion_principale": 7,
-     "pct_questions": 1.0,
-     "questions_notion_presente": 13,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N20",
-     "libelle": "Amplificateur opérationnel",
-     "theme_ciel": "Utiliser l’information",
      "sujets_notion_principale": 3,
      "pct_sujets_notion_principale": 11.5,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 11.5,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.4,
-     "questions_notion_presente": 5,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N19",
-     "libelle": "Oscillateurs, résonance et circuits LC",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 11.5,
-     "questions_notion_principale": 15,
-     "pct_questions": 2.2,
-     "questions_notion_presente": 19,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N22",
-     "libelle": "Asservissement et régulation",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 2,
-     "pct_sujets_notion_presente": 7.7,
-     "questions_notion_principale": 4,
-     "pct_questions": 0.6,
-     "questions_notion_presente": 12,
-     "poids_bareme": null
-    },
-    {
-     "notion": "N21",
-     "libelle": "Électronique de puissance, alimentation et actionneurs",
-     "theme_ciel": "Utiliser l’information",
-     "sujets_notion_principale": 2,
-     "pct_sujets_notion_principale": 7.7,
-     "sujets_notion_presente": 3,
-     "pct_sujets_notion_presente": 11.5,
-     "questions_notion_principale": 2,
-     "pct_questions": 0.3,
-     "questions_notion_presente": 11,
+     "sujets_notion_presente": 5,
+     "pct_sujets_notion_presente": 19.2,
+     "questions_notion_principale": 9,
+     "pct_questions": 1.3,
+     "questions_notion_presente": 18,
      "poids_bareme": null
     },
     {
@@ -1729,9 +3622,22 @@
      "pct_sujets_notion_principale": 3.8,
      "sujets_notion_presente": 1,
      "pct_sujets_notion_presente": 3.8,
-     "questions_notion_principale": 3,
-     "pct_questions": 0.4,
-     "questions_notion_presente": 6,
+     "questions_notion_principale": 5,
+     "pct_questions": 0.7,
+     "questions_notion_presente": 5,
+     "poids_bareme": null
+    },
+    {
+     "notion": "N03",
+     "libelle": "Circuits électriques et dipôles",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 1,
+     "pct_sujets_notion_principale": 3.8,
+     "sujets_notion_presente": 2,
+     "pct_sujets_notion_presente": 7.7,
+     "questions_notion_principale": 2,
+     "pct_questions": 0.3,
+     "questions_notion_presente": 4,
      "poids_bareme": null
     },
     {
@@ -1759,6 +3665,669 @@
      "pct_questions": 0.0,
      "questions_notion_presente": 0,
      "poids_bareme": null
+    },
+    {
+     "notion": "N21",
+     "libelle": "Électronique de puissance, alimentation et actionneurs",
+     "theme_ciel": "Utiliser l’information",
+     "sujets_notion_principale": 0,
+     "pct_sujets_notion_principale": 0.0,
+     "sujets_notion_presente": 0,
+     "pct_sujets_notion_presente": 0.0,
+     "questions_notion_principale": 0,
+     "pct_questions": 0.0,
+     "questions_notion_presente": 0,
+     "poids_bareme": null
+    }
+   ],
+   "notions_fines": [
+    {
+     "notion_fine": "débit binaire",
+     "questions": 45,
+     "sujets": 18,
+     "pct_sujets": 69.2
+    },
+    {
+     "notion_fine": "analyse spectrale",
+     "questions": 39,
+     "sujets": 18,
+     "pct_sujets": 69.2
+    },
+    {
+     "notion_fine": "bilan de liaison",
+     "questions": 54,
+     "sujets": 17,
+     "pct_sujets": 65.4
+    },
+    {
+     "notion_fine": "bande passante",
+     "questions": 42,
+     "sujets": 17,
+     "pct_sujets": 65.4
+    },
+    {
+     "notion_fine": "nature d’un filtre",
+     "questions": 30,
+     "sujets": 16,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "atténuation",
+     "questions": 28,
+     "sujets": 16,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "décibels",
+     "questions": 24,
+     "sujets": 16,
+     "pct_sujets": 61.5
+    },
+    {
+     "notion_fine": "filtre numérique récursif",
+     "questions": 34,
+     "sujets": 12,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "gain d’antenne",
+     "questions": 20,
+     "sujets": 12,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "transformée en z",
+     "questions": 20,
+     "sujets": 12,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "sensibilité du récepteur",
+     "questions": 19,
+     "sujets": 12,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "échantillonnage",
+     "questions": 17,
+     "sujets": 12,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "fréquence de coupure",
+     "questions": 13,
+     "sujets": 12,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "stabilité",
+     "questions": 13,
+     "sujets": 12,
+     "pct_sujets": 46.2
+    },
+    {
+     "notion_fine": "oscilloscope",
+     "questions": 21,
+     "sujets": 11,
+     "pct_sujets": 42.3
+    },
+    {
+     "notion_fine": "pertes en espace libre",
+     "questions": 15,
+     "sujets": 11,
+     "pct_sujets": 42.3
+    },
+    {
+     "notion_fine": "trame série",
+     "questions": 20,
+     "sujets": 10,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "ondes électromagnétiques",
+     "questions": 19,
+     "sujets": 10,
+     "pct_sujets": 38.5
+    },
+    {
+     "notion_fine": "période et fréquence",
+     "questions": 18,
+     "sujets": 9,
+     "pct_sujets": 34.6
+    },
+    {
+     "notion_fine": "temps de propagation",
+     "questions": 21,
+     "sujets": 8,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "modulation de phase",
+     "questions": 14,
+     "sujets": 8,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "réponse impulsionnelle",
+     "questions": 11,
+     "sujets": 8,
+     "pct_sujets": 30.8
+    },
+    {
+     "notion_fine": "conversion analogique-numérique",
+     "questions": 14,
+     "sujets": 7,
+     "pct_sujets": 26.9
+    },
+    {
+     "notion_fine": "adaptation d’impédance",
+     "questions": 13,
+     "sujets": 7,
+     "pct_sujets": 26.9
+    },
+    {
+     "notion_fine": "diviseur de tension",
+     "questions": 11,
+     "sujets": 7,
+     "pct_sujets": 26.9
+    },
+    {
+     "notion_fine": "réflexion sur une ligne",
+     "questions": 16,
+     "sujets": 6,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "puissance électrique",
+     "questions": 15,
+     "sujets": 6,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "codage en ligne",
+     "questions": 11,
+     "sujets": 6,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "harmoniques",
+     "questions": 6,
+     "sujets": 6,
+     "pct_sujets": 23.1
+    },
+    {
+     "notion_fine": "modulation de fréquence",
+     "questions": 12,
+     "sujets": 5,
+     "pct_sujets": 19.2
+    },
+    {
+     "notion_fine": "étalement de spectre",
+     "questions": 10,
+     "sujets": 5,
+     "pct_sujets": 19.2
+    },
+    {
+     "notion_fine": "rapidité de modulation",
+     "questions": 7,
+     "sujets": 5,
+     "pct_sujets": 19.2
+    },
+    {
+     "notion_fine": "courbe d’étalonnage",
+     "questions": 6,
+     "sujets": 5,
+     "pct_sujets": 19.2
+    },
+    {
+     "notion_fine": "valence",
+     "questions": 5,
+     "sujets": 5,
+     "pct_sujets": 19.2
+    },
+    {
+     "notion_fine": "colorimétrie",
+     "questions": 17,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "filtre à réponse impulsionnelle finie",
+     "questions": 16,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "amplification",
+     "questions": 10,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "réponse indicielle du premier ordre",
+     "questions": 9,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "taux d’erreur binaire",
+     "questions": 9,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "détection de seuil",
+     "questions": 8,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "rapport signal sur bruit",
+     "questions": 8,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "diagramme de rayonnement",
+     "questions": 6,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "critère de Shannon",
+     "questions": 5,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "tolérance",
+     "questions": 5,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "valeur moyenne",
+     "questions": 4,
+     "sujets": 4,
+     "pct_sujets": 15.4
+    },
+    {
+     "notion_fine": "capteur d’image",
+     "questions": 10,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "transmission différentielle",
+     "questions": 9,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "incertitude de mesure",
+     "questions": 8,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "sensibilité d’un capteur",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "valeur efficace",
+     "questions": 6,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "déphasage",
+     "questions": 5,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "compatibilité électromagnétique",
+     "questions": 4,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "loi des mailles",
+     "questions": 3,
+     "sujets": 3,
+     "pct_sujets": 11.5
+    },
+    {
+     "notion_fine": "conversion photovoltaïque",
+     "questions": 14,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "inductance",
+     "questions": 10,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "brouillage de données",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "charge d’un condensateur",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "pont de Wheatstone",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "sonde de température",
+     "questions": 7,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "rapport cyclique",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "résonance LC",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "énergie d’un photon",
+     "questions": 6,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "capteur inductif",
+     "questions": 5,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "loi d’Ohm",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "résolution angulaire",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "signal sinusoïdal",
+     "questions": 4,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "champ de vision",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "décalage de tension",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "facteur de qualité",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "transposition de fréquence",
+     "questions": 3,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "rendement",
+     "questions": 2,
+     "sujets": 2,
+     "pct_sujets": 7.7
+    },
+    {
+     "notion_fine": "géolocalisation par satellite",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "modulation OFDM",
+     "questions": 7,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "débit volumique",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "humidité relative",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "intégrateur numérique",
+     "questions": 6,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "capteur de pression",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "fibre optique",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "localisation par RSSI",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "portée en visibilité directe",
+     "questions": 5,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "modulation d’amplitude en quadrature",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "performances d’un asservissement",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "éclairement lumineux",
+     "questions": 4,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "antenne quart d’onde",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "concentration en oxygène dissous",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "luminance",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "photorésistance",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "énergie électrique",
+     "questions": 3,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "association de résistances",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "capteur de distance",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "capteur de gaz",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "codage binaire signé",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "constante de temps RC",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "conversion numérique-analogique",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "correcteur proportionnel intégral",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "efficacité spectrale",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "influence de la température",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "repliement spectral",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "sous-échantillonnage vidéo",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "temps de réponse",
+     "questions": 2,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "autonomie énergétique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "champ électrique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "filtrage optique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "loi de Wien",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "mesures électriques",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "ondes acoustiques",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "énergie thermique",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
+    },
+    {
+     "notion_fine": "étendue de mesure",
+     "questions": 1,
+     "sujets": 1,
+     "pct_sujets": 3.8
     }
    ]
   }
@@ -1767,51 +4336,23 @@
   {
    "notion": "N10",
    "libelle": "Filtrage analogique et numérique",
-   "pct_sujets_SN": 86.4,
+   "pct_sujets_SN": 81.8,
    "pct_sujets_CIEL": 25.0,
-   "ecart_points": -61.4
+   "ecart_points": -56.8
   },
   {
    "notion": "N12",
    "libelle": "Capteurs et conditionnement du signal",
-   "pct_sujets_SN": 22.7,
-   "pct_sujets_CIEL": 75.0,
-   "ecart_points": 52.3
+   "pct_sujets_SN": 45.5,
+   "pct_sujets_CIEL": 100.0,
+   "ecart_points": 54.5
   },
   {
    "notion": "N19",
    "libelle": "Oscillateurs, résonance et circuits LC",
-   "pct_sujets_SN": 0.0,
-   "pct_sujets_CIEL": 50.0,
-   "ecart_points": 50.0
-  },
-  {
-   "notion": "N26",
-   "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
-   "pct_sujets_SN": 45.5,
-   "pct_sujets_CIEL": 0.0,
-   "ecart_points": -45.5
-  },
-  {
-   "notion": "N02",
-   "libelle": "Lois de Kirchhoff et diviseurs",
    "pct_sujets_SN": 9.1,
    "pct_sujets_CIEL": 50.0,
    "ecart_points": 40.9
-  },
-  {
-   "notion": "N07",
-   "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
-   "pct_sujets_SN": 40.9,
-   "pct_sujets_CIEL": 0.0,
-   "ecart_points": -40.9
-  },
-  {
-   "notion": "N09",
-   "libelle": "Fonctions de transfert et diagrammes de Bode",
-   "pct_sujets_SN": 36.4,
-   "pct_sujets_CIEL": 0.0,
-   "ecart_points": -36.4
   },
   {
    "notion": "N25",
@@ -1821,6 +4362,13 @@
    "ecart_points": -36.4
   },
   {
+   "notion": "N26",
+   "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
+   "pct_sujets_SN": 18.2,
+   "pct_sujets_CIEL": 50.0,
+   "ecart_points": 31.8
+  },
+  {
    "notion": "N17",
    "libelle": "Antennes et propagation des ondes",
    "pct_sujets_SN": 45.5,
@@ -1828,18 +4376,39 @@
    "ecart_points": 29.5
   },
   {
-   "notion": "N03",
-   "libelle": "Circuits électriques et dipôles",
-   "pct_sujets_SN": 22.7,
+   "notion": "N14",
+   "libelle": "Puissance, énergie et autonomie",
+   "pct_sujets_SN": 27.3,
    "pct_sujets_CIEL": 0.0,
-   "ecart_points": -22.7
+   "ecart_points": -27.3
   },
   {
-   "notion": "N13",
-   "libelle": "Transmission de l’information, propagation et bilans de liaison",
-   "pct_sujets_SN": 81.8,
-   "pct_sujets_CIEL": 100.0,
-   "ecart_points": 18.2
+   "notion": "N20",
+   "libelle": "Amplificateur opérationnel",
+   "pct_sujets_SN": 22.7,
+   "pct_sujets_CIEL": 50.0,
+   "ecart_points": 27.3
+  },
+  {
+   "notion": "N06",
+   "libelle": "Signaux périodiques et représentation temporelle",
+   "pct_sujets_SN": 50.0,
+   "pct_sujets_CIEL": 75.0,
+   "ecart_points": 25.0
+  },
+  {
+   "notion": "N15",
+   "libelle": "Lignes de transmission et réflectométrie",
+   "pct_sujets_SN": 27.3,
+   "pct_sujets_CIEL": 50.0,
+   "ecart_points": 22.7
+  },
+  {
+   "notion": "N11",
+   "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
+   "pct_sujets_SN": 45.5,
+   "pct_sujets_CIEL": 25.0,
+   "ecart_points": -20.5
   },
   {
    "notion": "N23",
@@ -1849,22 +4418,29 @@
    "ecart_points": -18.2
   },
   {
-   "notion": "N11",
-   "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
-   "pct_sujets_SN": 40.9,
-   "pct_sujets_CIEL": 25.0,
-   "ecart_points": -15.9
-  },
-  {
-   "notion": "N20",
-   "libelle": "Amplificateur opérationnel",
+   "notion": "N04",
+   "libelle": "Régimes transitoires et circuits RC",
    "pct_sujets_SN": 9.1,
    "pct_sujets_CIEL": 25.0,
    "ecart_points": 15.9
   },
   {
-   "notion": "N06",
-   "libelle": "Signaux périodiques et représentation temporelle",
+   "notion": "N02",
+   "libelle": "Lois de Kirchhoff et diviseurs",
+   "pct_sujets_SN": 36.4,
+   "pct_sujets_CIEL": 50.0,
+   "ecart_points": 13.6
+  },
+  {
+   "notion": "N09",
+   "libelle": "Fonctions de transfert et diagrammes de Bode",
+   "pct_sujets_SN": 36.4,
+   "pct_sujets_CIEL": 50.0,
+   "ecart_points": 13.6
+  },
+  {
+   "notion": "N13",
+   "libelle": "Transmission de l’information, propagation et bilans de liaison",
    "pct_sujets_SN": 86.4,
    "pct_sujets_CIEL": 100.0,
    "ecart_points": 13.6
@@ -1872,51 +4448,37 @@
   {
    "notion": "N24",
    "libelle": "Liaisons séries, bus et trames",
-   "pct_sujets_SN": 63.6,
+   "pct_sujets_SN": 36.4,
    "pct_sujets_CIEL": 50.0,
-   "ecart_points": -13.6
-  },
-  {
-   "notion": "N04",
-   "libelle": "Régimes transitoires et circuits RC",
-   "pct_sujets_SN": 13.6,
-   "pct_sujets_CIEL": 25.0,
-   "ecart_points": 11.4
-  },
-  {
-   "notion": "N16",
-   "libelle": "Modulations et codage du signal",
-   "pct_sujets_SN": 63.6,
-   "pct_sujets_CIEL": 75.0,
-   "ecart_points": 11.4
-  },
-  {
-   "notion": "N21",
-   "libelle": "Électronique de puissance, alimentation et actionneurs",
-   "pct_sujets_SN": 9.1,
-   "pct_sujets_CIEL": 0.0,
-   "ecart_points": -9.1
+   "ecart_points": 13.6
   },
   {
    "notion": "N22",
    "libelle": "Asservissement et régulation",
-   "pct_sujets_SN": 9.1,
-   "pct_sujets_CIEL": 0.0,
-   "ecart_points": -9.1
+   "pct_sujets_SN": 36.4,
+   "pct_sujets_CIEL": 25.0,
+   "ecart_points": -11.4
   },
   {
-   "notion": "N14",
-   "libelle": "Puissance, énergie et autonomie",
+   "notion": "N16",
+   "libelle": "Modulations et codage du signal",
+   "pct_sujets_SN": 90.9,
+   "pct_sujets_CIEL": 100.0,
+   "ecart_points": 9.1
+  },
+  {
+   "notion": "N01",
+   "libelle": "Grandeurs physiques, unités et décibels",
    "pct_sujets_SN": 31.8,
    "pct_sujets_CIEL": 25.0,
    "ecart_points": -6.8
   },
   {
-   "notion": "N01",
-   "libelle": "Grandeurs physiques, unités et décibels",
-   "pct_sujets_SN": 45.5,
-   "pct_sujets_CIEL": 50.0,
-   "ecart_points": 4.5
+   "notion": "N03",
+   "libelle": "Circuits électriques et dipôles",
+   "pct_sujets_SN": 4.5,
+   "pct_sujets_CIEL": 0.0,
+   "ecart_points": -4.5
   },
   {
    "notion": "N18",
@@ -1926,10 +4488,10 @@
    "ecart_points": -4.5
   },
   {
-   "notion": "N15",
-   "libelle": "Lignes de transmission et réflectométrie",
-   "pct_sujets_SN": 22.7,
-   "pct_sujets_CIEL": 25.0,
+   "notion": "N07",
+   "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+   "pct_sujets_SN": 72.7,
+   "pct_sujets_CIEL": 75.0,
    "ecart_points": 2.3
   },
   {
@@ -1942,6 +4504,13 @@
   {
    "notion": "N08",
    "libelle": "Transformée de Laplace",
+   "pct_sujets_SN": 0.0,
+   "pct_sujets_CIEL": 0.0,
+   "ecart_points": 0
+  },
+  {
+   "notion": "N21",
+   "libelle": "Électronique de puissance, alimentation et actionneurs",
    "pct_sujets_SN": 0.0,
    "pct_sujets_CIEL": 0.0,
    "ecart_points": 0
@@ -2011,592 +4580,186 @@
     0,
     0,
     0,
-    5,
-    0,
-    0,
-    0,
-    0,
-    0,
     3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    6,
+    0,
+    4,
     2,
     0,
     0,
+    4,
     0,
     0,
     0,
+    0,
+    4,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    1,
+    0,
+    0,
+    3,
     5,
     0,
-    0,
-    0,
+    1,
+    5,
+    4,
     0,
     9,
     0,
-    0
-   ],
-   [
-    2,
     0,
     0,
     0,
     0,
-    4,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    6,
-    0,
-    1,
-    8,
-    3,
-    0,
-    10,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    0,
-    2,
-    0,
-    0,
-    0,
-    2,
-    0,
-    0,
-    0,
-    0,
-    4,
-    6,
-    1,
-    0,
-    0,
-    1,
-    4,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3,
-    0,
-    0
-   ],
-   [
-    2,
-    2,
-    0,
-    4,
-    0,
-    6,
-    0,
-    0,
-    0,
-    4,
-    0,
-    6,
-    3,
-    4,
-    0,
-    1,
-    2,
-    0,
-    0,
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    2,
-    0,
-    2,
-    7,
-    0,
-    0,
-    8,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    2,
-    0,
-    4
-   ],
-   [
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    7,
-    0,
-    0,
-    9,
-    6,
-    0,
-    2,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
     0,
     1
    ],
    [
     0,
+    1,
+    0,
+    0,
+    0,
     0,
     1,
+    0,
     0,
     0,
     3,
-    0,
-    0,
-    0,
-    8,
-    0,
-    0,
-    0,
-    0,
-    0,
-    8,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3
-   ],
-   [
-    0,
-    0,
-    0,
-    0,
-    0,
-    2,
     1,
-    0,
-    2,
-    8,
-    0,
-    0,
-    5,
-    0,
-    0,
-    6,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    4
-   ],
-   [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
     4,
     0,
     0,
-    0,
-    5,
-    3,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    9,
-    0
-   ],
-   [
-    1,
-    2,
-    0,
-    0,
-    0,
-    5,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0,
-    2,
-    0,
-    0,
-    2,
-    0,
-    0,
-    0,
-    1,
-    1,
-    0,
-    0,
-    8,
-    0,
-    0
-   ],
-   [
-    0,
-    0,
-    0,
-    1,
-    0,
-    5,
-    2,
-    0,
-    1,
-    5,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    1,
-    4,
-    0
-   ],
-   [
-    2,
-    0,
-    0,
-    0,
-    0,
-    2,
-    1,
-    0,
-    0,
-    1,
-    0,
-    0,
-    1,
-    0,
-    2,
-    9,
-    6,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    0,
-    0
-   ],
-   [
-    0,
-    0,
-    1,
-    0,
-    0,
-    4,
-    0,
-    0,
-    0,
-    5,
-    0,
-    2,
-    2,
-    0,
-    6,
-    0,
-    2,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    1
-   ],
-   [
-    3,
-    0,
-    0,
-    0,
-    0,
-    2,
-    2,
-    0,
-    0,
-    3,
-    2,
-    0,
-    7,
-    6,
-    0,
-    3,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    1,
-    0,
-    0,
-    0,
-    0,
-    3,
-    0,
-    0,
-    1,
-    5,
-    4,
-    0,
-    5,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    5,
-    0,
-    0
-   ],
-   [
-    1,
-    0,
-    0,
-    0,
-    0,
-    2,
-    1,
-    0,
-    0,
-    5,
-    1,
-    0,
-    3,
-    0,
-    0,
-    6,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    7,
-    1,
-    0,
-    0
-   ],
-   [
-    2,
-    1,
-    0,
-    0,
-    0,
-    6,
-    1,
-    0,
-    0,
-    1,
-    3,
-    2,
     3,
     1,
     0,
     0,
-    6,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    4,
-    0
-   ],
-   [
-    0,
-    0,
-    0,
-    2,
-    0,
     1,
     0,
     0,
     0,
     2,
-    3,
-    6,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    3,
-    1,
-    0,
     0,
     6
    ],
    [
     0,
-    0,
-    0,
     1,
-    0,
-    0,
-    0,
-    0,
     0,
     7,
     0,
-    1,
-    4,
-    4,
-    0,
+    3,
     2,
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0,
-    6
-   ],
-   [
-    0,
-    0,
-    1,
-    0,
     0,
     1,
     2,
+    0,
+    5,
+    3,
+    0,
     0,
     2,
     6,
     0,
     0,
-    7,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
     0,
     0,
     3,
+    0,
+    0,
+    1,
+    8,
+    0,
+    3,
+    4,
+    0,
+    0,
+    2,
     1,
     0,
     0,
     0,
     0,
+    1,
     0,
+    3,
     0,
-    4,
-    4,
-    2
+    0
    ],
    [
-    0,
+    1,
+    1,
     0,
     0,
     0,
     0,
     1,
     0,
+    2,
+    5,
     0,
     0,
-    4,
-    1,
+    8,
+    7,
     0,
-    10,
-    0,
-    0,
-    4,
-    0,
-    0,
+    3,
     0,
     0,
     0,
     0,
     0,
-    1,
+    0,
+    0,
+    0,
     0,
     0
    ],
    [
     0,
     0,
-    2,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    6,
+    1,
+    3,
+    0,
+    1,
+    0,
+    7,
+    0,
     0,
     0,
     1,
@@ -2605,21 +4768,147 @@
     0,
     0,
     0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
     0,
     2,
-    2,
+    1,
     0,
+    2,
     9,
     0,
     0,
+    5,
+    0,
+    0,
+    5,
+    0,
+    0,
+    1,
+    2,
     0,
     0,
     0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    1,
+    4,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    4,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    3,
     0,
     0,
     0,
     4,
+    0,
     0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    3,
+    1,
+    1,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    1,
+    4,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    2,
+    9,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
    ],
    [
     1,
@@ -2627,23 +4916,107 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    2,
+    7,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   [
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    4,
     3,
+    2,
+    4,
+    2,
+    0,
+    5,
     0,
     0,
     0,
-    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    1,
     0,
     0,
     6,
+    4,
+    0,
+    5,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    4,
+    0,
+    0,
+    3,
+    2,
+    0,
     8,
     0,
     0,
+    7,
     1,
     0,
     0,
     0,
     0,
-    0,
+    1,
     0,
     0,
     0,
@@ -2651,78 +5024,190 @@
    ],
    [
     1,
+    2,
     0,
     0,
     0,
+    3,
+    2,
     0,
-    4,
-    1,
-    0,
-    1,
-    7,
-    1,
-    1,
     0,
     0,
     2,
-    4,
-    1,
+    3,
+    3,
+    3,
+    0,
+    2,
+    5,
     0,
     0,
     0,
     0,
     0,
     0,
-    1,
-    1,
-    1
+    2,
+    3,
+    0
    ],
    [
-    1,
-    0,
-    0,
-    0,
     0,
     1,
     0,
+    1,
     0,
     1,
-    10,
-    2,
     0,
-    1,
+    0,
     0,
     2,
+    5,
+    7,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    5,
     1,
     0,
     0,
+    0
+   ],
+   [
     0,
-    1,
     0,
     0,
-    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
     6,
-    1
+    3,
+    5,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
    ],
    [
     0,
     0,
-    4,
+    0,
+    0,
     0,
     0,
     3,
+    0,
+    2,
+    5,
+    0,
+    0,
+    8,
+    0,
+    4,
+    2,
+    3,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    3,
+    3,
+    0,
+    0,
+    4,
+    0,
+    0,
+    4,
+    0,
     0,
     0,
     0,
     0,
     1,
     0,
-    3,
-    4,
     1,
-    7,
     0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    3,
+    1,
+    0,
+    3,
+    5,
+    0,
+    2,
+    1,
     0,
     0,
     0,
@@ -2732,6 +5217,90 @@
     0,
     3,
     0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    4,
+    0,
+    0,
+    6,
+    0,
+    0,
+    2,
+    0,
+    1,
+    7,
+    2,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    8,
+    3,
+    2,
+    4,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    4,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    0,
+    4,
+    0,
+    4,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1
    ]
   ]
  }

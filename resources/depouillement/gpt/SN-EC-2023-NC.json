@@ -1,0 +1,693 @@
+[
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q40",
+    "page": 3,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Calculer la résistance maximale du câble de la maille.",
+    "type": "calcul",
+    "notions": [
+      "loi d’Ohm"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "Rcâble = rL"
+    ],
+    "grandeurs_unites": [
+      "Ω",
+      "m"
+    ],
+    "reponse_corrige": "0,904 Ω.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q41",
+    "page": 3,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Vérifier la chute de tension vers l’esclave le plus éloigné.",
+    "type": "calcul",
+    "notions": [
+      "loi d’Ohm"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔU = RI"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "A",
+      "Ω"
+    ],
+    "reponse_corrige": "0,705 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 3,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Évaluer la tension minimale à cet esclave.",
+    "type": "calcul",
+    "notions": [
+      "loi des mailles"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "Umin = Ualim,min − ΔU"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "29,5 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "orientation des tensions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 4,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Situer le point de mesure par rapport au maître et à l’esclave.",
+    "type": "justification",
+    "notions": [
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Plus proche de l’esclave, signal du maître plus faible.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q44",
+    "page": 4,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Déterminer la durée d’un bit.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Tb = Ttélégramme/26"
+    ],
+    "grandeurs_unites": [
+      "µs"
+    ],
+    "reponse_corrige": "5,77 ou 6,15 µs.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q45",
+    "page": 4,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Déduire le débit.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tb"
+    ],
+    "grandeurs_unites": [
+      "kbit/s"
+    ],
+    "reponse_corrige": "170 ∓ 10 kbit·s⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q46",
+    "page": 4,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Calculer la célérité avec les paramètres linéiques du câble.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "v = 1/√(ℓc)"
+    ],
+    "grandeurs_unites": [
+      "H/m",
+      "F/m",
+      "m/s"
+    ],
+    "reponse_corrige": "2,04 × 10⁸ m·s⁻¹.",
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q47",
+    "page": 4,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Déterminer le délai jusqu’à l’esclave le plus éloigné.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "tp = d/v"
+    ],
+    "grandeurs_unites": [
+      "µs",
+      "m"
+    ],
+    "reponse_corrige": "0,323 µs.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q48",
+    "page": 4,
+    "contexte": "Le bus AS-i alimente les esclaves et transporte les télégrammes de commande.",
+    "enonce_resume": "Vérifier les critères de tension et de temps de propagation.",
+    "type": "justification",
+    "notions": [
+      "temps de propagation",
+      "loi d’Ohm"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "Tb/tp > 10"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "µs"
+    ],
+    "reponse_corrige": "29,5 V > 24 V et Tb/tp = 17,8 > 10, deux critères validés.",
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q49",
+    "page": 5,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Comparer les densités spectrales relatives à zéro et à l’horloge sur DR-SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "codage en ligne",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Ordre Manchester, AMI-RZ50, NRZ, RZ50. À 0 Hz, 0 / 0 / 1 / 0,06. À fH, 0,42 / 0 / 0 / 0,025.",
+    "difficulte": 2,
+    "prerequis": [
+      "transitions logiques",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 5,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Donner deux avantages du Manchester.",
+    "type": "justification",
+    "notions": [
+      "codage en ligne",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Pas de composante continue, DSP plus élevée à la fréquence d’horloge.",
+    "difficulte": 2,
+    "prerequis": [
+      "transitions logiques",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 5,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Identifier un inconvénient du Manchester.",
+    "type": "justification",
+    "notions": [
+      "codage en ligne",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Occupation spectrale supérieure.",
+    "difficulte": 1,
+    "prerequis": [
+      "transitions logiques",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 6,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Expliquer la caractéristique améliorée par la mise en forme AS-i.",
+    "type": "justification",
+    "notions": [
+      "analyse spectrale",
+      "harmoniques"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Troisième caractéristique améliorée, amplitudes spectrales réduites par le signal proche du triangle.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquence fondamentale"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q53",
+    "page": 7,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Choisir le filtre éliminant la tension continue.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "valeur moyenne"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-haut pour supprimer la composante d’alimentation.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence",
+      "composante continue"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q54",
+    "page": 7,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Tracer la référence adaptative sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "détection de seuil"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Vref = uASi2(t₁)/2"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "Droite à mi-amplitude de la première impulsion négative (p. 4).",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q55",
+    "page": 7,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Construire la sortie du comparateur.",
+    "type": "trace",
+    "notions": [
+      "détection de seuil"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "µs"
+    ],
+    "reponse_corrige": "Zone initiale hachurée, puis niveaux −V dans les creux sous le seuil et +V au-dessus (p. 4).",
+    "difficulte": 2,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 7,
+    "contexte": "Le codage et la mise en forme du signal AS-i préparent le traitement numérique.",
+    "enonce_resume": "Expliquer l’intérêt pour le traitement numérique.",
+    "type": "justification",
+    "notions": [
+      "détection de seuil"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Fronts et états bien définis.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q57",
+    "page": 8,
+    "contexte": "Le technicien observe les tensions du bus AS-i à l’oscilloscope.",
+    "enonce_resume": "Relever le type, les coupures à −3 dB et le gain maximal sur DR-SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "nature d’un filtre",
+      "fréquence de coupure"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kHz",
+      "MHz",
+      "dB"
+    ],
+    "reponse_corrige": "Passe-bande, 5,3 kHz et 1,1 MHz, gain maximal 0 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "courbe de gain"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q58",
+    "page": 8,
+    "contexte": "Le technicien observe les tensions du bus AS-i à l’oscilloscope.",
+    "enonce_resume": "Expliquer l’action du filtre dans les trois zones de fréquence.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "Continu éliminé, amplitude conservée dans la bande et bruit supprimé au-delà de 1 MHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q59",
+    "page": 9,
+    "contexte": "Le technicien observe les tensions du bus AS-i à l’oscilloscope.",
+    "enonce_resume": "Associer les trois tensions aux traces.",
+    "type": "lecture_document",
+    "notions": [
+      "transmission différentielle",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "De haut en bas, uASi−, uASi, uASi+.",
+    "difficulte": 2,
+    "prerequis": [
+      "différence de potentiels",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q60",
+    "page": 9,
+    "contexte": "Le technicien observe les tensions du bus AS-i à l’oscilloscope.",
+    "enonce_resume": "Câbler les voies au connecteur M12 sur DR-SP2.",
+    "type": "schema",
+    "notions": [
+      "transmission différentielle",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "CH1 sur broche 3 (AS-i −), CH2 sur broche 1 (AS-i +), masse reliée à la terre.",
+    "difficulte": 2,
+    "prerequis": [
+      "différence de potentiels",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q61",
+    "page": 9,
+    "contexte": "Le technicien observe les tensions du bus AS-i à l’oscilloscope.",
+    "enonce_resume": "Exprimer la tension différentielle avec une perturbation commune.",
+    "type": "calcul",
+    "notions": [
+      "transmission différentielle",
+      "compatibilité électromagnétique"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "uASi = (u+ + b) − (u− + b)"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "uASi = uASi+ − uASi−.",
+    "difficulte": 2,
+    "prerequis": [
+      "différence de potentiels",
+      "rayonnement parasite"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2023-NC",
+    "fichier_source": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q62",
+    "page": 9,
+    "contexte": "Le technicien observe les tensions du bus AS-i à l’oscilloscope.",
+    "enonce_resume": "Déduire l’intérêt du mode différentiel.",
+    "type": "justification",
+    "notions": [
+      "transmission différentielle",
+      "compatibilité électromagnétique"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Élimination du bruit additif commun.",
+    "difficulte": 1,
+    "prerequis": [
+      "différence de potentiels",
+      "rayonnement parasite"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

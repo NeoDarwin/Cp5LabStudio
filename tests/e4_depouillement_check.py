@@ -44,6 +44,39 @@ for q in Q: by[q['sujet']].append(int(q['numero'][1:]))
 for s, nums in by.items():
     assert nums == list(range(nums[0], nums[0] + len(nums))), (s, nums); n += 1
 assert by['SN-IR-2019-MET'][0] == 30 and all('numero_source' in q for q in Q if q['sujet'] == 'SN-IR-2019-MET')
+# Double lecture : dépouillement GPT de l'enseignant, rattachement des notions fines, réponses des corrigés.
+import importlib.util, shutil, tempfile
+fines = {f['libelle']: f['notion'] for f in json.loads((root / 'resources' / 'referentiel' / 'notions-fines.json').read_text(encoding='utf-8'))['notions_fines']}
+voc = [l for l in (root / 'resources' / 'depouillement' / 'gpt' / 'notions.txt').read_text(encoding='utf-8').splitlines() if l]
+assert set(voc) == set(fines) and set(fines.values()) <= ids; n += 1
+TYPES = {'calcul', 'justification', 'lecture_document', 'trace', 'schema', 'qcm'}
+for q in Q:
+    codes = list(dict.fromkeys(fines[t] for t in q['notions_fines']))
+    mc = q['lecture_mots_cles']
+    assert q['type'] in TYPES and q['notions_fines'] and mc['notion_principale'] in ids | {None}, q['id']
+    if q['statut'] != 'validé':
+        assert q['notion_principale'] == codes[0] and q['notions_secondaires'] == codes[1:4], q['id']
+        ac = 'concordant' if mc['notion_principale'] == codes[0] else 'partiel' if mc['notion_principale'] in codes or set(mc['notions_secondaires']) & set(codes) else 'désaccord'
+        assert q['accord_lectures'] == ac and q['classement'].startswith('double lecture'), q['id']
+    n += 1
+rep = json.loads((meta / 'reponses-corrigees.json').read_text(encoding='utf-8'))
+qid = {q['id'] for q in Q}
+assert 'à vérifier' in rep['statut'] and all(r['id'] in qid and ('à vérifier' in r['etat'] or r['reponse'] is None) for r in rep['reponses'])
+# Sans corrigé publié, aucune réponse ne doit apparaître (CIEL 2025-2026, SN 2023 Métropole IR et EC, SN 2023 NC IR).
+sans = [s for s in cat if not any(p.get('type') == 'corrige' or 'corrig' in p.get('type', '') for p in cat[s].get('pieces', []))]
+assert all(not (r['reponse'] and r['id'].rsplit('-Q', 1)[0] in sans) for r in rep['reponses']), sans; n += 2
+# La fusion est reproductible : relancée sur une copie, elle redonne exactement les fichiers publiés.
+spec = importlib.util.spec_from_file_location('dep', root / 'outils' / 'e4_depouillement.py'); dep = importlib.util.module_from_spec(spec); spec.loader.exec_module(dep)
+with tempfile.TemporaryDirectory() as tmp:
+    for name in ('QUESTIONS', 'REPONSES'):
+        cp = Path(tmp) / getattr(dep, name).name; shutil.copy(getattr(dep, name), cp); setattr(dep, name, cp)
+    import contextlib, io as _io
+    with contextlib.redirect_stdout(_io.StringIO()): dep.fusionner(type('A', (), {'source': str(dep.GPT_DIR)})())
+    for name, orig in (('QUESTIONS', meta / 'questions.json'), ('REPONSES', meta / 'reponses-corrigees.json')):
+        got = json.loads(getattr(dep, name).read_text(encoding='utf-8')); want = json.loads(orig.read_text(encoding='utf-8'))
+        got.get('classement', {}).pop('date', None); want.get('classement', {}).pop('date', None)
+        assert got == want, f'{name} : relancer python -B outils/e4_depouillement.py fusionner'
+n += 2
 # Statistiques : fichiers publiés identiques au recalcul, puis recomptage indépendant.
 r = subprocess.run([sys.executable, '-B', str(root / 'outils' / 'e4_stats.py'), '--check'], capture_output=True, text=True, encoding='utf-8')
 assert r.returncode == 0, r.stdout + r.stderr

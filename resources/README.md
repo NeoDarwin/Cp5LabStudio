@@ -6,7 +6,8 @@
 | `annales/` | Sujets officiels importés : `SNIR/`, `SNEC/`, `CIEL/` puis année puis identifiant (ex. `SNIR/2024/SN-IR-2024-MET/`) | Non (import local) |
 | `corrections/` | Corrigés officiels, rangés à part pour préserver la recherche de l'élève | Non (import local) |
 | `cours/`, `exercices/` | Briques pédagogiques et exercices paramétrés (phase 4) | Oui |
-| `referentiel/` | `notions.json` : 26 notions, thème CIEL, prérequis, méthode, erreurs classiques, mots-clés du classement | Oui |
+| `referentiel/` | `notions.json` : 26 notions, thème CIEL, prérequis, méthode, erreurs classiques, mots-clés du classement ; `notions-fines.json` : 108 notions fines rattachées aux 26 | Oui |
+| `depouillement/gpt/` | Seconde lecture : dépouillement réalisé par l'enseignant avec GPT (un JSON par sujet, vocabulaire, vérification des 8 anomalies de corrigés) | Oui |
 
 ## Importer les annales
 
@@ -34,8 +35,9 @@ Si le poste n'a pas accès à éduscol (filtrage de l'établissement), télécha
 
 1. Importer les sujets avec les formats DOCX et ZIP (sujets 2016 et 2017) : `python -B outils/e4_import.py telecharger --formats pdf,docx,zip`.
 2. `python -B outils/e4_depouillement.py extraire` relève chaque question de physique (numéro, partie, page, énoncé) dans les pages indiquées par `metadata/sources.json` (champ `physique`) et la classe avec `referentiel/notions.json`. Nécessite poppler (`pdftotext`) et LibreOffice pour les DOCX.
-3. Pour valider une question, corriger au besoin `notion_principale`, `notions_secondaires`, `competence`, `difficulte` dans `metadata/questions.json` et passer `statut` à `validé` : le classement automatique (`python -B outils/e4_depouillement.py classer`) ne la modifiera plus.
-4. `python -B outils/e4_stats.py --pdf` recalcule `metadata/statistiques.json`, `metadata/matrice.csv`, `docs/e4/STATISTIQUES.md` et le rapport PDF ; `--check` vérifie qu'ils sont à jour (CI).
+3. `python -B outils/e4_depouillement.py fusionner` intègre la seconde lecture de `depouillement/gpt/` : la notion GPT devient la notion retenue, la lecture par mots-clés est conservée (`lecture_mots_cles`) et l'accord des deux lectures est noté (`accord_lectures` : concordant, partiel, désaccord). Les réponses transcrites des corrigés vont dans `metadata/reponses-corrigees.json`, à l'état « à vérifier ». À relancer après `classer` ou `extraire`.
+4. Arbitrage par l'enseignant : `python -B outils/e4_depouillement.py exporter arbitrage.csv` écrit un tableau pour Excel (désaccords en tête). Remplir la colonne `decision_enseignant` : `gpt` ou `ok` (garder la notion retenue), `cp5` (reprendre la lecture par mots-clés) ou des codes `N13 N17` (le premier est la notion principale). Puis `python -B outils/e4_depouillement.py arbitrer arbitrage.csv` : ces questions passent au statut `validé` et ne sont plus modifiées par `classer` ni `fusionner`. Un code inconnu fait échouer l'arbitrage sans rien modifier.
+5. `python -B outils/e4_stats.py --pdf` recalcule `metadata/statistiques.json`, `metadata/matrice.csv`, `docs/e4/STATISTIQUES.md` et le rapport PDF ; `--check` vérifie qu'ils sont à jour (CI).
 
 ## Mettre à jour le catalogue (nouvelle session)
 

@@ -1,0 +1,714 @@
+[
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q25",
+    "page": 2,
+    "contexte": "Un panneau municipal relève la température avec un DS18B20.",
+    "enonce_resume": "Identifier et justifier le bit qui distingue le signe de la température.",
+    "type": "justification",
+    "notions": [
+      "sonde de température",
+      "codage binaire signé"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "caractéristique résistance-température",
+      "poids des bits"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q26",
+    "page": 3,
+    "contexte": "Un panneau municipal relève la température avec un DS18B20.",
+    "enonce_resume": "Vérifier le codage sur 12 bits de 0,5 °C avec un pas de 0,0625 °C.",
+    "type": "justification",
+    "notions": [
+      "sonde de température",
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "N = θ/q"
+    ],
+    "grandeurs_unites": [
+      "°C",
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "caractéristique résistance-température",
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q27",
+    "page": 3,
+    "contexte": "Un panneau municipal relève la température avec un DS18B20.",
+    "enonce_resume": "Coder +55 °C en binaire sur 12 bits.",
+    "type": "calcul",
+    "notions": [
+      "sonde de température",
+      "codage binaire signé"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "N = θ/q"
+    ],
+    "grandeurs_unites": [
+      "°C",
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "caractéristique résistance-température",
+      "poids des bits"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q28",
+    "page": 4,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Compter les mesures quotidiennes espacées de quatre heures.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "N = 24 h/Tₑ"
+    ],
+    "grandeurs_unites": [
+      "h"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q29",
+    "page": 5,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Compléter les dix premiers échantillons de la réponse impulsionnelle sur DR-SP1.",
+    "type": "calcul",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = xₙ − xₙ₋₆"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "moyenne glissante",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q30",
+    "page": 5,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Justifier le classement en RIF ou RII.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q31",
+    "page": 5,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Montrer que la sortie se réduit à la différence de rₙ et rₙ₋₆.",
+    "type": "calcul",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = xₙ − xₙ₋₆"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "moyenne glissante",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q32",
+    "page": 5,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Expliquer l’effet sur la composante de période six.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q33",
+    "page": 5,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Établir la transmittance à partir de la récurrence.",
+    "type": "calcul",
+    "notions": [
+      "transformée en z",
+      "filtre à réponse impulsionnelle finie"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "H(z) = Y(z)/X(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "retard unitaire",
+      "moyenne glissante"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q34",
+    "page": 6,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Vérifier sur la figure 4 la transmission de la moyenne.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "valeur moyenne"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence",
+      "composante continue"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q35",
+    "page": 6,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Repérer les indices fréquentiels de suppression d’une composante de période six.",
+    "type": "justification",
+    "notions": [
+      "harmoniques",
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence fondamentale",
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q36",
+    "page": 7,
+    "contexte": "La mairie recherche les variations anormales de température d’un jour à l’autre.",
+    "enonce_resume": "Expliquer le déclenchement de l’alerte sur la sortie filtrée pour un écart supérieur à 4 °C en 24 h.",
+    "type": "justification",
+    "notions": [
+      "détection de seuil",
+      "sonde de température"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°C",
+      "h"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "lecture de chronogramme",
+      "caractéristique résistance-température"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q37",
+    "page": 9,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Déterminer la fréquence porteuse.",
+    "type": "calcul",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Fp = 1/Tp"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q38",
+    "page": 9,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Évaluer la tension efficace de e(t) supposée sinusoïdale.",
+    "type": "calcul",
+    "notions": [
+      "valeur efficace",
+      "signal sinusoïdal"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "E = Ê/√2"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "tension alternative",
+      "amplitude et période"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q39",
+    "page": 9,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Exprimer la puissance QPSK dissipée dans R.",
+    "type": "calcul",
+    "notions": [
+      "puissance électrique",
+      "valeur efficace"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "P = E²/R"
+    ],
+    "grandeurs_unites": [
+      "W",
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant",
+      "tension alternative"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q40",
+    "page": 9,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Décrire la mesure du déphasage de e(t) par rapport à u(t) après t = 0.",
+    "type": "justification",
+    "notions": [
+      "déphasage",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "abs(φ) = 360° abs(Δt)/T"
+    ],
+    "grandeurs_unites": [
+      "°",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "décalage temporel",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q41",
+    "page": 9,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Identifier l’état de phase −135° sur la figure 6.",
+    "type": "lecture_document",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q42",
+    "page": 10,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Compléter les amplitudes en fonction de A et les effectifs associés sur DR-SP1.",
+    "type": "calcul",
+    "notions": [
+      "modulation d’amplitude en quadrature"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Ê = √(I² + Q²)"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "diagramme de constellation"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q43",
+    "page": 10,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Vérifier que A voisin de 0,45 V égalise les puissances.",
+    "type": "calcul",
+    "notions": [
+      "modulation d’amplitude en quadrature",
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "PQAM = 5A²/R",
+      "PQAM = PQPSK"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "W"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "diagramme de constellation",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q44",
+    "page": 11,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Mesurer la séparation minimale entre états des deux constellations.",
+    "type": "calcul",
+    "notions": [
+      "modulation d’amplitude en quadrature",
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔU = √((I₂ − I₁)² + (Q₂ − Q₁)²)"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "diagramme de constellation",
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q45",
+    "page": 11,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Déduire la modulation la plus sensible au bruit.",
+    "type": "justification",
+    "notions": [
+      "modulation d’amplitude en quadrature",
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "diagramme de constellation",
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q46",
+    "page": 11,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Lire les deux TEB pour un SNR de 10 dB sur la figure 9.",
+    "type": "lecture_document",
+    "notions": [
+      "taux d’erreur binaire",
+      "rapport signal sur bruit"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "proportions",
+      "niveaux de puissance"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-IR-2023-MET",
+    "fichier_source": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q47",
+    "page": 11,
+    "contexte": "Le modem 4G-LTE du panneau peut transmettre en QPSK ou en 16-QAM.",
+    "enonce_resume": "Choisir la modulation dans ces conditions.",
+    "type": "justification",
+    "notions": [
+      "taux d’erreur binaire",
+      "rapport signal sur bruit"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "proportions",
+      "niveaux de puissance"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  }
+]

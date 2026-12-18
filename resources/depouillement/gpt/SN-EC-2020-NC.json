@@ -1,0 +1,755 @@
+[
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q45",
+    "page": 7,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Calculer la surpression.",
+    "type": "calcul",
+    "notions": [
+      "capteur de pression"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔP = Pi − Pe"
+    ],
+    "grandeurs_unites": [
+      "Pa"
+    ],
+    "reponse_corrige": "80 Pa.",
+    "difficulte": 1,
+    "prerequis": [
+      "pression différentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q46",
+    "page": 7,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Calculer la sensibilité du capteur et son unité.",
+    "type": "calcul",
+    "notions": [
+      "capteur de pression",
+      "sensibilité d’un capteur"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "Sc = ΔR/ΔP"
+    ],
+    "grandeurs_unites": [
+      "µΩ/Pa"
+    ],
+    "reponse_corrige": "24 µΩ/Pa = 2,4 × 10⁻⁵ Ω·Pa⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "pression différentielle",
+      "variation de la grandeur mesurée"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q47",
+    "page": 8,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Affecter chaque capteur au côté intérieur ou extérieur selon la figure 4.",
+    "type": "schema",
+    "notions": [
+      "pont de Wheatstone",
+      "capteur de pression"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "1 intérieur, 2 extérieur, 3 extérieur, 4 intérieur.",
+    "difficulte": 2,
+    "prerequis": [
+      "jauges résistives",
+      "pression différentielle"
+    ],
+    "confiance": "moyenne",
+    "remarque": "DR corrigé p. 15 décalé d’un numéro."
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q48",
+    "page": 8,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Câbler le pont complet et son alimentation sur DR-SP1.",
+    "type": "schema",
+    "notions": [
+      "pont de Wheatstone"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Hauts 1 et 3 reliés à gauche du générateur, 2 et 4 à droite. Bas reliés par paires 1–2 et 3–4.",
+    "difficulte": 2,
+    "prerequis": [
+      "jauges résistives"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Schéma p. 15 repéré Q48 et Q49."
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q49",
+    "page": 9,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Exprimer U₂ à partir du diviseur.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension",
+      "pont de Wheatstone"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "U₂ = E(R − ΔR)/(2R)"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": "E(R − ΔR)/(2R).",
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série",
+      "jauges résistives"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q50",
+    "page": 9,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Établir la tension différentielle du pont.",
+    "type": "calcul",
+    "notions": [
+      "pont de Wheatstone"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔU = U₄ − U₂"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "ΔU = E ΔR/R.",
+    "difficulte": 2,
+    "prerequis": [
+      "jauges résistives"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q51",
+    "page": 9,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Exprimer puis calculer la sensibilité du pont.",
+    "type": "calcul",
+    "notions": [
+      "sensibilité d’un capteur",
+      "pont de Wheatstone"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Sp = ΔU/ΔR"
+    ],
+    "grandeurs_unites": [
+      "mV/Ω"
+    ],
+    "reponse_corrige": "4,17 mV/Ω.",
+    "difficulte": 2,
+    "prerequis": [
+      "variation de la grandeur mesurée",
+      "jauges résistives"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q52",
+    "page": 9,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Déterminer la tension pour 100 Pa.",
+    "type": "calcul",
+    "notions": [
+      "sensibilité d’un capteur",
+      "capteur de pression"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔU = S ΔP"
+    ],
+    "grandeurs_unites": [
+      "Pa",
+      "µV"
+    ],
+    "reponse_corrige": "10 µV.",
+    "difficulte": 1,
+    "prerequis": [
+      "variation de la grandeur mesurée",
+      "pression différentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q53",
+    "page": 9,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Calculer l’amplification des deux étages.",
+    "type": "calcul",
+    "notions": [
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "A = Ai Av"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Ai = 904, Av = 110, A = 9,97 × 10⁴.",
+    "difficulte": 2,
+    "prerequis": [
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q54",
+    "page": 9,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Évaluer la sortie à 100 Pa.",
+    "type": "calcul",
+    "notions": [
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Ua = A ΔU"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "0,997 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q55",
+    "page": 9,
+    "contexte": "La centrale de traitement d’air mesure une surpression par pont piézorésistif.",
+    "enonce_resume": "Valider la précision et le zéro de la chaîne.",
+    "type": "justification",
+    "notions": [
+      "tolérance",
+      "capteur de pression"
+    ],
+    "savoirs_referentiel": [
+      "Mesures et incertitudes",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "Pa",
+      "%"
+    ],
+    "reponse_corrige": "Erreur de 3 pour 1 000, inférieure à 1 %, et 0 V à pression différentielle nulle.",
+    "difficulte": 2,
+    "prerequis": [
+      "écart relatif",
+      "pression différentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 10,
+    "contexte": "Le signal de pression est filtré puis numérisé.",
+    "enonce_resume": "Lire la période du signal figure 7.",
+    "type": "lecture_document",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": "1,25 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q57",
+    "page": 10,
+    "contexte": "Le signal de pression est filtré puis numérisé.",
+    "enonce_resume": "Donner la période d’échantillonnage.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Tₑ = 1/Fₑ"
+    ],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": "1 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q58",
+    "page": 11,
+    "contexte": "Le signal de pression est filtré puis numérisé.",
+    "enonce_resume": "Construire le signal échantillonné sur DR-SP2.",
+    "type": "trace",
+    "notions": [
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "s"
+    ],
+    "reponse_corrige": "Tracé reliant les échantillons espacés de 1 s, minima à 1, 6 et 11 s.",
+    "difficulte": 2,
+    "prerequis": [
+      "période et fréquence"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Graphique p. 16 repéré Q59."
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q59",
+    "page": 11,
+    "contexte": "Le signal de pression est filtré puis numérisé.",
+    "enonce_resume": "Estimer la période apparente du tracé.",
+    "type": "lecture_document",
+    "notions": [
+      "repliement spectral"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": "5 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence d’échantillonnage"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q60",
+    "page": 11,
+    "contexte": "Le signal de pression est filtré puis numérisé.",
+    "enonce_resume": "Énoncer puis vérifier Shannon.",
+    "type": "justification",
+    "notions": [
+      "critère de Shannon",
+      "repliement spectral"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fmax < Fₑ/2"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Non vérifié, 0,8 Hz > 0,5 Hz.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence maximale du signal",
+      "fréquence d’échantillonnage"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q61",
+    "page": 11,
+    "contexte": "Le signal de pression est filtré puis numérisé.",
+    "enonce_resume": "Calculer la constante de temps du filtre.",
+    "type": "calcul",
+    "notions": [
+      "réponse indicielle du premier ordre",
+      "fréquence de coupure"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "τ = 1/(2πfc)"
+    ],
+    "grandeurs_unites": [
+      "s",
+      "Hz"
+    ],
+    "reponse_corrige": "0,40 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "régime transitoire",
+      "courbe de gain"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q62",
+    "page": 11,
+    "contexte": "Le signal de pression est filtré puis numérisé.",
+    "enonce_resume": "Vérifier la durée de traitement admissible.",
+    "type": "justification",
+    "notions": [
+      "conversion analogique-numérique",
+      "réponse indicielle du premier ordre"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "tconv = 16/fCLK",
+      "τn = τf + tconv"
+    ],
+    "grandeurs_unites": [
+      "s",
+      "ms"
+    ],
+    "reponse_corrige": "0,49 ms de conversion, τn ≈ 0,40 s < 1,5 s, conforme.",
+    "difficulte": 2,
+    "prerequis": [
+      "quantification sur n bits",
+      "régime transitoire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q63",
+    "page": 13,
+    "contexte": "La centrale de traitement d’air régule la pression par correcteur numérique.",
+    "enonce_resume": "Établir la récurrence numérique du correcteur.",
+    "type": "calcul",
+    "notions": [
+      "correcteur proportionnel intégral",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Systèmes en boucle fermée",
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "C(z) = Kp + Ki/(1 − z⁻¹)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "xC(n) = xC(n−1) + (KP + KI) er(n) − KP er(n−1), KP + KI = 160, KP = 150.",
+    "difficulte": 3,
+    "prerequis": [
+      "boucle de rétroaction",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q64",
+    "page": 13,
+    "contexte": "La centrale de traitement d’air régule la pression par correcteur numérique.",
+    "enonce_resume": "Justifier la récursivité du correcteur.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif, la sortie dépend des valeurs passées.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q65",
+    "page": 13,
+    "contexte": "La centrale de traitement d’air régule la pression par correcteur numérique.",
+    "enonce_resume": "Tracer la structure du correcteur sur DR-SP2.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif",
+      "correcteur proportionnel intégral"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Systèmes en boucle fermée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Gains 160 et −150 sur l’entrée actuelle et retardée, retour unitaire retardé.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence",
+      "boucle de rétroaction"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Schéma p. 16 repéré Q66."
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q66",
+    "page": 13,
+    "contexte": "La centrale de traitement d’air régule la pression par correcteur numérique.",
+    "enonce_resume": "Justifier la stabilité en boucle fermée.",
+    "type": "justification",
+    "notions": [
+      "performances d’un asservissement"
+    ],
+    "savoirs_referentiel": [
+      "Systèmes en boucle fermée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Stable, réponse à un échelon finie.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse à un échelon"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q67",
+    "page": 13,
+    "contexte": "La centrale de traitement d’air régule la pression par correcteur numérique.",
+    "enonce_resume": "Estimer l’erreur statique pour 500 Pa.",
+    "type": "lecture_document",
+    "notions": [
+      "performances d’un asservissement"
+    ],
+    "savoirs_referentiel": [
+      "Systèmes en boucle fermée"
+    ],
+    "competences": [],
+    "formules": [
+      "εs = consigne − sortie finale"
+    ],
+    "grandeurs_unites": [
+      "Pa"
+    ],
+    "reponse_corrige": "εs = 0.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse à un échelon"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q68",
+    "page": 13,
+    "contexte": "La centrale de traitement d’air régule la pression par correcteur numérique.",
+    "enonce_resume": "Lire le temps de réponse à 5 %.",
+    "type": "lecture_document",
+    "notions": [
+      "performances d’un asservissement"
+    ],
+    "savoirs_referentiel": [
+      "Systèmes en boucle fermée"
+    ],
+    "competences": [],
+    "formules": [
+      "TR = 5Tₑ"
+    ],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": "5 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse à un échelon"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2020-NC",
+    "fichier_source": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q69",
+    "page": 13,
+    "contexte": "La centrale de traitement d’air régule la pression par correcteur numérique.",
+    "enonce_resume": "Évaluer stabilité, précision et rapidité.",
+    "type": "justification",
+    "notions": [
+      "performances d’un asservissement"
+    ],
+    "savoirs_referentiel": [
+      "Systèmes en boucle fermée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": "Stable, précis et suffisamment rapide, Tr < 10 s, conforme.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse à un échelon"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

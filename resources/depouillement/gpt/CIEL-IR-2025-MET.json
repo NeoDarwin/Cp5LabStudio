@@ -1,0 +1,751 @@
+[
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q46",
+    "page": 2,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "Calculer le périmètre U de la boucle de 4,3 m sur 1,5 m.",
+    "type": "calcul",
+    "notions": [
+      "capteur inductif"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "U = 2(a + b)"
+    ],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "géométrie de la boucle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q47",
+    "page": 3,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "Choisir le nombre de spires N dans le tableau de la figure 20.",
+    "type": "lecture_document",
+    "notions": [
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q48",
+    "page": 3,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "Estimer l’inductance à vide selon la figure 21 en négligeant le câble.",
+    "type": "calcul",
+    "notions": [
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "L₀ ≈ U(N² + N)"
+    ],
+    "grandeurs_unites": [
+      "µH",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q49",
+    "page": 3,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "Justifier la périodicité éventuelle de u(t) sur le DR-Ph 1.",
+    "type": "justification",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q50",
+    "page": 3,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "Repérer et mesurer T₀ sur le chronogramme du DR-Ph 1.",
+    "type": "trace",
+    "notions": [
+      "période et fréquence",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µs"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q51",
+    "page": 3,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "En déduire la fréquence du capteur à vide.",
+    "type": "calcul",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "f₀ = 1/T₀"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q52",
+    "page": 4,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "Déterminer L₁ en présence du véhicule à 1,2 kHz avec C égal à 70 µF.",
+    "type": "calcul",
+    "notions": [
+      "résonance LC",
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "f = 1/(2π√(LC))"
+    ],
+    "grandeurs_unites": [
+      "kHz",
+      "µF",
+      "H"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence propre",
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "3",
+    "question": "Q53",
+    "page": 4,
+    "contexte": "Une boucle magnétique détecte les véhicules à l’entrée du parking.",
+    "enonce_resume": "Comparer L₀ et L₁ à la plage optimale de la figure 21.",
+    "type": "justification",
+    "notions": [
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µH"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q54",
+    "page": 6,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Justifier la nature différentielle ou non de la liaison de la figure 23.",
+    "type": "justification",
+    "notions": [
+      "transmission différentielle"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "différence de potentiels"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q55",
+    "page": 6,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Expliquer pourquoi une seule voie de cet oscilloscope ne permet pas de visualiser la tension du bus.",
+    "type": "justification",
+    "notions": [
+      "transmission différentielle",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "différence de potentiels",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q56",
+    "page": 6,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Identifier l’opération donnant la trace M à partir des deux voies.",
+    "type": "lecture_document",
+    "notions": [
+      "transmission différentielle",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "M = CH1 − CH2"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "différence de potentiels",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q57",
+    "page": 7,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Compter les bits transmis figure 24 en incluant les bits de début et de fin.",
+    "type": "calcul",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Nₜ = Nₒctets(1 + 8 + 1)"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q58",
+    "page": 7,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Mesurer le débit de la trame à partir de la figure 24.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "D = Nₜ/Δt"
+    ],
+    "grandeurs_unites": [
+      "bit/s",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q59",
+    "page": 7,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Tester l’hypothèse d’une erreur de débit au regard des 9 600 bauds et des 5 % de tolérance.",
+    "type": "justification",
+    "notions": [
+      "débit binaire",
+      "tolérance"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Bd",
+      "%"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "écart relatif"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q60",
+    "page": 8,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Distinguer circuit ouvert et court-circuit à partir de l’impulsion réfléchie figure 26.",
+    "type": "justification",
+    "notions": [
+      "réflexion sur une ligne",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "onde incidente et onde réfléchie",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q61",
+    "page": 8,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Relier le défaut identifié à la panne des panneaux.",
+    "type": "justification",
+    "notions": [
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q62",
+    "page": 8,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Mesurer le retard de l’onde réfléchie sur le chronogramme de la tension d’entrée.",
+    "type": "lecture_document",
+    "notions": [
+      "réflexion sur une ligne",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "onde incidente et onde réfléchie",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q63",
+    "page": 8,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Localiser le défaut par rapport à l’entrée de la ligne.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation",
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "d = vΔt/2"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "m/s",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance",
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "4",
+    "question": "Q64",
+    "page": 8,
+    "contexte": "Les panneaux du parking reliés à la SEVEN BOX par RS485 présentent un défaut d’affichage.",
+    "enonce_resume": "Évaluer la réparation d’après le nouveau relevé de la figure 27.",
+    "type": "justification",
+    "notions": [
+      "réflexion sur une ligne",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "onde incidente et onde réfléchie",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "5",
+    "question": "Q65",
+    "page": 11,
+    "contexte": "Un capteur LoRaWAN LW009-SM signale les places libres à une passerelle du parking.",
+    "enonce_resume": "Relever sur les figures 29 à 31 la fréquence européenne, la PIRE maximale, la sensibilité et le gain de réception pour le DR-Ph 1.",
+    "type": "lecture_document",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz",
+      "dBm",
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "5",
+    "question": "Q66",
+    "page": 11,
+    "contexte": "Un capteur LoRaWAN LW009-SM signale les places libres à une passerelle du parking.",
+    "enonce_resume": "Vérifier les pertes annoncées de 71 dB à 100 m au niveau −1.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "FSL = 32,45 + 20 log₁₀(f) + 20 log₁₀(d)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "MHz",
+      "km"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "5",
+    "question": "Q67",
+    "page": 11,
+    "contexte": "Un capteur LoRaWAN LW009-SM signale les places libres à une passerelle du parking.",
+    "enonce_resume": "Calculer le niveau reçu par la passerelle.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Pᵣ = PIRE − FSL + Gᵣ"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB",
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "5",
+    "question": "Q68",
+    "page": 11,
+    "contexte": "Un capteur LoRaWAN LW009-SM signale les places libres à une passerelle du parking.",
+    "enonce_resume": "Vérifier si la marge de 10 dB est respectée au niveau −1.",
+    "type": "justification",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "M = Pᵣ − Sᵣ"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2025-MET",
+    "fichier_source": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+    "partie": "5",
+    "question": "Q69",
+    "page": 11,
+    "contexte": "Un capteur LoRaWAN LW009-SM signale les places libres à une passerelle du parking.",
+    "enonce_resume": "Justifier la couverture de toutes les places en tenant compte des 40 dB d’atténuation de la dalle.",
+    "type": "justification",
+    "notions": [
+      "bilan de liaison",
+      "atténuation",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB",
+      "dBm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  }
+]

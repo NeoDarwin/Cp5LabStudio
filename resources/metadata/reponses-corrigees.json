@@ -1,0 +1,4768 @@
+{
+ "schema": 1,
+ "source": "resources/depouillement/gpt (transcription des corrigés officiels éduscol par l’enseignant avec GPT)",
+ "statut": "à vérifier : valeurs transcrites, non contrôlées une à une ; ne pas présenter comme vérifiées. Errata documentés : resources/depouillement/gpt/VERIFICATION_8_QUESTIONS.md",
+ "licence": "Corrigés : ministère de l’Éducation nationale (DGESCO), éduscol STI, CC BY-NC-SA 3.0 FR",
+ "reponses": [
+  {
+   "id": "CIEL-IR-2025-MET-Q46",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q47",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q48",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q49",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q50",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q51",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q52",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q53",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q54",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q55",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q56",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q57",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q58",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q59",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q60",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q61",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q62",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q63",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q64",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q65",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q66",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q67",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q68",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2025-MET-Q69",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q47",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q48",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q49",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q50",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q51",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q52",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q53",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q54",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q55",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q56",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q57",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q58",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q59",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q60",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q61",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q62",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q63",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q64",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q65",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q66",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q67",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q68",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q69",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q70",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q71",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q72",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q73",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q74",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q75",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q76",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q77",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q78",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q79",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2025-MET-Q80",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q44",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q45",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q46",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q47",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q48",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q49",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q50",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q51",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q52",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q53",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q54",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q55",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q56",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q57",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q58",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q59",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q60",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q61",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q62",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q63",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q64",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q65",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-IR-2026-MET-Q66",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q50",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q51",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q52",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q53",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q54",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q55",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q56",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q57",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q58",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q59",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q60",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q61",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q62",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q63",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q64",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q65",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q66",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q67",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q68",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q69",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q70",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q71",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q72",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q73",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q74",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q75",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q76",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q77",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q78",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q79",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q80",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q81",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q82",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q83",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "CIEL-ER-2026-MET-Q84",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q27",
+   "reponse": "11 mg·L⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q28",
+   "reponse": "8,074 soit 8,1 mg·L⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q29",
+   "reponse": "Lecture 1000110, mot 0110001, $31, caractère « 1 ».",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q30",
+   "reponse": "« +08,12 » correspond à 8,1, donnée correcte.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q31",
+   "reponse": "290 ms.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q32",
+   "reponse": "340 bits, 0,852 soit 0,85 ms.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q33",
+   "reponse": "1 176 soit 1 200 bit·s⁻¹, conforme aux 1 200 bauds.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q34",
+   "reponse": "Bande minimale 1 200 Hz, catégorie 3 suffisante.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q35",
+   "reponse": "Concentration correcte et 1 200 bit·s⁻¹ conformes.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q36",
+   "reponse": "0,969.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q37",
+   "reponse": "Module inférieur à 1, stable.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q38",
+   "reponse": "Passe-bas, hautes fréquences atténuées.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q39",
+   "reponse": "5 × 10⁻³.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q40",
+   "reponse": "2,5 mHz.",
+   "remarque": "Unité conservée du corrigé.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q41",
+   "reponse": "yₙ = 0,0155xₙ + 0,0155xₙ₋₁ + 0,969yₙ₋₁.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q42",
+   "reponse": "Récursif car yₙ dépend de yₙ₋₁.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q43",
+   "reponse": "Somme des entrées actuelle et retardée pondérées par 0,0155 et retour retardé de gain 0,969 (p. 10).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q44",
+   "reponse": "Les valeurs aléatoires éloignées de la moyenne sont supprimées.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q45",
+   "reponse": "14,808 soit 14,8 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q46",
+   "reponse": "0,0041 = 0,41 %.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q47",
+   "reponse": "14 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q48",
+   "reponse": "15 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q49",
+   "reponse": "105 dB et −90 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q50",
+   "reponse": "3 dB, 4 dBi, −140 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q51",
+   "reponse": "−89 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q52",
+   "reponse": "51 dBm.",
+   "remarque": "Unité du corrigé conservée pour cette différence de niveaux.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2024-MET-Q53",
+   "reponse": "0,41 % < 1 %, marge +51 dBm, communication possible à 5 km en champ libre.",
+   "remarque": "Marge en dBm dans le corrigé.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q42",
+   "reponse": "0,125 A.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q43",
+   "reponse": "13 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q44",
+   "reponse": "0,125 ≈ 0,13 A et environ 1,6 W.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q45",
+   "reponse": "1,625 W proche de 1,6 W.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q46",
+   "reponse": "5,25 W.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q47",
+   "reponse": "70 % > 60 %, validé.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q48",
+   "reponse": "Proposition C, courant de court-circuit quadruplé.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q49",
+   "reponse": "P > 20 W, conforme.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q50",
+   "reponse": "33 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q51",
+   "reponse": "3,6 dB à 160 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q52",
+   "reponse": "32,4 dBm.",
+   "remarque": "Le texte p. 10 imprime −3 dans l’application numérique, le schéma p. 13 indique un gain de +3 dBi.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q53",
+   "reponse": "S + 15 = −92 dBm, Prmin = −91,4 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q54",
+   "reponse": "123,8 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q55",
+   "reponse": "11,3 km < 15 km, insuffisante.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q56",
+   "reponse": "127,8 dB, 14 km.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q57",
+   "reponse": "15,5 km.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q58",
+   "reponse": "Solution 2, antenne à 18 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q59",
+   "reponse": "Niveau −1 entre 0 et 7Tb puis +1 à partir de 7Tb, tracé p. 14.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q60",
+   "reponse": "Signal a), période variable sans discontinuité de phase.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q61",
+   "reponse": "0,50.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q62",
+   "reponse": "Non récursif, aucune dépendance aux sorties antérieures.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q63",
+   "reponse": "Stable car non récursif.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q64",
+   "reponse": "Y₀ = 0,00158 X₀, Y₁ = 0,0046 X₀. De n = 0 à 8, 0,00158 / 0,0046 / 0,0116 / 0,0254 / 0,0482 / 0,0794 / 0,113 / 0,14 / 0,151 puis symétrie jusqu’à n = 16.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q65",
+   "reponse": "Passe-bas, basses fréquences transmises et hautes atténuées.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q66",
+   "reponse": "xc = 0,05, fc = 3 840 Hz, BP = 3,84 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q67",
+   "reponse": "0,40.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q68",
+   "reponse": "20 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2024-MET-Q69",
+   "reponse": "Be < 25 kHz et BP Tb = 0,4 à l’émission, deux critères satisfaits.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q25",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q26",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q27",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q28",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q29",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q30",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q31",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q32",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q33",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q34",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q35",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q36",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q37",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q38",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q39",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q40",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q41",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q42",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q43",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q44",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q45",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q46",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-MET-Q47",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q46",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q47",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q48",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q49",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q50",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q51",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q52",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q53",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q54",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q55",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q56",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q57",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q58",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q59",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q60",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q61",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q62",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q63",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q64",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q65",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q66",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q67",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q68",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q69",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q70",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q71",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q72",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-MET-Q73",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q31",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q32",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q33",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q34",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q35",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q36",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q37",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 23.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q38",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 24.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q39",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 25.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q40",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 24 et 25.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q41",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q42",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q43",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q44",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q45",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q46",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q47",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q48",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q49",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q50",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 26.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q51",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. Documentation technique éduscol ajoutée dans sources/SN-IR-2023-NC, p. 26.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q52",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier. L’énoncé cite DR-SP2, la page de réponse Q52 est marquée DR-SP3.",
+   "confiance_transcription": "moyenne",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-IR-2023-NC-Q53",
+   "reponse": null,
+   "remarque": "Corrigé absent du dossier.",
+   "confiance_transcription": "haute",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q40",
+   "reponse": "0,904 Ω.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q41",
+   "reponse": "0,705 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q42",
+   "reponse": "29,5 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q43",
+   "reponse": "Plus proche de l’esclave, signal du maître plus faible.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q44",
+   "reponse": "5,77 ou 6,15 µs.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q45",
+   "reponse": "170 ∓ 10 kbit·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q46",
+   "reponse": "2,04 × 10⁸ m·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q47",
+   "reponse": "0,323 µs.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q48",
+   "reponse": "29,5 V > 24 V et Tb/tp = 17,8 > 10, deux critères validés.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q49",
+   "reponse": "Ordre Manchester, AMI-RZ50, NRZ, RZ50. À 0 Hz, 0 / 0 / 1 / 0,06. À fH, 0,42 / 0 / 0 / 0,025.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q50",
+   "reponse": "Pas de composante continue, DSP plus élevée à la fréquence d’horloge.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q51",
+   "reponse": "Occupation spectrale supérieure.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q52",
+   "reponse": "Troisième caractéristique améliorée, amplitudes spectrales réduites par le signal proche du triangle.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q53",
+   "reponse": "Passe-haut pour supprimer la composante d’alimentation.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q54",
+   "reponse": "Droite à mi-amplitude de la première impulsion négative (p. 4).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q55",
+   "reponse": "Zone initiale hachurée, puis niveaux −V dans les creux sous le seuil et +V au-dessus (p. 4).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q56",
+   "reponse": "Fronts et états bien définis.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q57",
+   "reponse": "Passe-bande, 5,3 kHz et 1,1 MHz, gain maximal 0 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q58",
+   "reponse": "Continu éliminé, amplitude conservée dans la bande et bruit supprimé au-delà de 1 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q59",
+   "reponse": "De haut en bas, uASi−, uASi, uASi+.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q60",
+   "reponse": "CH1 sur broche 3 (AS-i −), CH2 sur broche 1 (AS-i +), masse reliée à la terre.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q61",
+   "reponse": "uASi = uASi+ − uASi−.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2023-NC-Q62",
+   "reponse": "Élimination du bruit additif commun.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q33",
+   "reponse": "15 000 lm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q34",
+   "reponse": "180 W, 24 500 lm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q35",
+   "reponse": "61 %.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q36",
+   "reponse": "NC = 235.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q37",
+   "reponse": "11101101, valeur 237.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q38",
+   "reponse": "237 supérieur à 235, éclairement suffisant.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q39",
+   "reponse": "10 Hz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q40",
+   "reponse": "Récursif, dépendance aux sorties passées.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q41",
+   "reponse": "H(z) = (0,02013z² + 0,04025z + 0,02013)/(z² − 1,56052z + 0,64102).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q42",
+   "reponse": "yₙ tend vers 0, filtre stable.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q43",
+   "reponse": "−3 dB à 0,5 Hz et −20 dB à 2 Hz, courbe contenue dans le gabarit.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q44",
+   "reponse": "1,7 s.",
+   "remarque": "Le corrigé cite DR-SP2, construction p. 14.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q45",
+   "reponse": "1,7 s pour un minimum de 900 ms, front adouci.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q46",
+   "reponse": "+1 +1 −1 −1 −1 +1 −1 −1 +1 −1 +1 +1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q47",
+   "reponse": "0, π/2, π, π/2, 0, −π/2, 0, −π/2, −π, −π/2, −π, −π/2, 0.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q48",
+   "reponse": "Segments reliant les phases successives du tableau, p. 15.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q49",
+   "reponse": "Aucune discontinuité.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q50",
+   "reponse": "400 à 450 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q51",
+   "reponse": "0,62 < η < 0,7.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q52",
+   "reponse": "FSK à phase continue, efficacité au moins égale à 0,62 et supérieure à 0,4.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q53",
+   "reponse": "1,5 MHz = 1 500 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q54",
+   "reponse": "17,048 proche de 17, formule nord-américaine 28,4.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2022-MET-Q55",
+   "reponse": "Europe, espacement 1 500 kHz, numéro compatible, 43 sauts.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q48",
+   "reponse": "VHF.",
+   "remarque": "La présentation désigne le Si4688 et la question imprime Si6488.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q49",
+   "reponse": "Antenne 2 inutilisable, gamme incompatible avec la RNT.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q50",
+   "reponse": "1,5 m.",
+   "remarque": "Valeur de 1,5 m reproduite du corrigé pour la fréquence indiquée de 209,94 MHz.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q51",
+   "reponse": "118,6 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q52",
+   "reponse": "−102,6 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q53",
+   "reponse": "−86 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q54",
+   "reponse": "19,98 dB, noté 19,98 dBi sur DR-SP1.",
+   "remarque": "Pertes de câble de 3,39 dB dans le texte et 3,38 dB sur DR-SP1.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q55",
+   "reponse": "N° 1, plage réglable incluant le gain minimal.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q56",
+   "reponse": "Impédance caractéristique et atténuation.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q57",
+   "reponse": "Câble 2, même impédance caractéristique que l’antenne.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q58",
+   "reponse": "Passe-bande.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q59",
+   "reponse": "[130 MHz, 410 MHz].",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q60",
+   "reponse": "DAB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q61",
+   "reponse": "FM et DAB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q62",
+   "reponse": "VHFSW = 1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q63",
+   "reponse": "Δt < TG.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q64",
+   "reponse": "73,8 km puis 88,5 km ≈ 90 km, garde de 246 µs validée.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q65",
+   "reponse": "1,54 MHz = 1 540 kHz.",
+   "remarque": "La soustraction imprimée 210,71 − 209,1 est incohérente avec le résultat publié.",
+   "confiance_transcription": "basse",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q66",
+   "reponse": null,
+   "remarque": "Case Q66 vide dans le corrigé p. 9.",
+   "confiance_transcription": "basse",
+   "etat": "absente"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q67",
+   "reponse": "BL = 2 kHz, R = 1 kbaud.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q68",
+   "reponse": "1 ms.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q69",
+   "reponse": "QPSK, seule la phase varie.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q70",
+   "reponse": "4 symboles, 2 bits par symbole.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q71",
+   "reponse": "1 605 bit·s⁻¹ = 1,605 kbit·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q72",
+   "reponse": "2 465 kbit·s⁻¹ = 2,465 Mbit·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2022-MET-Q73",
+   "reponse": "Conformes à la norme ETSI pour le DAB+.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q31",
+   "reponse": "Température puis résistance.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q32",
+   "reponse": "Voltmètre en dérivation et ampèremètre en série en mode continu, longue dérivation acceptée.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q33",
+   "reponse": "3,00 kΩ, 25,0 °C.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q34",
+   "reponse": "0,1 °C < 0,3 °C, acceptable.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q35",
+   "reponse": "Passe-bas.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q36",
+   "reponse": "Récursif, yₙ dépend de yₙ₋₁.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q37",
+   "reponse": "Gain direct 0,112, sommateur et retour retardé de Tₑ de gain 0,888.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q38",
+   "reponse": "T(z) = 0,112/(1 − 0,888z⁻¹).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q39",
+   "reponse": "Module du pôle 0,888 < 1, stable.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q40",
+   "reponse": "0,2 pour un facteur 10.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q41",
+   "reponse": "T ≤ 0,1 pour f ≥ 2,0 kHz, conforme.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q42",
+   "reponse": "20,0 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q43",
+   "reponse": "78 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q44",
+   "reponse": "0,125 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q45",
+   "reponse": "79 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q46",
+   "reponse": "Court-circuit, onde réfléchie inversée.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q47",
+   "reponse": "Polyéthylène, PVF = 0,64.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q48",
+   "reponse": "1,9 × 10⁸ m·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q49",
+   "reponse": "104 ns, 103, 105, 106 et 107 ns acceptés.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q50",
+   "reponse": "9,9 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q51",
+   "reponse": "104 µs.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q52",
+   "reponse": "9,61 × 10³ bit·s⁻¹, cohérent avec 9 600 bit·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q53",
+   "reponse": "00111101 poids faible en premier, 10111100 poids fort en premier.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2021-MET-Q54",
+   "reponse": "Sixième bit après le start à 1, transmission de qualité.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q40",
+   "reponse": "0,4 % donne 4 000 ppm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q41",
+   "reponse": "42 mA.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q42",
+   "reponse": "210 mW.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q43",
+   "reponse": "VRL = VC/(1 + RS/RL).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q44",
+   "reponse": "RS/R₀ ≈ RS/RL = 0,3.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q45",
+   "reponse": "3,85 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q46",
+   "reponse": "4,88 mV.",
+   "remarque": "Le corrigé donne 4,88 mV et le sujet 4,89 mV.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q47",
+   "reponse": "3,85 V, N = 788.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q48",
+   "reponse": "Non récursif, seules les entrées interviennent.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q49",
+   "reponse": "Non récursif donc stable.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q50",
+   "reponse": "H(z) = (1 + z⁻¹ + z⁻² + z⁻³ + z⁻⁴ + z⁻⁵ + z⁻⁶ + z⁻⁷)/8.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q51",
+   "reponse": "Fe/8, 2Fe/8, 3Fe/8 et 4Fe/8.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q52",
+   "reponse": "400 Hz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q53",
+   "reponse": "16 canaux.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q54",
+   "reponse": "2 410 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q55",
+   "reponse": "12.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q56",
+   "reponse": "3 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q57",
+   "reponse": "11011001100, onze premiers chips du symbole 0.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q58",
+   "reponse": "I de signes + − + − + −, Q décalée de Tc de signes + + − + + (p. 11).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q59",
+   "reponse": "De 0° à 180° à 3Tc, puis −360° à 9Tc et −90° à 12Tc.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q60",
+   "reponse": "Variation linéaire au changement de symbole.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q61",
+   "reponse": "0 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q62",
+   "reponse": "−3 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q63",
+   "reponse": "52.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q64",
+   "reponse": "1,92 × 10⁻⁴.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q65",
+   "reponse": "BER = 0,95 × 10⁻⁴, SNR = 0,5 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q66",
+   "reponse": "−100,7 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2021-MET-Q67",
+   "reponse": "−97,7 dBm, 94,7 dB, environ 35 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q35",
+   "reponse": "Un seul émetteur et un seul récepteur par ligne.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q36",
+   "reponse": "Niveaux successifs +5, −5, +5, −5 et +5 V (p. 14).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q37",
+   "reponse": "La soustraction élimine le bruit commun aux deux lignes.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q38",
+   "reponse": "Tb = 50 µs, D = 20 kbps.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q39",
+   "reponse": "1 Mbps possible à 100 m, supérieur à 19,2 kbps.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q40",
+   "reponse": "74 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q41",
+   "reponse": "−80 dBm > −86 dBm, communication possible.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q42",
+   "reponse": "80 dB, 0,100 km = 100 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q43",
+   "reponse": "20 bits erronés par seconde.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q44",
+   "reponse": "BER = 10⁻⁴, SNR ≈ 0 dB, B = −84 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q45",
+   "reponse": "SNR plus faible à TEB égal ou TEB plus faible à SNR égal.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q46",
+   "reponse": "u₂ = 0,618 u₁.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q47",
+   "reponse": "+320 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q48",
+   "reponse": "0,52 V et 4,5 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q49",
+   "reponse": "Passe-bas anti-repliement.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q50",
+   "reponse": "0 dB, 0,52 à 4,5 V compatibles avec 0 à 5 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q51",
+   "reponse": "1,2 mV.",
+   "remarque": "Le corrigé exprime le résultat en mV et la question demande des volts.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q52",
+   "reponse": "650 niveaux, 10 bits minimum, 12 bits suffisants.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q53",
+   "reponse": "600 Hz à 100 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q54",
+   "reponse": "Récursif, utilisation de sorties antérieures.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q55",
+   "reponse": "Deux branches directes a₀ et a₂ et deux retours b₁ et b₂, schéma p. 12.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q56",
+   "reponse": "H(z) = (a₀z² + a₂)/(z² − b₁z − b₂).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q57",
+   "reponse": "Passe-bande, basses et hautes fréquences atténuées.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q58",
+   "reponse": "f₀/fₑ = 0,05, f₀ = 50 Hz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-MET-Q59",
+   "reponse": "Fréquence centrale égale au fondamental de 50 Hz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q43",
+   "reponse": "Deux trajectoires rectilignes vers P.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q44",
+   "reponse": "22 010 kN.",
+   "remarque": "Unité affichée « kN » dans le PDF du corrigé p. 10 pour une distance demandée en km, anomalie de police possible.",
+   "confiance_transcription": "basse",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q45",
+   "reponse": "8,45 cm soit 25 350 km, Δt₂ = 84,5 Ns.",
+   "remarque": "Le corrigé p. 10 affiche « Ns » pour le retard. Le préfixe est incertain.",
+   "confiance_transcription": "basse",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q46",
+   "reponse": "Position 2b au lieu de 1a, erreur de pointage.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q47",
+   "reponse": "0,52 × 10⁻⁴.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q48",
+   "reponse": "0,00005.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q49",
+   "reponse": "Retirer l’erreur de référence à chaque mesure, la position correspond au conteneur.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q50",
+   "reponse": "20 ms, 50 bps.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q51",
+   "reponse": "204 600.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q52",
+   "reponse": "1 0 1 1 0 1 0 1 0 0 (p. 14).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q53",
+   "reponse": "1,023 Mbits/s, identique au code C/A.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q54",
+   "reponse": "+1 −1 +1 +1 −1 +1 −1 +1 −1 −1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q55",
+   "reponse": "1,023 MBauds.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q56",
+   "reponse": "Alternance de p et −p suivant le signe des symboles, tracé p. 15.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q57",
+   "reponse": "Sans code 0,05 et 0,1 kHz, avec code 1 023 et 2 046 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q58",
+   "reponse": "Avec pseudo-code, bande passante la plus large.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q59",
+   "reponse": "Passe-bas, 1,023 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q60",
+   "reponse": "1,57542 GHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q61",
+   "reponse": "−61 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q62",
+   "reponse": "1,57542 GHz, environ 2 MHz, −61 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q63",
+   "reponse": "5 Hz, période 0,2 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q64",
+   "reponse": "5 Hz pour 2 Hz maximum, validé.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q65",
+   "reponse": "sₙ = a₀eₙ + a₁eₙ₋₁ + a₂eₙ₋₂ + b₁sₙ₋₁ + b₂sₙ₋₂.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q66",
+   "reponse": "Récursif, utilisation de sₙ₋₁ et sₙ₋₂.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q67",
+   "reponse": "Stabilisation au 16e échantillon.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q68",
+   "reponse": "Gain −40 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-MET-Q69",
+   "reponse": "Atténuation par 100, 5 mm pour 1 cm demandé.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q23",
+   "reponse": "Sinusoïdal pur.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q24",
+   "reponse": "2 V et 1,41 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q25",
+   "reponse": "1,10 ns, 909 MHz, conforme à la plage 9 kHz à 4 000 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q26",
+   "reponse": "Nul.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q27",
+   "reponse": "Raie de 2 V à 909 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q28",
+   "reponse": "0,88 mV.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q29",
+   "reponse": "N ≈ 1 023.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q30",
+   "reponse": "PE(W) = U²(V²)/RE(Ω).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q31",
+   "reponse": "40 mW.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q32",
+   "reponse": "0,9 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q33",
+   "reponse": "6 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q34",
+   "reponse": "4,0 mW.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q35",
+   "reponse": "Inférieure à 1 W.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q36",
+   "reponse": "Micro-ondes.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q37",
+   "reponse": "50 Ω et 7 dBi.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q38",
+   "reponse": "30 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q39",
+   "reponse": "PIRE = 1 W, 5,48 V/m < 20 V/m, conforme.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q40",
+   "reponse": "Vs = VIR R₂/(R₁ + R₂).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q41",
+   "reponse": "2,96 V < 3,3 V, conforme.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q42",
+   "reponse": "100 µs.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q43",
+   "reponse": "10 kbps.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q44",
+   "reponse": "01000010, 0x42.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q45",
+   "reponse": "66, caractère B, enceinte B.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q46",
+   "reponse": "380 à 780 nm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q47",
+   "reponse": "310,15 K, « 935 nm = 9,35 µm ».",
+   "remarque": "Équivalence incohérente imprimée p. 13.",
+   "confiance_transcription": "basse",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q48",
+   "reponse": "Infrarouges.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q49",
+   "reponse": "« filtre 4 ou le filtre2 µm » pour écarter le visible.",
+   "remarque": "Désignation ambiguë dans le corrigé.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q50",
+   "reponse": "77,3 cm.",
+   "remarque": "Le corrigé mentionne 14,5° puis tan(15,5°).",
+   "confiance_transcription": "basse",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q51",
+   "reponse": "382 × 288 = 110 016 pixels.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q52",
+   "reponse": "0,147 m².",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2020-NC-Q53",
+   "reponse": "1,34 mm² par pixel permet de distinguer la queue, mais 0,147 m² < 0,16 m², caméra inadaptée.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q45",
+   "reponse": "80 Pa.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q46",
+   "reponse": "24 µΩ/Pa = 2,4 × 10⁻⁵ Ω·Pa⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q47",
+   "reponse": "1 intérieur, 2 extérieur, 3 extérieur, 4 intérieur.",
+   "remarque": "DR corrigé p. 15 décalé d’un numéro.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q48",
+   "reponse": "Hauts 1 et 3 reliés à gauche du générateur, 2 et 4 à droite. Bas reliés par paires 1–2 et 3–4.",
+   "remarque": "Schéma p. 15 repéré Q48 et Q49.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q49",
+   "reponse": "E(R − ΔR)/(2R).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q50",
+   "reponse": "ΔU = E ΔR/R.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q51",
+   "reponse": "4,17 mV/Ω.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q52",
+   "reponse": "10 µV.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q53",
+   "reponse": "Ai = 904, Av = 110, A = 9,97 × 10⁴.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q54",
+   "reponse": "0,997 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q55",
+   "reponse": "Erreur de 3 pour 1 000, inférieure à 1 %, et 0 V à pression différentielle nulle.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q56",
+   "reponse": "1,25 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q57",
+   "reponse": "1 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q58",
+   "reponse": "Tracé reliant les échantillons espacés de 1 s, minima à 1, 6 et 11 s.",
+   "remarque": "Graphique p. 16 repéré Q59.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q59",
+   "reponse": "5 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q60",
+   "reponse": "Non vérifié, 0,8 Hz > 0,5 Hz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q61",
+   "reponse": "0,40 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q62",
+   "reponse": "0,49 ms de conversion, τn ≈ 0,40 s < 1,5 s, conforme.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q63",
+   "reponse": "xC(n) = xC(n−1) + (KP + KI) er(n) − KP er(n−1), KP + KI = 160, KP = 150.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q64",
+   "reponse": "Récursif, la sortie dépend des valeurs passées.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q65",
+   "reponse": "Gains 160 et −150 sur l’entrée actuelle et retardée, retour unitaire retardé.",
+   "remarque": "Schéma p. 16 repéré Q66.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q66",
+   "reponse": "Stable, réponse à un échelon finie.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q67",
+   "reponse": "εs = 0.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q68",
+   "reponse": "5 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2020-NC-Q69",
+   "reponse": "Stable, précis et suffisamment rapide, Tr < 10 s, conforme.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q30",
+   "reponse": "50 %.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q31",
+   "reponse": "Température et humidité relative.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q32",
+   "reponse": "−12 °C.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q33",
+   "reponse": "−12 °C et 80 %.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q34",
+   "reponse": "L’humidité relative augmente.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q35",
+   "reponse": "HYT221 de 0 à 100 % et −40 à 125 °C. SHT-75 de 0 à 100 % et −40 à 123,8 °C.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q36",
+   "reponse": "Accepter toute réponse argumentée.",
+   "remarque": "Aucune valeur imposée par le corrigé.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q37",
+   "reponse": "0,89 (17/19).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q38",
+   "reponse": "Stable, module inférieur à 1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q39",
+   "reponse": "yₙ = 0,89xₙ + 0,052xₙ + 0,052xₙ₋₁.",
+   "remarque": "Corrigé p. 10 différent du sujet (0,89yₙ₋₁ et 0,053) et du schéma p. 12.",
+   "confiance_transcription": "basse",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q40",
+   "reponse": "Récursif, yₙ dépend de yₙ₋₁.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q41",
+   "reponse": "Somme des entrées actuelle et retardée pondérée par 0,052, retour retardé pondéré par 0,89.",
+   "remarque": "Le schéma utilise 0,052 au lieu de 0,053.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q42",
+   "reponse": "y₄ = 0,39 et y₅ = 0,45.",
+   "remarque": "Coefficient 0,052 dans la correction.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q43",
+   "reponse": "Passe-bas, le continu passe et le saut rapide est atténué.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q44",
+   "reponse": "Oui, les hautes fréquences sont atténuées.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q45",
+   "reponse": "K = Pe + Gr + Ge + 20 log₁₀(λ/(4π)) − Pref.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q46",
+   "reponse": "10⁴ m = 10 km.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q47",
+   "reponse": "−80 et −70 dBm, ΔRSSI = 10 dBm.",
+   "remarque": "Unité de différence reproduite du corrigé.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q48",
+   "reponse": "9 km.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q49",
+   "reponse": "Erreur trop importante pour localiser l’avion.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q50",
+   "reponse": "0,5 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q51",
+   "reponse": "uₘ₀ = A cos(2πf₀t), uₘ₁ = −A cos(2πf₀t).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q52",
+   "reponse": "0 1 1 0 1 0 0 1 1 0.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q53",
+   "reponse": "Modem ATA8520 15 nW, HYT221 66 µW.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q54",
+   "reponse": "1,3 J.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q55",
+   "reponse": "182 J.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2019-MET-Q56",
+   "reponse": "194 400 J, 1 068 jours soit 2,9 ans, exigence respectée.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q42",
+   "reponse": "905 nm, infrarouge.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q43",
+   "reponse": "1 mrad pour 6 000 points.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q44",
+   "reponse": "Arc de 12,5 cm. Largeur inférieure à 13,1 cm, 12,5 cm accepté.",
+   "remarque": "Deux valeurs admises dans le corrigé.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q45",
+   "reponse": "Δθ = 2 M₂M/c = 166,7 ns.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q46",
+   "reponse": "3 objets, petit objet, humain et petit animal.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q47",
+   "reponse": "Non récursif, seules les entrées interviennent.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q48",
+   "reponse": "Stable car RIF.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q49",
+   "reponse": "1/8 de n = 0 à 7 puis 0, impulsion atténuée et élargie.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q50",
+   "reponse": "y₈ = 24,375 ns et y₁₀ = 47,5 ns.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q51",
+   "reponse": "Un seul objet, au pic central.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q52",
+   "reponse": "Moins de fausses alertes en réduisant l’importance des petits objets.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q53",
+   "reponse": "120 Ω.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q54",
+   "reponse": "Éviter la réflexion sur la charge.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q55",
+   "reponse": "2,04 × 10⁸ m·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q56",
+   "reponse": "1,98 × 10⁸ m·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q57",
+   "reponse": "3 %, inférieur à 5 %, compatible.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q58",
+   "reponse": "3,94 dB, constructeur 1,97 dB pour 100 m soit 3,94 dB pour 200 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q59",
+   "reponse": "2,54 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q60",
+   "reponse": "980 ns, excursion de 5 V supérieure à 4 V, écarts inférieurs à 5 %, trois critères vérifiés.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q61",
+   "reponse": "144,5 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q62",
+   "reponse": "Court-circuit, signaux de signes opposés.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q63",
+   "reponse": "2,43 GHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q64",
+   "reponse": "10 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q65",
+   "reponse": "BPSK, deux points déphasés de π.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q66",
+   "reponse": "1 bit par symbole.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q67",
+   "reponse": "2,430 GHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q68",
+   "reponse": "18 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q69",
+   "reponse": "BW = 2R, D = R, 9 kbaud et 9 kbit·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q70",
+   "reponse": "18 kHz très inférieur à 10 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q71",
+   "reponse": "9 dBi.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q72",
+   "reponse": "68°.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q73",
+   "reponse": "Plus de 2 500 pieds soit plus de 762 m, supérieur à 200 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2019-MET-Q74",
+   "reponse": "Pe = 18,1 dBm, Prmin = −70 dBm, Ap = 106,1 dB, dmax = 2 km, supérieur à 200 m.",
+   "remarque": "Le signe de Gr dans le texte p. 9 diffère du bilan graphique p. 13.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q24",
+   "reponse": "864 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q25",
+   "reponse": "6,24 s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q26",
+   "reponse": "138 messages.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q27",
+   "reponse": "868,095 MHz.",
+   "remarque": "Le terme intermédiaire 0,055 imprimé est incohérent avec le résultat final.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q28",
+   "reponse": "fp2 et fp3 compris entre 868,034 et 868,226 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q29",
+   "reponse": "100 Hz très faible devant 868,100 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q30",
+   "reponse": "0, 0, 0, π, 0 ou 2π, π ou 3π, π ou 3π, 0 ou 4π rad.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q31",
+   "reponse": "9,999 ms.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q32",
+   "reponse": "100 bps, identique à SP1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q33",
+   "reponse": "Bas.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q34",
+   "reponse": "Passe-bas.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q35",
+   "reponse": "Récursive, yₙ dépend des quatre sorties précédentes.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q36",
+   "reponse": "Coefficients d’entrée 0,085 / 0,34 / 0,51 / 0,34 / 0,085. Retours −0,1 / −0,255 / 1,76 × 10⁻³ / −5,09 × 10⁻³ (p. 15).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q37",
+   "reponse": "Stable, yₙ tend vers 0.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q38",
+   "reponse": "Répétition sur 3 trames et puissance concentrée sur 100 Hz au-dessus du parasite.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q39",
+   "reponse": "14 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q40",
+   "reponse": "Émission 14, 9 puis 11 dBm (PIRE). Réception −125, −122 puis −127 dBm. Marge 15 dB, sensibilité −142 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q41",
+   "reponse": "FSL = PIRE − PR.ant.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q42",
+   "reponse": "136 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q43",
+   "reponse": "170 km.",
+   "remarque": "La correction textuelle renvoie à DR-SP4 au lieu de DR-SP3.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2018-MET-Q44",
+   "reponse": "138 messages possibles pour 12 ou 48 requis. Faible débit adapté, longue portée, environ 10 fois moins d’antennes, modems 10 fois moins chers et autonomie accrue.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q36",
+   "reponse": "2,11 eV, 3,376 × 10⁻¹⁹ J.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q37",
+   "reponse": "589 nm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q38",
+   "reponse": "Jaune.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q39",
+   "reponse": "W, H et S alignés, S sur le contour spectral (p. 10).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q40",
+   "reponse": "4,8 cm/5,6 cm = 86 %.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q41",
+   "reponse": "555 nm, vert.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q42",
+   "reponse": "Même teinte sous HPS par alignement, teintes différentes sous LED.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q43",
+   "reponse": "Teintes distinctes sous LED, bon indice de rendu des couleurs.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q44",
+   "reponse": "869,525 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q45",
+   "reponse": "3,2 carreaux × 37,5 kHz = 120 kHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q46",
+   "reponse": "1 875 bits/s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q47",
+   "reponse": "128,8 kHz, largeur LoRa inférieure.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q48",
+   "reponse": "LoRa −129 dBm, FSK −121 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q49",
+   "reponse": "LoRa −4 dB, FSK +4 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q50",
+   "reponse": "Signal récupérable avec un rapport négatif, bruit supérieur au signal.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q51",
+   "reponse": "−6,8 dBi.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q52",
+   "reponse": "−84 dB, −70,8 dBm captés, −77,6 dBm reçus.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q53",
+   "reponse": "−142 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q54",
+   "reponse": "4 074 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2018-MET-Q55",
+   "reponse": "Supérieure à la FSK limitée à 1 km.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q34",
+   "reponse": "2,92 × 10⁻¹⁹ J.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q35",
+   "reponse": "1,82 eV.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q36",
+   "reponse": "Silicium, Eg = 1,12 eV, énergie de 1,82 eV supérieure à Eg.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q37",
+   "reponse": "1 108 nm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q38",
+   "reponse": "Infrarouges B et une partie des infrarouges A.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q39",
+   "reponse": "327 W.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q40",
+   "reponse": "−0,38 %·°C⁻¹, −20,9 % ou +20,9 % accepté.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q41",
+   "reponse": "0,161 = 16,1 %.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q42",
+   "reponse": "Faible gap, faible dérive thermique ou refroidissement.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q43",
+   "reponse": "yₙ = 0,23(xₙ − xₙ₋₂) − 0,72 yₙ₋₂.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q44",
+   "reponse": "Présence de yₙ₋₂, filtre récursif.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q45",
+   "reponse": "Y(z)/X(z) = 0,23(z² − 1)/(z² + 0,72).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q46",
+   "reponse": "Δx ≈ 0,11 et x₀ = 0,25.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q47",
+   "reponse": "fₑ = 22 × 10⁶ / 0,1 = 220 MHz.",
+   "remarque": "La correction utilise 0,1 après 0,11 en Q46.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q48",
+   "reponse": "2,387 GHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q49",
+   "reponse": "fₑ sélectionne la bande passante, f₁ transpose la fréquence centrale.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q50",
+   "reponse": "2,462 GHz, canal 11.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q51",
+   "reponse": "17,5 MHz (15 à 20 MHz acceptés), compatible avec 22 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q52",
+   "reponse": "Environ −60 dBm (−55 à −65 dBm), supérieur à −70 dBm, transmission possible.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q53",
+   "reponse": "20 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q54",
+   "reponse": "74 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2017-MET-Q55",
+   "reponse": "8,2 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q42",
+   "reponse": "2 300 à 2 400 cm⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q43",
+   "reponse": "4,17 à 4,35 µm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q44",
+   "reponse": "Infrarouge ondes moyennes.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q45",
+   "reponse": "Passe-bande.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q46",
+   "reponse": "Q = 10/(16 − 6) = 1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q47",
+   "reponse": "yₙ = (xₙ − xₙ₋₂ + 5,094 yₙ₋₁ − 2,149 yₙ₋₂)/4,149.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q48",
+   "reponse": "Passe-bande, atténuation aux basses et hautes fréquences.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q49",
+   "reponse": "Réponse tendant vers 0, filtre stable.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q50",
+   "reponse": "Les deux modules valent 0,72 < 1, filtre stable.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q51",
+   "reponse": "Q′ = 10/(16 − 6) = 1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q52",
+   "reponse": "Amplification nulle à 0 et 50 Hz, 7 à 15 Hz dans la bande, cahier des charges rempli.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q53",
+   "reponse": "104 Ω, ligne adaptée sans réflexion figure 10.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q54",
+   "reponse": "2 × 10⁸ m/s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q55",
+   "reponse": "Zc dans 100 ± 15 Ω et v = 0,75 v₀.",
+   "remarque": "Le corrigé cite la vitesse nominale sans détailler sa comparaison avec Q54.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q56",
+   "reponse": "Risque de désynchronisation de l’horloge en NRZ.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q57",
+   "reponse": "32 ns, 31,25 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q58",
+   "reponse": "95 MHz, 2,6 dB à 3,3 dB.",
+   "remarque": "Fréquence reproduite telle qu’imprimée dans le corrigé.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q59",
+   "reponse": "8 ns, 125 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q60",
+   "reponse": "11010101110011111010000111011 (DR-SP3, p. 4).",
+   "remarque": "Lecture des cases du graphique, repère manuscrit Q60.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q61",
+   "reponse": "Pour k de 11 à 20, bₖ = 0 3 8 3 8 1 6 0 7 0 et b′ₖ = 0 1 0 1 0 1 0 0 1 0.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q62",
+   "reponse": "eₖ = 1 0 0 0 0 1 1 1 1 0 0 1 0 0 0 1 0 0.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q63",
+   "reponse": "Sans brouillage 4 mW, avec brouillage 60 µW.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q64",
+   "reponse": "Sans brouillage 94 MHz, avec brouillage 45 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q65",
+   "reponse": "Moins de perturbations électromagnétiques, puissance et fréquence maximales réduites.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q66",
+   "reponse": "100 Mbps.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2017-MET-Q67",
+   "reponse": "Diminution du débit de transmission.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q26",
+   "reponse": "1 600 × 1 200 = 1 920 000 pixels, S ≈ 37 mm².",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q27",
+   "reponse": "Photosites monochromes, trois mesures avec filtres rouge, vert et bleu.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q28",
+   "reponse": "Point A placé sur le diagramme DR-SP1, à l’intersection des repères x = 0,55 et y = 0,41 (p. 5).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q29",
+   "reponse": "Jaune orangée, 592 nm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q30",
+   "reponse": "590 nm, couleur ambre, résultats confirmés.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q31",
+   "reponse": "Vₑ = R₁ Vcc/(R₁ + RLDR).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q32",
+   "reponse": "3,4 V et 4,7 kΩ (entre 4 et 5 kΩ).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q33",
+   "reponse": "R₁ ≈ 10 kΩ.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q34",
+   "reponse": "Passe-bas. Circuit ouvert en BF, court-circuit en HF.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q35",
+   "reponse": "Ordre 1, pente −20 dB/décade, fc = 5 Hz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q36",
+   "reponse": "0 dB, T = 1, 3,4 V.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q37",
+   "reponse": "−20 dB, T = 1/10. Le corrigé donne 0,04 V puis 0,004 V et conclut à un facteur 10.",
+   "remarque": "Deux amplitudes contradictoires dans le corrigé p. 2.",
+   "confiance_transcription": "basse",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q38",
+   "reponse": "Tₑ = 10 ms, fₑ = 100 Hz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q39",
+   "reponse": "5/2⁸ = 19,5 mV.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q40",
+   "reponse": "N = 174.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q41",
+   "reponse": "sₙ = a eₙ + b sₙ₋₁, a = 0,25 et b = 0,75.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q42",
+   "reponse": "Récursif car la sortie dépend de sₙ₋₁.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q43",
+   "reponse": "Somme de a eₙ et de la sortie retardée de Tₑ multipliée par b (p. 3).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q44",
+   "reponse": "Pour n de 0 à 10, 0,25 / 0,19 / 0,14 / 0,11 / 0,083 / 0,062 / 0,047 / 0,035 / 0,026 / 0,020 / 0,015.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q45",
+   "reponse": "Suite décroissante de 0,25 à 0,015, DR-SP3 p. 6.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q46",
+   "reponse": "H(z) = a/(1 − b z⁻¹) = az/(z − b).",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q47",
+   "reponse": "sₙ tend vers 0, filtre stable. Pôle à 0,75.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q48",
+   "reponse": "Amplification 0,15, amplitude 0,06 V. Facteur 10 non atteint, moins efficace que le filtre analogique.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q49",
+   "reponse": "100 Ω.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q50",
+   "reponse": "1,62 × 10⁸ m·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q51",
+   "reponse": "Court-circuit, onde réfléchie inversée, Δt = 100 ns.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q52",
+   "reponse": "8,1 m.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-IR-2016-MET-Q53",
+   "reponse": "Iout0 = 25 mA, DC₀ = 63, [011 1111].",
+   "remarque": "Le DR-SP4 corrigé porte Q54 au lieu de Q53.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q42",
+   "reponse": "Deux triangles de chromaticité superposés, DR-SP1 p. 1.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q43",
+   "reponse": "Ensemble des couleurs reproductibles plus important.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q44",
+   "reponse": "75 Ω.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q45",
+   "reponse": "RE1 = Zc.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q46",
+   "reponse": "75 // 75 = 37,5 Ω.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q47",
+   "reponse": "Désadaptation et réflexions, répartiteur nécessaire pour adapter les impédances.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q48",
+   "reponse": "RT = 25 Ω.",
+   "remarque": "Notation RAB à distinguer du montage sans répartiteur de Q46.",
+   "confiance_transcription": "moyenne",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q49",
+   "reponse": "−125 dBm puis −86,2 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q50",
+   "reponse": "1,840 GHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q51",
+   "reponse": "29/4 ≈ 7,3 dB.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q52",
+   "reponse": "−49,5 dBm à −37,5 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q53",
+   "reponse": "Compatibles avec −65 dBm à −25 dBm.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q54",
+   "reponse": "59,6 dBµV et 68,2 dBµV.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q55",
+   "reponse": "955 µV = 0,955 mV et 2 570 µV = 2,57 mV.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q56",
+   "reponse": "Les deux sont entre 154 µV et 15,4 mV.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q57",
+   "reponse": "KB4 3 × 10⁻⁵, bonne. KC4 5 × 10⁻³, perturbée.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q58",
+   "reponse": "KB4 30 et KC4 5 000.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q59",
+   "reponse": "20 Mbauds, 40 Mbit·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q60",
+   "reponse": "24,6 Mbit·s⁻¹.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q61",
+   "reponse": "8PSK.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q62",
+   "reponse": "3 bits par symbole.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q63",
+   "reponse": "DuKC4 > DuKB4, le DVB-S2 transmet davantage de données par seconde.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q64",
+   "reponse": "12 MHz.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q65",
+   "reponse": "fₑ/FL1 = 864 et fₑ/FL2 = 858.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q66",
+   "reponse": "DRVB = 405 Mbit/s, D422 = 270 Mbit/s.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  },
+  {
+   "id": "SN-EC-2016-MET-Q67",
+   "reponse": "À nombre de pixels égal, débit et bande passante plus faibles.",
+   "remarque": null,
+   "confiance_transcription": "haute",
+   "etat": "transcrite du corrigé officiel, à vérifier"
+  }
+ ]
+}

@@ -1,0 +1,791 @@
+[
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q48",
+    "page": 16,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Nommer la bande reçue.",
+    "type": "lecture_document",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "VHF.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "moyenne",
+    "remarque": "La présentation désigne le Si4688 et la question imprime Si6488."
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q49",
+    "page": 16,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Écarter les antennes incompatibles du DOC14.",
+    "type": "justification",
+    "notions": [
+      "gain d’antenne",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "Antenne 2 inutilisable, gamme incompatible avec la RNT.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q50",
+    "page": 16,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Calculer la longueur d’onde à 209,94 MHz.",
+    "type": "calcul",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "λ = c/f"
+    ],
+    "grandeurs_unites": [
+      "MHz",
+      "m"
+    ],
+    "reponse_corrige": "1,5 m.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Valeur de 1,5 m reproduite du corrigé pour la fréquence indiquée de 209,94 MHz."
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q51",
+    "page": 16,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Calculer les pertes à 96 km sur DR-SP1.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "FSL = 32,5 + 20 log₁₀(d) + 20 log₁₀(f)"
+    ],
+    "grandeurs_unites": [
+      "km",
+      "MHz",
+      "dB"
+    ],
+    "reponse_corrige": "118,6 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q52",
+    "page": 16,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Compléter le niveau à l’antenne.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PRA = PIRE − FSL − A"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "−102,6 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q53",
+    "page": 16,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Calculer le niveau requis au récepteur.",
+    "type": "calcul",
+    "notions": [
+      "sensibilité du récepteur",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PRmini = SR + M"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "−86 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "seuil de réception",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q54",
+    "page": 16,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Vérifier le gain minimal de réception.",
+    "type": "calcul",
+    "notions": [
+      "gain d’antenne",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "GARmini = PRmini + Acab − PRA"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBi"
+    ],
+    "reponse_corrige": "19,98 dB, noté 19,98 dBi sur DR-SP1.",
+    "difficulte": 2,
+    "prerequis": [
+      "lecture de fiche technique",
+      "addition des gains et pertes"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Pertes de câble de 3,39 dB dans le texte et 3,38 dB sur DR-SP1."
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q55",
+    "page": 17,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Choisir l’antenne assurant ce gain.",
+    "type": "justification",
+    "notions": [
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBi"
+    ],
+    "reponse_corrige": "N° 1, plage réglable incluant le gain minimal.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q56",
+    "page": 17,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Identifier les deux caractéristiques du coaxial figure 1.",
+    "type": "lecture_document",
+    "notions": [
+      "adaptation d’impédance",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Ω",
+      "dB"
+    ],
+    "reponse_corrige": "Impédance caractéristique et atténuation.",
+    "difficulte": 1,
+    "prerequis": [
+      "impédance caractéristique",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q57",
+    "page": 17,
+    "contexte": "Un récepteur DAB+ doit capter une émission à 96 km.",
+    "enonce_resume": "Sélectionner le câble de l’antenne 1 et justifier.",
+    "type": "justification",
+    "notions": [
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "Câble 2, même impédance caractéristique que l’antenne.",
+    "difficulte": 1,
+    "prerequis": [
+      "impédance caractéristique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q58",
+    "page": 18,
+    "contexte": "L’interface du Si4688 sélectionne les bandes FM et RNT.",
+    "enonce_resume": "Identifier le filtre à partir de sa réponse.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bande.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q59",
+    "page": 18,
+    "contexte": "L’interface du Si4688 sélectionne les bandes FM et RNT.",
+    "enonce_resume": "Construire la bande à −3 dB sur DR-SP2.",
+    "type": "trace",
+    "notions": [
+      "fréquence de coupure",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz",
+      "dB"
+    ],
+    "reponse_corrige": "[130 MHz, 410 MHz].",
+    "difficulte": 2,
+    "prerequis": [
+      "courbe de gain",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q60",
+    "page": 18,
+    "contexte": "L’interface du Si4688 sélectionne les bandes FM et RNT.",
+    "enonce_resume": "Déduire les bandes traitées dans cette configuration.",
+    "type": "justification",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "DAB.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q61",
+    "page": 19,
+    "contexte": "L’interface du Si4688 sélectionne les bandes FM et RNT.",
+    "enonce_resume": "Reprendre la sélection dans la seconde configuration.",
+    "type": "justification",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "FM et DAB.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q62",
+    "page": 19,
+    "contexte": "L’interface du Si4688 sélectionne les bandes FM et RNT.",
+    "enonce_resume": "Choisir le niveau VHFSW pour la RNT seule.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "VHFSW = 1.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q63",
+    "page": 20,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Relier retard et intervalle de garde pour éviter les interférences.",
+    "type": "justification",
+    "notions": [
+      "modulation OFDM",
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Δt < TG"
+    ],
+    "grandeurs_unites": [
+      "µs"
+    ],
+    "reponse_corrige": "Δt < TG.",
+    "difficulte": 1,
+    "prerequis": [
+      "espacement des sous-porteuses",
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q64",
+    "page": 20,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Vérifier la distance maximale avec la garde prévue.",
+    "type": "calcul",
+    "notions": [
+      "modulation OFDM",
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "D = cΔt",
+      "ΔDmax = 1,2D"
+    ],
+    "grandeurs_unites": [
+      "µs",
+      "km"
+    ],
+    "reponse_corrige": "73,8 km puis 88,5 km ≈ 90 km, garde de 246 µs validée.",
+    "difficulte": 2,
+    "prerequis": [
+      "espacement des sous-porteuses",
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q65",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Mesurer la largeur du spectre figure 6.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "BT = fmax − fmin"
+    ],
+    "grandeurs_unites": [
+      "MHz",
+      "kHz"
+    ],
+    "reponse_corrige": "1,54 MHz = 1 540 kHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "basse",
+    "remarque": "La soustraction imprimée 210,71 − 209,1 est incohérente avec le résultat publié."
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q66",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Calculer l’espacement entre porteuses figure 5.",
+    "type": "calcul",
+    "notions": [
+      "modulation OFDM"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "BP = fₖ₊₁ − fₖ"
+    ],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "espacement des sous-porteuses"
+    ],
+    "confiance": "basse",
+    "remarque": "Case Q66 vide dans le corrigé p. 9."
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q67",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Déduire la rapidité de modulation.",
+    "type": "calcul",
+    "notions": [
+      "modulation OFDM",
+      "rapidité de modulation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "BL = 2R"
+    ],
+    "grandeurs_unites": [
+      "kHz",
+      "kBd"
+    ],
+    "reponse_corrige": "BL = 2 kHz, R = 1 kbaud.",
+    "difficulte": 1,
+    "prerequis": [
+      "espacement des sous-porteuses",
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q68",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Vérifier la durée du symbole.",
+    "type": "calcul",
+    "notions": [
+      "rapidité de modulation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Ts = 1/R"
+    ],
+    "grandeurs_unites": [
+      "ms"
+    ],
+    "reponse_corrige": "1 ms.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q69",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Choisir la modulation parmi les quatre proposées et justifier par la constellation.",
+    "type": "qcm",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "QPSK, seule la phase varie.",
+    "difficulte": 1,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q70",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Déduire le nombre de bits par symbole.",
+    "type": "calcul",
+    "notions": [
+      "valence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "n = log₂(M)"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "4 symboles, 2 bits par symbole.",
+    "difficulte": 1,
+    "prerequis": [
+      "codage binaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q71",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Calculer le débit effectif par sous-porteuse avec garde.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "modulation OFDM"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "DB = n/(Ts + TG)"
+    ],
+    "grandeurs_unites": [
+      "bit/s",
+      "µs"
+    ],
+    "reponse_corrige": "1 605 bit·s⁻¹ = 1,605 kbit·s⁻¹.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "espacement des sous-porteuses"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q72",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Calculer le débit cumulé des sous-porteuses.",
+    "type": "calcul",
+    "notions": [
+      "modulation OFDM",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1 536 DB"
+    ],
+    "grandeurs_unites": [
+      "Mbit/s"
+    ],
+    "reponse_corrige": "2 465 kbit·s⁻¹ = 2,465 Mbit·s⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "espacement des sous-porteuses",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2022-MET",
+    "fichier_source": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q73",
+    "page": 22,
+    "contexte": "La radio numérique terrestre DAB+ utilise une transmission OFDM.",
+    "enonce_resume": "Confronter les paramètres OFDM au cahier des charges DAB+.",
+    "type": "justification",
+    "notions": [
+      "modulation OFDM",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Conformes à la norme ETSI pour le DAB+.",
+    "difficulte": 2,
+    "prerequis": [
+      "espacement des sous-porteuses",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

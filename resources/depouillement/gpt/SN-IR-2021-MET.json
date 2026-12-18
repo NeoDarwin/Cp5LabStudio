@@ -1,0 +1,722 @@
+[
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q31",
+    "page": 31,
+    "contexte": "Une sonde résistive mesure la température ambiante d’une pièce.",
+    "enonce_resume": "Identifier les grandeurs d’entrée et de sortie dans SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "sonde de température"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°C",
+      "Ω"
+    ],
+    "reponse_corrige": "Température puis résistance.",
+    "difficulte": 1,
+    "prerequis": [
+      "caractéristique résistance-température"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q32",
+    "page": 31,
+    "contexte": "Une sonde résistive mesure la température ambiante d’une pièce.",
+    "enonce_resume": "Schématiser la mesure simultanée de UB1M et du courant.",
+    "type": "schema",
+    "notions": [
+      "mesures électriques"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "A"
+    ],
+    "reponse_corrige": "Voltmètre en dérivation et ampèremètre en série en mode continu, longue dérivation acceptée.",
+    "difficulte": 2,
+    "prerequis": [
+      "branchement des appareils"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q33",
+    "page": 31,
+    "contexte": "Une sonde résistive mesure la température ambiante d’une pièce.",
+    "enonce_resume": "Calculer la résistance et lire la température associée.",
+    "type": "calcul",
+    "notions": [
+      "sonde de température",
+      "loi d’Ohm"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "R = U/I"
+    ],
+    "grandeurs_unites": [
+      "kΩ",
+      "°C"
+    ],
+    "reponse_corrige": "3,00 kΩ, 25,0 °C.",
+    "difficulte": 2,
+    "prerequis": [
+      "caractéristique résistance-température",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q34",
+    "page": 31,
+    "contexte": "Une sonde résistive mesure la température ambiante d’une pièce.",
+    "enonce_resume": "Comparer l’écart à la référence et la tolérance.",
+    "type": "justification",
+    "notions": [
+      "incertitude de mesure",
+      "sonde de température"
+    ],
+    "savoirs_referentiel": [
+      "Mesures et incertitudes",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "ε = abs(θ − θref)"
+    ],
+    "grandeurs_unites": [
+      "°C"
+    ],
+    "reponse_corrige": "0,1 °C < 0,3 °C, acceptable.",
+    "difficulte": 1,
+    "prerequis": [
+      "écart absolu",
+      "caractéristique résistance-température"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q35",
+    "page": 32,
+    "contexte": "Un filtre numérique élimine les parasites du signal mesuré.",
+    "enonce_resume": "Choisir le filtre conservant le continu.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "valeur moyenne"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bas.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence",
+      "composante continue"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q36",
+    "page": 32,
+    "contexte": "Un filtre numérique élimine les parasites du signal mesuré.",
+    "enonce_resume": "Justifier la récursivité.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif, yₙ dépend de yₙ₋₁.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q37",
+    "page": 32,
+    "contexte": "Un filtre numérique élimine les parasites du signal mesuré.",
+    "enonce_resume": "Tracer la structure de la récurrence.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = 0,112xₙ + 0,888yₙ₋₁"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Gain direct 0,112, sommateur et retour retardé de Tₑ de gain 0,888.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q38",
+    "page": 32,
+    "contexte": "Un filtre numérique élimine les parasites du signal mesuré.",
+    "enonce_resume": "Exprimer la transmittance et identifier ses coefficients.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "T(z) = Y(z)/X(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "T(z) = 0,112/(1 − 0,888z⁻¹).",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q39",
+    "page": 32,
+    "contexte": "Un filtre numérique élimine les parasites du signal mesuré.",
+    "enonce_resume": "Justifier la stabilité.",
+    "type": "justification",
+    "notions": [
+      "stabilité",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Module du pôle 0,888 < 1, stable.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse impulsionnelle",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q40",
+    "page": 33,
+    "contexte": "Un filtre numérique élimine les parasites du signal mesuré.",
+    "enonce_resume": "Lire la fréquence réduite minimale pour l’atténuation visée.",
+    "type": "lecture_document",
+    "notions": [
+      "atténuation",
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "x = f/fₑ"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "0,2 pour un facteur 10.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q41",
+    "page": 33,
+    "contexte": "Un filtre numérique élimine les parasites du signal mesuré.",
+    "enonce_resume": "Vérifier l’élimination des parasites.",
+    "type": "justification",
+    "notions": [
+      "atténuation",
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "f = x fₑ"
+    ],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": "T ≤ 0,1 pour f ≥ 2,0 kHz, conforme.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q42",
+    "page": 34,
+    "contexte": "Un ordinateur communique en Wi-Fi avec une antenne de réception.",
+    "enonce_resume": "Vérifier le niveau d’émission maximal.",
+    "type": "calcul",
+    "notions": [
+      "décibels",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "P(dBm) = 10 log₁₀(P/1 mW)"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "dBm"
+    ],
+    "reponse_corrige": "20,0 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q43",
+    "page": 34,
+    "contexte": "Un ordinateur communique en Wi-Fi avec une antenne de réception.",
+    "enonce_resume": "Déterminer les pertes maximales compatibles avec la réception.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "α = PE − PR − p + GR"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBm",
+      "dBi"
+    ],
+    "reponse_corrige": "78 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q44",
+    "page": 34,
+    "contexte": "Un ordinateur communique en Wi-Fi avec une antenne de réception.",
+    "enonce_resume": "Calculer la longueur d’onde Wi-Fi.",
+    "type": "calcul",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "λ = c/f"
+    ],
+    "grandeurs_unites": [
+      "GHz",
+      "m"
+    ],
+    "reponse_corrige": "0,125 m.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q45",
+    "page": 34,
+    "contexte": "Un ordinateur communique en Wi-Fi avec une antenne de réception.",
+    "enonce_resume": "Déduire la portée maximale.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "d = λ × 10^(α/20)/(4π)"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "dB"
+    ],
+    "reponse_corrige": "79 m.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q46",
+    "page": 35,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Identifier le défaut par la réflexion.",
+    "type": "justification",
+    "notions": [
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Court-circuit, onde réfléchie inversée.",
+    "difficulte": 1,
+    "prerequis": [
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q47",
+    "page": 35,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Lire le coefficient de vélocité du câble dans SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Polyéthylène, PVF = 0,64.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q48",
+    "page": 35,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Calculer la célérité dans la paire.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "v = c PVF"
+    ],
+    "grandeurs_unites": [
+      "m/s"
+    ],
+    "reponse_corrige": "1,9 × 10⁸ m·s⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q49",
+    "page": 35,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Mesurer le délai aller-retour sur la figure 5.",
+    "type": "lecture_document",
+    "notions": [
+      "réflexion sur une ligne",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "ns"
+    ],
+    "reponse_corrige": "104 ns, 103, 105, 106 et 107 ns acceptés.",
+    "difficulte": 1,
+    "prerequis": [
+      "onde incidente et onde réfléchie",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q50",
+    "page": 36,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Localiser le défaut.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation",
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "d = vΔt/2"
+    ],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": "9,9 m.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance",
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q51",
+    "page": 36,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Lire la durée d’un bit figure 6.",
+    "type": "lecture_document",
+    "notions": [
+      "débit binaire",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µs"
+    ],
+    "reponse_corrige": "104 µs.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q52",
+    "page": 36,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Calculer et valider le débit EIB.",
+    "type": "justification",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tb"
+    ],
+    "grandeurs_unites": [
+      "bit/s"
+    ],
+    "reponse_corrige": "9,61 × 10³ bit·s⁻¹, cohérent avec 9 600 bit·s⁻¹.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q53",
+    "page": 36,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Décoder le premier octet en tenant compte de l’ordre des bits.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "00111101 poids faible en premier, 10111100 poids fort en premier.",
+    "difficulte": 2,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2021-MET",
+    "fichier_source": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q54",
+    "page": 36,
+    "contexte": "La paire torsadée du bus EIB présente un défaut de transmission.",
+    "enonce_resume": "Évaluer la qualité de transmission.",
+    "type": "justification",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Sixième bit après le start à 1, transmission de qualité.",
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

@@ -1,0 +1,821 @@
+[
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q30",
+    "page": 16,
+    "contexte": "La flamme de surveillance de l’avion mesure les conditions de givrage.",
+    "enonce_resume": "Calculer l’humidité relative à −3 °C pour 1,5 et 3,0 g/kg.",
+    "type": "calcul",
+    "notions": [
+      "humidité relative"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "HR = 100 Q/Qmax"
+    ],
+    "grandeurs_unites": [
+      "%",
+      "g/kg"
+    ],
+    "reponse_corrige": "50 %.",
+    "difficulte": 1,
+    "prerequis": [
+      "saturation de la vapeur d’eau"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q31",
+    "page": 16,
+    "contexte": "La flamme de surveillance de l’avion mesure les conditions de givrage.",
+    "enonce_resume": "Identifier les mesures nécessaires au point de givrage.",
+    "type": "lecture_document",
+    "notions": [
+      "humidité relative"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "%",
+      "°C"
+    ],
+    "reponse_corrige": "Température et humidité relative.",
+    "difficulte": 1,
+    "prerequis": [
+      "saturation de la vapeur d’eau"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q32",
+    "page": 16,
+    "contexte": "La flamme de surveillance de l’avion mesure les conditions de givrage.",
+    "enonce_resume": "Lire le point de givrage à −3 °C et 50 % sur SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "humidité relative"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°C",
+      "%"
+    ],
+    "reponse_corrige": "−12 °C.",
+    "difficulte": 1,
+    "prerequis": [
+      "saturation de la vapeur d’eau"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q33",
+    "page": 16,
+    "contexte": "La flamme de surveillance de l’avion mesure les conditions de givrage.",
+    "enonce_resume": "Compléter le tableau 1 de givrage.",
+    "type": "lecture_document",
+    "notions": [
+      "humidité relative"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°C",
+      "%"
+    ],
+    "reponse_corrige": "−12 °C et 80 %.",
+    "difficulte": 1,
+    "prerequis": [
+      "saturation de la vapeur d’eau"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q34",
+    "page": 16,
+    "contexte": "La flamme de surveillance de l’avion mesure les conditions de givrage.",
+    "enonce_resume": "Décrire l’effet du refroidissement à point de givrage constant.",
+    "type": "justification",
+    "notions": [
+      "humidité relative"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°C",
+      "%"
+    ],
+    "reponse_corrige": "L’humidité relative augmente.",
+    "difficulte": 1,
+    "prerequis": [
+      "saturation de la vapeur d’eau"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q35",
+    "page": 17,
+    "contexte": "La flamme de surveillance de l’avion mesure les conditions de givrage.",
+    "enonce_resume": "Comparer les plages des deux capteurs SP2 dans le tableau 2.",
+    "type": "lecture_document",
+    "notions": [
+      "humidité relative",
+      "étendue de mesure"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°C",
+      "%"
+    ],
+    "reponse_corrige": "HYT221 de 0 à 100 % et −40 à 125 °C. SHT-75 de 0 à 100 % et −40 à 123,8 °C.",
+    "difficulte": 1,
+    "prerequis": [
+      "saturation de la vapeur d’eau",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q36",
+    "page": 17,
+    "contexte": "La flamme de surveillance de l’avion mesure les conditions de givrage.",
+    "enonce_resume": "Comparer les consommations des deux capteurs alimentés sous 3 V.",
+    "type": "justification",
+    "notions": [
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "P = UI"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "A"
+    ],
+    "reponse_corrige": "Accepter toute réponse argumentée.",
+    "difficulte": 2,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Aucune valeur imposée par le corrigé."
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q37",
+    "page": 18,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "Calculer le pôle de T(z).",
+    "type": "calcul",
+    "notions": [
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "19z − 17 = 0"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "0,89 (17/19).",
+    "difficulte": 1,
+    "prerequis": [
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q38",
+    "page": 18,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "En déduire la stabilité.",
+    "type": "justification",
+    "notions": [
+      "transformée en z",
+      "stabilité"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "module(z) < 1"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Stable, module inférieur à 1.",
+    "difficulte": 1,
+    "prerequis": [
+      "retard unitaire",
+      "réponse impulsionnelle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q39",
+    "page": 18,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "Démontrer la récurrence annoncée à partir de la transmittance.",
+    "type": "calcul",
+    "notions": [
+      "transformée en z",
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "T(z) = (1 + z⁻¹)/(19 − 17z⁻¹)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "yₙ = 0,89xₙ + 0,052xₙ + 0,052xₙ₋₁.",
+    "difficulte": 3,
+    "prerequis": [
+      "retard unitaire",
+      "équation de récurrence"
+    ],
+    "confiance": "basse",
+    "remarque": "Corrigé p. 10 différent du sujet (0,89yₙ₋₁ et 0,053) et du schéma p. 12."
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q40",
+    "page": 18,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "Justifier la récursivité.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif, yₙ dépend de yₙ₋₁.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q41",
+    "page": 18,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "Tracer l’algorithme avec les blocs proposés.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Somme des entrées actuelle et retardée pondérée par 0,052, retour retardé pondéré par 0,89.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le schéma utilise 0,052 au lieu de 0,053."
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q42",
+    "page": 18,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "Calculer les termes manquants de la réponse indicielle du tableau 3.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "réponse indicielle du premier ordre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = 0,89yₙ₋₁ + 0,053xₙ + 0,053xₙ₋₁ (énoncé)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "y₄ = 0,39 et y₅ = 0,45.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence",
+      "régime transitoire"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Coefficient 0,052 dans la correction."
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q43",
+    "page": 19,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "Identifier le filtre à partir de la réponse simulée.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "réponse indicielle du premier ordre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bas, le continu passe et le saut rapide est atténué.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "régime transitoire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q44",
+    "page": 19,
+    "contexte": "Un filtre réduit les erreurs rapides des mesures de température et d’humidité.",
+    "enonce_resume": "Vérifier l’action sur les erreurs rapides.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Oui, les hautes fréquences sont atténuées.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q45",
+    "page": 21,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Isoler la constante K du modèle théorique de Friis.",
+    "type": "calcul",
+    "notions": [
+      "localisation par RSSI",
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "RSSI = K − 20 log₁₀(d)"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dBi",
+      "m"
+    ],
+    "reponse_corrige": "K = Pe + Gr + Ge + 20 log₁₀(λ/(4π)) − Pref.",
+    "difficulte": 3,
+    "prerequis": [
+      "niveau de puissance reçue",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q46",
+    "page": 21,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Déduire la distance du modèle expérimental pour −155 dBm.",
+    "type": "calcul",
+    "notions": [
+      "localisation par RSSI"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "RSSI = −55 − 25 log₁₀(d)"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "dBm"
+    ],
+    "reponse_corrige": "10⁴ m = 10 km.",
+    "difficulte": 2,
+    "prerequis": [
+      "niveau de puissance reçue"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q47",
+    "page": 21,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Estimer l’écart à 10 m sur la figure 23.",
+    "type": "lecture_document",
+    "notions": [
+      "localisation par RSSI",
+      "incertitude de mesure"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔRSSI = abs(RSSIth − RSSImoy)"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "m"
+    ],
+    "reponse_corrige": "−80 et −70 dBm, ΔRSSI = 10 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "niveau de puissance reçue",
+      "écart absolu"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Unité de différence reproduite du corrigé."
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q48",
+    "page": 22,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Calculer l’incertitude de localisation à 10 km.",
+    "type": "calcul",
+    "notions": [
+      "incertitude de mesure",
+      "localisation par RSSI"
+    ],
+    "savoirs_referentiel": [
+      "Mesures et incertitudes",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Δd = d ΔRSSI/11"
+    ],
+    "grandeurs_unites": [
+      "km"
+    ],
+    "reponse_corrige": "9 km.",
+    "difficulte": 1,
+    "prerequis": [
+      "écart absolu",
+      "niveau de puissance reçue"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q49",
+    "page": 22,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Juger la pertinence pour un avion de 100 m.",
+    "type": "justification",
+    "notions": [
+      "incertitude de mesure",
+      "localisation par RSSI"
+    ],
+    "savoirs_referentiel": [
+      "Mesures et incertitudes",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m",
+      "km"
+    ],
+    "reponse_corrige": "Erreur trop importante pour localiser l’avion.",
+    "difficulte": 1,
+    "prerequis": [
+      "écart absolu",
+      "niveau de puissance reçue"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q50",
+    "page": 23,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Estimer le gain de précision du GPS avec EGNOS.",
+    "type": "lecture_document",
+    "notions": [
+      "incertitude de mesure"
+    ],
+    "savoirs_referentiel": [
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": "0,5 m.",
+    "difficulte": 1,
+    "prerequis": [
+      "écart absolu"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q51",
+    "page": 23,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Écrire les deux signaux BPSK associés à 0 et 1.",
+    "type": "calcul",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "u = A cos(2πf₀t + φ)"
+    ],
+    "grandeurs_unites": [
+      "rad",
+      "Hz"
+    ],
+    "reponse_corrige": "uₘ₀ = A cos(2πf₀t), uₘ₁ = −A cos(2πf₀t).",
+    "difficulte": 2,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q52",
+    "page": 23,
+    "contexte": "Le service Sigfox pourrait remplacer le GPS de l’avion par une estimation de distance par RSSI.",
+    "enonce_resume": "Décoder le chronogramme BPSK.",
+    "type": "lecture_document",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "0 1 1 0 1 0 0 1 1 0.",
+    "difficulte": 2,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q53",
+    "page": 24,
+    "contexte": "Deux piles en série doivent alimenter la flamme pendant deux ans.",
+    "enonce_resume": "Compléter les puissances du tableau 4.",
+    "type": "calcul",
+    "notions": [
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "P = UI"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "A",
+      "nW",
+      "µW"
+    ],
+    "reponse_corrige": "Modem ATA8520 15 nW, HYT221 66 µW.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q54",
+    "page": 24,
+    "contexte": "Deux piles en série doivent alimenter la flamme pendant deux ans.",
+    "enonce_resume": "Vérifier l’énergie du cycle de dix minutes avec un envoi.",
+    "type": "calcul",
+    "notions": [
+      "énergie électrique",
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "E = Σ Pᵢ Δtᵢ"
+    ],
+    "grandeurs_unites": [
+      "J",
+      "s",
+      "W"
+    ],
+    "reponse_corrige": "1,3 J.",
+    "difficulte": 2,
+    "prerequis": [
+      "puissance et durée",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q55",
+    "page": 24,
+    "contexte": "Deux piles en série doivent alimenter la flamme pendant deux ans.",
+    "enonce_resume": "Calculer la consommation quotidienne à 140 messages.",
+    "type": "calcul",
+    "notions": [
+      "énergie électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "E₂ = 140 E₁"
+    ],
+    "grandeurs_unites": [
+      "J"
+    ],
+    "reponse_corrige": "182 J.",
+    "difficulte": 1,
+    "prerequis": [
+      "puissance et durée"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2019-MET",
+    "fichier_source": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q56",
+    "page": 24,
+    "contexte": "Deux piles en série doivent alimenter la flamme pendant deux ans.",
+    "enonce_resume": "Évaluer l’autonomie en jours et vérifier l’exigence.",
+    "type": "calcul",
+    "notions": [
+      "autonomie énergétique",
+      "énergie électrique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne d’action",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "E = UQ",
+      "N = E/E₂"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "A·s",
+      "J",
+      "j"
+    ],
+    "reponse_corrige": "194 400 J, 1 068 jours soit 2,9 ans, exigence respectée.",
+    "difficulte": 2,
+    "prerequis": [
+      "capacité d’une pile",
+      "puissance et durée"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

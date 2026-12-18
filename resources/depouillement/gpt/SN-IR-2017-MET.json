@@ -1,0 +1,686 @@
+[
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q34",
+    "page": 2,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Calculer l’énergie en joules d’un photon de 680 nm.",
+    "type": "calcul",
+    "notions": [
+      "énergie d’un photon"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "E = hc/λ"
+    ],
+    "grandeurs_unites": [
+      "J",
+      "nm"
+    ],
+    "reponse_corrige": "2,92 × 10⁻¹⁹ J.",
+    "difficulte": 1,
+    "prerequis": [
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q35",
+    "page": 2,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Vérifier l’équivalence annoncée en électronvolts.",
+    "type": "calcul",
+    "notions": [
+      "énergie d’un photon"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "1 eV = 1,60 × 10⁻¹⁹ J"
+    ],
+    "grandeurs_unites": [
+      "J",
+      "eV"
+    ],
+    "reponse_corrige": "1,82 eV.",
+    "difficulte": 1,
+    "prerequis": [
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q36",
+    "page": 3,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Justifier la création d’un courant avec ce photon.",
+    "type": "justification",
+    "notions": [
+      "énergie d’un photon",
+      "conversion photovoltaïque"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "E ≥ Eg"
+    ],
+    "grandeurs_unites": [
+      "eV"
+    ],
+    "reponse_corrige": "Silicium, Eg = 1,12 eV, énergie de 1,82 eV supérieure à Eg.",
+    "difficulte": 2,
+    "prerequis": [
+      "longueur d’onde",
+      "fonctionnement d’une cellule solaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q37",
+    "page": 3,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Vérifier la longueur d’onde limite de conduction du panneau.",
+    "type": "calcul",
+    "notions": [
+      "conversion photovoltaïque",
+      "énergie d’un photon"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "λmax = hc/Eg"
+    ],
+    "grandeurs_unites": [
+      "nm",
+      "eV"
+    ],
+    "reponse_corrige": "1 108 nm.",
+    "difficulte": 2,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "longueur d’onde"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q38",
+    "page": 3,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Identifier les rayonnements incapables de produire un courant.",
+    "type": "justification",
+    "notions": [
+      "ondes électromagnétiques",
+      "conversion photovoltaïque"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": "Infrarouges B et une partie des infrarouges A.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence et célérité",
+      "fonctionnement d’une cellule solaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q39",
+    "page": 3,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Relever la puissance nominale du E20-327 dans SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "conversion photovoltaïque",
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "W"
+    ],
+    "reponse_corrige": "327 W.",
+    "difficulte": 1,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q40",
+    "page": 3,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Relever le coefficient thermique et calculer la perte à 80 °C.",
+    "type": "calcul",
+    "notions": [
+      "conversion photovoltaïque",
+      "influence de la température"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔP/P = αΔT"
+    ],
+    "grandeurs_unites": [
+      "%/°C",
+      "%",
+      "°C"
+    ],
+    "reponse_corrige": "−0,38 %·°C⁻¹, −20,9 % ou +20,9 % accepté.",
+    "difficulte": 2,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "variation relative"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q41",
+    "page": 3,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Vérifier l’évolution du rendement initial de 20,4 % avec 20,9 % de perte.",
+    "type": "calcul",
+    "notions": [
+      "rendement",
+      "conversion photovoltaïque"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne d’action",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "η = η₀(1 − perte relative)"
+    ],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": "0,161 = 16,1 %.",
+    "difficulte": 1,
+    "prerequis": [
+      "puissances utile et absorbée",
+      "fonctionnement d’une cellule solaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 3,
+    "contexte": "Des panneaux photovoltaïques sur le toit d’un train alimentent les équipements de bord.",
+    "enonce_resume": "Proposer un critère d’amélioration de la production.",
+    "type": "justification",
+    "notions": [
+      "conversion photovoltaïque",
+      "influence de la température"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Faible gap, faible dérive thermique ou refroidissement.",
+    "difficulte": 2,
+    "prerequis": [
+      "fonctionnement d’une cellule solaire",
+      "variation relative"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q43",
+    "page": 4,
+    "contexte": "Un filtre numérique sélectionne le canal Wi-Fi de la supervision ferroviaire.",
+    "enonce_resume": "Écrire la relation de récurrence à partir des entrées et sorties retardées.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "yₙ = 0,23(xₙ − xₙ₋₂) − 0,72 yₙ₋₂"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "yₙ = 0,23(xₙ − xₙ₋₂) − 0,72 yₙ₋₂.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q44",
+    "page": 4,
+    "contexte": "Un filtre numérique sélectionne le canal Wi-Fi de la supervision ferroviaire.",
+    "enonce_resume": "Justifier la récursivité du filtre.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Présence de yₙ₋₂, filtre récursif.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q45",
+    "page": 4,
+    "contexte": "Un filtre numérique sélectionne le canal Wi-Fi de la supervision ferroviaire.",
+    "enonce_resume": "Établir la transmittance en z demandée.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "H(z) = Y(z)/X(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Y(z)/X(z) = 0,23(z² − 1)/(z² + 0,72).",
+    "difficulte": 3,
+    "prerequis": [
+      "équation de récurrence",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q46",
+    "page": 5,
+    "contexte": "Un filtre numérique sélectionne le canal Wi-Fi de la supervision ferroviaire.",
+    "enonce_resume": "Lire la bande normalisée à −3 dB et la fréquence centrale réduite.",
+    "type": "lecture_document",
+    "notions": [
+      "bande passante",
+      "fréquence de coupure"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "Δx = x₂ − x₁"
+    ],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": "Δx ≈ 0,11 et x₀ = 0,25.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquences limites",
+      "courbe de gain"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q47",
+    "page": 5,
+    "contexte": "Un filtre numérique sélectionne le canal Wi-Fi de la supervision ferroviaire.",
+    "enonce_resume": "Dimensionner l’échantillonnage pour une bande de 22 MHz.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "fₑ = BP/Δx"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "fₑ = 22 × 10⁶ / 0,1 = 220 MHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "période et fréquence",
+      "fréquences limites"
+    ],
+    "confiance": "moyenne",
+    "remarque": "La correction utilise 0,1 après 0,11 en Q46."
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q48",
+    "page": 5,
+    "contexte": "Un filtre numérique sélectionne le canal Wi-Fi de la supervision ferroviaire.",
+    "enonce_resume": "Calculer la fréquence de transposition vers le canal 7.",
+    "type": "calcul",
+    "notions": [
+      "transposition de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "f₁ = fp − x₀ fₑ"
+    ],
+    "grandeurs_unites": [
+      "GHz",
+      "MHz"
+    ],
+    "reponse_corrige": "2,387 GHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "oscillateur local"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q49",
+    "page": 5,
+    "contexte": "Un filtre numérique sélectionne le canal Wi-Fi de la supervision ferroviaire.",
+    "enonce_resume": "Différencier les rôles des deux fréquences de réglage.",
+    "type": "justification",
+    "notions": [
+      "transposition de fréquence",
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "fₑ sélectionne la bande passante, f₁ transpose la fréquence centrale.",
+    "difficulte": 2,
+    "prerequis": [
+      "oscillateur local",
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q50",
+    "page": 6,
+    "contexte": "Un relevé spectral permet de caractériser la liaison Wi-Fi du train.",
+    "enonce_resume": "Lire la fréquence centrale et identifier le canal dans SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "GHz"
+    ],
+    "reponse_corrige": "2,462 GHz, canal 11.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q51",
+    "page": 6,
+    "contexte": "Un relevé spectral permet de caractériser la liaison Wi-Fi du train.",
+    "enonce_resume": "Estimer la largeur occupée et vérifier la compatibilité Wi-Fi.",
+    "type": "justification",
+    "notions": [
+      "bande passante",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "17,5 MHz (15 à 20 MHz acceptés), compatible avec 22 MHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquences limites",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q52",
+    "page": 6,
+    "contexte": "Un relevé spectral permet de caractériser la liaison Wi-Fi du train.",
+    "enonce_resume": "Estimer le niveau des composantes dans la bande et juger la réception.",
+    "type": "justification",
+    "notions": [
+      "analyse spectrale",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm"
+    ],
+    "reponse_corrige": "Environ −60 dBm (−55 à −65 dBm), supérieur à −70 dBm, transmission possible.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q53",
+    "page": 8,
+    "contexte": "Un relevé spectral permet de caractériser la liaison Wi-Fi du train.",
+    "enonce_resume": "Vérifier la PIRE d’émission annoncée.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "P(dBm) = 10 log₁₀(P/1 mW)"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "dBm"
+    ],
+    "reponse_corrige": "20 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q54",
+    "page": 8,
+    "contexte": "Un relevé spectral permet de caractériser la liaison Wi-Fi du train.",
+    "enonce_resume": "Calculer les pertes en champ libre.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Lp = 20 log₁₀(d) + 20 log₁₀(f) − 147,5"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "m",
+      "Hz"
+    ],
+    "reponse_corrige": "74 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2017-MET",
+    "fichier_source": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q55",
+    "page": 8,
+    "contexte": "Un relevé spectral permet de caractériser la liaison Wi-Fi du train.",
+    "enonce_resume": "Isoler la perte supplémentaire imputable à l’environnement.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "A = PIRE + Gᵣ − Lp − Pᵣ"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBi",
+      "dBm"
+    ],
+    "reponse_corrige": "8,2 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

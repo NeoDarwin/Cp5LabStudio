@@ -1,6 +1,6 @@
 {
   "name": "cp5labstudio",
-  "version": "4.14.1",
+  "version": "4.15.0",
   "private": true,
   "scripts": {
     "test": "node tests/physics.test.cjs && node tests/lessons.test.cjs && node tests/session.test.cjs && node tests/sujets.test.cjs && node tests/render.test.cjs && node tests/gltf.test.cjs",

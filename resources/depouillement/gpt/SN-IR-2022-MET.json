@@ -1,0 +1,668 @@
+[
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q33",
+    "page": 26,
+    "contexte": "Un spot VIDAR2 commandé par bus DALI éclaire un poste de caisse.",
+    "enonce_resume": "Calculer le flux requis sur 30 m².",
+    "type": "calcul",
+    "notions": [
+      "éclairement lumineux"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "FL = E S"
+    ],
+    "grandeurs_unites": [
+      "lx",
+      "m²",
+      "lm"
+    ],
+    "reponse_corrige": "15 000 lm.",
+    "difficulte": 1,
+    "prerequis": [
+      "flux lumineux et surface"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q34",
+    "page": 26,
+    "contexte": "Un spot VIDAR2 commandé par bus DALI éclaire un poste de caisse.",
+    "enonce_resume": "Relever le flux maximal du modèle MB-O dans SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "éclairement lumineux"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "W",
+      "lm"
+    ],
+    "reponse_corrige": "180 W, 24 500 lm.",
+    "difficulte": 1,
+    "prerequis": [
+      "flux lumineux et surface"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q35",
+    "page": 26,
+    "contexte": "Un spot VIDAR2 commandé par bus DALI éclaire un poste de caisse.",
+    "enonce_resume": "Calculer le réglage pour l’éclairement conseillé.",
+    "type": "calcul",
+    "notions": [
+      "éclairement lumineux"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "REGC = 100 FL/FLmax"
+    ],
+    "grandeurs_unites": [
+      "%",
+      "lm"
+    ],
+    "reponse_corrige": "61 %.",
+    "difficulte": 1,
+    "prerequis": [
+      "flux lumineux et surface"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q36",
+    "page": 26,
+    "contexte": "Un spot VIDAR2 commandé par bus DALI éclaire un poste de caisse.",
+    "enonce_resume": "Déduire la consigne DALI de SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "courbe d’étalonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": "NC = 235.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture graphique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q37",
+    "page": 28,
+    "contexte": "Un spot VIDAR2 commandé par bus DALI éclaire un poste de caisse.",
+    "enonce_resume": "Décoder l’octet figure 5 et le convertir en décimal.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "11101101, valeur 237.",
+    "difficulte": 2,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q38",
+    "page": 28,
+    "contexte": "Un spot VIDAR2 commandé par bus DALI éclaire un poste de caisse.",
+    "enonce_resume": "Comparer la commande à la consigne calculée.",
+    "type": "justification",
+    "notions": [
+      "éclairement lumineux",
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "237 supérieur à 235, éclairement suffisant.",
+    "difficulte": 1,
+    "prerequis": [
+      "flux lumineux et surface",
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q39",
+    "page": 29,
+    "contexte": "Un filtre lisse les variations de luminosité ambiante mesurées.",
+    "enonce_resume": "Calculer la fréquence d’échantillonnage.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fₑ = 1/Tₑ"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "10 Hz.",
+    "difficulte": 1,
+    "prerequis": [
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q40",
+    "page": 29,
+    "contexte": "Un filtre lisse les variations de luminosité ambiante mesurées.",
+    "enonce_resume": "Justifier la récursivité du filtre.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif, dépendance aux sorties passées.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q41",
+    "page": 30,
+    "contexte": "Un filtre lisse les variations de luminosité ambiante mesurées.",
+    "enonce_resume": "Établir la transmittance du filtre.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "H(z) = Y(z)/X(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "H(z) = (0,02013z² + 0,04025z + 0,02013)/(z² − 1,56052z + 0,64102).",
+    "difficulte": 3,
+    "prerequis": [
+      "équation de récurrence",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q42",
+    "page": 30,
+    "contexte": "Un filtre lisse les variations de luminosité ambiante mesurées.",
+    "enonce_resume": "Interpréter la réponse impulsionnelle figure 8.",
+    "type": "justification",
+    "notions": [
+      "stabilité",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "yₙ tend vers 0, filtre stable.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse impulsionnelle",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q43",
+    "page": 30,
+    "contexte": "Un filtre lisse les variations de luminosité ambiante mesurées.",
+    "enonce_resume": "Tracer le gabarit sur DR-SP1 et vérifier la courbe.",
+    "type": "trace",
+    "notions": [
+      "nature d’un filtre",
+      "fréquence de coupure"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz",
+      "dB"
+    ],
+    "reponse_corrige": "−3 dB à 0,5 Hz et −20 dB à 2 Hz, courbe contenue dans le gabarit.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "courbe de gain"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q44",
+    "page": 30,
+    "contexte": "Un filtre lisse les variations de luminosité ambiante mesurées.",
+    "enonce_resume": "Construire le temps de réponse à 5 % sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "temps de réponse"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s",
+      "%"
+    ],
+    "reponse_corrige": "1,7 s.",
+    "difficulte": 2,
+    "prerequis": [
+      "régime permanent et bande à 5 %"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le corrigé cite DR-SP2, construction p. 14."
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q45",
+    "page": 30,
+    "contexte": "Un filtre lisse les variations de luminosité ambiante mesurées.",
+    "enonce_resume": "Vérifier l’adoucissement d’une variation brusque.",
+    "type": "justification",
+    "notions": [
+      "temps de réponse"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s",
+      "ms"
+    ],
+    "reponse_corrige": "1,7 s pour un minimum de 900 ms, front adouci.",
+    "difficulte": 1,
+    "prerequis": [
+      "régime permanent et bande à 5 %"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q46",
+    "page": 31,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Compléter la courbe des symboles sur DR-SP2.",
+    "type": "trace",
+    "notions": [
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "+1 +1 −1 −1 −1 +1 −1 −1 +1 −1 +1 +1.",
+    "difficulte": 1,
+    "prerequis": [
+      "transitions logiques"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q47",
+    "page": 32,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Compléter le tableau des phases successives.",
+    "type": "calcul",
+    "notions": [
+      "modulation de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "θₙ = θₙ₋₁ + aₙ₋₁ π/2"
+    ],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": "0, π/2, π, π/2, 0, −π/2, 0, −π/2, −π, −π/2, −π, −π/2, 0.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q48",
+    "page": 32,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Construire la courbe de phase du signal RF.",
+    "type": "trace",
+    "notions": [
+      "modulation de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": "Segments reliant les phases successives du tableau, p. 15.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q49",
+    "page": 32,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Qualifier la continuité de la phase.",
+    "type": "justification",
+    "notions": [
+      "modulation de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Aucune discontinuité.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q50",
+    "page": 32,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Mesurer le lobe principal par construction sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": "400 à 450 kHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q51",
+    "page": 32,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Calculer l’efficacité spectrale à 280 kbit/s.",
+    "type": "calcul",
+    "notions": [
+      "efficacité spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "η = D/BW"
+    ],
+    "grandeurs_unites": [
+      "kbit/s",
+      "kHz",
+      "bit/s/Hz"
+    ],
+    "reponse_corrige": "0,62 < η < 0,7.",
+    "difficulte": 2,
+    "prerequis": [
+      "débit et largeur de bande"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q52",
+    "page": 32,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Vérifier le critère d’étalement spectral.",
+    "type": "justification",
+    "notions": [
+      "efficacité spectrale",
+      "étalement de spectre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "FSK à phase continue, efficacité au moins égale à 0,62 et supérieure à 0,4.",
+    "difficulte": 1,
+    "prerequis": [
+      "débit et largeur de bande",
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q53",
+    "page": 34,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Lire l’écart entre porteuses successives figure 11.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "1,5 MHz = 1 500 kHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q54",
+    "page": 34,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Déterminer le numéro de la porteuse M1.",
+    "type": "calcul",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "k = (f − f₀)/Δf"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "17,048 proche de 17, formule nord-américaine 28,4.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2022-MET",
+    "fichier_source": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q55",
+    "page": 34,
+    "contexte": "Le PC commande par radio le contrôleur de segments des spots.",
+    "enonce_resume": "Identifier la version régionale du RM024 avec deux critères.",
+    "type": "justification",
+    "notions": [
+      "étalement de spectre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "Europe, espacement 1 500 kHz, numéro compatible, 43 sauts.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

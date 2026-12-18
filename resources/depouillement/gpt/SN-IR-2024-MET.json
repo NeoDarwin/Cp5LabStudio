@@ -1,0 +1,829 @@
+[
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q27",
+    "page": 3,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Lire la concentration à saturation pour la température mesurée.",
+    "type": "lecture_document",
+    "notions": [
+      "concentration en oxygène dissous",
+      "courbe d’étalonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "mg/L",
+      "°C"
+    ],
+    "reponse_corrige": "11 mg·L⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "taux de saturation",
+      "lecture graphique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q28",
+    "page": 3,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Calculer la concentration réelle en oxygène.",
+    "type": "calcul",
+    "notions": [
+      "concentration en oxygène dissous"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "C = Cr Cs/100"
+    ],
+    "grandeurs_unites": [
+      "mg/L",
+      "%"
+    ],
+    "reponse_corrige": "8,074 soit 8,1 mg·L⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "taux de saturation"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q29",
+    "page": 3,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Décoder le cinquième caractère sur DR-SP1 avec SP1 et la table ASCII.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "Lecture 1000110, mot 0110001, $31, caractère « 1 ».",
+    "difficulte": 2,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q30",
+    "page": 4,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Comparer la concentration des six caractères au calcul.",
+    "type": "justification",
+    "notions": [
+      "concentration en oxygène dissous",
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "mg/L"
+    ],
+    "reponse_corrige": "« +08,12 » correspond à 8,1, donnée correcte.",
+    "difficulte": 1,
+    "prerequis": [
+      "taux de saturation",
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q31",
+    "page": 4,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Mesurer la durée de trame.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "T = Ndiv × base de temps"
+    ],
+    "grandeurs_unites": [
+      "ms"
+    ],
+    "reponse_corrige": "290 ms.",
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q32",
+    "page": 4,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "En déduire la durée d’un bit.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Tb = Ttrame/N"
+    ],
+    "grandeurs_unites": [
+      "ms"
+    ],
+    "reponse_corrige": "340 bits, 0,852 soit 0,85 ms.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q33",
+    "page": 4,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Calculer le débit et vérifier la norme SDI-12.",
+    "type": "justification",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tb"
+    ],
+    "grandeurs_unites": [
+      "bit/s",
+      "Bd"
+    ],
+    "reponse_corrige": "1 176 soit 1 200 bit·s⁻¹, conforme aux 1 200 bauds.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q34",
+    "page": 5,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Choisir la catégorie minimale de câble transmettant le premier lobe.",
+    "type": "justification",
+    "notions": [
+      "bande passante",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Bande minimale 1 200 Hz, catégorie 3 suffisante.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquences limites",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "A",
+    "question": "Q35",
+    "page": 5,
+    "contexte": "Une station mesure l’oxygène dissous et transmet la concentration par SDI-12.",
+    "enonce_resume": "Conclure sur la transmission des mesures.",
+    "type": "justification",
+    "notions": [
+      "trame série",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit/s"
+    ],
+    "reponse_corrige": "Concentration correcte et 1 200 bit·s⁻¹ conformes.",
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q36",
+    "page": 6,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Calculer le pôle de T(z).",
+    "type": "calcul",
+    "notions": [
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "zp − 0,969 = 0"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "0,969.",
+    "difficulte": 1,
+    "prerequis": [
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q37",
+    "page": 6,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Justifier la stabilité.",
+    "type": "justification",
+    "notions": [
+      "stabilité",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Module inférieur à 1, stable.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse impulsionnelle",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q38",
+    "page": 7,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Identifier le filtre avec le diagramme de Bode.",
+    "type": "lecture_document",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bas, hautes fréquences atténuées.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q39",
+    "page": 7,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Lire la fréquence de coupure réduite.",
+    "type": "lecture_document",
+    "notions": [
+      "fréquence de coupure",
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "x = fc/fₑ"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "5 × 10⁻³.",
+    "difficulte": 1,
+    "prerequis": [
+      "courbe de gain",
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q40",
+    "page": 7,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "En déduire la coupure en hertz.",
+    "type": "calcul",
+    "notions": [
+      "fréquence de coupure",
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fc = x fₑ"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "mHz"
+    ],
+    "reponse_corrige": "2,5 mHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "courbe de gain",
+      "période et fréquence"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Unité conservée du corrigé."
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q41",
+    "page": 7,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Déduire la récurrence de la transmittance.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "T(z) = (0,0155z + 0,0155)/(z − 0,969)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "yₙ = 0,0155xₙ + 0,0155xₙ₋₁ + 0,969yₙ₋₁.",
+    "difficulte": 3,
+    "prerequis": [
+      "équation de récurrence",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q42",
+    "page": 7,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Justifier la récursivité.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif car yₙ dépend de yₙ₋₁.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q43",
+    "page": 7,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Tracer la structure avec les blocs proposés.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Somme des entrées actuelle et retardée pondérées par 0,0155 et retour retardé de gain 0,969 (p. 10).",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "B",
+    "question": "Q44",
+    "page": 7,
+    "contexte": "Le traitement numérique réduit les fluctuations des données du capteur.",
+    "enonce_resume": "Vérifier l’action du filtre sur la figure 7.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Les valeurs aléatoires éloignées de la moyenne sont supprimées.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q45",
+    "page": 8,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Calculer le temps cumulé d’émission sur une heure.",
+    "type": "calcul",
+    "notions": [
+      "rapport cyclique"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "tH = N tmessage"
+    ],
+    "grandeurs_unites": [
+      "ms",
+      "s"
+    ],
+    "reponse_corrige": "14,808 soit 14,8 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "fraction de temps actif"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q46",
+    "page": 8,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Déterminer le rapport cyclique.",
+    "type": "calcul",
+    "notions": [
+      "rapport cyclique"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "α = tH/3 600 s"
+    ],
+    "grandeurs_unites": [
+      "%",
+      "s"
+    ],
+    "reponse_corrige": "0,0041 = 0,41 %.",
+    "difficulte": 1,
+    "prerequis": [
+      "fraction de temps actif"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q47",
+    "page": 9,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Convertir la puissance émise sur DR-SP1.",
+    "type": "calcul",
+    "notions": [
+      "décibels",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PTX = 10 log₁₀(P/1 mW)"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "dBm"
+    ],
+    "reponse_corrige": "14 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q48",
+    "page": 9,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Vérifier la PIRE de la station.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PIRE = PTX + Ge − Le"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB",
+      "dBi"
+    ],
+    "reponse_corrige": "15 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q49",
+    "page": 9,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Calculer les pertes en espace libre et le niveau capté sur DR-SP1.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "FSL = 20 log₁₀(f) + 20 log₁₀(D) − 147,5",
+      "PR = PIRE − FSL"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBm",
+      "m",
+      "Hz"
+    ],
+    "reponse_corrige": "105 dB et −90 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q50",
+    "page": 9,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Relever pertes de connectique, gain et sensibilité de réception.",
+    "type": "lecture_document",
+    "notions": [
+      "gain d’antenne",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB",
+      "dBi",
+      "dBm"
+    ],
+    "reponse_corrige": "3 dB, 4 dBi, −140 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q51",
+    "page": 9,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Déterminer le niveau en entrée du récepteur.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PRX = PIRE − FSL − Pc + GA"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "−89 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q52",
+    "page": 9,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Calculer la marge du diagramme de puissance.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "M = PRX − S"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBm"
+    ],
+    "reponse_corrige": "51 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Unité du corrigé conservée pour cette différence de niveaux."
+  },
+  {
+    "sujet": "SN-IR-2024-MET",
+    "fichier_source": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+    "partie": "C",
+    "question": "Q53",
+    "page": 9,
+    "contexte": "Les stations de mesure envoient les données au réseau LoRa.",
+    "enonce_resume": "Valider la transmission selon le rapport cyclique et le maillage.",
+    "type": "justification",
+    "notions": [
+      "rapport cyclique",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "%",
+      "km",
+      "dB"
+    ],
+    "reponse_corrige": "0,41 % < 1 %, marge +51 dBm, communication possible à 5 km en champ libre.",
+    "difficulte": 2,
+    "prerequis": [
+      "fraction de temps actif",
+      "addition des gains et pertes"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Marge en dBm dans le corrigé."
+  }
+]

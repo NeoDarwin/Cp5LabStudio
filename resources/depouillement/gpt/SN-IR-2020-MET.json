@@ -1,0 +1,764 @@
+[
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q35",
+    "page": 14,
+    "contexte": "La borne maître communique avec plusieurs bornes de recharge par liaison série.",
+    "enonce_resume": "Expliquer l’inadéquation de la RS232.",
+    "type": "justification",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Un seul émetteur et un seul récepteur par ligne.",
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q36",
+    "page": 16,
+    "contexte": "La borne maître communique avec plusieurs bornes de recharge par liaison série.",
+    "enonce_resume": "Tracer la tension RS485 sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "transmission différentielle"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "VRS485 = Data+ − Data−"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "µs"
+    ],
+    "reponse_corrige": "Niveaux successifs +5, −5, +5, −5 et +5 V (p. 14).",
+    "difficulte": 1,
+    "prerequis": [
+      "différence de potentiels"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q37",
+    "page": 16,
+    "contexte": "La borne maître communique avec plusieurs bornes de recharge par liaison série.",
+    "enonce_resume": "Expliquer l’immunité accrue aux parasites.",
+    "type": "justification",
+    "notions": [
+      "transmission différentielle",
+      "compatibilité électromagnétique"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "La soustraction élimine le bruit commun aux deux lignes.",
+    "difficulte": 2,
+    "prerequis": [
+      "différence de potentiels",
+      "rayonnement parasite"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q38",
+    "page": 16,
+    "contexte": "La borne maître communique avec plusieurs bornes de recharge par liaison série.",
+    "enonce_resume": "Déduire le débit de la figure 2.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tb"
+    ],
+    "grandeurs_unites": [
+      "µs",
+      "kbit/s"
+    ],
+    "reponse_corrige": "Tb = 50 µs, D = 20 kbps.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q39",
+    "page": 16,
+    "contexte": "La borne maître communique avec plusieurs bornes de recharge par liaison série.",
+    "enonce_resume": "Vérifier la faisabilité à 100 m et 19 200 bit/s.",
+    "type": "justification",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m",
+      "kbit/s"
+    ],
+    "reponse_corrige": "1 Mbps possible à 100 m, supérieur à 19,2 kbps.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q40",
+    "page": 18,
+    "contexte": "Une liaison Zigbee est étudiée pour le réseau de recharge.",
+    "enonce_resume": "Calculer les pertes à 50 m.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 32,4 + 20 log₁₀(f) + 20 log₁₀(d)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "MHz",
+      "km"
+    ],
+    "reponse_corrige": "74 dB.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q41",
+    "page": 18,
+    "contexte": "Une liaison Zigbee est étudiée pour le réseau de recharge.",
+    "enonce_resume": "Évaluer la réception à 50 m en intégrant les pertes aux deux extrémités.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Pr = Pe − A − Le − Lr"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "−80 dBm > −86 dBm, communication possible.",
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 18,
+    "contexte": "Une liaison Zigbee est étudiée pour le réseau de recharge.",
+    "enonce_resume": "Calculer la portée maximale en espace libre.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 32,4 + 20 log₁₀(fMHz) + 20 log₁₀(dkm)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "m"
+    ],
+    "reponse_corrige": "80 dB, 0,100 km = 100 m.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 18,
+    "contexte": "Une liaison Zigbee est étudiée pour le réseau de recharge.",
+    "enonce_resume": "Estimer les erreurs maximales à 200 kbit/s.",
+    "type": "calcul",
+    "notions": [
+      "taux d’erreur binaire",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "n/s = D × TEB"
+    ],
+    "grandeurs_unites": [
+      "bit/s"
+    ],
+    "reponse_corrige": "20 bits erronés par seconde.",
+    "difficulte": 1,
+    "prerequis": [
+      "proportions",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q44",
+    "page": 18,
+    "contexte": "Une liaison Zigbee est étudiée pour le réseau de recharge.",
+    "enonce_resume": "Lire le bruit maximal admissible à −84 dBm figure 4.",
+    "type": "lecture_document",
+    "notions": [
+      "rapport signal sur bruit",
+      "taux d’erreur binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "SNR = S − B"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBm"
+    ],
+    "reponse_corrige": "BER = 10⁻⁴, SNR ≈ 0 dB, B = −84 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "niveaux de puissance",
+      "proportions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q45",
+    "page": 18,
+    "contexte": "Une liaison Zigbee est étudiée pour le réseau de recharge.",
+    "enonce_resume": "Comparer la robustesse de Zigbee au Wi-Fi et au Bluetooth.",
+    "type": "justification",
+    "notions": [
+      "rapport signal sur bruit",
+      "taux d’erreur binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "SNR plus faible à TEB égal ou TEB plus faible à SNR égal.",
+    "difficulte": 2,
+    "prerequis": [
+      "niveaux de puissance",
+      "proportions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q46",
+    "page": 20,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Vérifier le rapport du diviseur.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "u₂ = u₁ R₂/(R₁ + R₂)"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "u₂ = 0,618 u₁.",
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q47",
+    "page": 20,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Lire l’amplitude du réseau figure 5.",
+    "type": "lecture_document",
+    "notions": [
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "+320 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q48",
+    "page": 20,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Calculer les extrêmes de la tension décalée.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension",
+      "décalage de tension"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "u₃ = 2,5 + 6,18 × 10⁻³ uborne"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "0,52 V et 4,5 V.",
+    "difficulte": 2,
+    "prerequis": [
+      "résistances en série",
+      "soustraction de tensions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q49",
+    "page": 21,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Identifier le filtre et expliquer son rôle avant conversion.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "critère de Shannon"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bas anti-repliement.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence",
+      "fréquence maximale du signal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 21,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Lire le gain à 50 Hz et vérifier la plage du CAN.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB",
+      "V",
+      "Hz"
+    ],
+    "reponse_corrige": "0 dB, 0,52 à 4,5 V compatibles avec 0 à 5 V.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 22,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Calculer le quantum pour l’entrée 0 à 5 V.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "q = ΔU/2ⁿ"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "mV"
+    ],
+    "reponse_corrige": "1,2 mV.",
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le corrigé exprime le résultat en mV et la question demande des volts."
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 22,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Déterminer les bits requis pour détecter 1 V sur la borne et valider le CAN.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "2ⁿ ≥ ΔU/δU"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "bit"
+    ],
+    "reponse_corrige": "650 niveaux, 10 bits minimum, 12 bits suffisants.",
+    "difficulte": 2,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q53",
+    "page": 22,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Encadrer l’échantillonnage selon la coupure, Shannon et le temps de conversion.",
+    "type": "justification",
+    "notions": [
+      "critère de Shannon",
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "2fc ≤ fₑ ≤ 1/Tc"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "kHz",
+      "µs"
+    ],
+    "reponse_corrige": "600 Hz à 100 kHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence maximale du signal",
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q54",
+    "page": 22,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Justifier la récursivité du filtre numérique.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif, utilisation de sorties antérieures.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q55",
+    "page": 22,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Construire le schéma par sommes, gains et retards.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "sₙ = a₀eₙ + a₂eₙ₋₂ + b₁sₙ₋₁ + b₂sₙ₋₂"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Deux branches directes a₀ et a₂ et deux retours b₁ et b₂, schéma p. 12.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 23,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Établir la fonction de transfert en z.",
+    "type": "calcul",
+    "notions": [
+      "transformée en z",
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "H(z) = S(z)/E(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "H(z) = (a₀z² + a₂)/(z² − b₁z − b₂).",
+    "difficulte": 3,
+    "prerequis": [
+      "retard unitaire",
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q57",
+    "page": 23,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Identifier le filtre.",
+    "type": "lecture_document",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bande, basses et hautes fréquences atténuées.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q58",
+    "page": 23,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Calculer la fréquence de résonance.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage",
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "f₀ = (f₀/fₑ) fₑ"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "f₀/fₑ = 0,05, f₀ = 50 Hz.",
+    "difficulte": 1,
+    "prerequis": [
+      "période et fréquence",
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-MET",
+    "fichier_source": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q59",
+    "page": 23,
+    "contexte": "La borne adapte et numérise la tension du réseau pour en contrôler le fondamental.",
+    "enonce_resume": "Vérifier la sélection du fondamental.",
+    "type": "justification",
+    "notions": [
+      "harmoniques",
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Fréquence centrale égale au fondamental de 50 Hz.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence fondamentale",
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

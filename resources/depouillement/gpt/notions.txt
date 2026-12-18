@@ -1,0 +1,108 @@
+adaptation d’impédance
+amplification
+analyse spectrale
+antenne quart d’onde
+association de résistances
+atténuation
+autonomie énergétique
+bande passante
+bilan de liaison
+brouillage de données
+capteur de distance
+capteur de gaz
+capteur de pression
+capteur d’image
+capteur inductif
+champ de vision
+champ électrique
+charge d’un condensateur
+codage binaire signé
+codage en ligne
+colorimétrie
+compatibilité électromagnétique
+concentration en oxygène dissous
+constante de temps RC
+conversion analogique-numérique
+conversion numérique-analogique
+conversion photovoltaïque
+correcteur proportionnel intégral
+courbe d’étalonnage
+critère de Shannon
+diagramme de rayonnement
+diviseur de tension
+débit binaire
+débit volumique
+décalage de tension
+décibels
+déphasage
+détection de seuil
+efficacité spectrale
+facteur de qualité
+fibre optique
+filtrage optique
+filtre numérique récursif
+filtre à réponse impulsionnelle finie
+fréquence de coupure
+gain d’antenne
+géolocalisation par satellite
+harmoniques
+humidité relative
+incertitude de mesure
+inductance
+influence de la température
+intégrateur numérique
+localisation par RSSI
+loi de Wien
+loi des mailles
+loi d’Ohm
+luminance
+mesures électriques
+modulation OFDM
+modulation de fréquence
+modulation de phase
+modulation d’amplitude en quadrature
+nature d’un filtre
+ondes acoustiques
+ondes électromagnétiques
+oscilloscope
+performances d’un asservissement
+pertes en espace libre
+photorésistance
+pont de Wheatstone
+portée en visibilité directe
+puissance électrique
+période et fréquence
+rapidité de modulation
+rapport cyclique
+rapport signal sur bruit
+rendement
+repliement spectral
+réflexion sur une ligne
+réponse impulsionnelle
+réponse indicielle du premier ordre
+résolution angulaire
+résonance LC
+sensibilité du récepteur
+sensibilité d’un capteur
+signal sinusoïdal
+sonde de température
+sous-échantillonnage vidéo
+stabilité
+taux d’erreur binaire
+temps de propagation
+temps de réponse
+tolérance
+trame série
+transformée en z
+transmission différentielle
+transposition de fréquence
+valence
+valeur efficace
+valeur moyenne
+échantillonnage
+éclairement lumineux
+énergie d’un photon
+énergie thermique
+énergie électrique
+étalement de spectre
+étendue de mesure

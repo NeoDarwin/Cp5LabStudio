@@ -1,0 +1,933 @@
+[
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q23",
+    "page": 11,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Qualifier la forme du signal délivré.",
+    "type": "lecture_document",
+    "notions": [
+      "signal sinusoïdal"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Sinusoïdal pur.",
+    "difficulte": 1,
+    "prerequis": [
+      "amplitude et période"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q24",
+    "page": 11,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Mesurer l’amplitude et déduire la valeur efficace.",
+    "type": "calcul",
+    "notions": [
+      "valeur efficace",
+      "signal sinusoïdal"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "U = Û/√2"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "2 V et 1,41 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension alternative",
+      "amplitude et période"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q25",
+    "page": 11,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Lire la période puis vérifier la fréquence du générateur.",
+    "type": "calcul",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "f = 1/T"
+    ],
+    "grandeurs_unites": [
+      "ns",
+      "MHz"
+    ],
+    "reponse_corrige": "1,10 ns, 909 MHz, conforme à la plage 9 kHz à 4 000 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q26",
+    "page": 11,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Indiquer le taux de distorsion.",
+    "type": "justification",
+    "notions": [
+      "harmoniques"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": "Nul.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence fondamentale"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q27",
+    "page": 11,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Tracer le spectre d’amplitude sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "analyse spectrale",
+      "signal sinusoïdal"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz",
+      "V"
+    ],
+    "reponse_corrige": "Raie de 2 V à 909 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "amplitude et période"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q28",
+    "page": 11,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Calculer le quantum du CNA.",
+    "type": "calcul",
+    "notions": [
+      "conversion numérique-analogique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "q = ΔU/(2ⁿ − 1)"
+    ],
+    "grandeurs_unites": [
+      "mV"
+    ],
+    "reponse_corrige": "0,88 mV.",
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q29",
+    "page": 11,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Déterminer le code entier pour 0,90 V.",
+    "type": "calcul",
+    "notions": [
+      "conversion numérique-analogique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "N ≈ U/q"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "N ≈ 1 023.",
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q30",
+    "page": 12,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Exprimer avec unités la puissance fournie à l’atténuateur.",
+    "type": "calcul",
+    "notions": [
+      "puissance électrique",
+      "valeur efficace"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "P = U²/R"
+    ],
+    "grandeurs_unites": [
+      "W",
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": "PE(W) = U²(V²)/RE(Ω).",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant",
+      "tension alternative"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q31",
+    "page": 13,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Calculer cette puissance en mW.",
+    "type": "calcul",
+    "notions": [
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "P = U²/R"
+    ],
+    "grandeurs_unites": [
+      "mW"
+    ],
+    "reponse_corrige": "40 mW.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q32",
+    "page": 13,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Lire la commande pour 10 dB d’atténuation.",
+    "type": "lecture_document",
+    "notions": [
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "dB"
+    ],
+    "reponse_corrige": "0,9 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q33",
+    "page": 13,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Déduire le niveau de sortie pour 16 dBm en entrée.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Ps = Pe − A"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "6 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q34",
+    "page": 13,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Convertir ce niveau en mW.",
+    "type": "calcul",
+    "notions": [
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "P(mW) = 10^(PdBm/10)"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "dBm"
+    ],
+    "reponse_corrige": "4,0 mW.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "A",
+    "question": "Q35",
+    "page": 13,
+    "contexte": "Un générateur APSIN et un atténuateur alimentent les antennes des enceintes expérimentales.",
+    "enonce_resume": "Vérifier la puissance maximale admise.",
+    "type": "justification",
+    "notions": [
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "W"
+    ],
+    "reponse_corrige": "Inférieure à 1 W.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q36",
+    "page": 14,
+    "contexte": "Une antenne rayonne vers le fond de chaque enceinte.",
+    "enonce_resume": "Nommer la bande de l’antenne avec SP2 et SP3.",
+    "type": "lecture_document",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Micro-ondes.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q37",
+    "page": 14,
+    "contexte": "Une antenne rayonne vers le fond de chaque enceinte.",
+    "enonce_resume": "Relever impédance et gain isotrope dans SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "gain d’antenne",
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Ω",
+      "dBi"
+    ],
+    "reponse_corrige": "50 Ω et 7 dBi.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique",
+      "impédance caractéristique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q38",
+    "page": 14,
+    "contexte": "Une antenne rayonne vers le fond de chaque enceinte.",
+    "enonce_resume": "Calculer la PIRE avec le réglage de la figure 7.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PIRE = Ps + Gi"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dBi"
+    ],
+    "reponse_corrige": "30 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "B",
+    "question": "Q39",
+    "page": 14,
+    "contexte": "Une antenne rayonne vers le fond de chaque enceinte.",
+    "enonce_resume": "Vérifier le champ efficace à un mètre.",
+    "type": "calcul",
+    "notions": [
+      "champ électrique",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "E = √(30 PIRE)/d"
+    ],
+    "grandeurs_unites": [
+      "W",
+      "m",
+      "V/m"
+    ],
+    "reponse_corrige": "PIRE = 1 W, 5,48 V/m < 20 V/m, conforme.",
+    "difficulte": 2,
+    "prerequis": [
+      "densité de puissance",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q40",
+    "page": 15,
+    "contexte": "Un capteur infrarouge transmet l’identification de l’enceinte occupée par le rat.",
+    "enonce_resume": "Exprimer la tension de sortie du pont.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "Vs = VIR R₂/(R₁ + R₂)"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": "Vs = VIR R₂/(R₁ + R₂).",
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q41",
+    "page": 15,
+    "contexte": "Un capteur infrarouge transmet l’identification de l’enceinte occupée par le rat.",
+    "enonce_resume": "Vérifier la compatibilité avec le microcontrôleur.",
+    "type": "justification",
+    "notions": [
+      "diviseur de tension"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "2,96 V < 3,3 V, conforme.",
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q42",
+    "page": 16,
+    "contexte": "Un capteur infrarouge transmet l’identification de l’enceinte occupée par le rat.",
+    "enonce_resume": "Lire la durée d’un bit figure 9.",
+    "type": "lecture_document",
+    "notions": [
+      "débit binaire",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µs"
+    ],
+    "reponse_corrige": "100 µs.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q43",
+    "page": 16,
+    "contexte": "Un capteur infrarouge transmet l’identification de l’enceinte occupée par le rat.",
+    "enonce_resume": "Déduire le débit.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tb"
+    ],
+    "grandeurs_unites": [
+      "kbit/s"
+    ],
+    "reponse_corrige": "10 kbps.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q44",
+    "page": 16,
+    "contexte": "Un capteur infrarouge transmet l’identification de l’enceinte occupée par le rat.",
+    "enonce_resume": "Compléter la séquence et l’écrire en hexadécimal.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": "01000010, 0x42.",
+    "difficulte": 2,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "C",
+    "question": "Q45",
+    "page": 16,
+    "contexte": "Un capteur infrarouge transmet l’identification de l’enceinte occupée par le rat.",
+    "enonce_resume": "Identifier l’enceinte avec le code ASCII PP3.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "66, caractère B, enceinte B.",
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q46",
+    "page": 17,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Rappeler les limites du visible.",
+    "type": "justification",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": "380 à 780 nm.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q47",
+    "page": 17,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Déterminer la longueur d’onde émise à la température corporelle.",
+    "type": "calcul",
+    "notions": [
+      "loi de Wien"
+    ],
+    "savoirs_referentiel": [
+      "Interaction du système avec son environnement"
+    ],
+    "competences": [],
+    "formules": [
+      "λmax = 2,9 × 10⁻³/T"
+    ],
+    "grandeurs_unites": [
+      "K",
+      "nm",
+      "µm"
+    ],
+    "reponse_corrige": "310,15 K, « 935 nm = 9,35 µm ».",
+    "difficulte": 2,
+    "prerequis": [
+      "température absolue"
+    ],
+    "confiance": "basse",
+    "remarque": "Équivalence incohérente imprimée p. 13."
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q48",
+    "page": 17,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Classer le rayonnement émis.",
+    "type": "justification",
+    "notions": [
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Infrarouges.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q49",
+    "page": 17,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Choisir le filtre de la figure 10.",
+    "type": "lecture_document",
+    "notions": [
+      "filtrage optique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "« filtre 4 ou le filtre2 µm » pour écarter le visible.",
+    "difficulte": 2,
+    "prerequis": [
+      "transmission spectrale"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Désignation ambiguë dans le corrigé."
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q50",
+    "page": 18,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Calculer la hauteur de pose pour le réglage choisi.",
+    "type": "calcul",
+    "notions": [
+      "champ de vision"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "h = L/(2 tan(α/2))"
+    ],
+    "grandeurs_unites": [
+      "cm",
+      "°"
+    ],
+    "reponse_corrige": "77,3 cm.",
+    "difficulte": 2,
+    "prerequis": [
+      "trigonométrie"
+    ],
+    "confiance": "basse",
+    "remarque": "Le corrigé mentionne 14,5° puis tan(15,5°)."
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q51",
+    "page": 18,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Calculer le nombre de pixels avec SP4.",
+    "type": "calcul",
+    "notions": [
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "N = Nx Ny"
+    ],
+    "grandeurs_unites": [
+      "pixel"
+    ],
+    "reponse_corrige": "382 × 288 = 110 016 pixels.",
+    "difficulte": 1,
+    "prerequis": [
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q52",
+    "page": 18,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Calculer la surface couverte en m².",
+    "type": "calcul",
+    "notions": [
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "S = N Spixel"
+    ],
+    "grandeurs_unites": [
+      "mm²",
+      "m²"
+    ],
+    "reponse_corrige": "0,147 m².",
+    "difficulte": 1,
+    "prerequis": [
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2020-NC",
+    "fichier_source": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+    "partie": "D",
+    "question": "Q53",
+    "page": 18,
+    "contexte": "La caméra infrarouge doit distinguer le rat et couvrir le fond de l’enceinte.",
+    "enonce_resume": "Valider la caméra selon le détail et le champ couverts.",
+    "type": "justification",
+    "notions": [
+      "capteur d’image",
+      "champ de vision"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "mm²",
+      "m²"
+    ],
+    "reponse_corrige": "1,34 mm² par pixel permet de distinguer la queue, mais 0,147 m² < 0,16 m², caméra inadaptée.",
+    "difficulte": 2,
+    "prerequis": [
+      "matrice de photosites",
+      "trigonométrie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

@@ -1,0 +1,1059 @@
+[
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q47",
+    "page": 2,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Calculer le périmètre d’une spire rectangulaire de 2,0 m sur 1,0 m.",
+    "type": "calcul",
+    "notions": [
+      "capteur inductif"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "P = 2(L + ℓ)"
+    ],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "géométrie de la boucle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q48",
+    "page": 3,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Justifier le choix de trois spires selon la figure 12.",
+    "type": "justification",
+    "notions": [
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q49",
+    "page": 3,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Estimer L en l’absence de véhicule.",
+    "type": "calcul",
+    "notions": [
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "L = P(N² + N)"
+    ],
+    "grandeurs_unites": [
+      "µH",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q50",
+    "page": 4,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Mesurer T sur l’oscillogramme de la figure 13.",
+    "type": "lecture_document",
+    "notions": [
+      "période et fréquence",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µs"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q51",
+    "page": 4,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Calculer la fréquence expérimentale et préciser son unité.",
+    "type": "calcul",
+    "notions": [
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "f = 1/T"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q52",
+    "page": 4,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Calculer la fréquence pour 72,00 µH et 100 nF et la confronter à la mesure.",
+    "type": "calcul",
+    "notions": [
+      "résonance LC",
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "f = 1/(2π√(LᵦC))"
+    ],
+    "grandeurs_unites": [
+      "µH",
+      "nF",
+      "Hz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence propre",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q53",
+    "page": 4,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Identifier le paramètre du signal affecté par le stationnement.",
+    "type": "justification",
+    "notions": [
+      "résonance LC",
+      "capteur inductif"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence propre",
+      "géométrie de la boucle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q54",
+    "page": 4,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Expliquer le sens de cette variation quand l’inductance diminue.",
+    "type": "justification",
+    "notions": [
+      "résonance LC",
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "f ∝ 1/√L"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "H"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence propre",
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q55",
+    "page": 5,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Repérer le véhicule indétectable à 0,05 % sur la figure 14.",
+    "type": "lecture_document",
+    "notions": [
+      "capteur inductif",
+      "sensibilité d’un capteur"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "géométrie de la boucle",
+      "variation de la grandeur mesurée"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q56",
+    "page": 5,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Calculer la variation absolue d’inductance à 0,05 %.",
+    "type": "calcul",
+    "notions": [
+      "inductance",
+      "sensibilité d’un capteur"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "δL = Lᵦ × s/100 (s en %)"
+    ],
+    "grandeurs_unites": [
+      "µH",
+      "%"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "lecture de tableau",
+      "variation de la grandeur mesurée"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q57",
+    "page": 5,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Donner l’inductance en présence du véhicule avec quatre chiffres significatifs.",
+    "type": "calcul",
+    "notions": [
+      "inductance"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "Lₒcc = Lᵦ − δL"
+    ],
+    "grandeurs_unites": [
+      "µH"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de tableau"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q58",
+    "page": 5,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Déduire la fréquence maximale à accepter.",
+    "type": "calcul",
+    "notions": [
+      "résonance LC"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "fₘₐₓ = 1/(2π√(Lₒcc C))"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "H",
+      "F"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence propre"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q59",
+    "page": 5,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Relever les plages d’inductance et de fréquence figure 15.",
+    "type": "lecture_document",
+    "notions": [
+      "inductance",
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µH",
+      "kHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de tableau",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "3",
+    "question": "Q60",
+    "page": 5,
+    "contexte": "Une borne d’arrêt-minute détecte le stationnement par boucle inductive.",
+    "enonce_resume": "Valider le détecteur pour les inductances et fréquences obtenues.",
+    "type": "justification",
+    "notions": [
+      "capteur inductif",
+      "résonance LC"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "µH",
+      "kHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "géométrie de la boucle",
+      "fréquence propre"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q61",
+    "page": 6,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Convertir les 25 mW émis en dBm et reporter l’arrondi entier sur le DR-Ph 1.",
+    "type": "calcul",
+    "notions": [
+      "décibels",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Pₑ(dBm) = 10 log₁₀(Pₑ/1 mW)"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "dBm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q62",
+    "page": 6,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Relever le gain d’émission figure 16 et le reporter sur le DR-Ph 1.",
+    "type": "lecture_document",
+    "notions": [
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q63",
+    "page": 6,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Vérifier la PIRE annoncée de 16 dBm.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PIRE = Pₑ + Gₑ"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q64",
+    "page": 7,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Construire l’ouverture à −3 dB du lobe droit sur le DR-Ph 2.",
+    "type": "trace",
+    "notions": [
+      "diagramme de rayonnement",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "coordonnées polaires",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q65",
+    "page": 7,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Relier l’intérêt d’une large ouverture à l’implantation des passerelles.",
+    "type": "justification",
+    "notions": [
+      "diagramme de rayonnement"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "coordonnées polaires"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q66",
+    "page": 7,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Justifier une impédance caractéristique de 50 Ω pour le câble d’antenne.",
+    "type": "justification",
+    "notions": [
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "impédance caractéristique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q67",
+    "page": 7,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Vérifier la compatibilité de la bande de réception avec l’émission à 868 MHz.",
+    "type": "justification",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q68",
+    "page": 7,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Reporter le gain de réception de la figure 17 sur le DR-Ph 1.",
+    "type": "lecture_document",
+    "notions": [
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q69",
+    "page": 7,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Déterminer graphiquement la sensibilité à 293 bit/s sur le DR-Ph 3.",
+    "type": "trace",
+    "notions": [
+      "sensibilité du récepteur",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBm",
+      "bit/s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "seuil de réception",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q70",
+    "page": 7,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Calculer le niveau requis avec 30 dB de marge et compléter le DR-Ph 1.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "sensibilité du récepteur"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Pᵣ = S + M"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "seuil de réception"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q71",
+    "page": 8,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Vérifier le maximum de 131 dB de pertes.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Att = PIRE + Gᵣ − Pᵣ"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "dBm",
+      "dBi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "4",
+    "question": "Q72",
+    "page": 8,
+    "contexte": "Les bornes urbaines émettent vers plusieurs passerelles LoRa-IP à une distance pouvant atteindre 1 km.",
+    "enonce_resume": "Comparer la portée urbaine maximale à l’exigence de 1 000 m.",
+    "type": "calcul",
+    "notions": [
+      "atténuation",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "A = 40 log₁₀(d) + 4"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q73",
+    "page": 9,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Reporter la fréquence centrale du spectre sur le DR-Ph 4.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q74",
+    "page": 9,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Mesurer et annoter la largeur du spectre sur le DR-Ph 4.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "BW = fₘₐₓ − fₘᵢₙ"
+    ],
+    "grandeurs_unites": [
+      "kHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q75",
+    "page": 9,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Mesurer la durée de la rampe d’un chirp figure 18.",
+    "type": "lecture_document",
+    "notions": [
+      "étalement de spectre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "ms"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q76",
+    "page": 10,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Calculer la durée d’un symbole d’après la figure 19.",
+    "type": "calcul",
+    "notions": [
+      "étalement de spectre",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Tₛ = 2^SF/BW"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un symbole",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q77",
+    "page": 10,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Vérifier que l’écart relatif entre mesure et théorie reste sous 5 %.",
+    "type": "calcul",
+    "notions": [
+      "étalement de spectre",
+      "tolérance"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Mesures et incertitudes"
+    ],
+    "competences": [],
+    "formules": [
+      "ε = 100 abs(Tchirp − Tₛ)/Tₛ"
+    ],
+    "grandeurs_unites": [
+      "ms",
+      "%"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un symbole",
+      "écart relatif"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q78",
+    "page": 10,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Déterminer le nombre de symboles possibles pour le facteur d’étalement donné.",
+    "type": "calcul",
+    "notions": [
+      "valence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "M = 2^SF"
+    ],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "codage binaire"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q79",
+    "page": 10,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Calculer le débit binaire avec le rapport de codage de la figure 19.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "étalement de spectre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = SF × BW × CR / 2^SF"
+    ],
+    "grandeurs_unites": [
+      "bit/s",
+      "Hz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-ER-2025-MET",
+    "fichier_source": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+    "partie": "5",
+    "question": "Q80",
+    "page": 10,
+    "contexte": "La liaison LoRa des bornes utilise une modulation à étalement de spectre.",
+    "enonce_resume": "Confronter le débit à la documentation et à l’objectif de 293 bit/s.",
+    "type": "justification",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit/s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  }
+]

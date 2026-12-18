@@ -1,0 +1,856 @@
+[
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q46",
+    "page": 2,
+    "contexte": "Deux navires doivent recevoir les informations AIS malgré la courbure terrestre.",
+    "enonce_resume": "Calculer la distance à l’horizon pour une antenne à 10 m.",
+    "type": "calcul",
+    "notions": [
+      "portée en visibilité directe"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "D₁ ≈ √(2RT h₁)"
+    ],
+    "grandeurs_unites": [
+      "km",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "géométrie de l’horizon"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q47",
+    "page": 3,
+    "contexte": "Deux navires doivent recevoir les informations AIS malgré la courbure terrestre.",
+    "enonce_resume": "Calculer la distance maximale de visibilité mutuelle.",
+    "type": "calcul",
+    "notions": [
+      "portée en visibilité directe"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "D = D₁ + D₂"
+    ],
+    "grandeurs_unites": [
+      "km"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "géométrie de l’horizon"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q48",
+    "page": 3,
+    "contexte": "Deux navires doivent recevoir les informations AIS malgré la courbure terrestre.",
+    "enonce_resume": "Convertir la portée en milles marins.",
+    "type": "calcul",
+    "notions": [
+      "portée en visibilité directe"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "1 mille marin = 1 852 m"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "nmi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "géométrie de l’horizon"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q49",
+    "page": 3,
+    "contexte": "Deux navires doivent recevoir les informations AIS malgré la courbure terrestre.",
+    "enonce_resume": "Vérifier la réception des informations dans le rayon requis de dix milles.",
+    "type": "justification",
+    "notions": [
+      "portée en visibilité directe"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nmi"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "géométrie de l’horizon"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "A",
+    "question": "Q50",
+    "page": 3,
+    "contexte": "Deux navires doivent recevoir les informations AIS malgré la courbure terrestre.",
+    "enonce_resume": "Expliquer le problème de repérage posé par une vedette sans mât.",
+    "type": "justification",
+    "notions": [
+      "portée en visibilité directe"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "géométrie de l’horizon"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 4,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Identifier la nature du filtre amplificateur.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Construire graphiquement f₀, G₀, les deux coupures et la bande sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "fréquence de coupure",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "B = fc₂ − fc₁"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "courbe de gain",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q53",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Comparer les produits R₁C₁ et R₂C₂.",
+    "type": "calcul",
+    "notions": [
+      "constante de temps RC"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "τ = RC"
+    ],
+    "grandeurs_unites": [
+      "Ω",
+      "F",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "résistance et capacité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q54",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Calculer le transfert à la fréquence propre avec une éventuelle approximation.",
+    "type": "calcul",
+    "notions": [
+      "amplification",
+      "constante de temps RC"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "T₀ = −R₂C₁/(R₁C₁ + R₂C₂)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "gain en tension",
+      "résistance et capacité"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q55",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Confronter le gain lu au résultat théorique.",
+    "type": "justification",
+    "notions": [
+      "amplification",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "G₀ = 20 log₁₀(abs(T₀))"
+    ],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "gain en tension",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q56",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Relever le déphasage à f₀.",
+    "type": "lecture_document",
+    "notions": [
+      "déphasage"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "décalage temporel"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q57",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Tracer la sortie pour une sinusoïde de 339 Hz et 100 mV sur DR-SP2.",
+    "type": "trace",
+    "notions": [
+      "déphasage",
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz",
+      "mV",
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "décalage temporel",
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q58",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Comparer la largeur calculée et la mesure graphique.",
+    "type": "calcul",
+    "notions": [
+      "facteur de qualité",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "B = 2m f₀ = f₀/Q"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "largeur de bande à −3 dB",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q59",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Vérifier la couverture de 125 Hz à 7 kHz et le gain minimal de 20 dB.",
+    "type": "justification",
+    "notions": [
+      "bande passante",
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz",
+      "kHz",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquences limites",
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "B",
+    "question": "Q60",
+    "page": 5,
+    "contexte": "Le préamplificateur du microphone VHF doit restituer la voix avec un gain suffisant.",
+    "enonce_resume": "Relier l’intérêt d’une bande large à la restitution de la voix.",
+    "type": "justification",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q61",
+    "page": 6,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Extraire de l’ITU la modulation, le maximum de BT, le débit et la largeur B.",
+    "type": "lecture_document",
+    "notions": [
+      "modulation de fréquence",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "BT = B × T"
+    ],
+    "grandeurs_unites": [
+      "Hz",
+      "bit/s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "fréquence porteuse",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q62",
+    "page": 7,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Compléter le chronogramme NRZI de xₙ sur DR-SP2.",
+    "type": "trace",
+    "notions": [
+      "codage en ligne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "transitions logiques"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q63",
+    "page": 8,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Réaliser le schéma de l’intégrateur avec les blocs fournis.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif",
+      "intégrateur numérique"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "φₙ = 0,098xₙ₋₁ + φₙ₋₁"
+    ],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence",
+      "somme cumulée"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q64",
+    "page": 8,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Justifier la récursivité de la relation.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q65",
+    "page": 8,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Calculer les phases de rang 0 à 3 pour un échelon unité.",
+    "type": "calcul",
+    "notions": [
+      "intégrateur numérique",
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "φₙ = 0,098xₙ₋₁ + φₙ₋₁"
+    ],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "somme cumulée",
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q66",
+    "page": 8,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Établir la forme demandée de la transmittance.",
+    "type": "calcul",
+    "notions": [
+      "intégrateur numérique",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "T(z) = φ(z)/X(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 3,
+    "prerequis": [
+      "somme cumulée",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q67",
+    "page": 8,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Déduire la transformée de la sortie pour l’échelon.",
+    "type": "calcul",
+    "notions": [
+      "intégrateur numérique",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "φ(z) = T(z)X(z)"
+    ],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "somme cumulée",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q68",
+    "page": 8,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Retrouver la suite de sortie avec la table et la tracer sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "transformée en z",
+      "intégrateur numérique"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 3,
+    "prerequis": [
+      "retard unitaire",
+      "somme cumulée"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q69",
+    "page": 8,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Vérifier la phase d’environ π/2 au seizième échantillon.",
+    "type": "justification",
+    "notions": [
+      "intégrateur numérique",
+      "déphasage"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "somme cumulée",
+      "décalage temporel"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q70",
+    "page": 9,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Mesurer les lobes principaux des spectres MSK et GMSK.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q71",
+    "page": 9,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Déduire le débit GMSK.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire",
+      "modulation de fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = Blobe/1,5"
+    ],
+    "grandeurs_unites": [
+      "bit/s",
+      "Hz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "fréquence porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q72",
+    "page": 9,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Comparer les spectres au seuil de −30 dB et préciser l’avantage de GMSK.",
+    "type": "justification",
+    "notions": [
+      "modulation de fréquence",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "fréquence porteuse",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "SN-EC-2023-MET",
+    "fichier_source": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+    "partie": "C",
+    "question": "Q73",
+    "page": 9,
+    "contexte": "La radio maritime transmet des données AIS par modulation numérique.",
+    "enonce_resume": "Vérifier le débit et la largeur GMSK au regard des prescriptions ITU.",
+    "type": "justification",
+    "notions": [
+      "débit binaire",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit/s",
+      "Hz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  }
+]

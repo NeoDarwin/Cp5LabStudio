@@ -1,0 +1,855 @@
+[
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "A",
+    "question": "Q26",
+    "page": 3,
+    "contexte": "Les DEL d’un panneau à messages variables sont contrôlées par caméra CCD.",
+    "enonce_resume": "Déterminer le nombre de pixels et la surface minimale du CCD.",
+    "type": "calcul",
+    "notions": [
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "N = Nx Ny",
+      "S = N p²"
+    ],
+    "grandeurs_unites": [
+      "mm²",
+      "µm"
+    ],
+    "reponse_corrige": "1 600 × 1 200 = 1 920 000 pixels, S ≈ 37 mm².",
+    "difficulte": 2,
+    "prerequis": [
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "A",
+    "question": "Q27",
+    "page": 3,
+    "contexte": "Les DEL d’un panneau à messages variables sont contrôlées par caméra CCD.",
+    "enonce_resume": "Expliquer le recours à trois filtres et préciser leurs couleurs.",
+    "type": "justification",
+    "notions": [
+      "colorimétrie",
+      "capteur d’image"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Photosites monochromes, trois mesures avec filtres rouge, vert et bleu.",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive",
+      "matrice de photosites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "A",
+    "question": "Q28",
+    "page": 3,
+    "contexte": "Les DEL d’un panneau à messages variables sont contrôlées par caméra CCD.",
+    "enonce_resume": "Placer A (0,55 et 0,41) sur le DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Point A placé sur le diagramme DR-SP1, à l’intersection des repères x = 0,55 et y = 0,41 (p. 5).",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "A",
+    "question": "Q29",
+    "page": 3,
+    "contexte": "Les DEL d’un panneau à messages variables sont contrôlées par caméra CCD.",
+    "enonce_resume": "Déduire la teinte et estimer la longueur d’onde.",
+    "type": "lecture_document",
+    "notions": [
+      "colorimétrie",
+      "ondes électromagnétiques"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": "Jaune orangée, 592 nm.",
+    "difficulte": 2,
+    "prerequis": [
+      "synthèse additive",
+      "fréquence et célérité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "A",
+    "question": "Q30",
+    "page": 3,
+    "contexte": "Les DEL d’un panneau à messages variables sont contrôlées par caméra CCD.",
+    "enonce_resume": "Confronter ces résultats à la fiche de la DEL CMS SP2.",
+    "type": "justification",
+    "notions": [
+      "colorimétrie"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "nm"
+    ],
+    "reponse_corrige": "590 nm, couleur ambre, résultats confirmés.",
+    "difficulte": 1,
+    "prerequis": [
+      "synthèse additive"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q31",
+    "page": 4,
+    "contexte": "Une photorésistance mesure l’éclairement pour la carte de contrôle du panneau.",
+    "enonce_resume": "Exprimer la tension du pont en fonction des résistances et de l’alimentation.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension",
+      "photorésistance"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "Vₑ = R₁ Vcc/(R₁ + RLDR)"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": "Vₑ = R₁ Vcc/(R₁ + RLDR).",
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série",
+      "éclairement"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q32",
+    "page": 4,
+    "contexte": "Une photorésistance mesure l’éclairement pour la carte de contrôle du panneau.",
+    "enonce_resume": "Lire la tension et la résistance de la LDR pour 200 lux dans SP4.",
+    "type": "lecture_document",
+    "notions": [
+      "photorésistance",
+      "courbe d’étalonnage"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "lx",
+      "V",
+      "kΩ"
+    ],
+    "reponse_corrige": "3,4 V et 4,7 kΩ (entre 4 et 5 kΩ).",
+    "difficulte": 1,
+    "prerequis": [
+      "éclairement",
+      "lecture graphique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q33",
+    "page": 4,
+    "contexte": "Une photorésistance mesure l’éclairement pour la carte de contrôle du panneau.",
+    "enonce_resume": "Déduire R₁ pour une alimentation de 5,0 V et une photorésistance de 4,7 kΩ.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "R₁ = RLDR Vₑ/(Vcc − Vₑ)"
+    ],
+    "grandeurs_unites": [
+      "kΩ",
+      "V"
+    ],
+    "reponse_corrige": "R₁ ≈ 10 kΩ.",
+    "difficulte": 2,
+    "prerequis": [
+      "résistances en série"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q34",
+    "page": 6,
+    "contexte": "La carte de luminosité filtre une perturbation à 50 Hz avant numérisation.",
+    "enonce_resume": "Identifier le filtre par les équivalents du condensateur aux fréquences extrêmes.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre",
+      "charge d’un condensateur"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bas. Circuit ouvert en BF, court-circuit en HF.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "capacité et tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q35",
+    "page": 6,
+    "contexte": "La carte de luminosité filtre une perturbation à 50 Hz avant numérisation.",
+    "enonce_resume": "Justifier l’ordre et la coupure à −3 dB.",
+    "type": "lecture_document",
+    "notions": [
+      "fréquence de coupure",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz",
+      "dB/décade"
+    ],
+    "reponse_corrige": "Ordre 1, pente −20 dB/décade, fc = 5 Hz.",
+    "difficulte": 2,
+    "prerequis": [
+      "courbe de gain",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q36",
+    "page": 6,
+    "contexte": "La carte de luminosité filtre une perturbation à 50 Hz avant numérisation.",
+    "enonce_resume": "Lire le gain en continu et déduire la tension moyenne de sortie.",
+    "type": "calcul",
+    "notions": [
+      "valeur moyenne",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "T = 10^(G/20)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "V"
+    ],
+    "reponse_corrige": "0 dB, T = 1, 3,4 V.",
+    "difficulte": 2,
+    "prerequis": [
+      "composante continue",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q37",
+    "page": 6,
+    "contexte": "La carte de luminosité filtre une perturbation à 50 Hz avant numérisation.",
+    "enonce_resume": "Tester l’atténuation d’un facteur dix à 50 Hz.",
+    "type": "justification",
+    "notions": [
+      "atténuation",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "T = 10^(G/20)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "V",
+      "Hz"
+    ],
+    "reponse_corrige": "−20 dB, T = 1/10. Le corrigé donne 0,04 V puis 0,004 V et conclut à un facteur 10.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "logarithme décimal"
+    ],
+    "confiance": "basse",
+    "remarque": "Deux amplitudes contradictoires dans le corrigé p. 2."
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q38",
+    "page": 7,
+    "contexte": "La carte de luminosité filtre une perturbation à 50 Hz avant numérisation.",
+    "enonce_resume": "Calculer la fréquence d’échantillonnage.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "fₑ = 1/Tₑ"
+    ],
+    "grandeurs_unites": [
+      "ms",
+      "Hz"
+    ],
+    "reponse_corrige": "Tₑ = 10 ms, fₑ = 100 Hz.",
+    "difficulte": 1,
+    "prerequis": [
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q39",
+    "page": 7,
+    "contexte": "La carte de luminosité filtre une perturbation à 50 Hz avant numérisation.",
+    "enonce_resume": "Déterminer le quantum du CAN.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "q = VPE/2ⁿ"
+    ],
+    "grandeurs_unites": [
+      "mV",
+      "V",
+      "bit"
+    ],
+    "reponse_corrige": "5/2⁸ = 19,5 mV.",
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q40",
+    "page": 7,
+    "contexte": "La carte de luminosité filtre une perturbation à 50 Hz avant numérisation.",
+    "enonce_resume": "Coder en décimal une entrée de 3,4 V.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "N ≈ v/q"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "N = 174.",
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q41",
+    "page": 7,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Discrétiser l’équation différentielle et vérifier les coefficients de récurrence.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "réponse indicielle du premier ordre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "a = Tₑ/(τ + Tₑ)",
+      "b = τ/(τ + Tₑ)"
+    ],
+    "grandeurs_unites": [
+      "ms"
+    ],
+    "reponse_corrige": "sₙ = a eₙ + b sₙ₋₁, a = 0,25 et b = 0,75.",
+    "difficulte": 3,
+    "prerequis": [
+      "équation de récurrence",
+      "régime transitoire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q42",
+    "page": 7,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Justifier le caractère récursif ou non du filtre.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursif car la sortie dépend de sₙ₋₁.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q43",
+    "page": 8,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Construire le schéma de l’algorithme avec les blocs fournis.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Somme de a eₙ et de la sortie retardée de Tₑ multipliée par b (p. 3).",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q44",
+    "page": 8,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Compléter la réponse à une impulsion unité sur le DR-SP2.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "sₙ = a eₙ + b sₙ₋₁"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Pour n de 0 à 10, 0,25 / 0,19 / 0,14 / 0,11 / 0,083 / 0,062 / 0,047 / 0,035 / 0,026 / 0,020 / 0,015.",
+    "difficulte": 2,
+    "prerequis": [
+      "équation de récurrence",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q45",
+    "page": 8,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Tracer les échantillons de sortie sur le DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Suite décroissante de 0,25 à 0,015, DR-SP3 p. 6.",
+    "difficulte": 1,
+    "prerequis": [
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q46",
+    "page": 8,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Établir la transmittance en z à partir de la récurrence.",
+    "type": "calcul",
+    "notions": [
+      "filtre numérique récursif",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "H(z) = S(z)/E(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "H(z) = a/(1 − b z⁻¹) = az/(z − b).",
+    "difficulte": 3,
+    "prerequis": [
+      "équation de récurrence",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q47",
+    "page": 8,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Justifier la stabilité du filtre.",
+    "type": "justification",
+    "notions": [
+      "stabilité",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "sₙ tend vers 0, filtre stable. Pôle à 0,75.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse impulsionnelle",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "B",
+    "question": "Q48",
+    "page": 8,
+    "contexte": "Le technicien envisage un filtrage numérique de la mesure de luminosité.",
+    "enonce_resume": "Vérifier l’atténuation à 50 Hz et comparer au filtre analogique.",
+    "type": "justification",
+    "notions": [
+      "atténuation",
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz",
+      "V"
+    ],
+    "reponse_corrige": "Amplification 0,15, amplitude 0,06 V. Facteur 10 non atteint, moins efficace que le filtre analogique.",
+    "difficulte": 2,
+    "prerequis": [
+      "rapport de puissances",
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q49",
+    "page": 9,
+    "contexte": "Le technicien recherche un défaut sur la ligne RS485 du panneau.",
+    "enonce_resume": "Identifier l’impédance caractéristique de la ligne adaptée.",
+    "type": "lecture_document",
+    "notions": [
+      "adaptation d’impédance"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Zc = R"
+    ],
+    "grandeurs_unites": [
+      "Ω"
+    ],
+    "reponse_corrige": "100 Ω.",
+    "difficulte": 1,
+    "prerequis": [
+      "impédance caractéristique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q50",
+    "page": 10,
+    "contexte": "Le technicien recherche un défaut sur la ligne RS485 du panneau.",
+    "enonce_resume": "Calculer la célérité dans la ligne.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "c = 0,54 c₀"
+    ],
+    "grandeurs_unites": [
+      "m/s"
+    ],
+    "reponse_corrige": "1,62 × 10⁸ m·s⁻¹.",
+    "difficulte": 1,
+    "prerequis": [
+      "vitesse et distance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q51",
+    "page": 10,
+    "contexte": "Le technicien recherche un défaut sur la ligne RS485 du panneau.",
+    "enonce_resume": "Identifier le défaut et mesurer le retard de l’écho figure 10.",
+    "type": "lecture_document",
+    "notions": [
+      "réflexion sur une ligne",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "ns"
+    ],
+    "reponse_corrige": "Court-circuit, onde réfléchie inversée, Δt = 100 ns.",
+    "difficulte": 2,
+    "prerequis": [
+      "onde incidente et onde réfléchie",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "C",
+    "question": "Q52",
+    "page": 10,
+    "contexte": "Le technicien recherche un défaut sur la ligne RS485 du panneau.",
+    "enonce_resume": "Localiser le défaut depuis le début de ligne.",
+    "type": "calcul",
+    "notions": [
+      "temps de propagation",
+      "réflexion sur une ligne"
+    ],
+    "savoirs_referentiel": [
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "d = cΔt/2"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "ns"
+    ],
+    "reponse_corrige": "8,1 m.",
+    "difficulte": 2,
+    "prerequis": [
+      "vitesse et distance",
+      "onde incidente et onde réfléchie"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2016-MET",
+    "fichier_source": "Épreuve E4 BTS SN IR 2016 - 6 - Partie 2 Sciences physiques.pdf",
+    "partie": "D",
+    "question": "Q53",
+    "page": 10,
+    "contexte": "La commande du panneau adapte l’intensité lumineuse à l’éclairement ambiant.",
+    "enonce_resume": "Tracer le mot DC₀ à 200 lux sur DR-SP4 sans les bits voisins.",
+    "type": "trace",
+    "notions": [
+      "trame série",
+      "photorésistance"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "lx",
+      "mA"
+    ],
+    "reponse_corrige": "Iout0 = 25 mA, DC₀ = 63, [011 1111].",
+    "difficulte": 2,
+    "prerequis": [
+      "structure d’un octet",
+      "éclairement"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le DR-SP4 corrigé porte Q54 au lieu de Q53."
+  }
+]

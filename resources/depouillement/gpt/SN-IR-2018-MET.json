@@ -1,0 +1,628 @@
+[
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q24",
+    "page": 23,
+    "contexte": "Le service de prévision des crues envisage de collecter ses données par Sigfox.",
+    "enonce_resume": "Calculer le temps d’émission quotidien maximal en secondes.",
+    "type": "calcul",
+    "notions": [
+      "rapport cyclique"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Δt = αT"
+    ],
+    "grandeurs_unites": [
+      "s",
+      "%",
+      "h"
+    ],
+    "reponse_corrige": "864 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "fraction de temps actif"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q25",
+    "page": 23,
+    "contexte": "Le service de prévision des crues envisage de collecter ses données par Sigfox.",
+    "enonce_resume": "Déterminer la durée d’envoi d’un message.",
+    "type": "calcul",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "tm = 3ttrame"
+    ],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": "6,24 s.",
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "A",
+    "question": "Q26",
+    "page": 23,
+    "contexte": "Le service de prévision des crues envisage de collecter ses données par Sigfox.",
+    "enonce_resume": "En déduire le maximum quotidien de messages.",
+    "type": "calcul",
+    "notions": [
+      "rapport cyclique",
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Nmax = ⌊Δt/tm⌋"
+    ],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": "138 messages.",
+    "difficulte": 1,
+    "prerequis": [
+      "fraction de temps actif",
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q27",
+    "page": 24,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Déterminer la porteuse de la première trame figure 2.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "868,095 MHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le terme intermédiaire 0,055 imprimé est incohérent avec le résultat final."
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q28",
+    "page": 25,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Vérifier l’appartenance des émissions à la bande ISM.",
+    "type": "justification",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "fp2 et fp3 compris entre 868,034 et 868,226 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q29",
+    "page": 25,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Justifier la qualification UNB avec SP1.",
+    "type": "justification",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz",
+      "MHz"
+    ],
+    "reponse_corrige": "100 Hz très faible devant 868,100 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q30",
+    "page": 25,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Compléter le tableau des phases du mot binaire sur DR-SP1.",
+    "type": "trace",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "rad"
+    ],
+    "reponse_corrige": "0, 0, 0, π, 0 ou 2π, π ou 3π, π ou 3π, 0 ou 4π rad.",
+    "difficulte": 2,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q31",
+    "page": 25,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Calculer la durée d’un bit à partir des périodes de porteuse.",
+    "type": "calcul",
+    "notions": [
+      "période et fréquence",
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Tᵦ = Np/fp"
+    ],
+    "grandeurs_unites": [
+      "ms",
+      "MHz"
+    ],
+    "reponse_corrige": "9,999 ms.",
+    "difficulte": 1,
+    "prerequis": [
+      "lecture de chronogramme",
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q32",
+    "page": 25,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Calculer le débit et comparer à SP1.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tᵦ"
+    ],
+    "grandeurs_unites": [
+      "bit/s"
+    ],
+    "reponse_corrige": "100 bps, identique à SP1.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q33",
+    "page": 25,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Qualifier le débit obtenu.",
+    "type": "justification",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit/s"
+    ],
+    "reponse_corrige": "Bas.",
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q34",
+    "page": 26,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Identifier le filtre à appliquer au flux binaire.",
+    "type": "justification",
+    "notions": [
+      "nature d’un filtre"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Passe-bas.",
+    "difficulte": 1,
+    "prerequis": [
+      "réponse en fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q35",
+    "page": 26,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Justifier si la structure est récursive.",
+    "type": "justification",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Récursive, yₙ dépend des quatre sorties précédentes.",
+    "difficulte": 1,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q36",
+    "page": 26,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Compléter le schéma du filtre numérique sur DR-SP1.",
+    "type": "schema",
+    "notions": [
+      "filtre numérique récursif"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Coefficients d’entrée 0,085 / 0,34 / 0,51 / 0,34 / 0,085. Retours −0,1 / −0,255 / 1,76 × 10⁻³ / −5,09 × 10⁻³ (p. 15).",
+    "difficulte": 3,
+    "prerequis": [
+      "équation de récurrence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q37",
+    "page": 27,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Conclure sur la stabilité à partir de la figure 4.",
+    "type": "justification",
+    "notions": [
+      "stabilité",
+      "réponse impulsionnelle"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Stable, yₙ tend vers 0.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse impulsionnelle",
+      "impulsion unité"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "B",
+    "question": "Q38",
+    "page": 28,
+    "contexte": "Les messages Sigfox sont répétés sur des porteuses en bande ISM.",
+    "enonce_resume": "Donner deux raisons expliquant la réception malgré les autres émetteurs.",
+    "type": "justification",
+    "notions": [
+      "bande passante",
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Répétition sur 3 trames et puissance concentrée sur 100 Hz au-dessus du parasite.",
+    "difficulte": 2,
+    "prerequis": [
+      "fréquences limites",
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q39",
+    "page": 29,
+    "contexte": "Le bureau d’études détermine la portée de l’émetteur Sigfox.",
+    "enonce_resume": "Convertir la puissance émise en dBm.",
+    "type": "calcul",
+    "notions": [
+      "décibels",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux",
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "P(dBm) = 10 log₁₀(P/1 mW)"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "dBm"
+    ],
+    "reponse_corrige": "14 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q40",
+    "page": 29,
+    "contexte": "Le bureau d’études détermine la portée de l’émetteur Sigfox.",
+    "enonce_resume": "Compléter les niveaux du bilan en émission et en réception sur DR-SP2.",
+    "type": "schema",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dB",
+      "dBi",
+      "dBm"
+    ],
+    "reponse_corrige": "Émission 14, 9 puis 11 dBm (PIRE). Réception −125, −122 puis −127 dBm. Marge 15 dB, sensibilité −142 dBm.",
+    "difficulte": 3,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q41",
+    "page": 29,
+    "contexte": "Le bureau d’études détermine la portée de l’émetteur Sigfox.",
+    "enonce_resume": "Exprimer les pertes en fonction des niveaux rayonné et capté.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "FSL = PIRE − PR.ant"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "FSL = PIRE − PR.ant.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q42",
+    "page": 29,
+    "contexte": "Le bureau d’études détermine la portée de l’émetteur Sigfox.",
+    "enonce_resume": "Vérifier les pertes annoncées.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "FSL = PIRE − PR.ant"
+    ],
+    "grandeurs_unites": [
+      "dB"
+    ],
+    "reponse_corrige": "136 dB.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "C",
+    "question": "Q43",
+    "page": 29,
+    "contexte": "Le bureau d’études détermine la portée de l’émetteur Sigfox.",
+    "enonce_resume": "Construire la portée maximale en espace libre sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "pertes en espace libre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "km",
+      "dB"
+    ],
+    "reponse_corrige": "170 km.",
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "moyenne",
+    "remarque": "La correction textuelle renvoie à DR-SP4 au lieu de DR-SP3."
+  },
+  {
+    "sujet": "SN-IR-2018-MET",
+    "fichier_source": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+    "partie": "D",
+    "question": "Q44",
+    "page": 30,
+    "contexte": "La collecte des données de crues utilise actuellement le GSM.",
+    "enonce_resume": "Développer en dix lignes au plus deux arguments en faveur de Sigfox face au GSM.",
+    "type": "justification",
+    "notions": [
+      "débit binaire",
+      "bilan de liaison",
+      "rapport cyclique"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "138 messages possibles pour 12 ou 48 requis. Faible débit adapté, longue portée, environ 10 fois moins d’antennes, modems 10 fois moins chers et autonomie accrue.",
+    "difficulte": 3,
+    "prerequis": [
+      "durée d’un bit",
+      "addition des gains et pertes",
+      "fraction de temps actif"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

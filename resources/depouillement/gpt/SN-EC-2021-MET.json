@@ -1,0 +1,850 @@
+[
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q40",
+    "page": 20,
+    "contexte": "Un détecteur de dihydrogène surveille le dégazage des batteries.",
+    "enonce_resume": "Convertir le seuil anormal en ppm.",
+    "type": "calcul",
+    "notions": [
+      "capteur de gaz"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "1 % = 10⁴ ppm"
+    ],
+    "grandeurs_unites": [
+      "%",
+      "ppm"
+    ],
+    "reponse_corrige": "0,4 % donne 4 000 ppm.",
+    "difficulte": 1,
+    "prerequis": [
+      "concentration volumique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q41",
+    "page": 21,
+    "contexte": "Un détecteur de dihydrogène surveille le dégazage des batteries.",
+    "enonce_resume": "Relever le courant de chauffage permanent.",
+    "type": "lecture_document",
+    "notions": [
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "mA"
+    ],
+    "reponse_corrige": "42 mA.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q42",
+    "page": 21,
+    "contexte": "Un détecteur de dihydrogène surveille le dégazage des batteries.",
+    "enonce_resume": "Calculer la consommation du chauffage.",
+    "type": "calcul",
+    "notions": [
+      "puissance électrique"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "P = UI"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "V",
+      "mA"
+    ],
+    "reponse_corrige": "210 mW.",
+    "difficulte": 1,
+    "prerequis": [
+      "tension et courant"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q43",
+    "page": 21,
+    "contexte": "Un détecteur de dihydrogène surveille le dégazage des batteries.",
+    "enonce_resume": "Exprimer la tension de mesure du capteur.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "VRL = VC RL/(RL + RS)"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": "VRL = VC/(1 + RS/RL).",
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q44",
+    "page": 21,
+    "contexte": "Un détecteur de dihydrogène surveille le dégazage des batteries.",
+    "enonce_resume": "Lire le rapport résistif à 4 000 ppm figure 3.",
+    "type": "lecture_document",
+    "notions": [
+      "capteur de gaz",
+      "courbe d’étalonnage"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "ppm"
+    ],
+    "reponse_corrige": "RS/R₀ ≈ RS/RL = 0,3.",
+    "difficulte": 2,
+    "prerequis": [
+      "concentration volumique",
+      "lecture graphique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "A",
+    "question": "Q45",
+    "page": 21,
+    "contexte": "Un détecteur de dihydrogène surveille le dégazage des batteries.",
+    "enonce_resume": "Calculer la tension de seuil.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension",
+      "détection de seuil"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "VRL = VC/(1 + RS/RL)"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "3,85 V.",
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q46",
+    "page": 22,
+    "contexte": "La carte numérise la tension du détecteur et rejette les parasites secteur.",
+    "enonce_resume": "Vérifier le quantum annoncé de 4,89 mV.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "q = ΔU/2ⁿ"
+    ],
+    "grandeurs_unites": [
+      "mV"
+    ],
+    "reponse_corrige": "4,88 mV.",
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "moyenne",
+    "remarque": "Le corrigé donne 4,88 mV et le sujet 4,89 mV."
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q47",
+    "page": 22,
+    "contexte": "La carte numérise la tension du détecteur et rejette les parasites secteur.",
+    "enonce_resume": "Coder la tension de seuil en décimal.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "N ≈ VRL/q"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": "3,85 V, N = 788.",
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q48",
+    "page": 22,
+    "contexte": "La carte numérise la tension du détecteur et rejette les parasites secteur.",
+    "enonce_resume": "Justifier la nature du filtre numérique.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Non récursif, seules les entrées interviennent.",
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q49",
+    "page": 22,
+    "contexte": "La carte numérise la tension du détecteur et rejette les parasites secteur.",
+    "enonce_resume": "Vérifier la stabilité.",
+    "type": "justification",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "stabilité"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Non récursif donc stable.",
+    "difficulte": 1,
+    "prerequis": [
+      "moyenne glissante",
+      "réponse impulsionnelle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q50",
+    "page": 23,
+    "contexte": "La carte numérise la tension du détecteur et rejette les parasites secteur.",
+    "enonce_resume": "Exprimer la transmittance du filtre en z.",
+    "type": "calcul",
+    "notions": [
+      "filtre à réponse impulsionnelle finie",
+      "transformée en z"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique"
+    ],
+    "competences": [],
+    "formules": [
+      "H(z) = Y(z)/X(z)"
+    ],
+    "grandeurs_unites": [],
+    "reponse_corrige": "H(z) = (1 + z⁻¹ + z⁻² + z⁻³ + z⁻⁴ + z⁻⁵ + z⁻⁶ + z⁻⁷)/8.",
+    "difficulte": 2,
+    "prerequis": [
+      "moyenne glissante",
+      "retard unitaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q51",
+    "page": 23,
+    "contexte": "La carte numérise la tension du détecteur et rejette les parasites secteur.",
+    "enonce_resume": "Lire les fréquences rejetées en fonction de Fe.",
+    "type": "lecture_document",
+    "notions": [
+      "nature d’un filtre",
+      "échantillonnage"
+    ],
+    "savoirs_referentiel": [
+      "Filtrage analogique et numérique",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "Fe/8, 2Fe/8, 3Fe/8 et 4Fe/8.",
+    "difficulte": 2,
+    "prerequis": [
+      "réponse en fréquence",
+      "période et fréquence"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "B",
+    "question": "Q52",
+    "page": 23,
+    "contexte": "La carte numérise la tension du détecteur et rejette les parasites secteur.",
+    "enonce_resume": "Choisir Fe pour supprimer 50, 100, 150 et 200 Hz.",
+    "type": "calcul",
+    "notions": [
+      "échantillonnage",
+      "harmoniques"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Fe/8 = 50 Hz"
+    ],
+    "grandeurs_unites": [
+      "Hz"
+    ],
+    "reponse_corrige": "400 Hz.",
+    "difficulte": 2,
+    "prerequis": [
+      "période et fréquence",
+      "fréquence fondamentale"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q53",
+    "page": 24,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Compter les canaux disponibles.",
+    "type": "calcul",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "N = 1 + (fmax − fmin)/Δf"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "16 canaux.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q54",
+    "page": 24,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Reporter la fréquence centrale sur DR-SP1.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "2 410 MHz.",
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q55",
+    "page": 24,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Identifier le numéro de canal.",
+    "type": "calcul",
+    "notions": [
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Fpk = 2 405 + 5(k − 11)"
+    ],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "12.",
+    "difficulte": 1,
+    "prerequis": [
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q56",
+    "page": 24,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Construire la largeur du lobe principal.",
+    "type": "trace",
+    "notions": [
+      "analyse spectrale",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": "3 MHz.",
+    "difficulte": 2,
+    "prerequis": [
+      "représentation fréquentielle",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q57",
+    "page": 25,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Identifier le symbole à partir des chips du DR-SP2.",
+    "type": "lecture_document",
+    "notions": [
+      "étalement de spectre"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "11011001100, onze premiers chips du symbole 0.",
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un symbole"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q58",
+    "page": 25,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Construire les voies I et Q avec la mise en forme demi-sinusoïdale.",
+    "type": "trace",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "V",
+      "µs"
+    ],
+    "reponse_corrige": "I de signes + − + − + −, Q décalée de Tc de signes + + − + + (p. 11).",
+    "difficulte": 2,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q59",
+    "page": 26,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Tracer la phase pour les onze premiers chips sur DR-SP2.",
+    "type": "trace",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "°"
+    ],
+    "reponse_corrige": "De 0° à 180° à 3Tc, puis −360° à 9Tc et −90° à 12Tc.",
+    "difficulte": 3,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "C",
+    "question": "Q60",
+    "page": 26,
+    "contexte": "Le module XBee transmet les mesures par modulation O-QPSK.",
+    "enonce_resume": "Décrire les transitions de phase.",
+    "type": "justification",
+    "notions": [
+      "modulation de phase"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": "Variation linéaire au changement de symbole.",
+    "difficulte": 1,
+    "prerequis": [
+      "phase d’une porteuse"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "D",
+    "question": "Q61",
+    "page": 27,
+    "contexte": "La portée XBee dépend des erreurs de paquets admissibles et de la sensibilité.",
+    "enonce_resume": "Convertir la puissance émise.",
+    "type": "calcul",
+    "notions": [
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Pe = 10 log₁₀(P/1 mW)"
+    ],
+    "grandeurs_unites": [
+      "mW",
+      "dBm"
+    ],
+    "reponse_corrige": "0 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "D",
+    "question": "Q62",
+    "page": 27,
+    "contexte": "La portée XBee dépend des erreurs de paquets admissibles et de la sensibilité.",
+    "enonce_resume": "Calculer la PIRE.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PIRE = Pe + Ge"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dBi"
+    ],
+    "reponse_corrige": "−3 dBm.",
+    "difficulte": 1,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "D",
+    "question": "Q63",
+    "page": 27,
+    "contexte": "La portée XBee dépend des erreurs de paquets admissibles et de la sensibilité.",
+    "enonce_resume": "Compter les symboles par paquet.",
+    "type": "calcul",
+    "notions": [
+      "valence"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Ns = 8Noctets/4"
+    ],
+    "grandeurs_unites": [
+      "bit",
+      "octet"
+    ],
+    "reponse_corrige": "52.",
+    "difficulte": 1,
+    "prerequis": [
+      "codage binaire"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "D",
+    "question": "Q64",
+    "page": 27,
+    "contexte": "La portée XBee dépend des erreurs de paquets admissibles et de la sensibilité.",
+    "enonce_resume": "Vérifier le taux limite d’erreur de symbole.",
+    "type": "calcul",
+    "notions": [
+      "taux d’erreur binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "SER = PER/Ns"
+    ],
+    "grandeurs_unites": [
+      "%"
+    ],
+    "reponse_corrige": "1,92 × 10⁻⁴.",
+    "difficulte": 1,
+    "prerequis": [
+      "proportions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "D",
+    "question": "Q65",
+    "page": 27,
+    "contexte": "La portée XBee dépend des erreurs de paquets admissibles et de la sensibilité.",
+    "enonce_resume": "Déduire le SNR pour 1 % d’erreurs de paquets.",
+    "type": "lecture_document",
+    "notions": [
+      "rapport signal sur bruit",
+      "taux d’erreur binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "BER = SER/2"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "%"
+    ],
+    "reponse_corrige": "BER = 0,95 × 10⁻⁴, SNR = 0,5 dB.",
+    "difficulte": 2,
+    "prerequis": [
+      "niveaux de puissance",
+      "proportions"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "D",
+    "question": "Q66",
+    "page": 28,
+    "contexte": "La portée XBee dépend des erreurs de paquets admissibles et de la sensibilité.",
+    "enonce_resume": "Vérifier la sensibilité pour 3 MHz.",
+    "type": "calcul",
+    "notions": [
+      "sensibilité du récepteur",
+      "rapport signal sur bruit"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "S = −166 + 10 log₁₀(B) + SNR"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "Hz"
+    ],
+    "reponse_corrige": "−100,7 dBm.",
+    "difficulte": 2,
+    "prerequis": [
+      "seuil de réception",
+      "niveaux de puissance"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  },
+  {
+    "sujet": "SN-EC-2021-MET",
+    "fichier_source": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+    "partie": "D",
+    "question": "Q67",
+    "page": 28,
+    "contexte": "La portée XBee dépend des erreurs de paquets admissibles et de la sensibilité.",
+    "enonce_resume": "Déterminer graphiquement la portée maximale sur DR-SP3.",
+    "type": "trace",
+    "notions": [
+      "bilan de liaison",
+      "atténuation"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Supports de propagation"
+    ],
+    "competences": [],
+    "formules": [
+      "Prmin = S + M",
+      "Lp = PIRE − Prmin"
+    ],
+    "grandeurs_unites": [
+      "m",
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": "−97,7 dBm, 94,7 dB, environ 35 m.",
+    "difficulte": 3,
+    "prerequis": [
+      "addition des gains et pertes",
+      "rapport de puissances"
+    ],
+    "confiance": "haute",
+    "remarque": null
+  }
+]

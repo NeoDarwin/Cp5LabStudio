@@ -1,0 +1,727 @@
+[
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "3",
+    "question": "Q44",
+    "page": 34,
+    "contexte": "Un stand autonome de festival utilise un débitmètre à impulsions OF-10ZZT.",
+    "enonce_resume": "Déterminer l’intervalle minimal entre deux impulsions.",
+    "type": "lecture_document",
+    "notions": [
+      "débit volumique",
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "volume par impulsion",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "3",
+    "question": "Q45",
+    "page": 34,
+    "contexte": "Un stand autonome de festival utilise un débitmètre à impulsions OF-10ZZT.",
+    "enonce_resume": "Compter les impulsions en une heure à cet intervalle.",
+    "type": "calcul",
+    "notions": [
+      "débit volumique",
+      "période et fréquence"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "Nᵢ₁ = 3 600 s/ΔTmin"
+    ],
+    "grandeurs_unites": [
+      "h",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "volume par impulsion",
+      "lecture de chronogramme"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "3",
+    "question": "Q46",
+    "page": 35,
+    "contexte": "Un stand autonome de festival utilise un débitmètre à impulsions OF-10ZZT.",
+    "enonce_resume": "Déduire le débit maximal avec la notice de la figure 20.",
+    "type": "calcul",
+    "notions": [
+      "débit volumique"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "Dmax = Nᵢ₁ Vimp/1 h"
+    ],
+    "grandeurs_unites": [
+      "cm³/h"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "volume par impulsion"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "3",
+    "question": "Q47",
+    "page": 35,
+    "contexte": "Un stand autonome de festival utilise un débitmètre à impulsions OF-10ZZT.",
+    "enonce_resume": "Calculer le nombre d’impulsions pour servir 0,25 litre.",
+    "type": "calcul",
+    "notions": [
+      "débit volumique"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "Nᵢ₂ = V/Vimp"
+    ],
+    "grandeurs_unites": [
+      "cm³",
+      "L"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "volume par impulsion"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "3",
+    "question": "Q48",
+    "page": 36,
+    "contexte": "Un stand autonome de festival utilise un débitmètre à impulsions OF-10ZZT.",
+    "enonce_resume": "Déterminer le temps maximal de remplissage du verre.",
+    "type": "calcul",
+    "notions": [
+      "débit volumique"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "Tmax = Nᵢ₂ ΔTmax"
+    ],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "volume par impulsion"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "3",
+    "question": "Q49",
+    "page": 36,
+    "contexte": "Un stand autonome de festival utilise un débitmètre à impulsions OF-10ZZT.",
+    "enonce_resume": "Évaluer le débitmètre selon les deux critères du technicien.",
+    "type": "justification",
+    "notions": [
+      "débit volumique"
+    ],
+    "savoirs_referentiel": [
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "cm³/h",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "volume par impulsion"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "4",
+    "question": "Q50",
+    "page": 38,
+    "contexte": "Quatre jauges de contrainte assurent la détection d’un fût presque vide à 6,8 kg.",
+    "enonce_resume": "Exprimer U₁ en fonction de la tension d’alimentation et des deux résistances.",
+    "type": "calcul",
+    "notions": [
+      "diviseur de tension",
+      "pont de Wheatstone"
+    ],
+    "savoirs_referentiel": [
+      "Lois générales de l’électricité",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "U₁ = E R₁/(R₁ + R₂)"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "Ω"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "résistances en série",
+      "jauges résistives"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "4",
+    "question": "Q51",
+    "page": 38,
+    "contexte": "Quatre jauges de contrainte assurent la détection d’un fût presque vide à 6,8 kg.",
+    "enonce_resume": "Appliquer la loi des mailles pour exprimer la tension différentielle.",
+    "type": "calcul",
+    "notions": [
+      "pont de Wheatstone",
+      "loi des mailles"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Lois générales de l’électricité"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔU = U₄ − U₁"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "jauges résistives",
+      "orientation des tensions"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "4",
+    "question": "Q52",
+    "page": 38,
+    "contexte": "Quatre jauges de contrainte assurent la détection d’un fût presque vide à 6,8 kg.",
+    "enonce_resume": "Calculer le quantum du CAN de 24 bits et de pleine échelle 5,00 V.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "q = UPE/2ⁿ"
+    ],
+    "grandeurs_unites": [
+      "V",
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "4",
+    "question": "Q53",
+    "page": 38,
+    "contexte": "Quatre jauges de contrainte assurent la détection d’un fût presque vide à 6,8 kg.",
+    "enonce_resume": "Calculer la tension amplifiée au seuil d’alerte de 6,8 mV.",
+    "type": "calcul",
+    "notions": [
+      "amplification"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "Uₐ = 130 ΔU"
+    ],
+    "grandeurs_unites": [
+      "mV",
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "gain en tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "4",
+    "question": "Q54",
+    "page": 38,
+    "contexte": "Quatre jauges de contrainte assurent la détection d’un fût presque vide à 6,8 kg.",
+    "enonce_resume": "Déterminer le code décimal du seuil d’alerte.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [
+      "N ≈ Uₐ/q"
+    ],
+    "grandeurs_unites": [
+      "V"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "quantification sur n bits"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "4",
+    "question": "Q55",
+    "page": 38,
+    "contexte": "Quatre jauges de contrainte assurent la détection d’un fût presque vide à 6,8 kg.",
+    "enonce_resume": "Déterminer la résolution en masse et discuter la pertinence des 24 bits pour l’exigence de 2 kg.",
+    "type": "calcul",
+    "notions": [
+      "conversion analogique-numérique",
+      "sensibilité d’un capteur"
+    ],
+    "savoirs_referentiel": [
+      "Chaîne de mesure",
+      "Caractéristiques des capteurs"
+    ],
+    "competences": [],
+    "formules": [
+      "ΔU = 10⁻³ Δm",
+      "δm = q/(130 × 10⁻³)"
+    ],
+    "grandeurs_unites": [
+      "kg",
+      "V",
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 3,
+    "prerequis": [
+      "quantification sur n bits",
+      "variation de la grandeur mesurée"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "5",
+    "question": "Q56",
+    "page": 40,
+    "contexte": "Un lecteur NFC dialogue avec une étiquette au stand de boissons.",
+    "enonce_resume": "Mesurer la durée d’un bit figure 26.",
+    "type": "lecture_document",
+    "notions": [
+      "débit binaire",
+      "oscilloscope"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Chaîne de mesure"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit",
+      "échelles de temps et de tension"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "5",
+    "question": "Q57",
+    "page": 40,
+    "contexte": "Un lecteur NFC dialogue avec une étiquette au stand de boissons.",
+    "enonce_resume": "En déduire le débit en kilobits par seconde.",
+    "type": "calcul",
+    "notions": [
+      "débit binaire"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "D = 1/Tᵦ"
+    ],
+    "grandeurs_unites": [
+      "kbit/s",
+      "s"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "durée d’un bit"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "5",
+    "question": "Q58",
+    "page": 40,
+    "contexte": "Un lecteur NFC dialogue avec une étiquette au stand de boissons.",
+    "enonce_resume": "Décoder l’octet émis par le lecteur et l’écrire de b7 à b0.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "bit"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "5",
+    "question": "Q59",
+    "page": 41,
+    "contexte": "Un lecteur NFC dialogue avec une étiquette au stand de boissons.",
+    "enonce_resume": "Identifier la commande avec la figure 27.",
+    "type": "lecture_document",
+    "notions": [
+      "trame série"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "structure d’un octet"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "5",
+    "question": "Q60",
+    "page": 41,
+    "contexte": "Un lecteur NFC dialogue avec une étiquette au stand de boissons.",
+    "enonce_resume": "Lire la fréquence porteuse sur le spectre de la figure 28.",
+    "type": "lecture_document",
+    "notions": [
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "MHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "5",
+    "question": "Q61",
+    "page": 41,
+    "contexte": "Un lecteur NFC dialogue avec une étiquette au stand de boissons.",
+    "enonce_resume": "Valider la fréquence et le débit du dialogue NFC.",
+    "type": "justification",
+    "notions": [
+      "débit binaire",
+      "analyse spectrale"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "kbit/s",
+      "MHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "durée d’un bit",
+      "représentation fréquentielle"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "6",
+    "question": "Q62",
+    "page": 42,
+    "contexte": "Deux points d’accès Wi-Fi collectent les données des terminaux des stands.",
+    "enonce_resume": "Vérifier la perte annoncée d’environ 84 dB à 65 m et 5,54 GHz.",
+    "type": "calcul",
+    "notions": [
+      "pertes en espace libre",
+      "décibels"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [
+      "FSL = −147,5 + 20 log₁₀(f) + 20 log₁₀(d)"
+    ],
+    "grandeurs_unites": [
+      "dB",
+      "Hz",
+      "m"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "logarithme décimal"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "6",
+    "question": "Q63",
+    "page": 43,
+    "contexte": "Deux points d’accès Wi-Fi collectent les données des terminaux des stands.",
+    "enonce_resume": "Calculer le niveau minimal reçu par le terminal avec la marge imposée.",
+    "type": "calcul",
+    "notions": [
+      "sensibilité du récepteur",
+      "bilan de liaison"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "PTERmin = STER + M"
+    ],
+    "grandeurs_unites": [
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 1,
+    "prerequis": [
+      "seuil de réception",
+      "addition des gains et pertes"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "6",
+    "question": "Q64",
+    "page": 43,
+    "contexte": "Deux points d’accès Wi-Fi collectent les données des terminaux des stands.",
+    "enonce_resume": "Déduire le gain minimal de l’antenne du point d’accès en émission.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Pᵣ = Pₑ + Gₑ + Gᵣ − FSL"
+    ],
+    "grandeurs_unites": [
+      "dBi",
+      "dBm",
+      "dB"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "6",
+    "question": "Q65",
+    "page": 43,
+    "contexte": "Deux points d’accès Wi-Fi collectent les données des terminaux des stands.",
+    "enonce_resume": "Calculer le gain maximal compatible avec la limite réglementaire fournie.",
+    "type": "calcul",
+    "notions": [
+      "bilan de liaison",
+      "gain d’antenne"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée"
+    ],
+    "competences": [],
+    "formules": [
+      "Gmax = PIREmax − PAP"
+    ],
+    "grandeurs_unites": [
+      "dBi",
+      "dBm"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 2,
+    "prerequis": [
+      "addition des gains et pertes",
+      "lecture de fiche technique"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  },
+  {
+    "sujet": "CIEL-IR-2026-MET",
+    "fichier_source": "19391-26cielaecri-sujet.pdf",
+    "partie": "6",
+    "question": "Q66",
+    "page": 45,
+    "contexte": "Deux points d’accès Wi-Fi collectent les données des terminaux des stands.",
+    "enonce_resume": "Justifier les antennes admissibles pour AP1 et AP2 selon le gain, la fréquence et l’ouverture.",
+    "type": "justification",
+    "notions": [
+      "gain d’antenne",
+      "diagramme de rayonnement",
+      "bande passante"
+    ],
+    "savoirs_referentiel": [
+      "Transmission en espace libre ou guidée",
+      "Caractérisation temporelle et fréquentielle des signaux"
+    ],
+    "competences": [],
+    "formules": [],
+    "grandeurs_unites": [
+      "dBi",
+      "°",
+      "GHz"
+    ],
+    "reponse_corrige": null,
+    "difficulte": 3,
+    "prerequis": [
+      "lecture de fiche technique",
+      "coordonnées polaires",
+      "fréquences limites"
+    ],
+    "confiance": "haute",
+    "remarque": "Corrigé absent du dossier."
+  }
+]
