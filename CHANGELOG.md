@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.14.0 — Espace E4 · Phase 2 : dépouillement des annales et statistiques
+
+- Dépouillement question par question des 26 sujets officiels (2016-2026) : 680 questions de physique relevées dans le texte des sujets (`outils/e4_depouillement.py`), avec numéro officiel, partie, fichier, page et énoncé (`resources/metadata/questions.json`). Les sujets 2017 (DOCX, convertis par LibreOffice) et 2016 (ZIP) sont inclus ; pour SN IR 2019, dont les numéros sont imprimés en image, la numérotation Q30 à Q56 vient des éléments de correction. La numérotation de chaque sujet est contrôlée sans trou ni doublon.
+- Taxonomie de 26 notions (`resources/referentiel/notions.json`) : les 13 notions demandées, complétées par celles rencontrées dans les sujets (puissance et énergie, lignes et réflectométrie, modulations, antennes, fibre, oscillateurs LC, AOP, électronique de puissance, asservissement, incertitudes, bus et trames, optique, autres domaines). Pour chacune : thème CIEL, prérequis (graphe sans cycle, par exemple Kirchhoff → circuits → RC, équations différentielles → Laplace → Bode), méthode et erreurs classiques.
+- Classement de chaque question proposé par règles explicites : notion principale et secondaires, prérequis, compétence de démarche, difficulté (niveaux 1 à 3), temps estimé, indice de confiance. Tout est marqué « proposé » ; une question passée au statut « validé » par l'enseignant n'est plus modifiée. Le barème par question n'est publié dans aucun sujet ni corrigé : il reste vide.
+- Statistiques exactes pour ce classement (`outils/e4_stats.py`) : BTS SN, BTS CIEL, option IR (SN IR + CIEL A), option électronique, avec dénominateurs, taux de couverture du corpus, part des sujets, nombre et part des questions, comparaison SN/CIEL ; matrice sujets × notions (`resources/metadata/matrice.csv`). Sorties : [docs/e4/STATISTIQUES.md](docs/e4/STATISTIQUES.md) et [rapport PDF](docs/e4/Rapport-statistique-physique-E4.pdf).
+- CI : 866 contrôles (traçabilité de chaque question, taxonomie, recalcul indépendant des statistiques).
+- Aucune modification de l'application : le laboratoire est identique à la 4.13.2.
+
 ## 4.13.2 — Importer-Annales.cmd sans dépendre du miroir mirror.gcr.io
 
 - Sur un poste où `mirror.gcr.io` est injoignable, l'import échouait faute de pouvoir télécharger l'image Python. Le script utilise désormais, dans l'ordre : la variable `CP5_PYTHON_IMAGE` si elle est définie, l'image CP5LabStudio déjà chargée sur le poste (elle contient Python : aucun téléchargement), `python:3.13-slim` de Docker Hub, puis le miroir. Il affiche l'image retenue.

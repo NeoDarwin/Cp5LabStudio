@@ -2,31 +2,425 @@
   "description": "Liste de départ du catalogue des annales E4 : une entrée par page officielle de sujet sur éduscol STI. Recensement du 17/12/2026 par la recherche du site (« épreuve E4 BTS SN », « épreuve E4 BTS CIEL », « Nouvelle-Calédonie », « remplacement », « sujet zéro »). Aucune session de remplacement ni aucun sujet zéro E4 SN ou CIEL n'y est publié à cette date.",
   "base": "https://sti.eduscol.education.fr/concours_examens/",
   "sujets": [
-    {"id": "CIEL-IR-2025-MET", "diplome": "BTS CIEL", "option": "A - Informatique et réseaux", "session": 2025, "lieu": "Métropole", "page": "epreuve-e4-bts-ciel-2025-metropole-option-informatique-et-reseaux", "annale_adaptee": "CIEL25-IR"},
-    {"id": "CIEL-ER-2025-MET", "diplome": "BTS CIEL", "option": "B - Électronique et réseaux", "session": 2025, "lieu": "Métropole", "page": "epreuve-e4-bts-ciel-2025-metropole-option-b-electronique-et-reseaux", "annale_adaptee": "CIEL25-ER"},
-    {"id": "CIEL-IR-2026-MET", "diplome": "BTS CIEL", "option": "A - Informatique et réseaux", "session": 2026, "lieu": "Métropole", "page": "epreuve-e4-bts-ciel-2026-metropole-option-informatique-et-reseaux", "annale_adaptee": "CIEL26-IR"},
-    {"id": "CIEL-ER-2026-MET", "diplome": "BTS CIEL", "option": "B - Électronique et réseaux", "session": 2026, "lieu": "Métropole", "page": "epreuve-e4-bts-ciel-2026-metropole-option-b-electronique-et-reseaux", "annale_adaptee": "CIEL26-ER"},
-    {"id": "SN-IR-2024-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2024, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2024-metropole-informatique-et-reseaux", "annale_adaptee": "SN24-IR"},
-    {"id": "SN-EC-2024-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2024, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2024-metropole-electronique-et-communications", "annale_adaptee": "SN24-EC"},
-    {"id": "SN-IR-2023-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2023, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2023-metropole-informatique-et-reseaux", "annale_adaptee": "SN23-IR"},
-    {"id": "SN-EC-2023-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2023, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2023-metropole-electronique-et-communications", "annale_adaptee": "SN23-EC"},
-    {"id": "SN-IR-2023-NC", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2023, "lieu": "Nouvelle-Calédonie", "page": "epreuve-e4-bts-sn-2023-nouvelle-caledonie-informatique-et-reseaux", "annale_adaptee": "SN23-IR-NC"},
-    {"id": "SN-EC-2023-NC", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2023, "lieu": "Nouvelle-Calédonie", "page": "epreuve-e4-bts-sn-2023-nouvelle-caledonie-electronique-et-communications", "annale_adaptee": "SN23-EC-NC"},
-    {"id": "SN-IR-2022-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2022, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2022-metropole-informatique-et-reseaux", "annale_adaptee": "SN22-IR"},
-    {"id": "SN-EC-2022-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2022, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2022-metropole-electronique-et-communications", "annale_adaptee": "SN22-EC"},
-    {"id": "SN-IR-2021-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2021, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2021-metropole-informatique-et-reseaux", "annale_adaptee": "SN21-IR"},
-    {"id": "SN-EC-2021-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2021, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2021-metropole-electronique-et-communications", "annale_adaptee": "SN21-EC"},
-    {"id": "SN-IR-2020-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2020, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2020-metropole-informatique-et-reseaux", "annale_adaptee": "SN20-IR"},
-    {"id": "SN-EC-2020-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2020, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2020-metropole-electronique-et-communications-0", "annale_adaptee": null},
-    {"id": "SN-IR-2020-NC", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2020, "lieu": "Nouvelle-Calédonie", "page": "epreuve-e4-bts-sn-2020-nouvelle-caledonie-informatique-et-reseaux", "annale_adaptee": "SN20-IR-NC"},
-    {"id": "SN-EC-2020-NC", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2020, "lieu": "Nouvelle-Calédonie", "page": "epreuve-e4-bts-sn-2020-nouvelle-caledonie-electronique-et-communications", "annale_adaptee": "SN20-EC"},
-    {"id": "SN-IR-2019-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2019, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2019-informatique-et-reseaux", "annale_adaptee": "SN19-IR"},
-    {"id": "SN-EC-2019-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2019, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2019-electronique-et-communication", "annale_adaptee": "SN19-EC"},
-    {"id": "SN-IR-2018-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2018, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2018-informatique-et-reseaux", "annale_adaptee": "SN18-IR"},
-    {"id": "SN-EC-2018-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2018, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2018-electronique-et-communication", "annale_adaptee": "SN18-EC"},
-    {"id": "SN-IR-2017-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2017, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2017-informatique-et-reseaux", "annale_adaptee": "SN17-IR"},
-    {"id": "SN-EC-2017-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2017, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2017-electronique-et-communication", "annale_adaptee": "SN17-EC"},
-    {"id": "SN-IR-2016-MET", "diplome": "BTS SN", "option": "IR - Informatique et réseaux", "session": 2016, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2016-informatique-et-reseaux", "annale_adaptee": "SN16-IR"},
-    {"id": "SN-EC-2016-MET", "diplome": "BTS SN", "option": "EC - Électronique et communications", "session": 2016, "lieu": "Métropole", "page": "epreuve-e4-bts-sn-2016-electronique-et-communication", "annale_adaptee": "SN16-EC"}
+    {
+      "id": "CIEL-IR-2025-MET",
+      "diplome": "BTS CIEL",
+      "option": "A - Informatique et réseaux",
+      "session": 2025,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-ciel-2025-metropole-option-informatique-et-reseaux",
+      "annale_adaptee": "CIEL25-IR",
+      "physique": {
+        "fichier": "18615-25cielaecri-sujet-et-documents-reponses-domaine-de-la-physique-ir.pdf",
+        "pages": [
+          1,
+          15
+        ]
+      }
+    },
+    {
+      "id": "CIEL-ER-2025-MET",
+      "diplome": "BTS CIEL",
+      "option": "B - Électronique et réseaux",
+      "session": 2025,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-ciel-2025-metropole-option-b-electronique-et-reseaux",
+      "annale_adaptee": "CIEL25-ER",
+      "physique": {
+        "fichier": "18617-25cielbecp-sujet-et-documents-reponses-domaine-de-la-physique-er-b.pdf",
+        "pages": [
+          1,
+          19
+        ]
+      }
+    },
+    {
+      "id": "CIEL-IR-2026-MET",
+      "diplome": "BTS CIEL",
+      "option": "A - Informatique et réseaux",
+      "session": 2026,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-ciel-2026-metropole-option-informatique-et-reseaux",
+      "annale_adaptee": "CIEL26-IR",
+      "physique": {
+        "fichier": "19391-26cielaecri-sujet.pdf",
+        "pages": [
+          33,
+          46
+        ]
+      }
+    },
+    {
+      "id": "CIEL-ER-2026-MET",
+      "diplome": "BTS CIEL",
+      "option": "B - Électronique et réseaux",
+      "session": 2026,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-ciel-2026-metropole-option-b-electronique-et-reseaux",
+      "annale_adaptee": "CIEL26-ER",
+      "physique": {
+        "fichier": "19389-26cielbecp-sujet.pdf",
+        "pages": [
+          25,
+          40
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2024-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2024,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2024-metropole-informatique-et-reseaux",
+      "annale_adaptee": "SN24-IR",
+      "physique": {
+        "fichier": "17194-bts-sn-2024-e4-metropole-sujet-sciences-physiques-snir.pdf",
+        "pages": [
+          1,
+          11
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2024-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2024,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2024-metropole-electronique-et-communications",
+      "annale_adaptee": "SN24-EC",
+      "physique": {
+        "fichier": "17195-bts-sn-2024-e4-metropole-snec-sujet-et-documents-reponses-sciences-physiques.pdf",
+        "pages": [
+          1,
+          21
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2023-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2023,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2023-metropole-informatique-et-reseaux",
+      "annale_adaptee": "SN23-IR",
+      "physique": {
+        "fichier": "16454-bts-sn-2023-e4-metropole-sujet-sciences-physiques-snir.pdf",
+        "pages": [
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2023-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2023,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2023-metropole-electronique-et-communications",
+      "annale_adaptee": "SN23-EC",
+      "physique": {
+        "fichier": "16453-bts-sn-2023-e4-metropole-snec-sujet-sciences-physiques.pdf",
+        "pages": [
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2023-NC",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2023,
+      "lieu": "Nouvelle-Calédonie",
+      "page": "epreuve-e4-bts-sn-2023-nouvelle-caledonie-informatique-et-reseaux",
+      "annale_adaptee": "SN23-IR-NC",
+      "physique": {
+        "fichier": "16511-bts-sn-2023-e4-nouvelle-caledonie-snir-sujet-sciences-physiques.pdf",
+        "pages": [
+          1,
+          7
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2023-NC",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2023,
+      "lieu": "Nouvelle-Calédonie",
+      "page": "epreuve-e4-bts-sn-2023-nouvelle-caledonie-electronique-et-communications",
+      "annale_adaptee": "SN23-EC-NC",
+      "physique": {
+        "fichier": "16497-bts-sn-2023-e4-nouvelle-caledonie-snec-sujet-sciences-physiques.pdf",
+        "pages": [
+          1,
+          14
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2022-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2022,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2022-metropole-informatique-et-reseaux",
+      "annale_adaptee": "SN22-IR",
+      "physique": {
+        "fichier": "14728-bts-sn-2022-e4-metropole-sujet-snir.pdf",
+        "pages": [
+          25,
+          37
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2022-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2022,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2022-metropole-electronique-et-communications",
+      "annale_adaptee": "SN22-EC",
+      "physique": {
+        "fichier": "14725-bts-sn-2022-e4-metropole-sujet-snec.pdf",
+        "pages": [
+          15,
+          24
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2021-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2021,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2021-metropole-informatique-et-reseaux",
+      "annale_adaptee": "SN21-IR",
+      "physique": {
+        "fichier": "13736-bts-sn-2021-e4-metropole-sujet-snir.pdf",
+        "pages": [
+          30,
+          40
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2021-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2021,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2021-metropole-electronique-et-communications",
+      "annale_adaptee": "SN21-EC",
+      "physique": {
+        "fichier": "13732-bts-sn-2021-e4-metropole-sujet-snec.pdf",
+        "pages": [
+          19,
+          29
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2020-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2020,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2020-metropole-informatique-et-reseaux",
+      "annale_adaptee": "SN20-IR",
+      "physique": {
+        "fichier": "12830-bts-sn-2020-e4-metropole-sujet-snir.pdf",
+        "pages": [
+          13,
+          23
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2020-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2020,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2020-metropole-electronique-et-communications-0",
+      "annale_adaptee": null,
+      "physique": {
+        "fichier": "12836-bts-sn-2020-e4-metropole-sujet-snec.pdf",
+        "pages": [
+          7,
+          15
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2020-NC",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2020,
+      "lieu": "Nouvelle-Calédonie",
+      "page": "epreuve-e4-bts-sn-2020-nouvelle-caledonie-informatique-et-reseaux",
+      "annale_adaptee": "SN20-IR-NC",
+      "physique": {
+        "fichier": "12831-bts-sn-2020-e4-nouvelle-caledonie-sujet-snir.pdf",
+        "pages": [
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2020-NC",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2020,
+      "lieu": "Nouvelle-Calédonie",
+      "page": "epreuve-e4-bts-sn-2020-nouvelle-caledonie-electronique-et-communications",
+      "annale_adaptee": "SN20-EC",
+      "physique": {
+        "fichier": "12832-bts-sn-2020-e4-nouvelle-caledonie-sujet-snec.pdf",
+        "pages": [
+          6,
+          13
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2019-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2019,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2019-informatique-et-reseaux",
+      "annale_adaptee": "SN19-IR",
+      "physique": {
+        "fichier": "11604-bts-sn-2019-e4-sujet-snir.pdf",
+        "pages": [
+          15,
+          24
+        ],
+        "numeros": {
+          "premier": 30,
+          "source": "éléments de correction (numéros absents du texte du sujet, imprimés en image)"
+        }
+      }
+    },
+    {
+      "id": "SN-EC-2019-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2019,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2019-electronique-et-communication",
+      "annale_adaptee": "SN19-EC",
+      "physique": {
+        "fichier": "11602-bts-sn-2019-e4-sujet-snec.pdf",
+        "pages": [
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2018-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2018,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2018-informatique-et-reseaux",
+      "annale_adaptee": "SN18-IR",
+      "physique": {
+        "fichier": "10176-bts-sn-ir-2018-e4-sujet.pdf",
+        "pages": [
+          22,
+          34
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2018-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2018,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2018-electronique-et-communication",
+      "annale_adaptee": "SN18-EC",
+      "physique": {
+        "fichier": "10174-bts-sn-ec-2018-e4-sujet.pdf",
+        "pages": [
+          14,
+          23
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2017-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2017,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2017-informatique-et-reseaux",
+      "annale_adaptee": "SN17-IR",
+      "physique": {
+        "fichier": "9562-epreuve-e4-bts-sn-ir-2017-4-partie-2-sciences-physiques.docx",
+        "pages": [
+          1,
+          99
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2017-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2017,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2017-electronique-et-communication",
+      "annale_adaptee": "SN17-EC",
+      "physique": {
+        "fichier": "9564-epreuve-e4-bts-sn-ec-2017-4-partie-2-sciences-physiques.docx",
+        "pages": [
+          1,
+          99
+        ]
+      }
+    },
+    {
+      "id": "SN-IR-2016-MET",
+      "diplome": "BTS SN",
+      "option": "IR - Informatique et réseaux",
+      "session": 2016,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2016-informatique-et-reseaux",
+      "annale_adaptee": "SN16-IR",
+      "physique": {
+        "fichier": "7958-epreuve-e4-bts-sn-ir-2016-sujet.zip#Sciences physiques.pdf",
+        "pages": [
+          1,
+          99
+        ]
+      }
+    },
+    {
+      "id": "SN-EC-2016-MET",
+      "diplome": "BTS SN",
+      "option": "EC - Électronique et communications",
+      "session": 2016,
+      "lieu": "Métropole",
+      "page": "epreuve-e4-bts-sn-2016-electronique-et-communication",
+      "annale_adaptee": "SN16-EC",
+      "physique": {
+        "fichier": "7957-epreuve-e4-bts-sn-ec-2016-sujet.zip#Sciences physiques.pdf",
+        "pages": [
+          1,
+          99
+        ]
+      }
+    }
   ]
 }

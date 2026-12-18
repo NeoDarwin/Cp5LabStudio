@@ -1,0 +1,401 @@
+{
+ "schema": 1,
+ "statut": "proposé (phase 2), à valider par l’enseignant",
+ "note": "Les mots-clés servent au classement automatique des questions ; ils ne constituent pas une définition de la notion. Le thème CIEL rattache chaque notion au domaine du référentiel (acquérir, traiter, transporter, utiliser l’information) ; la fréquence d’une notion à l’examen ne mesure pas son importance dans le référentiel.",
+ "notions": [
+  {
+   "id": "N01",
+   "libelle": "Grandeurs physiques, unités et décibels",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [],
+   "mots_cles": "\\bunités?\\b|conversion|milles? marins?|\\bd[ée]cibels?\\b|\\bdB\\b(?!m|i)|ordre de grandeur|puissance de dix|notation scientifique",
+   "methode": "Écrire la relation littérale, convertir toutes les grandeurs dans le système international, puis calculer et arrondir au nombre de chiffres significatifs des données.",
+   "erreurs_classiques": [
+    "Oublier de convertir (mA, µF, km, MHz) avant le calcul",
+    "Confondre 10·log et 20·log",
+    "Donner un résultat sans unité ou avec trop de chiffres"
+   ]
+  },
+  {
+   "id": "N02",
+   "libelle": "Lois de Kirchhoff et diviseurs",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N01"
+   ],
+   "mots_cles": "loi des mailles|loi des n[œo]e?uds|kirchhoff|diviseur de (tension|courant)|pont diviseur|\\bmaille\\b|th[ée]v[ée]nin|millman|superposition|R ?1,? (et )?R ?2",
+   "methode": "Flécher tensions et courants, écrire la loi des mailles ou des nœuds, puis résoudre ; pour un pont diviseur, vérifier qu’aucun courant n’est prélevé.",
+   "erreurs_classiques": [
+    "Sens de fléchage incohérent",
+    "Appliquer le diviseur de tension en présence d’une charge",
+    "Signe oublié dans la loi des mailles"
+   ]
+  },
+  {
+   "id": "N03",
+   "libelle": "Circuits électriques et dipôles",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N02"
+   ],
+   "mots_cles": "loi d['’]ohm|r[ée]sistance|r[ée]sistor|imp[ée]dance(?! caract)|dip[ôo]le|condensateur|bobine|association|courant (maximal|absorb)|intensit[ée] du courant|tension aux bornes|led\\b|diode",
+   "methode": "Identifier le dipôle, appliquer la relation constitutive (U = R·I, i = C·du/dt, u = L·di/dt, Z = R + jX) puis combiner les associations.",
+   "erreurs_classiques": [
+    "Confondre série et parallèle",
+    "Utiliser la valeur crête au lieu de la valeur efficace",
+    "Oublier le seuil d’une diode ou d’une LED"
+   ]
+  },
+  {
+   "id": "N04",
+   "libelle": "Régimes transitoires et circuits RC",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N03",
+    "N05"
+   ],
+   "mots_cles": "constante de temps|\\btau\\b|τ|charge du condensateur|d[ée]charge|r[ée]gime transitoire|\\bRC\\b|temps de (charge|mont[ée]e|r[ée]ponse)|63 ?%|5 ?τ|r[ée]ponse indicielle",
+   "methode": "Écrire u(t) = E(1 − e^(−t/τ)) avec τ = RC, lire τ à 63 % ou par la tangente à l’origine, et retenir 5τ pour le régime établi.",
+   "erreurs_classiques": [
+    "Lire τ à 50 %",
+    "Oublier la valeur initiale de la tension",
+    "Calculer τ avec des unités non converties"
+   ]
+  },
+  {
+   "id": "N05",
+   "libelle": "Équations différentielles",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N03"
+   ],
+   "mots_cles": "[ée]quation diff[ée]rentielle|d[ée]riv[ée]e|du/dt|di/dt|solution (g[ée]n[ée]rale|particuli[èe]re)",
+   "methode": "Établir l’équation à partir des lois des mailles et des relations des dipôles, la mettre sous forme canonique, puis résoudre (solution homogène + particulière).",
+   "erreurs_classiques": [
+    "Forme canonique mal identifiée",
+    "Constante d’intégration non déterminée par la condition initiale"
+   ]
+  },
+  {
+   "id": "N06",
+   "libelle": "Signaux périodiques et représentation temporelle",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [
+    "N01"
+   ],
+   "mots_cles": "p[ée]riod|fr[ée]quence(?! de coupure| centrale| porteuse)|valeur moyenne|valeur efficace|rapport cyclique|chronogramme|oscillogramme|oscilloscope|amplitude|cr[êe]te|sinuso[iï]dal|signal carr[ée]|rampe|dur[ée]e (d['’]un|du|de la) (bit|symbole|trame|impulsion)|base de temps|div\\b|calibre|forme d['’]onde",
+   "methode": "Lire l’échelle (base de temps, sensibilité), mesurer sur plusieurs périodes, puis calculer f = 1/T, la valeur moyenne ou efficace selon la forme du signal.",
+   "erreurs_classiques": [
+    "Mesurer une seule division approximativement",
+    "Confondre valeur crête et crête à crête",
+    "Appliquer Ueff = Umax/√2 à un signal non sinusoïdal"
+   ]
+  },
+  {
+   "id": "N07",
+   "libelle": "Analyse fréquentielle, spectre et séries de Fourier",
+   "theme_ciel": "Traiter l’information",
+   "prerequis": [
+    "N06"
+   ],
+   "mots_cles": "spectr|harmonique|fourier|\\bFFT\\b|fondamental|\\braies?\\b|encombrement spectral|bande (occup[ée]e|passante n[ée]cessaire)|largeur de bande|analyseur de spectre|lobe",
+   "methode": "Identifier le fondamental et les harmoniques (n·f0), lire les amplitudes, et relier la bande occupée au débit ou à la forme du signal.",
+   "erreurs_classiques": [
+    "Confondre fréquence et rang de l’harmonique",
+    "Oublier que le spectre d’un signal carré ne contient que les harmoniques impairs"
+   ]
+  },
+  {
+   "id": "N08",
+   "libelle": "Transformée de Laplace",
+   "theme_ciel": "Traiter l’information",
+   "prerequis": [
+    "N05"
+   ],
+   "mots_cles": "laplace|\\bH\\(p\\)|\\bF\\(p\\)|variable de laplace|\\bp = j",
+   "methode": "Passer de l’équation différentielle à H(p) avec les conditions initiales nulles, puis remplacer p par jω pour l’étude fréquentielle.",
+   "erreurs_classiques": [
+    "Oublier les conditions initiales nulles",
+    "Confondre p et jω dans le calcul du module"
+   ]
+  },
+  {
+   "id": "N09",
+   "libelle": "Fonctions de transfert et diagrammes de Bode",
+   "theme_ciel": "Traiter l’information",
+   "prerequis": [
+    "N03",
+    "N06",
+    "N08"
+   ],
+   "mots_cles": "fonction de transfert|transmittance|bode|gain (en d[ée]cibels?|en dB|statique)|\\bG ?\\(dB\\)|fr[ée]quence de coupure|d[ée]phasage|\\bH\\(j|\\bT\\(j|module|asymptot|pente de|dB/d[ée]cade|gabarit|bande passante",
+   "methode": "Écrire H(jω) sous forme canonique, calculer le gain G = 20·log|H| et la phase, tracer les asymptotes puis lire la fréquence de coupure à −3 dB.",
+   "erreurs_classiques": [
+    "Confondre gain linéaire et gain en dB",
+    "Lire la coupure à −3 dB du gain maximal sans tenir compte du gain statique",
+    "Pente mal graduée (dB/décade)"
+   ]
+  },
+  {
+   "id": "N10",
+   "libelle": "Filtrage analogique et numérique",
+   "theme_ciel": "Traiter l’information",
+   "prerequis": [
+    "N09",
+    "N11"
+   ],
+   "mots_cles": "filtr|passe[ -]?(bas|haut|bande)|[ée]quation de r[ée]currence|r[ée]cursif|\\bRII\\b|\\bRIF\\b|moyenne glissante|transform[ée]e en z|\\bz-1\\b|z⁻¹|\\bH\\(z\\)|\\bT\\(z\\)|p[ôo]le|stabilit[ée] du filtre|coefficients? du filtre|anti[- ]repliement|algorithme|\\bxn\\b|\\byn\\b",
+   "methode": "Identifier le type de filtre (gabarit, réponse), écrire l’équation de récurrence ou H(z), vérifier la stabilité (pôles dans le cercle unité) et calculer quelques échantillons.",
+   "erreurs_classiques": [
+    "Confondre récursif et non récursif",
+    "Décalage d’indice dans l’équation de récurrence",
+    "Oublier les conditions initiales y(−1)"
+   ]
+  },
+  {
+   "id": "N11",
+   "libelle": "Échantillonnage, quantification et conversion CAN/CNA",
+   "theme_ciel": "Acquérir l’information",
+   "prerequis": [
+    "N06",
+    "N07"
+   ],
+   "mots_cles": "[ée]chantillon|quantif|quantum|\\bCAN\\b|\\bCNA\\b|convertisseur|r[ée]solution|shannon|nyquist|repliement|\\bLSB\\b|pleine [ée]chelle|nombre de bits|\\bbits? de donn|mot binaire|code (binaire|hexad[ée]cimal)|hexad[ée]cimal|compl[ée]ment [àa] 2|pas de quantification",
+   "methode": "Calculer le quantum q = PE/2^n, le code N = E(Ve/q), vérifier Fe > 2·Fmax, et repérer le repliement éventuel.",
+   "erreurs_classiques": [
+    "Utiliser 2^n − 1 ou 2^n sans justification",
+    "Oublier le critère de Shannon",
+    "Confondre résolution en bits et quantum en volts"
+   ]
+  },
+  {
+   "id": "N12",
+   "libelle": "Capteurs et conditionnement du signal",
+   "theme_ciel": "Acquérir l’information",
+   "prerequis": [
+    "N03",
+    "N11"
+   ],
+   "mots_cles": "capteur|sensibilit[ée](?![^.]{0,25}r[ée]cepteur)|conditionnement|[ée]talonnage|\\bPT ?100\\b|thermistance|\\bCTN\\b|jauge|photodiode|phototransistor|4 ?[-–] ?20 ?mA|pont de wheatstone|transducteur|sonde|d[ée]bitm[èe]tre|acc[ée]l[ée]rom[èe]tre|effet hall|mesurande|caract[ée]ristique de transfert",
+   "methode": "Identifier la grandeur d’entrée et de sortie, écrire la caractéristique (pente = sensibilité, offset), puis dimensionner le conditionnement pour exploiter toute la plage du CAN.",
+   "erreurs_classiques": [
+    "Confondre sensibilité et résolution",
+    "Oublier l’offset de la caractéristique",
+    "Plage du capteur non adaptée à celle du CAN"
+   ]
+  },
+  {
+   "id": "N13",
+   "libelle": "Transmission de l’information, propagation et bilans de liaison",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [
+    "N01",
+    "N17"
+   ],
+   "mots_cles": "bilan de liaison|\\bPIRE\\b|\\bEIRP\\b|\\bFSL\\b|pertes? en espace libre|att[ée]nuation|affaiblissement|sensibilit[ée] du r[ée]cepteur|marge|\\bdBm\\b|\\bRSSI\\b|port[ée]e|propagation|puissance (re[çc]ue|[ée]mise)|rapport signal sur bruit|\\bS/B\\b|\\bSNR\\b|zone de fresnel|fresnel|duty cycle|distance (maximale|th[ée]orique|de visibilit[ée])|visibilit[ée]|horizon|canal|canaux|wi-?fi|bluetooth|zigbee|sigfox|dur[ée]e (maximale )?d['’][ée]mission|temps (de transmission|d['’][ée]mission)|nombre (maximal )?de messages|r[ée]seau (radio|sans fil|LPWAN)",
+   "methode": "Écrire Pr = Pe + Ge − Pertes + Gr en dB, comparer à la sensibilité du récepteur et conclure avec la marge exigée.",
+   "erreurs_classiques": [
+    "Additionner des mW et des dBm",
+    "Oublier les pertes des câbles et connecteurs",
+    "Distance ou fréquence dans la mauvaise unité dans la formule FSL"
+   ]
+  },
+  {
+   "id": "N14",
+   "libelle": "Puissance, énergie et autonomie",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N01",
+    "N03"
+   ],
+   "mots_cles": "(?<!perte de )puissance(?! (re[çc]ue|[ée]mise|isotrope|minimale|PR|PTX|PRX))|[ée]nergie|autonomie|batterie|accumulateur|pile|rendement|consommation|\\bmAh\\b|\\bWh\\b|\\bkWh\\b|\\bPoE\\b|photovolta[iï]que|panneau solaire|facteur de puissance|\\bPUE\\b|effet joule",
+   "methode": "Établir le bilan des puissances, calculer l’énergie E = P·t (ou la capacité en Ah), puis l’autonomie et le rendement.",
+   "erreurs_classiques": [
+    "Confondre puissance et énergie",
+    "Mélanger Ah et Wh sans tension",
+    "Oublier le rendement des convertisseurs"
+   ]
+  },
+  {
+   "id": "N15",
+   "libelle": "Lignes de transmission et réflectométrie",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [
+    "N03",
+    "N06"
+   ],
+   "mots_cles": "r[ée]flect|r[ée]flexion|\\bTDR\\b|imp[ée]dance caract[ée]ristique|coefficient de r[ée]flexion|onde r[ée]fl[ée]chie|adaptation d['’]imp[ée]dance|imp[ée]dance de 50|\\bROS\\b|\\bTOS\\b|c[âa]ble coaxial|vitesse de propagation|terminaison|ligne de transmission|t[ée]l[ée]graphiste",
+   "methode": "Calculer Γ = (ZL − Zc)/(ZL + Zc), interpréter le signe de l’écho, puis localiser le défaut par d = v·Δt/2.",
+   "erreurs_classiques": [
+    "Oublier le facteur 2 de l’aller-retour",
+    "Prendre c au lieu de la vitesse dans le câble",
+    "Mauvais signe de Γ (court-circuit, circuit ouvert)"
+   ]
+  },
+  {
+   "id": "N16",
+   "libelle": "Modulations et codage du signal",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [
+    "N06",
+    "N07"
+   ],
+   "mots_cles": "modul|\\bASK\\b|\\bFSK\\b|\\bPSK\\b|\\bQPSK\\b|\\bQAM\\b|\\bOFDM\\b|\\bGFSK\\b|\\bBPSK\\b|lora|chirp|\\bSF ?=|spreading|porteuse|constellation|symbole|rapidit[ée] de modulation|\\bbauds?\\b|valence|manchester|\\bNRZ\\b|codage|d[ée]bit (binaire|de symboles?)|d[ée]modul",
+   "methode": "Identifier le type de modulation, relier débit binaire, rapidité (D = R·log2 M) et bande occupée, puis décoder ou coder la séquence.",
+   "erreurs_classiques": [
+    "Confondre bauds et bit/s",
+    "Mal compter les états (valence M)",
+    "Confondre codage en bande de base et modulation"
+   ]
+  },
+  {
+   "id": "N17",
+   "libelle": "Antennes et propagation des ondes",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [
+    "N06"
+   ],
+   "mots_cles": "antenne|\\bdBi\\b|diagramme de rayonnement|longueur d['’]onde|λ|lambda|polarisation|angle d['’]ouverture|ouverture [àa] ?−? ?3|lobe principal|onde [ée]lectromagn[ée]tique|champ [ée]lectrique|\\bV/m\\b|c = 3",
+   "methode": "Calculer λ = c/f, en déduire la dimension de l’antenne (λ/2, λ/4), lire le gain et l’ouverture sur le diagramme de rayonnement.",
+   "erreurs_classiques": [
+    "Confondre dBi et dBd",
+    "Fréquence en MHz utilisée avec c en m/s",
+    "Lire l’ouverture à −3 dB du mauvais côté"
+   ]
+  },
+  {
+   "id": "N18",
+   "libelle": "Fibre optique",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [
+    "N13",
+    "N25"
+   ],
+   "mots_cles": "fibre|ouverture num[ée]rique|indice de r[ée]fraction|c[œo]e?ur de la fibre|gaine|multimode|monomode|dB/km|connecteur|soudure|\\bOTDR\\b|dispersion|r[ée]flexion totale|angle d['’]acceptance|snell|descartes",
+   "methode": "Établir le bilan optique (atténuation linéique, connecteurs, soudures), comparer au budget de la liaison, et appliquer Snell-Descartes pour l’ouverture numérique.",
+   "erreurs_classiques": [
+    "Oublier les connecteurs et soudures dans le bilan",
+    "Confondre mono et multimode",
+    "Angle mesuré par rapport à la surface et non à la normale"
+   ]
+  },
+  {
+   "id": "N19",
+   "libelle": "Oscillateurs, résonance et circuits LC",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N03",
+    "N06"
+   ],
+   "mots_cles": "\\bLC\\b|boucle(?! ferm)|r[ée]sonance|oscillat|inductance|boucle (inductive|magn[ée]tique)|spires?|fr[ée]quence propre|thomson|circuit bouchon|quartz|couplage inductif|accord",
+   "methode": "Appliquer f0 = 1/(2π√(LC)), relier la variation d’inductance à la variation de fréquence et vérifier les plages du détecteur.",
+   "erreurs_classiques": [
+    "Oublier la racine carrée ou le 2π",
+    "Inductance en µH non convertie"
+   ]
+  },
+  {
+   "id": "N20",
+   "libelle": "Amplificateur opérationnel",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N02",
+    "N03"
+   ],
+   "mots_cles": "amplificateur op[ée]rationnel|\\bAOP\\b|\\bALI\\b|suiveur|non[- ]inverseur|inverseur|comparateur|soustracteur|sommateur|amplificateur d['’]instrumentation|amplification|gain en tension|trigger|hyst[ée]r[ée]sis|saturation de (la )?sortie",
+   "methode": "Identifier le régime (linéaire si contre-réaction sur l’entrée −), écrire V+ = V−, puis exprimer la sortie ; en comparateur, déterminer les seuils de basculement.",
+   "erreurs_classiques": [
+    "Appliquer V+ = V− à un comparateur",
+    "Oublier la saturation de la sortie",
+    "Confondre montages inverseur et non inverseur"
+   ]
+  },
+  {
+   "id": "N21",
+   "libelle": "Électronique de puissance, alimentation et actionneurs",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N03",
+    "N06",
+    "N14"
+   ],
+   "mots_cles": "\\bMLI\\b|\\bPWM\\b|hacheur|moteur|pont en H|transistor|MOSFET|relais|servomoteur|pas [àa] pas|alimentation|r[ée]gulateur (de tension|lin[ée]aire)|redresseur|convertisseur (continu|DC)|buck|boost|dissipateur|actionneur|couple|vitesse de rotation|tr/min|vérin|ventilateur",
+   "methode": "Relier la valeur moyenne au rapport cyclique (⟨u⟩ = α·E), calculer courants et puissances dans le convertisseur, puis vérifier les limites des composants.",
+   "erreurs_classiques": [
+    "Confondre fréquence de hachage et fréquence du signal utile",
+    "Oublier la puissance dissipée par le régulateur linéaire"
+   ]
+  },
+  {
+   "id": "N22",
+   "libelle": "Asservissement et régulation",
+   "theme_ciel": "Utiliser l’information",
+   "prerequis": [
+    "N09",
+    "N12"
+   ],
+   "mots_cles": "asservi|r[ée]gulat(?!eur de tension)|\\bPID\\b|correcteur|consigne|boucle (ferm[ée]e|ouverte)|\\bFTBO\\b|\\bFTBF\\b|marge de (phase|gain)|erreur statique|pr[ée]cision statique|ziegler|action (proportionnelle|int[ée]grale|d[ée]riv[ée]e)",
+   "methode": "Écrire la chaîne directe et le retour, calculer FTBO et FTBF, évaluer stabilité (marges) et précision (erreur statique).",
+   "erreurs_classiques": [
+    "Confondre FTBO et FTBF",
+    "Lire la marge de phase à la mauvaise fréquence"
+   ]
+  },
+  {
+   "id": "N23",
+   "libelle": "Mesure et incertitudes",
+   "theme_ciel": "Acquérir l’information",
+   "prerequis": [
+    "N01"
+   ],
+   "mots_cles": "incertitude|pr[ée]cision|erreur (de mesure|relative|absolue)|tol[ée]rance|[ée]cart relatif|intervalle|classe de pr[ée]cision|chiffres significatifs|r[ée]p[ée]tabilit",
+   "methode": "Identifier les sources d’incertitude (type A statistique, type B constructeur), les combiner, puis écrire le résultat avec un nombre cohérent de chiffres significatifs.",
+   "erreurs_classiques": [
+    "Additionner des incertitudes relatives et absolues",
+    "Trop de chiffres significatifs sur l’incertitude"
+   ]
+  },
+  {
+   "id": "N24",
+   "libelle": "Liaisons séries, bus et trames",
+   "theme_ciel": "Transporter l’information",
+   "prerequis": [
+    "N06",
+    "N16"
+   ],
+   "mots_cles": "RS ?-?485|RS ?-?232|diff[ée]rentiel|\\bbus\\b|trame|bit de (start|stop|parit[ée])|parit[ée]|SDI-?12|\\bI2C\\b|\\bI²C\\b|\\bSPI\\b|\\bUART\\b|ethernet|\\bKNX\\b|\\bEIB\\b|AS-?i|1-wire|one-wire|\\bDALI\\b|\\bCAN\\b bus|modbus|octet|d[ée]bit binaire|transmission binaire|bit/s|bps|liaison s[ée]rie|niveau logique|\\bTTL\\b",
+   "methode": "Décoder la trame (start, données, parité, stop, ordre des bits), mesurer la durée d’un bit pour en déduire le débit, et vérifier les niveaux électriques du bus.",
+   "erreurs_classiques": [
+    "Lire les bits dans le mauvais ordre (LSB en premier)",
+    "Oublier les bits de start et de stop dans le calcul du débit utile"
+   ]
+  },
+  {
+   "id": "N25",
+   "libelle": "Optique, lumière et photométrie",
+   "theme_ciel": "Acquérir l’information",
+   "prerequis": [
+    "N01"
+   ],
+   "mots_cles": "lumi[èe]re|lumineu|[ée]clairement|\\blux\\b|lumen|luminance|colorim|photom|corps noir|wien|photon|laser|longueur d['’]onde (du|dans le) visible|infrarouge|ultraviolet|spectre (visible|d['’][ée]mission)|LED|lentille|objectif|cam[ée]ra|capteur d['’]image|pixel|projecteur|vid[ée]oprojecteur|couleur|chromati|\\bRVB\\b|\\bRGB\\b|trichrom|diagramme CIE|calibration",
+   "methode": "Relier flux, éclairement et distance (E = Φ/S, loi en 1/d²), calculer l’énergie d’un photon (E = h·c/λ) et exploiter la loi de Wien.",
+   "erreurs_classiques": [
+    "Confondre flux et éclairement",
+    "Longueur d’onde en nm non convertie"
+   ]
+  },
+  {
+   "id": "N26",
+   "libelle": "Autres domaines : thermique, mécanique, acoustique, hydraulique",
+   "theme_ciel": "Acquérir l’information",
+   "prerequis": [
+    "N01"
+   ],
+   "mots_cles": "temp[ée]rature|thermique|chaleur|humidit[ée]|givr|pression|m[ée]canique|vitesse(?! de (propagation|rotation|transmission))|force|masse|poids|vibration|acoustique|\\bson\\b|sonore|d[ée]bit (volumique|massique)|hydraulique|niveau d['’]eau|crue|m[ée]t[ée]o",
+   "methode": "Identifier la loi physique du domaine (bilan thermique, PFD, acoustique), poser les grandeurs avec leurs unités et calculer.",
+   "erreurs_classiques": [
+    "Unités du domaine mal converties (°C/K, bar/Pa)"
+   ]
+  }
+ ]
+}

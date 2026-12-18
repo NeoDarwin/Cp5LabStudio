@@ -33,6 +33,8 @@ jobs:
         run: |
           python -B outils/e4_catalogue.py --check
           python -B tests/e4_catalogue_check.py
+      - name: Dépouillement des annales E4 et statistiques (recalcul)
+        run: python -B tests/e4_depouillement_check.py
       - name: Dépendances de test
         run: npm ci
       - name: Physique, cours, session, rendu

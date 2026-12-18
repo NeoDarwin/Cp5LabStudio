@@ -2,11 +2,11 @@
 
 | Dossier | Contenu | Versionné |
 |---|---|---|
-| `metadata/` | `sources.json` (liste des pages officielles), `annales.json` (catalogue : pièces, empreintes, corrigés, pièces manquantes, licence) | Oui |
+| `metadata/` | `sources.json` (pages officielles, pages de physique), `annales.json` (catalogue), `questions.json` (680 questions), `statistiques.json` et `matrice.csv` | Oui |
 | `annales/` | Sujets officiels importés : `SNIR/`, `SNEC/`, `CIEL/` puis année puis identifiant (ex. `SNIR/2024/SN-IR-2024-MET/`) | Non (import local) |
 | `corrections/` | Corrigés officiels, rangés à part pour préserver la recherche de l'élève | Non (import local) |
 | `cours/`, `exercices/` | Briques pédagogiques et exercices paramétrés (phase 4) | Oui |
-| `referentiel/` | Notions, compétences, graphe des prérequis (phases 2 et 4) | Oui |
+| `referentiel/` | `notions.json` : 26 notions, thème CIEL, prérequis, méthode, erreurs classiques, mots-clés du classement | Oui |
 
 ## Importer les annales
 
@@ -29,6 +29,13 @@ python -B outils\e4_import.py verifier
 ```
 
 Si le poste n'a pas accès à éduscol (filtrage de l'établissement), téléchargez les fichiers depuis la page officielle indiquée dans `metadata/annales.json` (champ `page`) sur un autre poste, puis utilisez `importer`.
+
+## Dépouiller les sujets et recalculer les statistiques
+
+1. Importer les sujets avec les formats DOCX et ZIP (sujets 2016 et 2017) : `python -B outils/e4_import.py telecharger --formats pdf,docx,zip`.
+2. `python -B outils/e4_depouillement.py extraire` relève chaque question de physique (numéro, partie, page, énoncé) dans les pages indiquées par `metadata/sources.json` (champ `physique`) et la classe avec `referentiel/notions.json`. Nécessite poppler (`pdftotext`) et LibreOffice pour les DOCX.
+3. Pour valider une question, corriger au besoin `notion_principale`, `notions_secondaires`, `competence`, `difficulte` dans `metadata/questions.json` et passer `statut` à `validé` : le classement automatique (`python -B outils/e4_depouillement.py classer`) ne la modifiera plus.
+4. `python -B outils/e4_stats.py --pdf` recalcule `metadata/statistiques.json`, `metadata/matrice.csv`, `docs/e4/STATISTIQUES.md` et le rapport PDF ; `--check` vérifie qu'ils sont à jour (CI).
 
 ## Mettre à jour le catalogue (nouvelle session)
 

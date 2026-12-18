@@ -1,1 +1,1 @@
-Réservé aux phases suivantes de l'espace E4 (voir docs/e4/AUDIT-ET-PLAN.md).
+`notions.json` : taxonomie des notions de physique (phase 2), prérequis, méthode, erreurs classiques. Statut : proposé, à valider par l'enseignant.
