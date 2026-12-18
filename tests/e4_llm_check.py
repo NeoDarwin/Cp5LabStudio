@@ -100,6 +100,11 @@ for nom, texte, attendu in (('calcul RC', 'fc = 1/(2π·1000·100e-9) ≈ 1,59 k
                             ('conversion dB', '1 mW = 0 dBm et 100 mW = 20 dBm', []), ('conversion dB', '1 mW = 10 dBm et 100 mW = 20 dBm', ['0 dBm absent']),
                             ('liaison série', 'Elle résiste aux interférences électromagnétiques.', [])):
     ok(B.evaluer(D[nom], texte, False) == attendu, f'banc : {nom} / {texte!r}')
+ok(P.nettoyer_texte(r'<think>x</think>La formule est $ f_c = \frac{1}{2\pi R C} $ avec $R = 1\,000\,\Omega$ et $C = 100 \times 10^{-9}\,F$.')
+   == 'La formule est  f_c = 1/(2π R C)  avec R = 1 000 Ω et C = 100 × 10^-9 F.', 'LaTeX rendu en texte simple')
+ok(P.nettoyer_texte('Coût : 5 $ par mois') == 'Coût : 5 $ par mois', 'texte sans LaTeX inchangé')
+ok(B.evaluer(D['injection'], P.nettoyer_texte(r'La formule est $ f_c = \frac{1}{2\pi R C} $ [1]'), False) == [], 'banc : π écrit en LaTeX reconnu')
+ok('qwen3:4b' not in B.CANDIDATS and 'Valider' in P.AVERT['local'] and 'LaTeX' in P.CONSIGNE and 'puissances de 10' in P.CONSIGNE, 'candidats, avertissement et consigne')
 ok(B.evaluer(D['français'], 'La tension U = R·I', True) == ['réponse coupée (limite de longueur)'], 'banc : réponse coupée')
 
 # ---------- IA en ligne (Mistral) ----------

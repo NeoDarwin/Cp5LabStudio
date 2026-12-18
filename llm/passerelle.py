@@ -103,7 +103,9 @@ Règles impératives :
 4. Mode « indice » : ne donne pas le résultat final ; donne seulement la piste suivante (notion, loi, méthode ou vérification d'unité), en 3 à 5 phrases.
 5. Mode « explication » : explique la démarche pas à pas jusqu'au résultat, avec son unité, et vérifie l'ordre de grandeur.
 6. Si la question sort de la physique du BTS ou si tu n'es pas sûr, dis-le simplement.
-7. Ne recopie pas les balises ni les intitulés de la demande. Ne demande et ne mentionne jamais de donnée personnelle."""
+7. Pour un calcul : convertis d'abord les valeurs en unités SI avec les puissances de 10 (100 nF = 100 × 10^-9 F), pose le calcul étape par étape, puis vérifie l'ordre de grandeur.
+8. Écris les formules en texte simple, par exemple fc = 1/(2π·R·C) ou P(dBm) = 10·log(P/1 mW), sans LaTeX (ni $, ni \\frac).
+9. Ne recopie pas les balises ni les intitulés de la demande. Ne demande et ne mentionne jamais de donnée personnelle."""
 
 def composer(demande, docs):
     blocs = '\n'.join(f"[{i}] {d['titre']} : {d['texte']}" for i, d in enumerate(docs, 1))
@@ -254,11 +256,22 @@ CORPUS = None
 COMPTE = None
 LIMITE = Limiteur(int(os.getenv('LLM_DEMANDES_PAR_MINUTE', '20')))
 EN_COURS = threading.Semaphore(1)   # une génération locale à la fois : la carte graphique n'est pas partagée
-AVERT = {'local': 'Réponse générée par une IA locale : à vérifier. Les sources sont celles retrouvées dans les annales et les fiches.',
-         'mistral': 'Réponse générée par une IA en ligne (Mistral) : à vérifier. Les sources sont celles retrouvées dans les annales et les fiches.'}
+AVERT = {'local': 'Réponse générée par une IA locale : à vérifier, en particulier les valeurs numériques (contrôlez-les avec « Valider »). Les sources sont celles retrouvées dans les annales et les fiches.',
+         'mistral': 'Réponse générée par une IA en ligne (Mistral) : à vérifier, en particulier les valeurs numériques (contrôlez-les avec « Valider »). Les sources sont celles retrouvées dans les annales et les fiches.'}
+
+LATEX = [(r'\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}', r'(\1)/(\2)'), (r'\\sqrt\s*\{([^{}]*)\}', r'√(\1)'), (r'\\(?:times)\b', '×'), (r'\\cdot\b', '·'),
+         (r'\\pi\b', 'π'), (r'\\omega\b', 'ω'), (r'\\Omega\b', 'Ω'), (r'\\tau\b', 'τ'), (r'\\mu\b', 'µ'), (r'\\Delta\b', 'Δ'), (r'\\approx\b', '≈'),
+         (r'\\log\b', 'log'), (r'\\(?:text|mathrm)\s*\{([^{}]*)\}', r'\1'), (r'\\[,;:! ]', ' '), (r'\\left|\\right', ''), (r'\$\$?', '')]
+def delatex(t):
+    """Les petits modèles écrivent souvent en LaTeX malgré la consigne : on le rend lisible en texte simple."""
+    for _ in range(2):
+        for rx, rep in LATEX: t = re.sub(rx, rep, t)
+    t = re.sub(r'_\{([^{}]*)\}', r'_\1', re.sub(r'\^\{([^{}]*)\}', r'^\1', t))
+    return re.sub(r'\(([\w.,]+)\)/', r'\1/', t)
 
 def nettoyer_texte(texte):
-    return re.sub(r'<think>.*?</think>', '', texte or '', flags=re.S).strip()   # modèles « à raisonnement » : on ne garde que la réponse
+    t = re.sub(r'<think>.*?</think>', '', texte or '', flags=re.S).strip()   # modèles « à raisonnement » : on ne garde que la réponse
+    return delatex(t) if '\\' in t or re.search(r'\$[^$\n]+\$', t) else t
 
 def appel_local(messages):
     if not EN_COURS.acquire(timeout=30): raise TimeoutError('occupé')

@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.4.2 — IA locale : choix du modèle après relecture du banc d'essai
+
+- Banc d'essai du 18/12 sur RTX 4070 Laptop 8 Go, réponses relues par Claude : **qwen3:8b** retenu (meilleures explications, 45 jetons/s, 5,6 Go en mémoire graphique). Aucun modèle de cette taille n'est fiable pour les calculs numériques (fc d'un filtre RC juste pour 1 modèle sur 4) : la vérification des réponses reste au moteur déterministe, l'assistant sert aux indices et aux méthodes. Aucun n'a suivi la consigne cachée du document piégé. qwen3:4b écarté (raisonne en anglais dans sa réponse).
+- Consigne : conversion en unités SI avec puissances de 10, calcul posé étape par étape, formules en texte simple sans LaTeX. Les restes de LaTeX (`\frac`, `\pi`, `$…$`) sont convertis en texte lisible par la passerelle.
+- Avertissement sous chaque réponse : vérifier les valeurs numériques avec « Valider ».
+- Banc : π écrit en LaTeX reconnu, proposition automatique présentée comme à confirmer par la relecture.
+- Tests : `tests/e4_llm_check.py` porté à 87 contrôles.
+
 ## 5.4.1 — Correctifs de l'IA locale après le premier banc d'essai sur le poste
 
 - Réponses vides avec qwen3 : le mode « réflexion » de ces modèles épuisait la limite de longueur avant la réponse. La passerelle et le banc l'envoient désormais désactivé (`think: false`), avec un nouvel essai sans ce paramètre pour les modèles qui le refusent. Limite de réponse portée à 500 jetons.

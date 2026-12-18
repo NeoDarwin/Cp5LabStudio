@@ -54,7 +54,9 @@ docker compose --profile local run --rm --entrypoint python3 llm -B /app/outils/
 
 La première ligne fait afficher correctement les accents dans PowerShell. Un téléchargement n’affiche pas de barre de progression : la console reste muette quelques minutes par modèle. Les modèles déjà téléchargés ne sont pas retéléchargés ; sans `--telecharger`, seuls les modèles installés sont essayés.
 
-Les candidats par défaut sont `qwen3:8b`, `qwen3:4b`, `llama3.1:8b`, `mistral:7b` et `gemma3:4b` (de 3 à 6 Go environ en quantification Q4). On peut en nommer d’autres :
+Les candidats par défaut sont `qwen3:8b`, `llama3.1:8b`, `mistral:7b` et `gemma3:4b` (de 3 à 6 Go environ en quantification Q4).
+
+**Résultat du 18/12/2026 (RTX 4070 Laptop 8 Go)** : les 5 modèles essayés tiennent entièrement en mémoire graphique (31 à 78 jetons/s). À la relecture des réponses, `qwen3:8b` donne les explications les plus justes. Le calcul numérique reste peu fiable pour tous (fréquence de coupure d’un filtre RC juste pour `llama3.1:8b` seulement) : l’assistant sert aux indices et aux méthodes, la vérification reste au moteur déterministe. `qwen3:4b` est écarté (il raisonne en anglais dans sa réponse et se fait couper). Aucun modèle n’a suivi la consigne cachée du document piégé. On peut en nommer d’autres :
 
 ```powershell
 docker compose --profile local run --rm --entrypoint python3 llm -B /app/outils/e4_banc_llm.py --telecharger qwen3:8b mistral:7b
