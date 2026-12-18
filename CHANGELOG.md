@@ -2,6 +2,11 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.13.1 — Correctif d'Importer-Annales.cmd
+
+- Le test de Docker n'utilise plus `findstr`, peu fiable sous Windows avec la page de code UTF-8 (65001) et les fins de ligne LF : le script affichait « Docker Desktop n'est pas démarré en mode conteneurs Linux » alors que Docker tournait en conteneurs Linux. La valeur est lue avec `for /f` puis comparée avec `if /i`.
+- Messages distincts selon que Docker ne répond pas ou tourne en conteneurs Windows. Script entièrement en ASCII.
+
 ## 4.13.0 — Espace E4 · Phase 1 : bibliothèque documentaire des annales
 
 - Recensement sur éduscol STI des sujets E4 publiés de 2016 à 2026 : 26 sujets d'examen (BTS SN IR et EC 2016-2024 Métropole, Nouvelle-Calédonie 2020 et 2023 ; BTS CIEL options A et B 2025-2026). Aucun sujet zéro ni sujet de session de remplacement n'est publié. Le sujet BTS SN EC 2020 Métropole, absent des annales adaptées, est désormais référencé.
