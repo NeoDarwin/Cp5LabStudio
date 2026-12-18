@@ -2,6 +2,12 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.6.3 — Image « plateforme E4 » lançable en une commande
+
+- Nouvelle variante de l'image, tag `X.Y-e4` (et `X.Y.Z-e4`) sur Docker Hub et GHCR : même contenu, elle démarre directement l'espace E4 (laboratoire compris sous /labo/). Les étudiants la lancent sans dossier ni option : `docker run -d --name e4 -p 127.0.0.1:8087:8080 neodarwin/cp5labstudio:5.6-e4`. L'image par défaut (`X.Y`, le laboratoire) est inchangée (dernière étape du Dockerfile).
+- CI : la variante est construite et démarrée sans option ni volume (santé, /labo/, briques). Release : contrôle de santé puis publication des tags `-e4`.
+- Fiche des étudiants mise à jour avec cette commande courte.
+
 ## 5.6.2 — Consignes aux étudiants sans PRONOTE
 
 - `docs/e4/CONSIGNES-ETUDIANTS.md` : le bilan (PDF et fichier de reprise) est remis au professeur selon ses consignes, sans référence à PRONOTE.

@@ -120,6 +120,16 @@ jobs:
         run: |
           VERSION=$(tr -d '[:space:]' < VERSION)
           docker build --pull --build-arg VERSION="$VERSION" -t cp5labstudio:ci .
+          docker build --build-arg VERSION="$VERSION" --target e4 -t cp5labstudio:ci-e4 .
+      - name: Variante plateforme E4 (tag -e4) lancée sans option ni volume, comme dans la fiche des étudiants
+        run: |
+          TAG=$(cut -d. -f1,2 VERSION)
+          docker run -d --name e4seul --read-only -p 127.0.0.1:8088:8080 cp5labstudio:ci-e4
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8088/health && break; sleep 1; done
+          test "$(curl -fsS http://127.0.0.1:8088/health)" = "E4-$TAG"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/labo/)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/api/briques.json)" = "200"
+          docker rm -f e4seul
       - name: Contrôle du conteneur en lecture seule
         run: |
           TAG=$(cut -d. -f1,2 VERSION)

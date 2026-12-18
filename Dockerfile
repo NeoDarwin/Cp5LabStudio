@@ -1,7 +1,7 @@
 # Image officielle python, tirée par défaut du miroir public de Google (même contenu que Docker Hub, sans limite
 # d’authentification). Si ce miroir est injoignable : docker build --build-arg BASE=python:3.13-slim ...
 ARG BASE=mirror.gcr.io/library/python:3.13-slim
-FROM ${BASE}
+FROM ${BASE} AS commun
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="CP5LabStudio" \
       org.opencontainers.image.description="Laboratoire de révision de physique BTS CIEL et espace E4, serveurs en lecture seule" \
@@ -29,3 +29,11 @@ USER 10001:10001
 EXPOSE 8080
 HEALTHCHECK --interval=30s --start-period=5s --timeout=4s CMD ["python3","-BS","-c","import http.client as h;c=h.HTTPConnection('127.0.0.1',8080,timeout=2);c.request('GET','/health');assert c.getresponse().status==200"]
 ENTRYPOINT ["python3","-BS","/app/server.py"]
+
+# Variante « plateforme E4 » (tag X.Y-e4) : même contenu, démarre directement l'espace E4 (laboratoire compris sous /labo/).
+#   docker run -d --name e4 -p 127.0.0.1:8087:8080 neodarwin/cp5labstudio:X.Y-e4
+FROM commun AS e4
+ENTRYPOINT ["python3","-BS","/app/e4/serveur.py"]
+
+# Image par défaut (dernière étape) : le laboratoire seul, inchangé (tag X.Y).
+FROM commun AS labo

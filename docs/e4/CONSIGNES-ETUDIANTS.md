@@ -24,7 +24,7 @@ Il faut Docker Desktop, installé et démarré (la baleine est visible dans la b
 2. Lancez la plateforme avec cette commande, en une seule ligne :
 
 ```
-docker run -d --name e4 --read-only -p 127.0.0.1:8087:8080 --entrypoint python3 neodarwin/cp5labstudio:5.6 -BS /app/e4/serveur.py
+docker run -d --name e4 -p 127.0.0.1:8087:8080 neodarwin/cp5labstudio:5.6-e4
 ```
 
 3. Ouvrez votre navigateur à l'adresse **http://localhost:8087**. Écrivez bien « localhost » : toute autre adresse est refusée.
@@ -35,7 +35,7 @@ Pour passer à une nouvelle version annoncée par votre professeur (ici 5.7), re
 
 ```
 docker rm -f e4
-docker run -d --name e4 --read-only -p 127.0.0.1:8087:8080 --entrypoint python3 neodarwin/cp5labstudio:5.7 -BS /app/e4/serveur.py
+docker run -d --name e4 -p 127.0.0.1:8087:8080 neodarwin/cp5labstudio:5.7-e4
 ```
 
 Sur un poste de la salle où votre professeur a déjà installé CP5LabStudio, ouvrez simplement http://localhost:8087.

@@ -95,6 +95,11 @@ jobs:
             -t neodarwin/cp5labstudio:${{ steps.v.outputs.version }} \
             -t ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.tag }} \
             -t ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.version }} .
+          docker build --build-arg VERSION=${{ steps.v.outputs.version }} --target e4 \
+            -t neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}-e4 \
+            -t neodarwin/cp5labstudio:${{ steps.v.outputs.version }}-e4 \
+            -t ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}-e4 \
+            -t ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.version }}-e4 .
       - name: Contrôle de santé
         if: steps.v.outputs.skip != 'true'
         run: |
@@ -102,6 +107,10 @@ jobs:
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8086/health && break; sleep 1; done
           test "$(curl -fsS http://127.0.0.1:8086/health)" = "CP5-${{ steps.v.outputs.tag }}"
           docker rm -f cp5rel
+          docker run -d --name e4rel --read-only -p 127.0.0.1:8087:8080 neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}-e4
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8087/health && break; sleep 1; done
+          test "$(curl -fsS http://127.0.0.1:8087/health)" = "E4-${{ steps.v.outputs.tag }}"
+          docker rm -f e4rel
       - name: Archive hors ligne pour les postes de classe
         if: steps.v.outputs.skip != 'true'
         run: |
@@ -114,6 +123,8 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
           docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.version }}
+          docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}-e4
+          docker push ghcr.io/neodarwin/cp5labstudio:${{ steps.v.outputs.version }}-e4
       - name: Release GitHub
         if: steps.v.outputs.skip != 'true'
         env:
@@ -136,3 +147,5 @@ jobs:
           echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
           docker push neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}
           docker push neodarwin/cp5labstudio:${{ steps.v.outputs.version }}
+          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.tag }}-e4
+          docker push neodarwin/cp5labstudio:${{ steps.v.outputs.version }}-e4
