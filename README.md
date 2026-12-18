@@ -1,4 +1,4 @@
-# CP5LabStudio 4.15 · Séance temporaire
+# CP5LabStudio 5.0 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -44,6 +44,17 @@ Le bouton « Passer le diagnostic » permet d’accéder directement aux mission
 
 5. Lors d’une autre séance, ouvrez « J’ai déjà mes scores de départ dans PRONOTE ». Recopiez les vingt chiffres, par exemple 31131222222222222222. Les anciens codes à 7 et de 14 à 19 chiffres restent acceptés. Le nouveau QCM sera comparé à cette référence déclarée. Un ancien code à sept chiffres (versions antérieures à 4.2, ordre : bases, RC, filtrage, Wi-Fi, réflectométrie, EIB, synthèse) reste accepté : les sept domaines ajoutés apparaissent alors « non mesurés » et l’évolution est calculée sur les seuls domaines communs. Une note globale seule ne permet pas de reconstituer les scores.
 6. Après report par l’enseignant, cliquez sur « Fin de séance » et fermez tous les onglets du laboratoire. Le rechargement et la fermeture font perdre les réponses, les notes et les réglages. Ne rechargez pas avant d’avoir présenté le bilan.
+
+## Espace E4 (port 8087)
+
+L’espace E4 est un second service de la même image, lancé par `Lancer-E4.cmd` (ou `docker compose up -d e4`) depuis le dossier du dépôt, puis ouvert sur [localhost:8087](http://localhost:8087/). Il fonctionne hors ligne, sans LLM, et ne conserve aucune donnée d’élève. Il comprend :
+
+- un tableau de bord des notions de physique dans les annales, avec un choix de corpus (BTS SN, BTS CIEL, option IR, option électronique, ensemble), les dénominateurs, l’état de la double lecture et une comparaison SN/CIEL ;
+- une matrice sujets × notions en carte de chaleur, dont chaque case ouvre les questions correspondantes ;
+- les 680 questions, avec des filtres (sujet, notion, option, double lecture, type, statut) et une fiche par question (notions, prérequis, formules, page du sujet). La réponse transcrite du corrigé est masquée jusqu’à la demande et toujours marquée « à vérifier » ;
+- la liste des annales et un lecteur PDF intégré qui ouvre le sujet à la page de la question.
+
+Les PDF officiels viennent du volume `cp5-ressources` (`Importer-Annales.cmd telecharger --corriges`), monté en lecture seule. Le classement est relu dans `resources/` du dossier : après `python -B outils/e4_depouillement.py arbitrer fichier.csv`, il suffit de recharger la page.
 
 ## Sujets d’entraînement E4
 

@@ -23,24 +23,26 @@ def names(v):
     tag = f'{major}.{minor}'
     return {'version': v, 'tag_git': f'v{v}', 'image': f'neodarwin/cp5labstudio:{tag}',
             'tag_docker': tag, 'conteneur': f'cp5lab{major}{minor}', 'tar': f'cp5labstudio-{tag}-amd64.tar',
-            'health': f'CP5-{tag}'}
+            'health': f'CP5-{tag}', 'conteneur_e4': f'e4lab{major}{minor}'}
 
-# (fichier, motif, gabarit) : chaque motif doit être présent une fois.
+# (fichier, motif, gabarit[, nombre]) : chaque motif doit être présent une fois (ou « nombre » fois).
 RULES = [
     ('package.json', r'"version": "[^"]+"', '"version": "{version}"'),
     ('Web/index.html', r'<title>CP5LabStudio [0-9.]+ ', '<title>CP5LabStudio {tag_docker} '),
-    ('compose.yaml', r'image: neodarwin/cp5labstudio:[0-9.]+', 'image: {image}'),
+    ('compose.yaml', r'image: neodarwin/cp5labstudio:[0-9.]+', 'image: {image}', 2),
     ('compose.yaml', r'container_name: cp5lab[0-9]+', 'container_name: {conteneur}'),
+    ('compose.yaml', r'container_name: e4lab[0-9]+', 'container_name: {conteneur_e4}'),
     ('README.md', r'^# CP5LabStudio [0-9.]+ ', '# CP5LabStudio {tag_docker} '),
 ]
 
 def apply(v, write):
     n, bad = names(v), []
-    for name, pattern, tpl in RULES:
+    for name, pattern, tpl, *nb in RULES:
+        nb = nb[0] if nb else 1
         path = ROOT / name
         text = path.read_text(encoding='utf-8')
-        new, count = re.subn(pattern, tpl.format(**n), text, count=1, flags=re.M)
-        if count != 1: bad.append(f'{name} : motif {pattern!r} introuvable')
+        new, count = re.subn(pattern, tpl.format(**n), text, count=nb, flags=re.M)
+        if count != nb: bad.append(f'{name} : motif {pattern!r} introuvable')
         elif new != text:
             if write: path.write_text(new, encoding='utf-8')
             else: bad.append(f'{name} : ne correspond pas à {v}')

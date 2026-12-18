@@ -1,0 +1,136 @@
+"""Service E4 de CP5LabStudio : tableau de bord des annales, en lecture seule.
+
+  python -B e4/serveur.py            écoute sur E4_BIND:E4_PORT (127.0.0.1:8087 par défaut)
+
+Variables :
+  E4_DATA      dossier des annales importées (volume cp5-ressources, monté en lecture seule) ; défaut resources/
+  E4_RES       dossier resources/ (metadata, referentiel) ; défaut : celui du dépôt ou de l'image
+
+Aucun compte, aucune écriture, aucune donnée d'élève : GET et HEAD seulement, 405 sinon, 403 hors localhost.
+Les statistiques sont recalculées à partir de questions.json (outils/e4_stats.py) et rechargées dès que ce
+fichier change : les arbitrages de l'enseignant sont pris en compte sans reconstruire l'image.
+Un PDF n'est servi que s'il figure au catalogue (annales.json) pour ce sujet ; aucun autre chemin n'est accepté.
+"""
+import importlib.util, json, os, re, signal, sys, threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import unquote
+
+BASE = Path(__file__).resolve().parent
+APP = BASE.parent
+VERSION = (APP / 'VERSION').read_text(encoding='utf-8').strip()
+TAG = '.'.join(VERSION.split('.')[:2])
+RES = Path(os.getenv('E4_RES', APP / 'resources'))
+DATA = Path(os.getenv('E4_DATA', RES))
+WEB = BASE / 'web'
+MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml'}
+STATIC = {'/' + p.name: p for p in WEB.iterdir() if p.is_file() and p.suffix in MIME}
+STATIC['/'] = STATIC['/index.html']
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; "
+       "frame-src 'self'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
+
+spec = importlib.util.spec_from_file_location('e4_stats', APP / 'outils' / 'e4_stats.py')
+stats = importlib.util.module_from_spec(spec); spec.loader.exec_module(stats)
+def _load():  # mêmes calculs que outils/e4_stats.py, sur les fichiers de RES
+    cat = json.loads((RES / 'metadata' / 'annales.json').read_text(encoding='utf-8'))['sujets']
+    qd = json.loads((RES / 'metadata' / 'questions.json').read_text(encoding='utf-8'))
+    notions = json.loads((RES / 'referentiel' / 'notions.json').read_text(encoding='utf-8'))['notions']
+    return cat, qd, notions
+stats.load = _load
+
+def family(sid):
+    d, o = sid.split('-')[:2]
+    return 'CIEL' if d == 'CIEL' else 'SN' + o
+
+class Donnees:
+    """Charge le corpus une fois, puis à nouveau quand un fichier source change (arbitrage, nouvelle fusion)."""
+    def __init__(self): self.lock, self.sig, self.payload, self.docs = threading.Lock(), None, b'', {}
+    def sources(self):
+        return [RES / 'metadata' / f for f in ('annales.json', 'questions.json', 'reponses-corrigees.json')] + \
+               [RES / 'referentiel' / f for f in ('notions.json', 'notions-fines.json')]
+    def get(self):
+        sig = tuple((p.stat().st_mtime_ns, p.stat().st_size) if p.exists() else None for p in self.sources())
+        with self.lock:
+            if sig != self.sig: self.build(); self.sig = sig
+            return self.payload
+    def build(self):
+        cat, qd, notions = _load()
+        st = stats.compute()
+        fines = json.loads((RES / 'referentiel' / 'notions-fines.json').read_text(encoding='utf-8'))
+        rp = RES / 'metadata' / 'reponses-corrigees.json'
+        reps = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {'reponses': [], 'statut': ''}
+        docs, sujets = {}, []
+        for s in cat:
+            pieces = []
+            for p in s['pieces']:
+                if p.get('vide') or not p['fichier'].lower().endswith('.pdf'): continue
+                zone = 'corrections' if p['type'] == 'corrige' else 'annales'
+                path = DATA / zone / family(s['id']) / str(s['session']) / s['id'] / p['fichier']
+                docs[(s['id'], p['fichier'])] = path
+                pieces.append({'type': p['type'], 'libelle': p.get('intitule') or p['fichier'], 'fichier': p['fichier'],
+                               'disponible': path.is_file(), 'url': f"/doc/{s['id']}/{p['fichier']}"})
+            sujets.append({k: s.get(k) for k in ('id', 'diplome', 'option', 'session', 'lieu', 'intitule_officiel', 'page',
+                                                    'description_officielle', 'parties_physique_annoncees', 'licence')} | {'pieces': pieces})
+        keep = ('id', 'sujet', 'diplome', 'option', 'session', 'lieu', 'numero', 'partie', 'fichier', 'page', 'enonce', 'enonce_resume',
+                'type', 'notion_principale', 'notions_secondaires', 'notions_fines', 'prerequis', 'competence', 'difficulte',
+                'temps_estime_min', 'formules', 'grandeurs_unites', 'confiance', 'accord_lectures', 'statut')
+        out = {'version': VERSION, 'statut': st['statut'], 'avertissement': st['avertissement'], 'definitions': st['definitions'],
+               'corpus': st['corpus'], 'comparaison_SN_CIEL': st['comparaison_SN_CIEL'], 'matrice': st['matrice'],
+               'classement': qd.get('classement'), 'notions': notions, 'notions_fines': fines['notions_fines'],
+               'sujets': sujets, 'questions': [{k: q.get(k) for k in keep} for q in qd['questions']],
+               'reponses': {'statut': reps.get('statut'), 'valeurs': {r['id']: {'reponse': r['reponse'], 'remarque': r['remarque']} for r in reps['reponses']}},
+               'annales_importees': sum(1 for p in docs.values() if p.is_file()), 'annales_catalogue': len(docs)}
+        self.payload = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        self.docs = docs
+
+DONNEES = Donnees()
+
+class E4(BaseHTTPRequestHandler):
+    server_version = 'CP5LabStudio-E4'
+    sys_version = ''
+    def log_message(self, *a): pass
+    def setup(self): super().setup(); self.connection.settimeout(15)
+    def respond(self, status, payload=b'', kind='text/plain; charset=utf-8', extra=()):
+        self.send_response(status)
+        for k, v in (('Content-Type', kind), ('Content-Length', str(len(payload))), ('X-Content-Type-Options', 'nosniff'),
+                     ('Referrer-Policy', 'no-referrer'), ('Cache-Control', 'no-store, max-age=0'),
+                     ('Cross-Origin-Resource-Policy', 'same-origin'), ('X-Frame-Options', 'SAMEORIGIN')) + tuple(extra):
+            self.send_header(k, v)
+        if not kind.startswith('application/pdf'): self.send_header('Content-Security-Policy', CSP)
+        self.end_headers()
+        if self.command != 'HEAD': self.wfile.write(payload)
+    def do_GET(self):
+        if not re.fullmatch(r'(localhost|127\.0\.0\.1)(:[0-9]{1,5})?', self.headers.get('Host', '').lower()): return self.respond(403)
+        path = self.path.split('#', 1)[0]
+        if '?' in path: return self.respond(404)
+        if path == '/health': return self.respond(200, ('E4-' + TAG).encode())
+        if path == '/api/donnees.json':
+            try: return self.respond(200, DONNEES.get(), 'application/json; charset=utf-8')
+            except Exception as e: return self.respond(500, f'Données E4 illisibles : {type(e).__name__}'.encode())
+        m = re.fullmatch(r'/doc/([A-Z]+-[A-Z]+-\d{4}-[A-Z]+)/([^/]+\.pdf)', path)
+        if m:
+            DONNEES.get()
+            p = DONNEES.docs.get((m.group(1), unquote(m.group(2))))
+            if not p: return self.respond(404, 'Document hors catalogue'.encode())
+            if not p.is_file(): return self.respond(404, 'Document non importé : lancer Importer-Annales.cmd'.encode())
+            return self.respond(200, p.read_bytes(), 'application/pdf', (('Content-Disposition', 'inline'),))
+        f = STATIC.get(path)
+        if not f: return self.respond(404)
+        self.respond(200, f.read_bytes(), MIME[f.suffix])
+    do_HEAD = do_GET
+    def denied(self): self.respond(405)
+    do_POST = do_PUT = do_PATCH = do_DELETE = do_OPTIONS = denied
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    def handle_error(self, *a): pass
+
+def main():
+    srv = Server((os.getenv('E4_BIND', '127.0.0.1'), int(os.getenv('E4_PORT', '8087'))), E4)
+    signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=srv.shutdown, daemon=True).start())
+    DONNEES.get()
+    print(f'CP5LabStudio E4 {VERSION} • {len(json.loads(DONNEES.payload)["questions"])} questions • annales importées : {sum(1 for p in DONNEES.docs.values() if p.is_file())}/{len(DONNEES.docs)}', flush=True)
+    srv.serve_forever(poll_interval=.15); srv.server_close()
+
+if __name__ == '__main__':
+    main()

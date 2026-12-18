@@ -2,6 +2,17 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.0.0 — Espace E4 · Phase 3 : service e4 et tableau de bord
+
+- Nouveau service `e4` (`e4/serveur.py`, bibliothèque standard Python), dans la même image, sur le port 8087 : `Lancer-E4.cmd` ou `docker compose up -d e4`. Lecture seule : GET et HEAD uniquement, 405 sinon, 403 hors localhost, CSP stricte sans script en ligne, conteneur en lecture seule sans privilège, aucun LLM, aucune donnée d’élève.
+- Tableau de bord : choix du corpus (option IR par défaut), nombre de sujets, de questions, de questions validées, accord de la double lecture et PDF importés ; part des sujets par notion avec dénominateur sur chaque barre, infobulles et vue tableau ; comparaison BTS SN / BTS CIEL.
+- Matrice sujets × notions en carte de chaleur (thèmes clair et sombre), regroupée par diplôme et option ; chaque case ouvre les questions correspondantes.
+- Questions : filtres par sujet, notion, option, double lecture, type et statut ; fiche avec notions, notions fines, prérequis, formules, grandeurs, difficulté, statut. La réponse transcrite du corrigé n’apparaît que sur demande, toujours marquée « à vérifier » ; pour un sujet sans corrigé publié, aucune réponse n’est affichée.
+- Annales et lecteur PDF intégré : le sujet s’ouvre à la page de la question. Seuls les PDF du catalogue sont servis, depuis le volume `cp5-ressources` monté en lecture seule ; un document non importé est signalé avec la commande d’import.
+- Les statistiques sont recalculées par le service à partir de `questions.json` et rechargées dès que le fichier change : un arbitrage de l’enseignant apparaît au rechargement de la page, sans reconstruire l’image.
+- CI : contrôles du service (sécurité, chemins refusés, statistiques identiques aux fichiers publiés, rechargement), parcours en navigateur réel (22 contrôles, thème sombre, mobile), service lancé depuis l’image construite.
+- Le laboratoire (port 8086) est inchangé. Les profils Compose `local` (Ollama) et `cloud` arrivent avec les phases 6 et 7.
+
 ## 4.15.1 — Dépouillement GPT conservé à l'octet près
 
 - Les fichiers de `resources/depouillement/gpt/` gardent leurs fins de ligne Windows d'origine dans Git (`.gitattributes`) : leurs empreintes SHA-256 correspondent à celles du README et aux fichiers du poste de l'enseignant. Contenu et résultats identiques à la 4.15.0.

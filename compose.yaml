@@ -1,8 +1,14 @@
+# Lancement : docker compose up -d   (image chargée au préalable : docker pull neodarwin/cp5labstudio:X.Y)
+#   cp5 : laboratoire de révision, http://localhost:8086 (serveur statique sans API)
+#   e4  : espace de préparation à l'épreuve E4, http://localhost:8087 (lecture seule, aucun LLM, aucune sortie Internet)
+# Les annales officielles sont lues dans le volume cp5-ressources (Importer-Annales.cmd), en lecture seule.
+# Le classement des questions est relu dans resources/ du dossier : un arbitrage de l'enseignant
+# (outils/e4_depouillement.py arbitrer) est pris en compte sans reconstruire l'image.
 services:
   cp5:
-    image: neodarwin/cp5labstudio:4.15
+    image: neodarwin/cp5labstudio:5.0
     pull_policy: never
-    container_name: cp5lab415
+    container_name: cp5lab50
     ports:
       - "127.0.0.1:8086:8080"
     read_only: true
@@ -10,3 +16,22 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: "no"
+  e4:
+    image: neodarwin/cp5labstudio:5.0
+    pull_policy: never
+    container_name: e4lab50
+    entrypoint: ["python3", "-BS", "/app/e4/serveur.py"]
+    ports:
+      - "127.0.0.1:8087:8080"
+    volumes:
+      - cp5-ressources:/data:ro
+      - ./resources/metadata:/app/resources/metadata:ro
+      - ./resources/referentiel:/app/resources/referentiel:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+volumes:
+  cp5-ressources:
+    name: cp5-ressources

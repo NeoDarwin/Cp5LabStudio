@@ -35,6 +35,8 @@ jobs:
           python -B tests/e4_catalogue_check.py
       - name: Dépouillement des annales E4 et statistiques (recalcul)
         run: python -B tests/e4_depouillement_check.py
+      - name: Service E4 (sécurité, données, statistiques, PDF, rechargement)
+        run: python -B tests/e4_serveur_check.py
       - name: Dépendances de test
         run: npm ci
       - name: Physique, cours, session, rendu
@@ -60,6 +62,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Parcours complet en navigateur réel (mise en page, CSP, WebGL, Web Serial simulé)
         run: npm run test:e2e
+      - name: Espace E4 en navigateur réel
+        run: npm run test:e4
 
   croquis:
     runs-on: ubuntu-latest
@@ -120,3 +124,14 @@ jobs:
           $RUN verifier --dest /data | tee verif.txt
           grep -q '^0/110 pièces PDF présentes et conformes' verif.txt
           docker run --rm --user 0 -v cp5-ressources-ci:/data --entrypoint sh cp5labstudio:ci -c 'test -f /data/annales/ATTRIBUTION.md'
+      - name: Service E4 dans l'image (point d'entrée du compose, volume en lecture seule)
+        run: |
+          TAG=$(cut -d. -f1,2 VERSION)
+          docker run -d --name e4ci --read-only --cap-drop=ALL --security-opt=no-new-privileges -v cp5-ressources-ci:/data:ro -p 127.0.0.1:8087:8080 --entrypoint python3 cp5labstudio:ci -BS /app/e4/serveur.py
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8087/health && break; sleep 1; done
+          test "$(curl -fsS http://127.0.0.1:8087/health)" = "E4-$TAG"
+          curl -fsS http://127.0.0.1:8087/api/donnees.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["questions"])==680 and d["annales_importees"]==0, d["annales_importees"]'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8087/api/donnees.json)" = "405"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: exemple.fr' http://127.0.0.1:8087/)" = "403"
+          docker compose config -q
+          docker rm -f e4ci
