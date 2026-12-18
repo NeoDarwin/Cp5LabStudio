@@ -147,6 +147,23 @@ dl.fiche dd { margin: 0; }
 input[type=text] { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; min-width: 220px; }
 .aides { margin: 14px 0 0; padding-left: 22px; } .aides li { margin: 6px 0; }
 button:disabled { opacity: .55; cursor: default; }
+.progression { height: 6px; background: var(--grid); border-radius: 3px; margin: 0 0 8px; overflow: hidden; }
+.progression div { height: 100%; background: var(--accent); }
+.anneaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.carte-notion { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--text-primary); font-size: 12px; text-align: center; padding: 8px; border-radius: 8px; }
+.carte-notion:hover { background: var(--grid); }
+svg .fond { fill: none; stroke: var(--grid); stroke-width: 7; }
+svg .arc { fill: none; stroke-width: 7; stroke-linecap: round; }
+svg .arc.ok { stroke: var(--good); } svg .arc.warn { stroke: var(--warning); } svg .arc.bad { stroke: var(--critical); }
+svg .pct { font-size: 12px; fill: var(--text-primary); font-weight: 600; }
+ol.parcours { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+ol.parcours li { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--grid); }
+@media print {
+  .top, .pied, .ecran, nav, .skip { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  .panel { border: 0; padding: 0; margin: 0 0 12pt; break-inside: avoid; }
+}
 .pied { max-width: 1280px; margin: 0 auto; padding: 8px 20px 24px; font-size: 12px; }
 .vide-msg { padding: 24px; text-align: center; color: var(--text-secondary); }
 @media (max-width: 820px) {

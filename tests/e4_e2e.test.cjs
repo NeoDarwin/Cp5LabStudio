@@ -90,10 +90,45 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   ok(await page.locator('.aides li').count()===7&&await page.locator('button',{hasText:/^Aide/}).isDisabled(),'Aide en 7 étapes');
   ok((await page.locator('.aides li').last().innerText()).includes(X.solution.split(' ')[0]),'Dernière étape : solution');
 
+  // Positionnement rapide, parcours avec anneaux, bilan imprimable, export puis reprise du fichier.
+  await page.goto(BASE+'#positionnement');await page.locator('button',{hasText:'Positionnement rapide'}).click();
+  for(let k=0;k<13;k++){
+   await page.waitForSelector('#reponse');
+   if(k%2===0)await page.locator('button',{hasText:'Je ne sais pas'}).click();
+   else{await page.fill('#reponse','1');await page.locator('button',{hasText:'Valider et continuer'}).click();}
+  }
+  await page.waitForFunction(()=>location.hash==='#positionnement/resultats');await page.waitForSelector('table');
+  ok(await page.locator('main tbody tr').count()===13,'13 notions au positionnement rapide');
+  await page.goto(BASE+'#parcours');await page.waitForSelector('.anneaux');
+  ok(await page.locator('.anneaux .carte-notion').count()===26,'Un anneau par notion');
+  ok(!/\bnull\b|undefined|NaN/.test(await page.locator('main').innerText()),'Parcours sans valeur vide');
+  ok(await page.locator('ol.parcours li').count()>=13,'Parcours : notions à travailler, prérequis inclus');
+  const ordre=await page.locator('ol.parcours li > div > a').allInnerTexts();
+  const pos=Object.fromEntries(ordre.map((t,i)=>[t.slice(0,3),i]));
+  for(const nn of D.notions) for(const p of nn.prerequis) if(p in pos && nn.id in pos) ok(pos[p]<pos[nn.id],`${p} avant ${nn.id}`);
+  await page.goto(BASE+'#bilan');await page.waitForSelector('#nom');await page.fill('#nom','Élève test');
+  ok((await page.locator('h1').innerText()).includes('Élève test'),'Nom sur le bilan');
+  await page.emulateMedia({media:'print'});ok(!(await page.locator('.ecran').isVisible()),'Commandes masquées à l’impression');await page.emulateMedia({media:'screen'});
+  const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('button',{hasText:'Exporter le fichier'}).click()]);
+  const fichier=await dl.path();const contenu=JSON.parse(fs.readFileSync(fichier,'utf8'));
+  ok(contenu.format==='cp5-e4-bilan'&&contenu.positionnement.items.length===13&&/^[0-9a-f]{64}$/.test(contenu.empreinte),'Fichier de reprise exporté avec empreinte');
+  await page.reload();await page.goto(BASE+'#bilan');await page.waitForSelector('#nom');
+  ok((await page.locator('main').innerText()).includes('Positionnement non passé'),'Rechargement : séance effacée (aucun stockage)');
+  await page.setInputFiles('input[type=file]',fichier);await page.waitForFunction(()=>/Bilan repris/.test(document.querySelector('[role=status]').textContent));
+  ok((await page.locator('[role=status]').innerText()).includes('Fichier intact'),'Reprise du bilan, empreinte vérifiée');
+  ok(await page.inputValue('#nom')==='Élève test','Nom repris');
+  const altere=path.join(data,'altere.json');contenu.positionnement.items[0].etat='juste';fs.writeFileSync(altere,JSON.stringify(contenu));
+  await page.setInputFiles('input[type=file]',altere);await page.waitForFunction(()=>/Bilan repris/.test(document.querySelector('[role=status]').textContent));
+  ok((await page.locator('[role=status]').innerText()).includes('a pu être modifié'),'Fichier modifié signalé');
+  fs.writeFileSync(altere,'{"format":"autre"}');await page.setInputFiles('input[type=file]',altere);
+  await page.waitForFunction(()=>/Import impossible/.test(document.querySelector('[role=status]').textContent));ok(true,'Fichier étranger refusé');
+  ok(await page.evaluate(()=>localStorage.length+sessionStorage.length)===0&&(await page.context().cookies()).length===0,'Aucun stockage navigateur');
+
   // Thème sombre et largeur mobile : aucune erreur, pas de débordement horizontal du tableau de bord.
   await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:390,height:800});
   await page.goto(BASE+'#tableau');await page.waitForSelector('.tuiles');
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Pas de débordement sur mobile');
+  ok(!/\bnull\b|undefined|NaN/.test(await page.locator('main').innerText()),'Aucun « null » affiché');
   ok(errors.length===0,'Aucune erreur ni violation CSP : '+errors.join(' | '));
   console.log(`PASS • espace E4 en navigateur réel (${checks} contrôles)`);
  }finally{if(browser)await browser.close();srv.kill();fs.rmSync(data,{recursive:true,force:true})}

@@ -69,7 +69,7 @@ Profils Compose : sans option = **offline** (`cp5` + `e4`, aucun LLM, aucune sor
 | 2 | 4.14.0 | Dépouillement question par question, matrice sujets × notions, statistiques SNIR/CIEL, rapport PDF (livrée : [STATISTIQUES.md](STATISTIQUES.md), [rapport PDF](Rapport-statistique-physique-E4.pdf)) |
 | 3 | 5.0.0 | Service `e4`, tableau de bord, matrice thermique, lecteur PDF (livrée : `e4/`, `Lancer-E4.cmd` ; profils `local` et `cloud` reportés aux phases 6 et 7, qui les utilisent) |
 | 4 | 5.1.0 | Briques par notion, graphe des prérequis, aide en 7 étapes, validation (livrée : `e4/web/moteur.js`, `resources/exercices/modeles.json` ; SymPy sert d’oracle de test en CI, le moteur embarqué n’en dépend pas) |
-| 5 | 5.2.0 | Positionnement, parcours, anneaux, bilan PDF |
+| 5 | 5.2.0 | Positionnement, parcours, anneaux, bilan PDF (livrée : vues `#positionnement`, `#parcours`, `#bilan` ; PDF par l’impression du navigateur, fichier de reprise `.json`) |
 | 6 | 5.3.0 | Ollama + RAG, banc de modèles mesuré sur le poste (32 Go, RTX 4070 Laptop 8 Go) |
 | 7 | 5.4.0 | LLM cloud, plafonds, compteurs, coûts, repli |
 | 8 | 5.5.0 | Mode enseignant, sujets blancs, mode examen, exports PDF |

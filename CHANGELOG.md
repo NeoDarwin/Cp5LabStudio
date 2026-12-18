@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.2.0 — Espace E4 · Phase 5 : positionnement, parcours et bilan
+
+- Positionnement sans IA : rapide (13 notions les plus fréquentes dans les annales de l’option A) ou complet (26 notions), une question de niveau 1 par notion avec de nouvelles valeurs à chaque passage, bouton « Je ne sais pas ». Les résultats et les réponses attendues s’affichent à la fin.
+- Mon parcours : un anneau de maîtrise par notion (positionnement et trois derniers exercices ; une réussite après plus de 4 étapes d’aide compte pour moitié). L’ordre de travail est pondéré par la fréquence de la notion dans les annales de l’option A, et un prérequis non maîtrisé passe avant la notion qui en dépend. Chaque ligne propose l’exercice suivant.
+- Bilan : synthèse par notion et priorités, nom facultatif, impression ou enregistrement en PDF (mise en page dédiée) à transmettre par l’élève via PRONOTE. Fichier de reprise `.json` avec empreinte SHA-256 : la reprise signale un fichier modifié et refuse un fichier étranger.
+- Aucune donnée n’est envoyée ni stockée dans le navigateur (ni cookie, ni stockage local) : un rechargement efface la séance, ce que vérifient les tests.
+- Test en navigateur : 55 contrôles (positionnement complet, ordre des prérequis dans le parcours, impression, export, reprise, fichier modifié ou étranger).
+
 ## 5.1.0 — Espace E4 · Phase 4 : notions, exercices et aide en 7 étapes
 
 - Page « Notions » : graphe des prérequis des 26 notions (colonnes par profondeur, liens surlignés au survol) et liste. Fiche par notion : méthode, erreurs classiques, prérequis et notions dépendantes, présence dans les annales du corpus choisi, lien vers les questions d’annales.

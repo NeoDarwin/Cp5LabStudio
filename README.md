@@ -1,4 +1,4 @@
-# CP5LabStudio 5.1 · Séance temporaire
+# CP5LabStudio 5.2 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -53,7 +53,8 @@ L’espace E4 est un second service de la même image, lancé par `Lancer-E4.cmd
 - une matrice sujets × notions en carte de chaleur, dont chaque case ouvre les questions correspondantes ;
 - les 680 questions, avec des filtres (sujet, notion, option, double lecture, type, statut) et une fiche par question (notions, prérequis, formules, page du sujet). La réponse transcrite du corrigé est masquée jusqu’à la demande et toujours marquée « à vérifier » ;
 - la liste des annales et un lecteur PDF intégré qui ouvre le sujet à la page de la question ;
-- les 26 notions et leur graphe de prérequis. Chaque fiche donne la méthode, les erreurs classiques et les questions d’annales de la notion, avec des exercices paramétrés sur trois niveaux (58 modèles en contexte professionnel, des valeurs nouvelles à chaque tirage). La réponse est vérifiée sans IA : valeur, unité et préfixes, tolérance, erreurs classiques reconnues. Une aide en 7 étapes va de l’identification des données à la solution rédigée.
+- les 26 notions et leur graphe de prérequis. Chaque fiche donne la méthode, les erreurs classiques et les questions d’annales de la notion, avec des exercices paramétrés sur trois niveaux (58 modèles en contexte professionnel, des valeurs nouvelles à chaque tirage). La réponse est vérifiée sans IA : valeur, unité et préfixes, tolérance, erreurs classiques reconnues. Une aide en 7 étapes va de l’identification des données à la solution rédigée ;
+- un positionnement (rapide : 13 notions les plus fréquentes en option A ; complet : 26 notions), un parcours personnalisé avec un anneau de maîtrise par notion, ordonné selon la fréquence dans les annales et les prérequis, et un bilan à imprimer en PDF pour PRONOTE. Les résultats restent dans l’onglet (aucun stockage navigateur, aucun envoi) ; un fichier de reprise `.json`, muni d’une empreinte SHA-256, permet de continuer une autre fois.
 
 Les PDF officiels viennent du volume `cp5-ressources` (`Importer-Annales.cmd telecharger --corriges`), monté en lecture seule. Le classement est relu dans `resources/` du dossier : après `python -B outils/e4_depouillement.py arbitrer fichier.csv`, il suffit de recharger la page.
 

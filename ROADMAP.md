@@ -30,7 +30,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | E4-2 | 4.14.0 | Espace E4 · Phase 2 : dépouillement des 680 questions de physique, taxonomie de 26 notions avec graphe des prérequis, classement proposé, statistiques SN/CIEL, matrice et rapport PDF (`docs/e4/STATISTIQUES.md`). 4.15.0 : double lecture avec le dépouillement GPT de l'enseignant, arbitrage des désaccords | Livrée |
 | E4-3 | 5.0.0 | Espace E4 · Phase 3 : service `e4` (port 8087, hors ligne), tableau de bord, matrice thermique, questions, lecteur PDF. Profils Compose `local` et `cloud` ajoutés avec les phases 6 et 7 | Livrée |
 | E4-4 | 5.1.0 | Espace E4 · Phase 4 : fiches des 26 notions, graphe des prérequis, 58 exercices paramétrés sur 3 niveaux, validation déterministe (unités, tolérances, erreurs classiques, équivalence d’expressions recoupée par SymPy), aide en 7 étapes | Livrée |
-| E4-5 | 5.2.0 | Espace E4 · Phase 5 : positionnement, parcours personnalisé, bilan PDF pour PRONOTE | À faire |
+| E4-5 | 5.2.0 | Espace E4 · Phase 5 : positionnement (rapide ou complet), parcours personnalisé avec anneaux de maîtrise et ordre des prérequis, bilan imprimable en PDF pour PRONOTE, fichier de reprise avec empreinte | Livrée |
 | E4-6 | 5.3.0 | Espace E4 · Phase 6 : LLM local (Ollama) et RAG avec citations | À faire |
 | E4-7 | 5.4.0 | Espace E4 · Phase 7 : LLM cloud (OpenAI, Anthropic), activation, plafonds, compteurs | À faire |
 | E4-8 | 5.5.0 | Espace E4 · Phase 8 : mode enseignant, sujets blancs, mode examen, exports PDF | À faire |
