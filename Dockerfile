@@ -1,5 +1,7 @@
-# Image officielle python, tirée du miroir public de Google (même contenu que Docker Hub, sans limite d’authentification).
-FROM mirror.gcr.io/library/python:3.13-slim
+# Image officielle python, tirée par défaut du miroir public de Google (même contenu que Docker Hub, sans limite
+# d’authentification). Si ce miroir est injoignable : docker build --build-arg BASE=python:3.13-slim ...
+ARG BASE=mirror.gcr.io/library/python:3.13-slim
+FROM ${BASE}
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="CP5LabStudio" \
       org.opencontainers.image.description="Laboratoire de révision de physique BTS CIEL, serveur statique en lecture seule" \

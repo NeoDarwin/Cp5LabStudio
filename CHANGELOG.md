@@ -2,6 +2,12 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.13.2 — Importer-Annales.cmd sans dépendre du miroir mirror.gcr.io
+
+- Sur un poste où `mirror.gcr.io` est injoignable, l'import échouait faute de pouvoir télécharger l'image Python. Le script utilise désormais, dans l'ordre : la variable `CP5_PYTHON_IMAGE` si elle est définie, l'image CP5LabStudio déjà chargée sur le poste (elle contient Python : aucun téléchargement), `python:3.13-slim` de Docker Hub, puis le miroir. Il affiche l'image retenue.
+- Dockerfile : image de base paramétrable (`--build-arg BASE=python:3.13-slim`) pour une construction locale sans le miroir ; la valeur par défaut ne change pas.
+- CI : l'import d'un sujet et de son corrigé est rejoué avec l'image construite, par le même chemin que le script Windows.
+
 ## 4.13.1 — Correctif d'Importer-Annales.cmd
 
 - Le test de Docker n'utilise plus `findstr`, peu fiable sous Windows avec la page de code UTF-8 (65001) et les fins de ligne LF : le script affichait « Docker Desktop n'est pas démarré en mode conteneurs Linux » alors que Docker tournait en conteneurs Linux. La valeur est lue avec `for /f` puis comparée avec `if /i`.
