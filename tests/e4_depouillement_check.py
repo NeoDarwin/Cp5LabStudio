@@ -49,6 +49,10 @@ import importlib.util, shutil, tempfile
 fines = {f['libelle']: f['notion'] for f in json.loads((root / 'resources' / 'referentiel' / 'notions-fines.json').read_text(encoding='utf-8'))['notions_fines']}
 voc = [l for l in (root / 'resources' / 'depouillement' / 'gpt' / 'notions.txt').read_text(encoding='utf-8').splitlines() if l]
 assert set(voc) == set(fines) and set(fines.values()) <= ids; n += 1
+import hashlib
+gdir = root / 'resources' / 'depouillement' / 'gpt'
+sums = dict(l.split()[::-1] for l in re.findall(r'^[0-9a-f]{64}  \S+$', (gdir / 'README.md').read_text(encoding='utf-8'), re.M))
+assert len(sums) == 28 and all(hashlib.sha256((gdir / f).read_bytes()).hexdigest() == h for f, h in sums.items()), 'empreintes du dépouillement GPT'; n += 1
 TYPES = {'calcul', 'justification', 'lecture_document', 'trace', 'schema', 'qcm'}
 for q in Q:
     codes = list(dict.fromkeys(fines[t] for t in q['notions_fines']))

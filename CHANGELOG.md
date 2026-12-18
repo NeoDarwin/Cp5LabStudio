@@ -2,6 +2,10 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.15.1 — Dépouillement GPT conservé à l'octet près
+
+- Les fichiers de `resources/depouillement/gpt/` gardent leurs fins de ligne Windows d'origine dans Git (`.gitattributes`) : leurs empreintes SHA-256 correspondent à celles du README et aux fichiers du poste de l'enseignant. Contenu et résultats identiques à la 4.15.0.
+
 ## 4.15.0 — Espace E4 : double lecture du dépouillement (GPT + mots-clés)
 
 - Le dépouillement réalisé par l'enseignant avec GPT est intégré comme seconde lecture (`resources/depouillement/gpt/`, copie fidèle avec empreintes SHA-256). Il relève exactement les mêmes 680 questions, aux mêmes pages, que le dépouillement de la 4.14 : la numérotation et le repérage sont confirmés par deux lectures indépendantes.
