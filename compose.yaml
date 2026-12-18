@@ -12,9 +12,9 @@
 # (outils/e4_depouillement.py arbitrer) est pris en compte sans reconstruire l'image.
 services:
   cp5:
-    image: neodarwin/cp5labstudio:5.4
+    image: neodarwin/cp5labstudio:5.5
     pull_policy: never
-    container_name: cp5lab54
+    container_name: cp5lab55
     ports:
       - "127.0.0.1:8086:8080"
     read_only: true
@@ -23,9 +23,9 @@ services:
       - no-new-privileges:true
     restart: "no"
   e4:
-    image: neodarwin/cp5labstudio:5.4
+    image: neodarwin/cp5labstudio:5.5
     pull_policy: never
-    container_name: e4lab54
+    container_name: e4lab55
     entrypoint: ["python3", "-BS", "/app/e4/serveur.py"]
     ports:
       - "127.0.0.1:8087:8080"
@@ -67,9 +67,9 @@ services:
     restart: "no"
   llm:
     profiles: [local, cloud]
-    image: neodarwin/cp5labstudio:5.4
+    image: neodarwin/cp5labstudio:5.5
     pull_policy: never
-    container_name: e4llm54
+    container_name: e4llm55
     entrypoint: ["python3", "-BS", "/app/llm/passerelle.py"]
     environment:
       LLM_FOURNISSEUR: ollama

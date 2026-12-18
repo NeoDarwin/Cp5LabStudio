@@ -48,5 +48,12 @@ q0 = qd['questions'][0]; q0.update(notion_principale='N05', statut='validé'); t
 qp.write_text(json.dumps(qd, ensure_ascii=False), encoding='utf-8')
 d2 = json.loads(get('/api/donnees.json')[2])
 ok(d2['questions'][0]['notion_principale'] == 'N05' and d2['corpus'][-1]['questions_validees'] == 1, 'rechargement après arbitrage')
+# Plateforme à une seule adresse : laboratoire sous /labo/ (CSP du laboratoire), cours relié aux notions
+s, h, b = get('/labo/')
+ok(s == 200 and b'src/sujets.js' in b and "connect-src 'none'" in h['Content-Security-Policy'], 'laboratoire servi sous /labo/ avec sa CSP')
+ok(get('/labo/src/sujets.js')[0] == 200 and get('/labo')[0] == 301, 'fichiers du laboratoire')
+for p in ('/labo/../server.py', '/labo/%2e%2e/VERSION', '/labo/src/../../e4/serveur.py', '/labo/nope.js', '/labo/src/sujets.js?x=1'): ok(get(p)[0] in (400, 404), p)
+s, h, b = get('/api/cours.json'); c = json.loads(b)
+ok(s == 200 and len(c['chapitres']) > 80 and all(x['notions'] and x['lien'].startswith('/labo/#cours/') for x in c['chapitres']) and c['statut'] == 'proposé', 'cours du laboratoire relié aux notions')
 httpd.shutdown(); shutil.rmtree(tmp)
 print(f'PASS • service E4 : sécurité, données, statistiques, PDF, rechargement ({n} contrôles)')

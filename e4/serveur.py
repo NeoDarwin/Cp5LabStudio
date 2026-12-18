@@ -9,6 +9,7 @@ Variables :
   E4_LLM_URL   passerelle de l'assistant (profil Compose « local » : http://llm:8090) ; vide = assistant absent
 
 Aucun compte, aucune écriture, aucune donnée d'élève : GET et HEAD seulement, 405 sinon, 403 hors localhost.
+Le laboratoire (Web/) est aussi servi sous /labo/ avec sa propre politique de sécurité : l'étudiant n'a qu'une adresse.
 Seule exception : POST /api/assistant, relayé tel quel (JSON ≤ 4 Ko, même origine) à la passerelle LLM locale si
 elle est configurée ; l'espace E4 fonctionne entièrement sans elle. Le service e4 ne parle jamais lui-même à un fournisseur en ligne.
 Les statistiques sont recalculées à partir de questions.json (outils/e4_stats.py) et rechargées dès que ce
@@ -30,6 +31,19 @@ WEB = BASE / 'web'
 MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml'}
 STATIC = {'/' + p.name: p for p in WEB.iterdir() if p.is_file() and p.suffix in MIME}
 STATIC['/'] = STATIC['/index.html']
+# Laboratoire (missions, cours, générateur de sujets) servi sous /labo/ : une seule adresse pour l'étudiant.
+# Mêmes fichiers et même politique de sécurité que le service cp5 (server.py), qui reste inchangé sur 8086.
+LABO = Path(os.getenv('E4_LABO', APP / 'Web'))
+LABO_MIME = {'.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.otf': 'font/otf', '.ttf': 'font/ttf',
+             '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm',
+             '.data': 'application/octet-stream', '.json': 'application/json', '.ico': 'image/x-icon'}
+LABO_FILES = {'/labo/' + p.relative_to(LABO).as_posix(): p for p in LABO.rglob('*') if p.is_file() and p.suffix in LABO_MIME and not p.is_symlink()} if LABO.is_dir() else {}
+if LABO_FILES: LABO_FILES['/labo/'] = LABO_FILES['/labo/index.html']
+CSP_LABO = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; "
+            "frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
+CSP_UNITY = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
+             "img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
+COURS = RES / 'referentiel' / 'cours-labo.json'
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; "
        "frame-src 'self'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
 
@@ -113,7 +127,9 @@ class E4(BaseHTTPRequestHandler):
                      ('Referrer-Policy', 'no-referrer'), ('Cache-Control', 'no-store, max-age=0'),
                      ('Cross-Origin-Resource-Policy', 'same-origin'), ('X-Frame-Options', 'SAMEORIGIN')) + tuple(extra):
             self.send_header(k, v)
-        if not kind.startswith('application/pdf'): self.send_header('Content-Security-Policy', CSP)
+        if self.path.startswith('/labo/unity/'): self.send_header('Content-Security-Policy', CSP_UNITY)
+        elif self.path.startswith('/labo/'): self.send_header('Content-Security-Policy', CSP_LABO)
+        elif not kind.startswith('application/pdf'): self.send_header('Content-Security-Policy', CSP)
         self.end_headers()
         if self.command != 'HEAD': self.wfile.write(payload)
     def do_GET(self):
@@ -127,6 +143,14 @@ class E4(BaseHTTPRequestHandler):
         if path == '/api/donnees.json':
             try: return self.respond(200, DONNEES.get(), 'application/json; charset=utf-8')
             except Exception as e: return self.respond(500, f'Données E4 illisibles : {type(e).__name__}'.encode())
+        if path == '/api/cours.json':
+            if not COURS.is_file(): return self.respond(404, 'Cours du laboratoire absent'.encode())
+            return self.respond(200, COURS.read_bytes(), 'application/json; charset=utf-8')
+        if path == '/labo': return self.respond(301, b'', extra=(('Location', '/labo/'),))
+        if path.startswith('/labo/'):
+            f = LABO_FILES.get(path)
+            if not f: return self.respond(404)
+            return self.respond(200, f.read_bytes(), LABO_MIME[f.suffix])
         m = re.fullmatch(r'/doc/([A-Z]+-[A-Z]+-\d{4}-[A-Z]+)/([^/]+\.pdf)', path)
         if m:
             DONNEES.get()

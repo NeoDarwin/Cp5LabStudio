@@ -294,6 +294,47 @@
             h('td', {}, n.prerequis.join(', ') || '–'), h('td', { class: 'n' }, String(D.exercices.modeles.filter(m => m.notion === n.id).length))))))));
   }
 
+  // ---------- Cours du laboratoire (Edition/cours.txt, via /api/cours.json) ----------
+  let COURS = null, coursErreur = null;
+  function chargerCours() {
+    if (COURS || coursErreur) return Promise.resolve(COURS);
+    return fetch('/api/cours.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(d => (COURS = d)).catch(e => { coursErreur = e.message; return null; });
+  }
+  // Formules du cours en texte lisible (l'affichage mathématique complet arrive avec les briques de cours).
+  const SYM = { times: '×', cdot: '·', pi: 'π', omega: 'ω', Omega: 'Ω', tau: 'τ', mu: 'µ', Delta: 'Δ', delta: 'δ', approx: '≈', theta: 'θ', alpha: 'α', beta: 'β',
+    Gamma: 'Γ', gamma: 'γ', varphi: 'φ', phi: 'φ', lambda: 'λ', eta: 'η', rho: 'ρ', sigma: 'σ', varepsilon: 'ε', circ: '°', infty: '∞', leq: '≤', geq: '≥', le: '≤', ge: '≥',
+    pm: '±', Rightarrow: '⇒', rightarrow: '→', to: '→', cdots: '…', int: '∫', sum: 'Σ', ell: 'ℓ', neq: '≠' };
+  const SYMRX = new RegExp('\\\\(' + Object.keys(SYM).sort((a, b) => b.length - a.length).join('|') + ')', 'g');
+  function formule(t) {
+    for (let k = 0; k < 3; k++) {
+      t = t.replace(/\{,\}/g, ',').replace(/\\q?quad(?![A-Za-z])/g, '   ').replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)')
+        .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)').replace(/\\(?:text|mathrm|mathcal|mathbf|operatorname|hat|bar|vec)\s*\{([^{}]*)\}/g, '$1')
+        .replace(/\\[,;:! ]/g, ' ').replace(/\\left|\\right/g, '').replace(/\\([{}%])/g, '$1')
+        .replace(/\\(arccos|arcsin|arctan|cos|sin|tan|log|ln|exp|max|min|lim|arg)(?![A-Za-z])/g, ' $1').replace(SYMRX, (m, x) => SYM[x])
+        .replace(/_\{([^{}]*)\}/g, '_$1').replace(/\^\{([^{}]*)\}/g, '^$1');
+    }
+    return t.replace(/\(([\w.,]+)\)\//g, '$1/');
+  }
+  function coursNotion(nid) {
+    const zone = h('section', { class: 'panel' }, h('h2', {}, 'Cours du laboratoire'), h('p', { class: 'muted' }, 'Chargement du cours…'));
+    chargerCours().then(C => {
+      if (!C) { zone.replaceChildren(h('h2', {}, 'Cours du laboratoire'), h('p', { class: 'note' }, 'Cours indisponible (' + coursErreur + ').')); return; }
+      const ch = C.chapitres.filter(c => c.notions.includes(nid));
+      zone.replaceChildren(h('h2', {}, 'Cours du laboratoire'),
+        ch.length ? h('div', {}, ch.map(c => h('details', { class: 'chapitre' },
+          h('summary', {}, h('b', {}, c.titre), h('span', { class: 'muted' }, ` · ${c.mission_nom} (${c.theme})`)),
+          c.sections.map(sc => h('div', { class: 'section-cours' }, h('h4', {}, sc.titre), sc.texte.map(t => h('p', {}, t)),
+            sc.formules.map(f => h('p', { class: 'formule' }, formule(f))),
+            sc.tableaux.length ? h('table', { class: 'donnees' }, h('thead', {}, h('tr', {}, sc.tableaux[0].map(x => h('th', {}, x)))), h('tbody', {}, sc.tableaux.slice(1).map(l => h('tr', {}, l.map(x => h('td', {}, x)))))) : null,
+            sc.reflexion.map(t => h('p', { class: 'reflexion' }, 'À vous : ', t)))),
+          h('p', {}, h('a', { class: 'bouton', href: c.lien }, `Ouvrir la mission « ${c.mission_nom} » dans le laboratoire`)))))
+          : h('p', { class: 'muted' }, 'Le cours du laboratoire ne traite pas encore cette notion. Il sera complété dans une prochaine version.'),
+        h('p', { class: 'note' }, 'Cours CP5LabStudio repris du laboratoire. Rattachement des chapitres aux notions : ' + C.statut + ', à valider par l’enseignant.'));
+    });
+    return zone;
+  }
+
   function vueNotion(args) {
     const n = D.notions.find(x => x.id === dec(args[0]));
     if (!n) return vueNotions();
@@ -316,7 +357,8 @@
           h('p', { class: 'note' }, 'Exercices CP5LabStudio contextualisés, non issus des annales ; les valeurs changent à chaque tirage.'),
           h('h3', {}, 'Dans les annales'),
           h('p', {}, `${c.corpus} : notion principale dans ${r.sujets_notion_principale ?? 0} sujets sur ${c.sujets_depouilles} (${r.questions_notion_principale ?? 0} questions). `,
-            h('a', { href: `#questions/*/${n.id}` }, 'Voir les questions d’annales')))));
+            h('a', { href: `#questions/*/${n.id}` }, 'Voir les questions d’annales')))),
+      coursNotion(n.id));
   }
 
   // ---------- Exercice avec aide en 7 étapes ----------
@@ -329,7 +371,7 @@
     const champ = h('input', { type: 'text', id: 'reponse', autocomplete: 'off', spellcheck: 'false', placeholder: m.reponse.unite && m.reponse.unite !== 'sans' ? `ex. 12,5 k${m.reponse.unite}` : 'ex. 0,25', 'aria-describedby': 'aide-saisie' });
     const valider = () => {
       const r = window.Moteur.valider(champ.value, X.attendu);
-      if (!enregistre && r.etat !== 'illisible') { enregistre = true; S.train.push({ notion: m.notion, modele: m.id, graine, etat: r.etat, aides: ouvert, reponse: champ.value.slice(0, 60) }); }
+      if (!enregistre && r.etat !== 'illisible') { enregistre = true; S.train.push({ notion: m.notion, modele: m.id, graine, etat: r.etat, aides: ouvert, reponse: champ.value.slice(0, 60) }); sauver(); }
       retour.replaceChildren(h('p', { class: 'badge ' + { juste: 'ok', partiel: 'warn', faux: 'bad', illisible: 'bad' }[r.etat] }, { juste: 'Juste', partiel: 'Presque', faux: 'À revoir', illisible: 'Illisible' }[r.etat]), ' ', r.message);
     };
     const etape = () => {
@@ -425,10 +467,62 @@
     }).catch(() => remplace(h('h1', {}, 'Consommation de l’IA en ligne'), h('p', { class: 'note' }, 'Passerelle IA injoignable.')));
   }
 
-  // ---------- Positionnement, parcours et bilan (résultats dans l'onglet uniquement) ----------
-  // Rien n'est envoyé ni stocké par le navigateur : un rechargement efface la séance. L'élève exporte son bilan
-  // (impression en PDF et fichier réimportable) et le transmet lui-même par PRONOTE.
+  // ---------- Positionnement, parcours et bilan ----------
+  // Par défaut rien n'est stocké : un rechargement efface la séance. Si l'élève coche « Garder ma progression sur cet
+  // ordinateur », la séance (sans le nom) est gardée dans le stockage local de ce navigateur, jamais envoyée.
+  // L'élève exporte son bilan (PDF et fichier réimportable) et le transmet lui-même par PRONOTE.
   const S = { debut: new Date().toISOString(), nom: '', pos: null, train: [] };
+  const CLE = 'cp5-e4-progression', memoire = { active: false };
+  const stock = () => { try { return window.localStorage; } catch (e) { return null; } };
+  function sauver() {
+    if (!memoire.active || !stock()) return;
+    const P = S.pos && S.pos.fini ? S.pos : null;
+    try {
+      stock().setItem(CLE, JSON.stringify({ format: 'cp5-e4-progression', version: 1, enregistre_le: new Date().toISOString(), debut: S.debut,
+        positionnement: P ? { mode: P.mode, fini: true, items: P.items.map(({ notion, modele, graine, reponse, etat }) => ({ notion, modele, graine, reponse, etat })) } : null,
+        entrainement: S.train }));
+    } catch (e) { /* stockage plein ou refusé : la séance continue dans l'onglet */ }
+  }
+  // Contrôle commun au fichier de reprise et au stockage local : seules des notions, modèles et états connus sont repris.
+  function reprendre(d) {
+    const okItem = i => i && typeof i.notion === 'string' && D.notions.some(n => n.id === i.notion) && D.exercices.modeles.some(x => x.id === i.modele) && Number.isInteger(i.graine)
+      && ['juste', 'partiel', 'faux', 'illisible', 'passe', null].includes(i.etat) && typeof (i.reponse ?? '') === 'string';
+    const items = d.positionnement && Array.isArray(d.positionnement.items) ? d.positionnement.items.filter(okItem) : [];
+    const train = Array.isArray(d.entrainement) ? d.entrainement.filter(t => okItem(t) && Number.isInteger(t.aides)) : [];
+    S.pos = items.length ? { mode: d.positionnement.mode === 'complet' ? 'complet' : 'rapide', fini: true, i: items.length, items: items.map(i => ({ ...i, reponse: String(i.reponse || '').slice(0, 60) })) } : null;
+    S.train = train.slice(-500).map(({ notion, modele, graine, etat, aides, reponse }) => ({ notion, modele, graine, etat, aides, reponse: String(reponse || '').slice(0, 60) }));
+    if (typeof d.debut === 'string' && !isNaN(Date.parse(d.debut))) S.debut = d.debut;
+    return { items: items.length, train: train.length };
+  }
+  function restaurer() {
+    try {
+      const raw = stock() && stock().getItem(CLE); if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d.format !== 'cp5-e4-progression' || d.version !== 1) return;
+      memoire.active = true; memoire.date = d.enregistre_le; reprendre(d);
+    } catch (e) { /* données locales illisibles : on repart d'une séance vide */ }
+  }
+  addEventListener('pagehide', sauver);
+  function panneauProgression(apres) {
+    const st = h('p', { 'aria-live': 'polite', class: 'note' });
+    const box = h('input', { type: 'checkbox', id: 'garder', onchange: e => {
+      if (!stock()) { e.target.checked = false; st.textContent = 'Ce navigateur refuse le stockage local : exportez le fichier de reprise.'; return; }
+      memoire.active = e.target.checked;
+      if (memoire.active) { sauver(); st.textContent = 'Progression gardée sur cet ordinateur.'; }
+      else { stock().removeItem(CLE); st.textContent = 'Progression retirée de cet ordinateur ; la séance continue dans cet onglet.'; }
+    } });
+    box.checked = memoire.active;
+    const effacer = () => {
+      if (stock()) stock().removeItem(CLE);
+      memoire.active = false; S.pos = null; S.train = []; S.nom = ''; S.debut = new Date().toISOString();
+      (apres || render)(); const s2 = document.querySelector('#progression-etat'); if (s2) s2.textContent = 'Progression effacée.';
+    };
+    st.id = 'progression-etat';
+    return h('section', { class: 'panel ecran' }, h('h2', {}, 'Ma progression'),
+      h('label', { class: 'case' }, box, ' Garder ma progression sur cet ordinateur'),
+      h('p', { class: 'note' }, 'Désactivé par défaut. Si vous cochez, vos réponses de positionnement et d’entraînement (sans votre nom) sont gardées dans ce navigateur uniquement : rien n’est envoyé. Sur un poste partagé, laissez décoché ou effacez en fin de séance.'),
+      h('div', { class: 'actions' }, h('button', { type: 'button', onclick: effacer }, 'Effacer ma progression')), st);
+  }
   const IR = () => D.corpus[2].notions.filter(r => r.sujets_notion_principale > 0).map(r => r.notion);
   function modelePour(nid) {
     const ms = D.exercices.modeles.filter(m => m.notion === nid).sort((a, b) => a.niveau - b.niveau);
@@ -484,7 +578,8 @@
       remplace(h('h1', {}, 'Positionnement'),
         h('section', { class: 'panel' },
           h('p', {}, 'Une question courte par notion, de niveau 1, en contexte professionnel. Répondez avec la valeur et son unité, ou passez si vous ne savez pas : le positionnement sert à construire votre parcours, pas à vous noter.'),
-          h('p', { class: 'note' }, 'Vos réponses restent dans cet onglet : rien n’est envoyé ni enregistré. Recharger la page efface la séance ; exportez votre bilan avant de fermer.'),
+          h('p', { class: 'note' }, memoire.active ? 'Vos réponses sont gardées sur cet ordinateur (option cochée à l’accueil) ; rien n’est envoyé.'
+            : 'Vos réponses restent dans cet onglet : rien n’est envoyé ni enregistré. Recharger la page efface la séance ; exportez votre bilan ou cochez « Garder ma progression » à l’accueil.'),
           S.pos && S.pos.fini ? h('p', {}, h('a', { href: '#positionnement/resultats' }, 'Voir les résultats du positionnement déjà passé')) : null,
           h('div', { class: 'actions' },
             h('button', { type: 'button', class: 'primaire', onclick: () => lancer('rapide') }, `Positionnement rapide (13 notions les plus fréquentes en option A)`),
@@ -525,6 +620,54 @@
     champ.focus();
   }
 
+  // ---------- Sujet blanc ciblé (générateur du laboratoire, /labo/src/sujets.js) ----------
+  function chargerGenerateur() {
+    if (window.Subjects) return Promise.resolve(window.Subjects);
+    return ['physics.js', 'annales.js', 'sujets.js'].reduce((p, f) => p.then(() => new Promise((ok, ko) => {
+      const sc = document.createElement('script'); sc.src = '/labo/src/' + f; sc.onload = ok; sc.onerror = () => ko(new Error('/labo/src/' + f)); document.head.append(sc);
+    })), Promise.resolve()).then(() => window.Subjects);
+  }
+  // Même tirage que Subjects.build (site puis parties) sans calculer les questions ; le code retenu est ensuite vérifié par build().
+  function partiesDuCode(SJ, option, graine) {
+    const opt = SJ.OPTIONS[option], r = SJ.rng(graine * 2654435761 + (option === 'ER' ? 7 : 3));
+    const ok = p => SJ.PARTS[p] && SJ.PARTS[p].options.includes(option);
+    const site = r.pick(SJ.SITES.filter(s => s.parts.filter(ok).length >= opt.parts));
+    return r.shuffle(site.parts.filter(ok)).slice(0, opt.parts);
+  }
+  function sujetCible(SJ, ordre, parties, option = 'IR') {
+    const poids = Object.fromEntries(ordre.slice(0, 6).map((id, k) => [id, 6 - k]));
+    const valeur = p => (parties[p] || []).reduce((a, n) => a + (poids[n] || 0), 0);
+    let best = { score: -1, graine: 0 };
+    for (let g = 0; g < 65536; g++) {
+      const ids = partiesDuCode(SJ, option, g), sc = ids.reduce((a, p) => a + valeur(p), 0);
+      if (sc > best.score) best = { score: sc, graine: g, ids };
+    }
+    const code = SJ.code(option, best.graine), b = SJ.build(code);
+    if (!b || b.parts.map(p => p.id).join() !== best.ids.join()) return null;   // tirage du générateur modifié : pas de sujet ciblé
+    return { code, sujet: b, notions: [...new Set(best.ids.flatMap(p => (parties[p] || []).filter(n => poids[n])))] };
+  }
+  function panneauSujetCible(ordre) {
+    const st = h('p', { role: 'status', class: 'note' }), res = h('div');
+    const lancer = async () => {
+      st.textContent = 'Recherche du sujet le plus proche de vos priorités…'; res.replaceChildren();
+      try {
+        const [SJ, C] = await Promise.all([chargerGenerateur(), chargerCours()]);
+        if (!C) throw new Error('cours indisponible');
+        const r = sujetCible(SJ, ordre, C.parties_sujets);
+        if (!r) throw new Error('le générateur a changé, ouvrez un sujet au hasard dans le laboratoire');
+        st.textContent = '';
+        res.replaceChildren(h('p', {}, `Sujet ${r.code} · ${r.sujet.label} · ${r.sujet.site.name} · ${r.sujet.questions} questions, ${r.sujet.minutes} min.`),
+          h('ul', {}, r.sujet.parts.map(p => h('li', {}, `Partie ${p.letter} : ${p.title}`))),
+          h('p', { class: 'note' }, r.notions.length ? 'Notions prioritaires travaillées : ' + r.notions.map(n => `${n} ${lib(n)}`).join(' ; ') + '.' : 'Aucune partie du générateur ne couvre vos notions prioritaires : sujet au plus proche.'),
+          h('div', { class: 'actions' }, h('a', { class: 'bouton primaire', href: '/labo/#sujets/' + r.code }, `Ouvrir le sujet ${r.code} dans le laboratoire`)));
+      } catch (e) { st.textContent = 'Sujet ciblé indisponible : ' + e.message + '.'; }
+    };
+    return h('section', { class: 'panel' }, h('h2', {}, 'Sujet blanc ciblé'),
+      h('p', {}, 'Le générateur du laboratoire choisit un sujet d’entraînement option IR (1 h 30, barème sur 20, corrigé) dont les parties portent sur vos notions prioritaires. Le code du sujet permet de le retrouver à l’identique.'),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'primaire', onclick: lancer }, 'Générer mon sujet blanc ciblé')), st, res,
+      h('p', { class: 'note' }, 'Sujets d’entraînement CP5LabStudio dans des sites industriels fictifs, valeurs calculées ; ce ne sont pas des sujets officiels.'));
+  }
+
   function vueParcours() {
     const m = maitrise(), ordre = parcours(), evaluees = Object.values(m).filter(v => v !== null).length;
     remplace(h('h1', {}, 'Mon parcours'),
@@ -537,6 +680,7 @@
           return h('li', {}, anneau(m[id], 44), h('div', {}, h('a', { href: '#notion/' + id }, `${id} ${lib(id)}`),
             h('div', { class: 'muted' }, prochain ? h('a', { href: `#exercice/${prochain.id}/${Math.floor(Math.random() * 1e6) + 1}` }, `S’entraîner : ${prochain.titre} (niveau ${prochain.niveau})`) : '')));
         }))) : evaluees ? h('section', { class: 'panel' }, h('p', {}, 'Toutes les notions évaluées sont maîtrisées à 75 % ou plus. Passez au niveau supérieur depuis les fiches des notions.')) : null,
+      evaluees ? panneauSujetCible(ordre) : null,
       h('section', { class: 'panel' }, h('h2', {}, 'Maîtrise par notion'),
         h('div', { class: 'anneaux' }, D.notions.map(n => h('a', { class: 'carte-notion', href: '#notion/' + n.id }, anneau(m[n.id]), h('span', {}, `${n.id} ${n.libelle}`)))),
         h('p', { class: 'note' }, 'Maîtrise : moyenne du positionnement et des trois derniers exercices de la notion (une réponse juste obtenue après plus de 4 étapes d’aide compte pour moitié).')),
@@ -571,15 +715,11 @@
         if (d.format !== 'cp5-e4-bilan' || d.version !== 1) throw new Error('ce fichier n’est pas un bilan E4');
         const { empreinte: e2, ...corps } = d;
         const verifie = e2 && e2 === await empreinte(JSON.stringify(corps));
-        const okItem = i => i && typeof i.notion === 'string' && D.notions.some(n => n.id === i.notion) && D.exercices.modeles.some(x => x.id === i.modele) && Number.isInteger(i.graine)
-          && ['juste', 'partiel', 'faux', 'illisible', 'passe', null].includes(i.etat) && typeof (i.reponse ?? '') === 'string';
-        const items = d.positionnement && Array.isArray(d.positionnement.items) ? d.positionnement.items.filter(okItem) : [];
-        const train = Array.isArray(d.entrainement) ? d.entrainement.filter(t => okItem(t) && Number.isInteger(t.aides)) : [];
         S.nom = typeof d.nom === 'string' ? d.nom.slice(0, 80) : '';
-        S.pos = items.length ? { mode: d.positionnement.mode === 'complet' ? 'complet' : 'rapide', fini: true, i: items.length, items: items.map(i => ({ ...i, reponse: String(i.reponse || '').slice(0, 60) })) } : null;
-        S.train = train.slice(-500).map(({ notion, modele, graine, etat, aides, reponse }) => ({ notion, modele, graine, etat, aides, reponse: String(reponse || '').slice(0, 60) }));
+        const { items, train } = reprendre(d);
+        sauver();
         vueBilan();
-        $('[role="status"]', main).textContent = `Bilan repris : ${items.length} questions de positionnement, ${train.length} exercices.` + (verifie ? ' Fichier intact.' : ' Attention : l’empreinte du fichier ne correspond pas, il a pu être modifié.');
+        $('[role="status"]', main).textContent = `Bilan repris : ${items} questions de positionnement, ${train} exercices.` + (verifie ? ' Fichier intact.' : ' Attention : l’empreinte du fichier ne correspond pas, il a pu être modifié.');
       } catch (err) { etatImport.textContent = 'Import impossible : ' + err.message + '.'; }
     } });
     const reussis = S.train.filter(t => t.etat === 'juste').length;
@@ -599,19 +739,45 @@
           })))),
       h('section', { class: 'panel' }, h('h2', {}, 'Priorités de travail'),
         ordre.length ? h('ol', {}, ordre.map(id => h('li', {}, `${id} ${lib(id)}`))) : h('p', { class: 'muted' }, 'Aucune notion évaluée sous 75 %.')),
-      h('p', { class: 'note' }, `CP5LabStudio ${D.version} · séance ouverte le ${new Date(S.debut).toLocaleString('fr-FR')} · bilan établi sans IA, à partir des réponses saisies dans cet onglet.`));
+      panneauProgression(vueBilan),
+      h('p', { class: 'note' }, `CP5LabStudio ${D.version} · séance ouverte le ${new Date(S.debut).toLocaleString('fr-FR')} · bilan établi sans IA, à partir des réponses saisies sur ce poste.`));
+  }
+
+  // ---------- Accueil : le parcours de révision en six étapes ----------
+  function vueAccueil() {
+    const m = maitrise(), evaluees = Object.values(m).filter(v => v !== null).length, ordre = parcours();
+    const P = S.pos && S.pos.fini, faits = S.train.length;
+    const etape = (num, titre, texte, lien, libelle, fait) => h('li', { class: 'etape' + (fait ? ' faite' : '') },
+      h('div', { class: 'num', 'aria-hidden': 'true' }, String(num)), h('div', {}, h('h3', {}, titre), h('p', {}, texte),
+        h('a', { class: 'bouton' + (fait ? '' : ' primaire'), href: lien }, libelle)));
+    remplace(h('h1', {}, 'Réviser la physique de l’épreuve E4'),
+      h('p', { class: 'muted' }, 'BTS CIEL option A (informatique et réseaux) · tout fonctionne sur ce poste, sans compte et sans IA ; l’assistant IA est facultatif.'),
+      h('ol', { class: 'etapes' },
+        etape(1, 'Se positionner', P ? `Positionnement ${S.pos.mode} passé : ${S.pos.items.filter(i => i.etat === 'juste').length} justes sur ${S.pos.items.length}.` : 'Une question courte par notion pour savoir où vous en êtes (15 à 25 min).', '#positionnement', P ? 'Revoir les résultats' : 'Commencer', P),
+        etape(2, 'Suivre mon parcours', evaluees ? (ordre.length ? `${ordre.length} notions à retravailler, dans l’ordre conseillé.` : 'Toutes les notions évaluées sont maîtrisées.') : 'Disponible après le positionnement.', '#parcours', 'Voir mon parcours', false),
+        etape(3, 'Apprendre le cours', 'Les 26 notions de physique des annales, avec le cours du laboratoire, la méthode et les erreurs classiques.', '#notions', 'Ouvrir les notions', false),
+        etape(4, 'Pratiquer en laboratoire', 'Missions contextualisées (data center, usine, réseau radio…) avec bancs de mesure simulés.', '/labo/', 'Ouvrir le laboratoire', false),
+        etape(5, 'S’entraîner', faits ? `${faits} exercices tentés, ${S.train.filter(t => t.etat === 'juste').length} réussis.` : 'Exercices à valeurs aléatoires, corrigés par le moteur de calcul, avec aide en 7 étapes.', ordre.length ? '#parcours' : '#notions', 'S’entraîner', false),
+        etape(6, 'Passer un sujet blanc', 'Sujets d’entraînement IR (1 h 30) générés avec corrigé et barème, ciblés sur vos priorités depuis Mon parcours, ou annales officielles.', '/labo/#sujets', 'Ouvrir les sujets blancs', false),
+        etape(7, 'Faire mon bilan', 'Bilan imprimable en PDF à transmettre à votre professeur par PRONOTE, et fichier de reprise.', '#bilan', 'Mon bilan', false)),
+      panneauProgression(vueAccueil),
+      h('section', { class: 'panel' }, h('h2', {}, 'Annales et statistiques'),
+        h('p', {}, `${D.sujets.length} sujets officiels E4 (BTS SN et CIEL), ${D.questions.length} questions de physique classées par notion.`),
+        h('div', { class: 'actions' }, h('a', { class: 'bouton', href: '#annales' }, 'Annales'), h('a', { class: 'bouton', href: '#questions' }, 'Questions'),
+          h('a', { class: 'bouton', href: '#tableau' }, 'Statistiques'), h('a', { class: 'bouton', href: '#matrice' }, 'Matrice sujets × notions'))));
   }
 
   // ---------- Routage ----------
   function render() {
     if (!D) return;
-    const [vue, ...args] = (location.hash.replace(/^#/, '') || 'tableau').split('/');
-    for (const a of document.querySelectorAll('nav a')) { if (a.dataset.vue === vue || (a.dataset.vue === 'notions' && /^(notion|exercice)$/.test(vue))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    const [vue, ...args] = (location.hash.replace(/^#/, '') || 'accueil').split('/');
+    for (const a of document.querySelectorAll('nav a')) { if (a.dataset.vue === vue || (a.dataset.vue === 'notions' && /^(notion|exercice)$/.test(vue)) || (a.dataset.vue === 'tableau' && vue === 'matrice')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
     tip.hidden = true;
-    ({ tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur, positionnement: vuePositionnement, parcours: vueParcours, bilan: vueBilan, notions: vueNotions, notion: vueNotion, exercice: vueExercice, assistant: vueAssistant, consommation: vueConsommation }[vue] || vueTableau)(args);
+    sauver();
+    ({ accueil: vueAccueil, tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur, positionnement: vuePositionnement, parcours: vueParcours, bilan: vueBilan, notions: vueNotions, notion: vueNotion, exercice: vueExercice, assistant: vueAssistant, consommation: vueConsommation }[vue] || vueAccueil)(args);
   }
   addEventListener('hashchange', () => { render(); main.focus({ preventScroll: true }); scrollTo(0, 0); });
   fetch('/api/donnees.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-    D = d; $('#version').textContent = 'version ' + d.version; render();
+    D = d; $('#version').textContent = 'version ' + d.version; restaurer(); render();
   }).catch(e => { remplace(h('div', { class: 'panel vide-msg' }, 'Données E4 indisponibles (' + e.message + '). Vérifier le service e4.')); });
 })();

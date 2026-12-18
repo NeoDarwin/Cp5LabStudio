@@ -22,7 +22,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const page=await browser.newPage({viewport:{width:1360,height:900}});
   page.on('pageerror',e=>errors.push('pageerror '+e.message));
   page.on('console',m=>{if(['error','warning'].includes(m.type()))errors.push('console '+m.text())});
-  await page.goto(BASE);await page.waitForSelector('.tuiles');
+  // Accueil : parcours de révision en étapes, une seule adresse (laboratoire et sujets blancs sous /labo/).
+  await page.goto(BASE);await page.waitForSelector('.etapes');
+  ok(await page.locator('.etapes .etape').count()===7,'Accueil : 7 étapes');
+  ok(await page.locator('nav a[href="/labo/"]').count()===1&&await page.locator('nav a[href="/labo/#sujets"]').count()===1,'Laboratoire et sujets blancs dans la navigation');
+  ok(!(await page.isChecked('#garder')),'Progression non gardée par défaut');
+  await page.goto(BASE+'#tableau');await page.waitForSelector('.tuiles');
 
   // Tableau de bord : option IR par défaut, dénominateurs affichés, bascule tableau.
   const c=D.corpus[2];
@@ -79,6 +84,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   ok(await page.locator('svg.graphe .arete').count()===D.notions.reduce((a,x)=>a+x.prerequis.length,0),'Une arête par prérequis');
   await page.locator('svg.graphe .noeud[data-id="N13"]').click();await page.waitForSelector('.exos');
   ok(await page.locator('.exos li').count()===D.exercices.modeles.filter(m=>m.notion==='N13').length,'Exercices de la notion');
+  const COURS=await (await fetch(BASE+'api/cours.json')).json();
+  await page.waitForSelector('details.chapitre');
+  ok(await page.locator('details.chapitre').count()===COURS.chapitres.filter(c=>c.notions.includes('N13')).length,'Fiche notion : chapitres du cours du laboratoire');
+  await page.locator('details.chapitre summary').first().click();
+  ok(await page.locator('details.chapitre a[href^="/labo/#cours/"]').first().isVisible()&&!/\\frac|\{,\}/.test(await page.locator('details.chapitre').first().innerText()),'Cours lisible, lien vers la mission');
   await page.locator('.exos a').first().click();await page.waitForSelector('#reponse');
   const m=D.exercices.modeles.find(x=>x.notion==='N13'&&x.niveau===1);
   const X=await page.evaluate(([m])=>window.Moteur.instancier(m,1),[m]);
@@ -106,9 +116,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const ordre=await page.locator('ol.parcours li > div > a').allInnerTexts();
   const pos=Object.fromEntries(ordre.map((t,i)=>[t.slice(0,3),i]));
   for(const nn of D.notions) for(const p of nn.prerequis) if(p in pos && nn.id in pos) ok(pos[p]<pos[nn.id],`${p} avant ${nn.id}`);
+  // Sujet blanc ciblé : code IR reproductible, parties couvrant au moins une notion prioritaire, ouvert dans le laboratoire.
+  await page.locator('button',{hasText:'Générer mon sujet blanc ciblé'}).click();
+  await page.waitForSelector('a[href^="/labo/#sujets/IR-"]',{timeout:20000});
+  const lienSujet=await page.locator('a[href^="/labo/#sujets/IR-"]').getAttribute('href');
+  ok(/Notions prioritaires travaillées : N\d\d/.test(await page.locator('main').innerText()),'Sujet ciblé sur les notions prioritaires');
+  await page.locator('button',{hasText:'Générer mon sujet blanc ciblé'}).click();await page.waitForSelector('a[href^="/labo/#sujets/IR-"]');
+  ok(await page.locator('a[href^="/labo/#sujets/IR-"]').getAttribute('href')===lienSujet,'Sujet ciblé reproductible');
   await page.goto(BASE+'#bilan');await page.waitForSelector('#nom');await page.fill('#nom','Élève test');
   ok((await page.locator('h1').innerText()).includes('Élève test'),'Nom sur le bilan');
-  await page.emulateMedia({media:'print'});ok(!(await page.locator('.ecran').isVisible()),'Commandes masquées à l’impression');await page.emulateMedia({media:'screen'});
+  await page.emulateMedia({media:'print'});ok(await page.locator('.ecran').evaluateAll(l=>l.length===2&&l.every(e=>getComputedStyle(e).display==='none')),'Commandes masquées à l’impression');await page.emulateMedia({media:'screen'});
   const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('button',{hasText:'Exporter le fichier'}).click()]);
   const fichier=await dl.path();const contenu=JSON.parse(fs.readFileSync(fichier,'utf8'));
   ok(contenu.format==='cp5-e4-bilan'&&contenu.positionnement.items.length===13&&/^[0-9a-f]{64}$/.test(contenu.empreinte),'Fichier de reprise exporté avec empreinte');
@@ -123,6 +140,18 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   fs.writeFileSync(altere,'{"format":"autre"}');await page.setInputFiles('input[type=file]',altere);
   await page.waitForFunction(()=>/Import impossible/.test(document.querySelector('[role=status]').textContent));ok(true,'Fichier étranger refusé');
   ok(await page.evaluate(()=>localStorage.length+sessionStorage.length)===0&&(await page.context().cookies()).length===0,'Aucun stockage navigateur');
+  // Option « Garder ma progression » : stockage local seulement après accord, sans le nom, effaçable.
+  await page.evaluate(()=>{location.hash='#accueil'});await page.waitForSelector('#garder');await page.check('#garder');
+  const garde=await page.evaluate(()=>localStorage.getItem('cp5-e4-progression'));
+  ok(garde&&JSON.parse(garde).positionnement.items.length===13&&!garde.includes('Élève test'),'Progression gardée sans le nom');
+  await page.evaluate(()=>{location.hash='#parcours'});await page.waitForSelector('ol.parcours');const avant=await page.locator('ol.parcours li').allInnerTexts();
+  await page.reload();await page.waitForSelector('ol.parcours');
+  ok(avant.length>0&&JSON.stringify(await page.locator('ol.parcours li').allInnerTexts())===JSON.stringify(avant),'Progression retrouvée après rechargement');
+  await page.goto(BASE+'#accueil');await page.waitForSelector('#garder');ok(await page.isChecked('#garder'),'Option cochée retrouvée');
+  await page.locator('button',{hasText:'Effacer ma progression'}).click();
+  ok(await page.evaluate(()=>localStorage.length)===0&&!(await page.isChecked('#garder')),'Progression effacée');
+  await page.goto(BASE.replace(/\/$/,'')+lienSujet);await page.waitForFunction(c=>document.body.innerText.includes(c),lienSujet.split('/').pop(),{timeout:15000});
+  ok(await page.locator('#mast a.e4[href="/"]').count()===1,'Laboratoire servi sur la même adresse, retour vers l’espace E4');
 
   // Assistant IA : facultatif ; sans profil « local », il se déclare indisponible sans gêner le reste.
   await page.goto(BASE+'#assistant');await page.waitForFunction(()=>/Assistant indisponible/.test(document.querySelector('.assistant').textContent));

@@ -1,4 +1,4 @@
-# CP5LabStudio 5.4 · Séance temporaire
+# CP5LabStudio 5.5 · Séance temporaire
 
 **PRONOTE est le seul emplacement prévu pour conserver les résultats.** L’application n’a pas d’accès à PRONOTE. Elle ne demande ni nom, ni identifiant, ni mot de passe. Le professeur lit le bilan à l’écran, vérifie les acquis et reporte les résultats retenus dans PRONOTE.
 
@@ -47,7 +47,7 @@ Le bouton « Passer le diagnostic » permet d’accéder directement aux mission
 
 ## Espace E4 (port 8087)
 
-L’espace E4 est un second service de la même image, lancé par `Lancer-E4.cmd` (ou `docker compose up -d e4`) depuis le dossier du dépôt, puis ouvert sur [localhost:8087](http://localhost:8087/). Il fonctionne hors ligne, sans LLM, et ne conserve aucune donnée d’élève. Il comprend :
+L’espace E4 est un second service de la même image, lancé par `Lancer-E4.cmd` (ou `docker compose up -d e4`) depuis le dossier du dépôt, puis ouvert sur [localhost:8087](http://localhost:8087/). Il fonctionne hors ligne, sans LLM. Depuis la 5.5, c’est l’adresse unique de l’étudiant : il sert aussi le laboratoire sous [localhost:8087/labo/](http://localhost:8087/labo/) (missions, cours, sujets blancs), et l’accueil guide la révision en 7 étapes. La progression n’est gardée dans le navigateur que si l’élève coche « Garder ma progression sur cet ordinateur ». Il comprend :
 
 - un tableau de bord des notions de physique dans les annales, avec un choix de corpus (BTS SN, BTS CIEL, option IR, option électronique, ensemble), les dénominateurs, l’état de la double lecture et une comparaison SN/CIEL ;
 - une matrice sujets × notions en carte de chaleur, dont chaque case ouvre les questions correspondantes ;

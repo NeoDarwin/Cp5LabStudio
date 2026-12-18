@@ -38,7 +38,10 @@ function resetView(){
  $('#stage').replaceChildren();$('#mast').replaceChildren();
 }
 function boot(){
- clearSession();history.replaceState(null,'','#diagnostic');
+ // Dans la plateforme E4 (laboratoire servi sous /labo/), le positionnement est fait dans l'espace E4 :
+ // un lien direct (cours, sujet blanc) s'ouvre sans repasser par le diagnostic du laboratoire.
+ const direct=String(location.pathname||'').startsWith('/labo/')&&location.hash.length>1&&location.hash!=='#diagnostic';
+ clearSession();if(direct)session.skipped=true;else history.replaceState(null,'','#diagnostic');
  window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
  window.addEventListener('pagehide',resetView);
  window.addEventListener('pageshow',e=>{if(e.persisted){history.replaceState(null,'','#diagnostic');render()}});

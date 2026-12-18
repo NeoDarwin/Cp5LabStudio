@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.5.0 — Plateforme de révision E4 à une seule adresse
+
+- **Une seule adresse** ([localhost:8087](http://localhost:8087/)) : le service e4 sert aussi le laboratoire sous `/labo/` (missions, cours, TP, générateur de sujets), avec la même politique de sécurité que le service cp5, qui reste inchangé sur 8086. Dans le laboratoire, un lien « Espace E4 » ramène à la plateforme, et un lien direct (cours, sujet) s'ouvre sans repasser par le diagnostic du laboratoire.
+- **Accueil** en 7 étapes (se positionner, suivre son parcours, apprendre le cours, pratiquer en laboratoire, s'entraîner, sujet blanc, bilan) et navigation unifiée (Laboratoire et Sujets blancs dans le menu, Statistiques regroupant tableau de bord et matrice).
+- **Cours du laboratoire relié aux notions** : `outils/e4_cours.py` reprend sans modification les 91 chapitres d'`Edition/cours.txt` et les rattache aux 26 notions (`resources/referentiel/cours-labo.json`, statut « proposé », à valider par l'enseignant). 24 notions sur 26 ont du cours ; N25 (optique) et N26 (autres domaines) seront complétées. Chaque fiche notion affiche ses chapitres (texte, formules en texte lisible, tableaux, questions « À vous ») avec un lien vers la mission.
+- **Assistant IA** : les 262 sections du cours sont indexées dans la recherche documentaire (968 documents) et citées comme les annales ; conversion LaTeX → texte élargie (lettres grecques, `\ln`, `\le`, `{,}`…).
+- **Sujet blanc ciblé** dans « Mon parcours » : le générateur du laboratoire choisit, parmi les 65 536 codes IR, le sujet dont les parties couvrent le mieux les 6 notions prioritaires (code reproductible, vérifié par le générateur), ouvert dans le laboratoire avec corrigé et barème.
+- **« Garder ma progression sur cet ordinateur »** (accueil et bilan) : désactivé par défaut ; si l'élève coche, positionnement et entraînement (sans le nom) sont gardés dans le stockage local du navigateur, jamais envoyés ; bouton « Effacer ma progression ».
+- Tests : service E4 33 contrôles, assistant 89, navigateur réel E4 77 (accueil, cours, sujet ciblé, progression gardée puis effacée, laboratoire sous /labo/), contrôle CI `e4_cours.py --check`.
+
 ## 5.4.2 — IA locale : choix du modèle après relecture du banc d'essai
 
 - Banc d'essai du 18/12 sur RTX 4070 Laptop 8 Go, réponses relues par Claude : **qwen3:8b** retenu (meilleures explications, 45 jetons/s, 5,6 Go en mémoire graphique). Aucun modèle de cette taille n'est fiable pour les calculs numériques (fc d'un filtre RC juste pour 1 modèle sur 4) : la vérification des réponses reste au moteur déterministe, l'assistant sert aux indices et aux méthodes. Aucun n'a suivi la consigne cachée du document piégé. qwen3:4b écarté (raisonne en anglais dans sa réponse).

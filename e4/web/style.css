@@ -188,3 +188,18 @@ ol.parcours li { display: flex; gap: 12px; align-items: center; padding: 6px 0; 
 table.donnees { margin: 8px 0; display: block; overflow-x: auto; }
 table.donnees td { font-variant-numeric: tabular-nums; }
 .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+/* 5.5 : accueil en étapes, progression facultative, cours du laboratoire */
+.etapes { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.etape { display: flex; gap: 12px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.etape h3 { margin: 0 0 4px; font-size: 16px; }
+.etape p { margin: 0 0 10px; font-size: 14px; color: var(--text-secondary); }
+.etape .num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 600; }
+.etape.faite .num { background: var(--good); }
+.case { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.case input { width: 18px; height: 18px; }
+.chapitre { border-top: 1px solid var(--border); padding: 8px 0; }
+.chapitre summary { cursor: pointer; }
+.section-cours h4 { margin: 12px 0 4px; }
+.section-cours p { margin: 4px 0; line-height: 1.5; }
+.formule { font-family: ui-monospace, Consolas, monospace; background: var(--grid); padding: 4px 8px; border-radius: 6px; overflow-x: auto; }
+.reflexion { border-left: 3px solid var(--accent); padding-left: 10px; font-style: italic; }

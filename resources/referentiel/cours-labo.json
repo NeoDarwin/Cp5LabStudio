@@ -1,0 +1,5336 @@
+{
+ "schema": "cp5-cours-labo/1",
+ "statut": "proposé",
+ "note": "Cours du laboratoire CP5LabStudio (Edition/cours.txt) repris sans modification. La correspondance chapitre → notions est proposée par CP5LabStudio et reste à valider par l’enseignant.",
+ "chapitres": [
+  {
+   "id": "base-1",
+   "mission": "base",
+   "mission_nom": "Bases du lycée",
+   "theme": "Unités et outils de calcul",
+   "titre": "Lire une formule et une courbe",
+   "lien": "/labo/#cours/base",
+   "sections": [
+    {
+     "titre": "Identifier les lettres et les unités",
+     "texte": [
+      "Une grandeur est ce que l’on cherche à mesurer ou à calculer. Son symbole est une lettre. Dans U = 3 V, U désigne la tension et V est le symbole de l’unité, le volt. Une même lettre peut changer de sens d’un chapitre à l’autre. Lisez toujours sa définition locale."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Isoler une inconnue",
+     "texte": [
+      "Une égalité reste vraie si l’on effectue la même opération des deux côtés. Pour retrouver le courant dans la loi d’Ohm, divisez les deux membres par R. Une résistance de 2 kΩ sous 6 V laisse passer 3 mA."
+     ],
+     "formules": [
+      "U=RI\\qquad \\frac{U}{R}=\\frac{RI}{R}=I",
+      "I=\\frac{6}{2000}=0{,}003\\,\\mathrm{A}=3\\,\\mathrm{mA}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Comprendre une fonction",
+     "texte": [
+      "Une fonction associe à chaque valeur d’entrée une valeur de sortie. La notation u(t) signifie « tension à l’instant t ». Pour lire u(2 ms), partez de 2 ms sur l’axe horizontal, montez jusqu’à la courbe puis lisez la tension sur l’axe vertical."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Passer d’une variation à une pente",
+     "texte": [
+      "La lettre Δ indique une différence, valeur finale moins valeur initiale. La pente compare la variation verticale à l’intervalle horizontal. Une tension qui passe de 1 à 4 V en 2 ms augmente en moyenne de 1,5 V par milliseconde."
+     ],
+     "formules": [
+      "\\frac{\\Delta u}{\\Delta t}=\\frac{4-1}{0{,}002}=1500\\,\\mathrm{V/s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer une proportion",
+     "texte": [
+      "Un pourcentage est une fraction dont le dénominateur est 100. Pour parcourir 80 % du chemin entre 2 et 7 V, calculez le chemin total, multipliez par 0,80 puis ajoutez la valeur de départ."
+     ],
+     "formules": [
+      "2+0{,}80\\times(7-2)=6\\,\\mathrm{V}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Masquez la dernière ligne. Quelle tension correspond à la moitié du même parcours ? Le milieu entre 2 et 7 V est 4,5 V. Une division de 7 par deux aurait oublié la condition initiale."
+     ]
+    }
+   ],
+   "notions": [
+    "N01"
+   ]
+  },
+  {
+   "id": "base-2",
+   "mission": "base",
+   "mission_nom": "Bases du lycée",
+   "theme": "Unités et outils de calcul",
+   "titre": "Calculer avec les bonnes unités",
+   "lien": "/labo/#cours/base",
+   "sections": [
+    {
+     "titre": "Écrire la relation avant de saisir les nombres",
+     "texte": [
+      "Repérez la grandeur demandée et son unité. Écrivez la formule littérale, isolez l’inconnue, puis remplacez les lettres par les grandeurs converties. Gardez les décimales jusqu’à la comparaison avec le seuil."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Préfixe",
+       "Multiplicateur",
+       "Exemple de conversion"
+      ],
+      [
+       "giga · G",
+       "10⁹",
+       "5 GHz = 5 × 10⁹ Hz"
+      ],
+      [
+       "méga · M",
+       "10⁶",
+       "180 Mm/s = 1,80 × 10⁸ m/s"
+      ],
+      [
+       "kilo · k",
+       "10³",
+       "4,7 kΩ = 4 700 Ω"
+      ],
+      [
+       "milli · m",
+       "10⁻³",
+       "3 ms = 0,003 s"
+      ],
+      [
+       "micro · µ",
+       "10⁻⁶",
+       "80 µs = 0,000 080 s"
+      ],
+      [
+       "nano · n",
+       "10⁻⁹",
+       "33 nF = 33 × 10⁻⁹ F"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Manipuler les puissances de dix",
+     "texte": [
+      "Dans un produit, additionnez les exposants. Dans un quotient, soustrayez-les. La touche EXP ou EE de la calculatrice saisit la puissance de dix. Pour 33 nF, entrez 33 EXP (−) 9."
+     ],
+     "formules": [
+      "10^a\\,10^b=10^{a+b}\\qquad \\frac{10^a}{10^b}=10^{a-b}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Choisir la bonne fonction",
+     "texte": [
+      "Le logarithme népérien ln inverse l’exponentielle de base e. Le logarithme décimal log inverse une puissance de dix. Le filtre numérique emploie des angles en radians. La fonction arccos donne l’angle dont on connaît le cosinus."
+     ],
+     "formules": [
+      "\\ln(e^x)=x\\qquad \\log_{10}(10^x)=x"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Vérifier la dimension et l’ordre de grandeur",
+     "texte": [
+      "Une fréquence est l’inverse d’une période. Une vitesse multipliée par un temps donne une longueur. Un gain linéaire est un rapport sans unité. Vérifiez le signe d’une différence lorsque les deux valeurs sont négatives."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Pour les seuils, « au moins » signifie ≥, « au plus » signifie ≤ et « moins de » signifie <. Une valeur de 0,1004 affichée à deux décimales semble égale à 0,10 alors qu’elle dépasse 0,1."
+     ]
+    }
+   ],
+   "notions": [
+    "N01"
+   ]
+  },
+  {
+   "id": "rc-1",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Pourquoi la tension monte-t-elle lentement ?",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Un courant transporte des charges",
+     "texte": [
+      "La tension, en volts, est une différence de potentiel entre deux points. L’intensité, en ampères, mesure la quantité de charge qui passe chaque seconde. La résistance limite cette intensité. À tension identique, doubler la résistance divise le courant par deux."
+     ],
+     "formules": [
+      "I=\\frac{U_R}{R}\\qquad 1\\,\\mathrm{A}=1\\,\\mathrm{C/s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Que fait le condensateur ?",
+     "texte": [
+      "Deux armatures séparées par un isolant accumulent des charges opposées. La capacité C indique la charge nécessaire pour augmenter la tension de 1 V. Avec une grande capacité, un même courant fait monter la tension plus lentement."
+     ],
+     "formules": [
+      "Q=C\\,u_C\\qquad \\frac{\\Delta u_C}{\\Delta t}=\\frac{I_{\\mathrm{moy}}}{C}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire la pente d’une courbe",
+     "texte": [
+      "Pour un échelon de 0 à 5 V, toute la tension est d’abord aux bornes de la résistance. À mesure que le condensateur se charge, la tension restante aux bornes de R diminue. Le courant diminue aussi. La courbe devient de moins en moins pentue.",
+      "La pente moyenne est la variation de tension divisée par la durée. La dérivée donne cette pente à un instant précis en réduisant l’intervalle autour de cet instant. Si la courbe est horizontale, la dérivée est nulle."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Imaginez que vous doubliez R. Au même instant, quelle courbe est la plus haute ? La plus petite résistance laisse passer davantage de courant au départ. La tension finale reste la même."
+     ]
+    }
+   ],
+   "notions": [
+    "N04"
+   ]
+  },
+  {
+   "id": "rc-2",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Prévoir le temps de charge avec Kirchhoff",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Lire le circuit avant de calculer",
+     "texte": [
+      "Un nœud regroupe les points reliés par des fils idéaux, donc au même potentiel. Une branche relie deux nœuds. Une maille est un chemin fermé. Ici, le générateur impose e(t) entre A et M. La sortie est la tension du condensateur entre B et M. M sert de référence à 0 V."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Loi des nœuds · Conserver la charge",
+     "texte": [
+      "Au nœud B, le courant de la résistance arrive par la gauche. Le courant du condensateur repart vers M. Une éventuelle sonde prélève un courant de mesure. La somme des courants entrants égale la somme des courants sortants.",
+      "Dans le TP, l’oscilloscope est supposé idéal. Son courant est nul. On a donc un seul courant i dans R et dans C. La flèche de courant est un sens de référence. Une valeur négative indique un courant dans l’autre sens."
+     ],
+     "formules": [
+      "i_R=i_C+i_{\\mathrm{sonde}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Loi des mailles · Additionner les tensions",
+     "texte": [
+      "Une tension est une différence de potentiels. Parcourez la boucle de M vers A, puis B et enfin M. Le potentiel monte de e, baisse de la tension de R puis baisse de celle de C. Le retour au point initial impose une somme nulle."
+     ],
+     "formules": [
+      "e=V_A-V_M\\qquad u_R=V_A-V_B\\qquad u_C=V_B-V_M",
+      "e(t)-u_R(t)-u_C(t)=0"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "À l’instant où le générateur impose 5 V et où le condensateur vaut 2 V, la résistance porte 3 V. Avec 10 kΩ, le courant vaut 0,30 mA. Contrôlez toujours la somme des tensions."
+     ]
+    }
+   ],
+   "notions": [
+    "N02",
+    "N04"
+   ]
+  },
+  {
+   "id": "rc-3",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Établir l’équation différentielle",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Choisir l’inconnue",
+     "texte": [
+      "Nous cherchons la tension de sortie à chaque instant. Une équation différentielle relie une fonction inconnue à une ou plusieurs de ses dérivées. Ici, la fonction est la tension du condensateur. Sa dérivée est la vitesse de variation de cette tension en V/s."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Écrire les lois des deux composants",
+     "texte": [
+      "La loi d’Ohm relie la tension de la résistance au courant qui la traverse. Pour le condensateur, la charge de l’armature reliée à B vaut C fois la tension. Le courant entrant est la variation de cette charge par unité de temps.",
+      "La capacité est constante. C’est pourquoi elle reste devant la dérivée. Si la tension est constante, sa dérivée et le courant du condensateur idéal sont nuls."
+     ],
+     "formules": [
+      "u_R(t)=R\\,i_R(t)\\qquad q(t)=C\\,u_C(t)",
+      "i_C(t)=\\frac{\\mathrm{d}q}{\\mathrm{d}t}=C\\,\\frac{\\mathrm{d}u_C}{\\mathrm{d}t}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Éliminer le courant par substitution",
+     "texte": [
+      "Repartez de la maille. Remplacez la tension de la résistance par Ri. Utilisez ensuite l’égalité des courants obtenue au nœud B, puis la loi du condensateur."
+     ],
+     "formules": [
+      "e(t)=u_R(t)+u_C(t)",
+      "e(t)=R\\,i_R(t)+u_C(t)=R\\,i_C(t)+u_C(t)",
+      "RC\\,\\frac{\\mathrm{d}u_C(t)}{\\mathrm{d}t}+u_C(t)=e(t)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Interpréter l’équation",
+     "texte": [
+      "C’est une équation du premier ordre car la dérivée la plus élevée est la dérivée première. Le produit RC est une durée, notée τ. En isolant la dérivée, on retrouve la pente de la courbe."
+     ],
+     "formules": [
+      "\\tau=RC\\qquad \\frac{\\mathrm{d}u_C}{\\mathrm{d}t}=\\frac{e(t)-u_C(t)}{\\tau}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Si l’entrée est au-dessus de la sortie, la pente est positive. Si elle est en dessous, la pente est négative. À égalité, la pente instantanée vaut zéro."
+     ]
+    }
+   ],
+   "notions": [
+    "N05"
+   ]
+  },
+  {
+   "id": "rc-4",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Résoudre l’équation pas à pas",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Distinguer ce qui est imposé et ce qui décroît",
+     "texte": [
+      "Un échelon passe brusquement d’une valeur à une autre. Dès l’instant zéro, le générateur maintient une tension constante U. On note u′ la dérivée temporelle de la sortie. L’équation devient alors τu′ + u = U."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Chercher la solution homogène",
+     "texte": [
+      "Pour obtenir l’équation homogène associée, remplacez le second membre par zéro. On cherche une fonction dont la dérivée est proportionnelle à elle-même. L’exponentielle a précisément cette propriété.",
+      "Pour une solution non nulle, le facteur entre parenthèses doit s’annuler. Le coefficient r est négatif pour R et C positifs. Le terme homogène disparaît donc progressivement."
+     ],
+     "formules": [
+      "\\tau u_h'+u_h=0\\qquad u_h(t)=K e^{rt}",
+      "u_h'(t)=Kr e^{rt}\\qquad K e^{rt}(\\tau r+1)=0",
+      "r=-\\frac{1}{\\tau}\\qquad u_h(t)=K e^{-t/\\tau}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Chercher une solution particulière",
+     "texte": [
+      "Comme le second membre U est constant, essayez une fonction constante A. Sa pente est nulle. C’est uniquement pour cet essai que le terme dérivé s’annule. Il reste présent dans l’équation de départ."
+     ],
+     "formules": [
+      "u_p(t)=A\\qquad u_p'(t)=0",
+      "\\tau\\times 0+A=U\\qquad u_p(t)=U"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Additionner les deux solutions",
+     "texte": [
+      "La somme fonctionne car le circuit est linéaire. En substituant cette somme dans l’équation, la partie homogène donne zéro et la partie particulière donne U. La constante K reste à déterminer."
+     ],
+     "formules": [
+      "u_C(t)=u_h(t)+u_p(t)=K e^{-t/\\tau}+U"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "La solution particulière constante convient à l’échelon pour t positif. Pour une entrée qui varie, par exemple une rampe, la solution particulière peut avoir une dérivée non nulle."
+     ]
+    }
+   ],
+   "notions": [
+    "N05"
+   ]
+  },
+  {
+   "id": "rc-5",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Passer de la solution à la courbe de charge",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Utiliser la condition initiale",
+     "texte": [
+      "Avec une résistance non nulle et un courant fini, la tension du condensateur ne saute pas. Sa valeur juste après la commutation reste sa valeur juste avant. Notons-la U₀. À l’instant zéro, l’exponentielle vaut 1."
+     ],
+     "formules": [
+      "u_C(0^+)=u_C(0^-)=U_0=K+U\\qquad K=U_0-U",
+      "u_C(t)=U+(U_0-U)e^{-t/\\tau}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire les deux régimes",
+     "texte": [
+      "Dans le domaine temporel, on observe la tension en fonction du temps. Le régime transitoire correspond au terme exponentiel. Le régime permanent est la valeur vers laquelle tend la sortie. Pour U = 0, le condensateur se décharge. Pour U₀ = U, aucune variation n’a lieu."
+     ],
+     "formules": [
+      "i(t)=\\frac{U-U_0}{R}\\,e^{-t/\\tau}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer le temps pour atteindre un pourcentage",
+     "texte": [
+      "Pour une variation non nulle, p est la fraction parcourue entre la tension initiale et la tension finale. Isolez l’exponentielle puis appliquez le logarithme népérien."
+     ],
+     "formules": [
+      "p=\\frac{u_C(t)-U_0}{U-U_0}=1-e^{-t/\\tau}",
+      "\\ln(1-p)=-\\frac{t}{\\tau}\\qquad t_p=-\\tau\\ln(1-p)",
+      "t_{95}=-\\tau\\ln(0{,}05)\\approx2{,}996\\,\\tau"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "À une constante de temps, 63,2 % de la variation est parcourue. À trois constantes de temps, on atteint 95,02 %. À cinq, environ 99,33 %. L’exponentielle n’atteint pas exactement zéro en un temps fini."
+     ]
+    }
+   ],
+   "notions": [
+    "N04"
+   ]
+  },
+  {
+   "id": "rc-6",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "À quoi sert la transformée de Laplace ?",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Changer de représentation",
+     "texte": [
+      "Dans le temps, une fonction indique ce que fait le circuit à chaque instant. La transformée de Laplace associe à cette fonction une nouvelle expression dépendant de s. Elle transforme une équation différentielle linéaire à coefficients constants en équation algébrique."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Comprendre la définition",
+     "texte": [
+      "L’intégrale additionne des contributions élémentaires. Pour chaque valeur admissible de s, on multiplie le signal par une exponentielle de pondération puis on additionne sur le temps positif. La variable s, aussi notée p dans certains cours, est complexe et s’exprime en inverse de seconde.",
+      "Pour un échelon de hauteur 1, l’intégration donne 1/s lorsque la partie réelle de s est positive. Multiplier la hauteur par U multiplie sa transformée par U."
+     ],
+     "formules": [
+      "F(s)=\\mathcal{L}\\{f(t)\\}=\\int_0^{\\infty}f(t)e^{-st}\\,\\mathrm{d}t",
+      "\\int_0^\\infty e^{-st}\\,\\mathrm{d}t=\\left[-\\frac{e^{-st}}{s}\\right]_0^\\infty=\\frac{1}{s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Constituer une petite table de correspondance",
+     "texte": [
+      "Les lignes suivantes concernent le temps positif. On lit de gauche à droite pour transformer et de droite à gauche pour revenir au temps. La lettre a représente ici une constante positive."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Dans le temps",
+       "Dans Laplace",
+       "Interprétation"
+      ],
+      [
+       "Constante U",
+       "U / s",
+       "Échelon de hauteur U"
+      ],
+      [
+       "Exponentielle exp(−at)",
+       "1 / (s + a)",
+       "Décroissance vers zéro"
+      ],
+      [
+       "Dérivée de f",
+       "sF(s) − f(0⁻)",
+       "Garder la condition initiale"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi la dérivée devient-elle un produit ?",
+     "texte": [
+      "L’intégration par parties reporte la dérivée sur l’exponentielle. La borne initiale apporte la valeur de départ. Le terme en l’infini s’annule dans le domaine de convergence."
+     ],
+     "formules": [
+      "\\mathcal{L}\\{u_C'\\}=sU_C(s)-u_C(0^-)"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Dans s = σ + jω, σ règle la pondération et ω la pulsation. La transformée peut conserver l’énergie initialement stockée grâce au terme de départ. Omettre ce terme revient ici à supposer le condensateur déchargé."
+     ]
+    }
+   ],
+   "notions": [
+    "N08"
+   ]
+  },
+  {
+   "id": "rc-7",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Retrouver la charge avec Laplace",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Transformer chaque terme",
+     "texte": [
+      "Notons E(s) la transformée de l’entrée et Uc(s) celle de la sortie. Par linéarité, on peut transformer séparément la dérivée et la tension. La condition initiale vaut U₀."
+     ],
+     "formules": [
+      "\\tau\\left[sU_C(s)-U_0\\right]+U_C(s)=E(s)",
+      "(1+\\tau s)U_C(s)=E(s)+\\tau U_0"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Distinguer la fonction de transfert et la réponse totale",
+     "texte": [
+      "La fonction de transfert H est le rapport sortie sur entrée lorsque l’état initial est nul. Elle décrit le comportement du circuit. À état initial non nul, il faut ajouter la contribution de la tension déjà présente sur C."
+     ],
+     "formules": [
+      "H(s)=\\frac{U_C(s)}{E(s)}\\vert_{U_0=0}=\\frac{1}{1+\\tau s}",
+      "U_C(s)=H(s)E(s)+\\frac{\\tau U_0}{1+\\tau s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Décomposer pour revenir au temps",
+     "texte": [
+      "L’entrée constante U à partir de zéro donne E(s) = U/s. On cherche à faire apparaître les deux formes de la table. Pour vérifier la décomposition, mettez les deux fractions du membre de droite au même dénominateur."
+     ],
+     "formules": [
+      "\\frac{1}{s(1+\\tau s)}=\\frac{1}{s}-\\frac{1}{s+1/\\tau}",
+      "U_C(s)=\\frac{U}{s}+\\frac{U_0-U}{s+1/\\tau}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Appliquer la transformée inverse",
+     "texte": [
+      "La première fraction redonne la constante U. La deuxième redonne une exponentielle décroissante. Le résultat coïncide avec celui de la résolution directe."
+     ],
+     "formules": [
+      "u_C(t)=U+(U_0-U)e^{-t/\\tau}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Contrôle rapide. Pour un départ à 2 V et une entrée de 5 V, on obtient 5 − 3 exp(−t/τ). À t = 0, on retrouve bien 2 V. À long terme, la tension tend vers 5 V."
+     ]
+    }
+   ],
+   "notions": [
+    "N08"
+   ]
+  },
+  {
+   "id": "rc-8",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Passer du temps aux fréquences",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Poser une autre question au même circuit",
+     "texte": [
+      "La réponse à l’échelon renseigne sur la rapidité. Pour savoir si le montage atténue une perturbation répétitive, appliquez une sinusoïde de fréquence f. Après disparition du transitoire, la sortie est une sinusoïde de même fréquence. Son amplitude et son décalage temporel changent."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Représenter un sinus par un nombre complexe",
+     "texte": [
+      "Dans le plan, A + jB se place au point (A, B). Son module est la distance à l’origine et son argument est l’angle mesuré depuis l’axe réel positif. L’unité imaginaire j vérifie j² = −1. Une sinusoïde peut être décrite par la partie réelle d’une exponentielle complexe. Sa dérivée multiplie l’exponentielle par jω. La pulsation ω se mesure en radians par seconde.",
+      "Pour ce circuit stable, évaluez la fonction de transfert en s = jω. Le module est le rapport des amplitudes. L’argument est le déphasage de la sortie par rapport à l’entrée."
+     ],
+     "formules": [
+      "\\omega=2\\pi f\\qquad e^{j\\omega t}=\\cos(\\omega t)+j\\sin(\\omega t)",
+      "H(j\\omega)=\\frac{1}{1+j\\omega\\tau}",
+      "|H|=\\frac{1}{\\sqrt{1+(\\omega\\tau)^2}}\\qquad \\varphi=-\\arctan(\\omega\\tau)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Relier le déphasage au retard observé",
+     "texte": [
+      "Une phase négative signifie que la sinusoïde de sortie est en retard. Pour cette seule fréquence, convertissez la phase en radians en décalage temporel."
+     ],
+     "formules": [
+      "\\Delta t=\\frac{-\\varphi}{2\\pi f}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Un quart de période correspond à 90°. À la coupure, la phase vaut −45°. La sortie atteint donc son maximum un huitième de période après l’entrée. Le retard dépend de la fréquence."
+     ]
+    }
+   ],
+   "notions": [
+    "N06",
+    "N07",
+    "N09"
+   ]
+  },
+  {
+   "id": "rc-9",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Pourquoi décomposer un signal en sinus ?",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Reconnaître un signal périodique",
+     "texte": [
+      "Un signal périodique se répète après une durée T. Sa fréquence fondamentale est l’inverse de la plus petite période positive. Un signal carré ressemble peu à un sinus, mais on peut le reconstruire en additionnant des sinusoïdes."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire une série de Fourier réelle",
+     "texte": [
+      "La valeur moyenne est la composante continue. La fondamentale oscille à la fréquence de base. Les harmoniques oscillent à des multiples entiers de cette fréquence. L’indice n indique le rang de l’harmonique."
+     ],
+     "formules": [
+      "f_0=\\frac{1}{T}\\qquad \\omega_0=2\\pi f_0",
+      "x(t)=\\frac{a_0}{2}+\\sum_{n=1}^{\\infty}\\left[a_n\\cos(n\\omega_0t)+b_n\\sin(n\\omega_0t)\\right]"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Que représentent les coefficients ?",
+     "texte": [
+      "Pour isoler une composante, multipliez le signal par le cosinus ou le sinus recherché et intégrez sur une période. Les produits entre harmoniques de rangs différents ont une moyenne nulle. C’est le principe d’orthogonalité.",
+      "Pour n = 0, le cosinus vaut 1. Le terme a₀/2 est donc bien la moyenne. La série décrit une somme de raies pour un signal périodique. Une transformée de Fourier permet aussi d’étudier le spectre de nombreux signaux non périodiques."
+     ],
+     "formules": [
+      "a_n=\\frac{2}{T}\\int_0^T x(t)\\cos(n\\omega_0t)\\,\\mathrm{d}t",
+      "b_n=\\frac{2}{T}\\int_0^T x(t)\\sin(n\\omega_0t)\\,\\mathrm{d}t"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Les hautes fréquences contribuent aux variations rapides. Près d’une discontinuité, une somme finie peut dépasser le niveau du créneau. Ce dépassement est lié à la troncature de la série."
+     ]
+    }
+   ],
+   "notions": [
+    "N06",
+    "N07"
+   ]
+  },
+  {
+   "id": "rc-10",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Filtrer les harmoniques d’un créneau",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Partir d’un créneau symétrique",
+     "texte": [
+      "Considérons un signal qui vaut +A pendant la première demi-période et −A pendant la seconde. Sa moyenne est nulle. Avec cette origine des temps, les termes en cosinus disparaissent. Les contributions paires s’annulent et les rangs impairs restent.",
+      "Un signal logique qui alterne entre 0 et 5 V à parts égales contient en plus une valeur moyenne de 2,5 V. Sa composante alternative est un créneau symétrique d’amplitude 2,5 V."
+     ],
+     "formules": [
+      "x(t)=\\frac{4A}{\\pi}\\left[\\sin(\\omega_0t)+\\frac{\\sin(3\\omega_0t)}{3}+\\frac{\\sin(5\\omega_0t)}{5}+\\cdots\\right]"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Appliquer le filtre à chaque composante",
+     "texte": [
+      "Un circuit linéaire permet de traiter chaque harmonique séparément puis d’additionner les sorties. Multipliez l’amplitude d’entrée de chaque raie par le module du filtre à sa fréquence. Ajoutez la phase du filtre à sa phase initiale."
+     ],
+     "formules": [
+      "A_{n,\\mathrm{out}}=A_{n,\\mathrm{in}}\\,|H(jn\\omega_0)|"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Coupure à 100 Hz",
+     "texte": [
+      "Prenez un créneau symétrique de 1 V d’amplitude et de fréquence fondamentale 50 Hz. La troisième harmonique se trouve déjà au-dessus de la coupure. On étudie ici les amplitudes crêtes des composantes."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Fréquence",
+       "Gain du RC",
+       "Amplitude avant et après"
+      ],
+      [
+       "50 Hz",
+       "0,894",
+       "1,273 V devient 1,139 V"
+      ],
+      [
+       "150 Hz",
+       "0,555",
+       "0,424 V devient 0,235 V"
+      ],
+      [
+       "250 Hz",
+       "0,371",
+       "0,255 V devient 0,095 V"
+      ]
+     ],
+     "reflexion": [
+      "Les harmoniques les plus rapides sont les plus atténuées. Les fronts s’arrondissent. Le même phénomène explique la montée progressive du condensateur dans le domaine temporel."
+     ]
+    }
+   ],
+   "notions": [
+    "N07",
+    "N10"
+   ]
+  },
+  {
+   "id": "rc-11",
+   "mission": "rc",
+   "mission_nom": "Laboratoire d’électronique",
+   "theme": "Circuit RC du premier ordre",
+   "titre": "Lire la coupure et choisir R",
+   "lien": "/labo/#cours/rc",
+   "sections": [
+    {
+     "titre": "Relier le condensateur à la fréquence",
+     "texte": [
+      "En régime sinusoïdal, la dérivée multiplie par jω. On obtient le rapport sortie sur entrée H."
+     ],
+     "formules": [
+      "H(j\\omega)=\\frac{1}{1+j\\omega\\tau}\\qquad \\omega=2\\pi f",
+      "f_c=\\frac{1}{2\\pi\\tau}\\qquad |H|=\\frac{1}{\\sqrt{1+(f/f_c)^2}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire le diagramme de Bode",
+     "texte": [
+      "Sur l’axe horizontal, chaque graduation principale multiplie la fréquence par dix. À la coupure, lisez −3 dB et −45°. Loin au-dessus, le gain baisse de 20 dB par décennie."
+     ],
+     "formules": [
+      "G_{\\mathrm{dB}}=20\\log_{10}|H|\\qquad \\varphi=-\\arctan(f/f_c)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Une entrée de 1 à 5 V",
+     "texte": [
+      "Prenez 4,7 kΩ et 220 nF. À 95 %, on doit lire 1 + 0,95 × (5 − 1) = 4,8 V."
+     ],
+     "formules": [
+      "\\tau=4700\\times220\\times10^{-9}\\,\\mathrm{s}=1{,}034\\,\\mathrm{ms}",
+      "t_{95}\\approx3{,}098\\,\\mathrm{ms}\\qquad f_c\\approx153{,}9\\,\\mathrm{Hz}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Appliquer la limite au banc",
+     "texte": [
+      "Avec une limite stricte, remplacez τ par RC dans la formule de temps à 95 % et isolez R."
+     ],
+     "formules": [
+      "R<\\frac{t_{\\mathrm{lim}}}{-C\\ln(0{,}05)}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Comparez les deux résistances du TP et vérifiez le gain à la coupure. Respecter le délai ne garantit pas la suppression de tous les rebonds."
+     ]
+    }
+   ],
+   "notions": [
+    "N09",
+    "N10"
+   ]
+  },
+  {
+   "id": "filter-1",
+   "mission": "filter",
+   "mission_nom": "Ligne de production",
+   "theme": "Filtrage numérique",
+   "titre": "Qu’est-ce qu’une récurrence ?",
+   "lien": "/labo/#cours/filter",
+   "sections": [
+    {
+     "titre": "Une règle, un point de départ et une mémoire",
+     "texte": [
+      "Imaginez un compteur qui affiche 2 au départ. À chaque appui, il ajoute 3 au nombre affiché. Pour obtenir la prochaine valeur, vous avez besoin de la valeur actuelle et de la règle « ajouter 3 ». Une relation de récurrence décrit ce type de calcul, où une valeur dépend d’une ou plusieurs valeurs précédentes."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire les crochets",
+     "texte": [
+      "Une suite est une liste ordonnée de nombres. Le rang n indique la position dans cette liste. Nous commençons au rang 0. La notation u[n] se lit « valeur de u au rang n ». Les crochets repèrent une position. Ils ne signifient pas une multiplication."
+     ],
+     "formules": [
+      "u[0]=2\\qquad u[n]=u[n-1]+3\\quad(n\\geq1)"
+     ],
+     "tableaux": [
+      [
+       "Rang n",
+       "Valeur mémorisée",
+       "Calcul effectué"
+      ],
+      [
+       "0",
+       "Aucune",
+       "On impose u[0] = 2"
+      ],
+      [
+       "1",
+       "u[0] = 2",
+       "u[1] = 2 + 3 = 5"
+      ],
+      [
+       "2",
+       "u[1] = 5",
+       "u[2] = 5 + 3 = 8"
+      ],
+      [
+       "3",
+       "u[2] = 8",
+       "u[3] = 8 + 3 = 11"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi préciser la première valeur ?",
+     "texte": [
+      "Avec la même règle et un départ à 7, on obtiendrait 7, 10, 13, 16. La règle seule ne détermine donc pas la suite. Ici, on peut aussi calculer directement u[n] = 2 + 3n. La forme directe utilise le rang. La forme récurrente utilise le résultat précédent."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Cachez les deux dernières lignes et refaites-les. Puis cherchez u[4]. Vous devez obtenir 14. Dans l’automate, la mémoire conserve le résultat entre deux acquisitions."
+     ]
+    }
+   ],
+   "notions": [
+    "N10"
+   ]
+  },
+  {
+   "id": "filter-2",
+   "mission": "filter",
+   "mission_nom": "Ligne de production",
+   "theme": "Filtrage numérique",
+   "titre": "Comment la mémoire réduit-elle le bruit ?",
+   "lien": "/labo/#cours/filter",
+   "sections": [
+    {
+     "titre": "D’une mesure continue à une liste de valeurs",
+     "texte": [
+      "La température varie au cours du temps. Le capteur la traduit en un signal électrique. L’automate relève ce signal à intervalles réguliers. Chaque lecture est un échantillon. Le bruit est la variation indésirable qui se superpose à la mesure."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Combiner deux informations",
+     "texte": [
+      "Appelons x[n] la nouvelle mesure et y[n − 1] la dernière sortie calculée. Pour éviter qu’une mesure isolée ne fasse bondir la sortie, le filtre peut prendre 20 % de la mesure et 80 % de la mémoire. On additionne les deux contributions puis on mémorise le résultat."
+     ],
+     "formules": [
+      "y[n]=0{,}2\\,x[n]+0{,}8\\,y[n-1]"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Faire tourner le calcul à la main",
+     "texte": [
+      "La sonde fournit 10 à chaque lecture. Avant la première mesure, la mémoire y[−1] contient 0. Le rang −1 désigne ici l’état juste avant le début du relevé. On met la mémoire à jour seulement après avoir terminé le calcul."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Rang n",
+       "Ancienne sortie",
+       "Nouvelle sortie mémorisée"
+      ],
+      [
+       "0",
+       "0",
+       "0,2 × 10 + 0,8 × 0 = 2"
+      ],
+      [
+       "1",
+       "2",
+       "0,2 × 10 + 0,8 × 2 = 3,6"
+      ],
+      [
+       "2",
+       "3,6",
+       "0,2 × 10 + 0,8 × 3,6 = 4,88"
+      ],
+      [
+       "3",
+       "4,88",
+       "0,2 × 10 + 0,8 × 4,88 = 5,904"
+      ]
+     ],
+     "reflexion": [
+      "Si la sortie est stabilisée à 10 et qu’une seule mesure vaut 20, la sortie passe à 12. À la mesure suivante, revenue à 10, elle vaut 11,6. La perturbation est atténuée mais laisse une trace. C’est le compromis entre lissage et rapidité."
+     ]
+    }
+   ],
+   "notions": [
+    "N10"
+   ]
+  },
+  {
+   "id": "filter-3",
+   "mission": "filter",
+   "mission_nom": "Ligne de production",
+   "theme": "Filtrage numérique",
+   "titre": "Comprendre les échantillons et le retard",
+   "lien": "/labo/#cours/filter",
+   "sections": [
+    {
+     "titre": "Lire une horloge numérique",
+     "texte": [
+      "Une horloge à 4 000 Hz déclenche 4 000 acquisitions régulièrement espacées par seconde. Chaque période d’horloge dure 0,25 ms. L’indice n compte les acquisitions, alors que le temps physique avance en secondes."
+     ],
+     "formules": [
+      "t_n=nT_e\\qquad T_e=\\frac{1}{4000}\\,\\mathrm{s}=0{,}25\\,\\mathrm{ms}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Que signifie « un retard » ?",
+     "texte": [
+      "Retarder une liste d’un rang consiste à déplacer chaque nombre d’une colonne vers la droite. Une mémoire initialisée à zéro fournit le premier nombre de la ligne retardée. L’automate lit cette mémoire, calcule la sortie et remplace l’ancienne valeur à la fin du cycle."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Rang",
+       "0",
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      [
+       "Temps en ms",
+       "0",
+       "0,25",
+       "0,50",
+       "0,75",
+       "1"
+      ],
+      [
+       "Sortie y[n]",
+       "2",
+       "3,6",
+       "4,88",
+       "5,904",
+       "6,7232"
+      ],
+      [
+       "Retard y[n − 1]",
+       "0",
+       "2",
+       "3,6",
+       "4,88",
+       "5,904"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Combien de points pour décrire une oscillation ?",
+     "texte": [
+      "Le nombre moyen de mesures par période est le quotient de la fréquence d’échantillonnage par la fréquence du signal. Si l’on relève toujours une sinusoïde au même endroit du cycle, elle peut sembler constante. C’est un exemple de repliement."
+     ],
+     "formules": [
+      "N=\\frac{f_e}{f}\\qquad r=\\frac{1}{N}=\\frac{f}{f_e}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Prédisez le nombre de points sur une période à 500 Hz avec une horloge à 4 kHz. Une période dure 2 ms. Huit intervalles de 0,25 ms tiennent dans cette durée."
+     ]
+    }
+   ],
+   "notions": [
+    "N11"
+   ]
+  },
+  {
+   "id": "filter-4",
+   "mission": "filter",
+   "mission_nom": "Ligne de production",
+   "theme": "Filtrage numérique",
+   "titre": "Du retard à la transformée en Z",
+   "lien": "/labo/#cours/filter",
+   "sections": [
+    {
+     "titre": "Pourquoi introduire une nouvelle écriture ?",
+     "texte": [
+      "La récurrence sert à calculer les sorties une à une. Pour connaître l’effet du filtre sur une fréquence, on veut une expression du rapport entre sortie et entrée. La transformée en Z permet de remplacer un décalage temporel par une multiplication."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Conserver la position de chaque échantillon",
+     "texte": [
+      "Pensez à une expression dans laquelle le coefficient de chaque puissance indique une valeur de la suite. La variable z sert de repère de calcul. Sa puissance négative indique le rang de l’échantillon, sans changer le signe du nombre.",
+      "Pour la suite 2, 3,6, 4,88, on place 2 au rang 0 et 3,6 au rang 1. Multiplier toute la ligne par z⁻¹ décale chaque coefficient d’une place et laisse une case vide au départ."
+     ],
+     "formules": [
+      "Y(z)=y[0]+y[1]z^{-1}+y[2]z^{-2}+\\cdots",
+      "Y(z)=2+3{,}6z^{-1}+4{,}88z^{-2}+\\cdots",
+      "z^{-1}Y(z)=0+2z^{-1}+3{,}6z^{-2}+4{,}88z^{-3}+\\cdots"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Transformer la récurrence ligne par ligne",
+     "texte": [
+      "Supposons la mémoire initialement nulle. Remplacez x[n] par X(z), y[n] par Y(z) et le terme retardé par la ligne décalée. Les coefficients a et b restent de simples multiplicateurs.",
+      "Il reste à mettre Y(z) en facteur puis à diviser par X(z) et par le facteur entre parenthèses. Cela donne la fonction de transfert du chapitre suivant."
+     ],
+     "formules": [
+      "y[n]=a\\,x[n]+b\\,y[n-1]",
+      "Y(z)=aX(z)+bz^{-1}Y(z)",
+      "Y(z)-bz^{-1}Y(z)=aX(z)"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Une mémoire initiale non nulle ajoute une contribution au départ. C’est la raison de l’hypothèse « mémoire nulle » pour établir la fonction de transfert."
+     ]
+    }
+   ],
+   "notions": [
+    "N08",
+    "N10"
+   ]
+  },
+  {
+   "id": "filter-5",
+   "mission": "filter",
+   "mission_nom": "Ligne de production",
+   "theme": "Filtrage numérique",
+   "titre": "Du signal échantillonné au filtre",
+   "lien": "/labo/#cours/filter",
+   "sections": [
+    {
+     "titre": "Repérer la fréquence utile et la perturbation",
+     "texte": [
+      "La sonde fournit un signal lent auquel s’ajoute un parasite rapide. Le filtre doit conserver la composante continue, c’est-à-dire la moyenne, et atténuer les variations rapides. Une mesure est prise toutes les Tₑ secondes.",
+      "La fréquence réduite r est en cycles par échantillon et θ en radians par échantillon. Pour éviter le repliement d’un signal limité en fréquence, choisissez une fréquence d’échantillonnage strictement supérieure au double de sa plus haute fréquence et filtrez avant l’échantillonnage si nécessaire."
+     ],
+     "formules": [
+      "T_e=\\frac{1}{f_e}\\qquad r=\\frac{f}{f_e}\\qquad \\theta=2\\pi r"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer les sorties successives",
+     "texte": [
+      "À l’instant n, x est la mesure et y la sortie. Le coefficient a pondère la nouvelle mesure et b la valeur en mémoire. La sortie est réutilisée au pas suivant. C’est un filtre récursif à réponse impulsionnelle infinie.",
+      "Pour une entrée constante de 10, une mémoire initialement nulle, a = 0,2 et b = 0,8, les deux premières sorties valent 2 puis 3,6. La troisième vaut 4,88. La sortie s’approche progressivement de 10."
+     ],
+     "formules": [
+      "y[n]=a\\,x[n]+b\\,y[n-1]"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Obtenir le rapport sortie sur entrée",
+     "texte": [
+      "Après transformation, la mise en facteur de Y(z) donne la première ligne. Divisez par X(z) et par le facteur entre parenthèses. Pour la dernière écriture, multipliez le numérateur et le dénominateur par z."
+     ],
+     "formules": [
+      "Y(z)(1-bz^{-1})=aX(z)",
+      "T(z)=\\frac{Y(z)}{X(z)}=\\frac{a}{1-bz^{-1}}=\\frac{az}{z-b}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Tester la stabilité et la moyenne",
+     "texte": [
+      "Un pôle est une valeur qui annule le dénominateur sans annuler le numérateur. Ici, pour a et b positifs, le pôle est b. La mémoire d’une perturbation décroît si sa valeur absolue est inférieure à 1. Pour le continu, remplacez z par 1."
+     ],
+     "formules": [
+      "|b|<1\\qquad G(0)=\\frac{a}{1-b}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Pour conserver la moyenne, imposez a = 1 − b. Plus b se rapproche de 1 par valeurs inférieures, plus la sortie réagit lentement."
+     ]
+    }
+   ],
+   "notions": [
+    "N10"
+   ]
+  },
+  {
+   "id": "filter-6",
+   "mission": "filter",
+   "mission_nom": "Ligne de production",
+   "theme": "Filtrage numérique",
+   "titre": "Comprendre un gain complexe",
+   "lien": "/labo/#cours/filter",
+   "sections": [
+    {
+     "titre": "Utiliser deux coordonnées",
+     "texte": [
+      "Sur le plan complexe, l’axe horizontal porte la partie réelle et l’axe vertical la partie imaginaire. Le nombre j vérifie j² = −1. Un nombre A + jB se représente par le point de coordonnées (A, B). Son module est la distance à l’origine, obtenue par le théorème de Pythagore."
+     ],
+     "formules": [
+      "|A+jB|=\\sqrt{A^2+B^2}\\qquad |3+4j|=5"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Associer un angle à une fréquence",
+     "texte": [
+      "Un tour vaut 360° ou 2π radians. Une fréquence réduite de 0,25 représente un quart de tour par échantillon. À chaque pas, le déphasage correspondant à un retard est l’opposé de cet angle."
+     ],
+     "formules": [
+      "\\theta=2\\pi\\,\\frac{f}{f_e}\\qquad z^{-1}=\\cos\\theta-j\\sin\\theta"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer le dénominateur du filtre",
+     "texte": [
+      "Multipliez la ligne précédente par b et soustrayez-la de 1. Les deux coordonnées deviennent 1 − b cos θ et b sin θ. Leur carré total contient un terme commun b² car le carré du sinus plus le carré du cosinus vaut 1."
+     ],
+     "formules": [
+      "1-bz^{-1}=(1-b\\cos\\theta)+j\\,b\\sin\\theta",
+      "(1-b\\cos\\theta)^2+(b\\sin\\theta)^2",
+      "1-2b\\cos\\theta+b^2(\\cos^2\\theta+\\sin^2\\theta)",
+      "1-2b\\cos\\theta+b^2"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Interpréter le rapport",
+     "texte": [
+      "Le module d’un quotient est le quotient des modules. Si une perturbation d’amplitude 0,8 V traverse un filtre de gain 0,25, son amplitude de sortie vaut 0,2 V. Son amplitude est divisée par quatre."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Pour les questions Q35 à Q41, montrez d’abord la récurrence et le retard, puis la fonction de transfert, la stabilité et le gain. Terminez par une comparaison numérique au seuil exigé."
+     ]
+    }
+   ],
+   "notions": [
+    "N09"
+   ]
+  },
+  {
+   "id": "filter-7",
+   "mission": "filter",
+   "mission_nom": "Ligne de production",
+   "theme": "Filtrage numérique",
+   "titre": "Vérifier une bande de fréquences",
+   "lien": "/labo/#cours/filter",
+   "sections": [
+    {
+     "titre": "Calculer le module avec la calculatrice",
+     "texte": [
+      "Posez z = cos θ + j sin θ, avec j² = −1. Son inverse est cos θ − j sin θ. Le carré du module du dénominateur est la somme des carrés de ses parties réelle et imaginaire. Réglez la calculatrice en radians.",
+      "Diviser l’amplitude par dix impose un gain au plus égal à 0,1, soit −20 dB. Entre 0 et la moitié de la fréquence d’échantillonnage, le gain décroît pour 0 < b < 1. Il suffit donc de tester le bord inférieur pour garantir le seuil sur toute la bande."
+     ],
+     "formules": [
+      "|1-be^{-j\\theta}|^2=(1-b\\cos\\theta)^2+(b\\sin\\theta)^2",
+      "G(f)=\\frac{|a|}{\\sqrt{1+b^2-2b\\cos(2\\pi f/f_e)}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Retrouver la fréquence seuil",
+     "texte": [
+      "Posez G = g, élevez au carré et isolez le cosinus. Pour un seuil positif et b strictement positif, utilisez la fonction inverse du cosinus.",
+      "Si q dépasse 1, la limite est satisfaite dès le continu. Si q est inférieur à −1, elle reste inaccessible. Pour b = 0, le gain est constant et vaut |a|."
+     ],
+     "formules": [
+      "q=\\frac{1+b^2-(a/g)^2}{2b}\\qquad f_s=\\frac{f_e}{2\\pi}\\arccos(q)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Un parasite à 1 kHz",
+     "texte": [
+      "Avec une fréquence d’échantillonnage de 8 kHz, a = 0,2 et b = 0,8, commencez par calculer la fréquence réduite et l’angle.",
+      "Pour une limite de 0,2, le parasite reste trop présent. La formule inverse donne un seuil voisin de 1 476 Hz. La bande acceptable commence donc au-dessus de 1 kHz."
+     ],
+     "formules": [
+      "r=\\frac{1000}{8000}=0{,}125\\qquad\\theta=\\frac{\\pi}{4}",
+      "G=\\frac{0{,}2}{\\sqrt{1+0{,}8^2-1{,}6\\cos(\\pi/4)}}\\approx0{,}28043"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Sur le banc, calculez le gain des deux réglages aux deux bornes de la bande. Distinguez la lecture approximative de la courbe et la comparaison numérique avec la limite exacte."
+     ]
+    }
+   ],
+   "notions": [
+    "N09",
+    "N10"
+   ]
+  },
+  {
+   "id": "wifi-1",
+   "mission": "wifi",
+   "mission_nom": "Entrepôt logistique",
+   "theme": "Bilan de liaison Wi-Fi",
+   "titre": "Comment un récepteur capte-t-il une onde ?",
+   "lien": "/labo/#cours/wifi",
+   "sections": [
+    {
+     "titre": "Partir de l’onde",
+     "texte": [
+      "Le point d’accès convertit un signal électrique en onde électromagnétique. L’antenne du terminal capte une partie de l’énergie reçue. Le signal oscille. La période T est la durée d’un cycle. La fréquence f indique le nombre de cycles en une seconde.",
+      "La longueur d’onde est la distance parcourue pendant une période. Si la vitesse est constante, doubler la fréquence divise par deux la durée d’un cycle et donc la longueur d’onde."
+     ],
+     "formules": [
+      "f=\\frac{1}{T}\\qquad 1\\,\\mathrm{Hz}=1\\,\\mathrm{s}^{-1}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi la puissance diminue-t-elle ?",
+     "texte": [
+      "Dans le modèle d’une source qui rayonne également dans toutes les directions, une même puissance se répartit sur une sphère de plus en plus grande. La surface de cette sphère est proportionnelle au carré de la distance. À deux fois la distance, la densité de puissance est divisée par quatre."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi utiliser les logarithmes ?",
+     "texte": [
+      "Le logarithme décimal répond à la question « À quelle puissance faut-il élever 10 pour obtenir ce nombre ? ». Comme 10² = 100, le logarithme de 100 vaut 2. Comme 10⁻¹ = 0,1, celui de 0,1 vaut −1.",
+      "Les gains et pertes successifs se multiplient en valeur linéaire. Les logarithmes permettent de les additionner. Une division de la puissance par quatre produit une variation de 10 log₁₀(1/4), soit environ −6 dB."
+     ],
+     "formules": [
+      "\\log_{10}(AB)=\\log_{10}(A)+\\log_{10}(B)"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "La sensibilité est la puissance minimale requise par le récepteur dans le modèle. Plus la puissance reçue dépasse cette limite, plus le terminal peut supporter de pertes supplémentaires."
+     ]
+    }
+   ],
+   "notions": [
+    "N13",
+    "N17"
+   ]
+  },
+  {
+   "id": "wifi-2",
+   "mission": "wifi",
+   "mission_nom": "Entrepôt logistique",
+   "theme": "Bilan de liaison Wi-Fi",
+   "titre": "De la puissance à l’atténuation",
+   "lien": "/labo/#cours/wifi",
+   "sections": [
+    {
+     "titre": "Relier énergie et puissance",
+     "texte": [
+      "L’énergie se mesure en joules. La puissance moyenne est la quantité d’énergie transférée par unité de temps. Un watt correspond à un joule par seconde. Une antenne ne transmet au récepteur qu’une partie de la puissance émise."
+     ],
+     "formules": [
+      "P_{\\mathrm{moy}}=\\frac{\\Delta E}{\\Delta t}\\qquad 1\\,\\mathrm{W}=1000\\,\\mathrm{mW}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire une échelle en dBm",
+     "texte": [
+      "Le zéro de cette échelle correspond à 1 mW. Une valeur négative indique une puissance positive inférieure à cette référence. Deux puissances exprimées en dBm se comparent en les soustrayant. L’écart obtenu s’exprime en dB."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Puissance en mW",
+       "Puissance en dBm",
+       "Comparaison à 1 mW"
+      ],
+      [
+       "0,01",
+       "−20",
+       "Cent fois plus faible"
+      ],
+      [
+       "0,1",
+       "−10",
+       "Dix fois plus faible"
+      ],
+      [
+       "1",
+       "0",
+       "Valeur de référence"
+      ],
+      [
+       "10",
+       "10",
+       "Dix fois plus forte"
+      ],
+      [
+       "50",
+       "Environ 17",
+       "Cinquante fois plus forte"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Comprendre le facteur 20",
+     "texte": [
+      "Pour deux antennes isotropes en espace libre et en champ lointain, le modèle de Friis donne le rapport des puissances suivant. On isole ici la propagation. Les obstacles et le gain réel du terminal seront ajoutés ensuite.",
+      "La perte est le logarithme du rapport inverse. Comme le logarithme d’un carré vaut deux fois le logarithme du nombre positif, le facteur 10 devient 20."
+     ],
+     "formules": [
+      "\\frac{P_R}{P_E}=\\left(\\frac{\\lambda}{4\\pi d}\\right)^2",
+      "\\alpha=10\\log_{10}\\left[\\left(\\frac{4\\pi d}{\\lambda}\\right)^2\\right]"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Les puissances dans le rapport de Friis sont des valeurs linéaires de même unité. Ne divisez jamais deux nombres en dBm pour obtenir une perte."
+     ]
+    }
+   ],
+   "notions": [
+    "N01",
+    "N13"
+   ]
+  },
+  {
+   "id": "wifi-3",
+   "mission": "wifi",
+   "mission_nom": "Entrepôt logistique",
+   "theme": "Bilan de liaison Wi-Fi",
+   "titre": "Construire le bilan radio",
+   "lien": "/labo/#cours/wifi",
+   "sections": [
+    {
+     "titre": "Passer des milliwatts aux dBm",
+     "texte": [
+      "Le dBm exprime une puissance par rapport à 1 mW. Le dB exprime un rapport. Le dBi indique le gain d’une antenne par rapport à une antenne isotrope. Pour convertir une puissance, utilisez le logarithme décimal.",
+      "Un doublement de puissance ajoute environ 3 dB. Un rapport de dix ajoute 10 dB. Une puissance de −60 dBm est supérieure à −70 dBm. Le facteur 20 s’utilise pour des rapports d’amplitudes à impédance identique."
+     ],
+     "formules": [
+      "P_{\\mathrm{dBm}}=10\\log_{10}\\left(\\frac{P}{1\\,\\mathrm{mW}}\\right)",
+      "P=10^{P_{\\mathrm{dBm}}/10}\\,\\mathrm{mW}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer la longueur d’onde et la perte",
+     "texte": [
+      "Avec c = 3 × 10⁸ m/s dans le modèle, convertissez f en hertz. La distance d et la longueur d’onde λ doivent avoir la même unité pour former un rapport sans dimension.",
+      "La perte en espace libre augmente d’environ 6,02 dB si l’on double la distance à fréquence constante. Doubler la fréquence à distance constante produit la même variation dans ce modèle."
+     ],
+     "formules": [
+      "\\lambda=\\frac{c}{f}\\qquad \\alpha=20\\log_{10}\\left(\\frac{4\\pi d}{\\lambda}\\right)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Additionner les gains et soustraire les pertes",
+     "texte": [
+      "Le banc note Pₑ la puissance émise en dBm, p les pertes supplémentaires en dB et Gᵣ le gain de réception en dBi. Le gain de l’antenne d’émission est supposé nul en dBi. S est la sensibilité du terminal en dBm.",
+      "La puissance reçue est en dBm et la marge M en dB. Si la sensibilité est négative, entourez-la de parenthèses avant de la soustraire."
+     ],
+     "formules": [
+      "P_R=P_E-\\alpha-p+G_R\\qquad M=P_R-S"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Une marge nulle place le récepteur juste au seuil. Pour garantir une réserve de fonctionnement, comparez M à la marge minimale exigée par l’exploitant."
+     ]
+    }
+   ],
+   "notions": [
+    "N13"
+   ]
+  },
+  {
+   "id": "wifi-4",
+   "mission": "wifi",
+   "mission_nom": "Entrepôt logistique",
+   "theme": "Bilan de liaison Wi-Fi",
+   "titre": "Déterminer la portée utile",
+   "lien": "/labo/#cours/wifi",
+   "sections": [
+    {
+     "titre": "Isoler la distance",
+     "texte": [
+      "Pour disposer d’une marge minimale requise, la puissance reçue doit atteindre la sensibilité augmentée de cette marge. Isolez la perte admissible, puis élevez dix à la puissance obtenue en divisant cette perte par vingt.",
+      "Si le banc affiche déjà la portée au seuil, appliquez directement le facteur de réduction associé à la marge demandée."
+     ],
+     "formules": [
+      "\\alpha_{\\max}=P_E-p+G_R-S-M_{\\min}",
+      "d_{\\max}=\\frac{\\lambda}{4\\pi}\\,10^{\\alpha_{\\max}/20}",
+      "d_{\\max}(M_{\\min})=d_{\\max}(0)\\,10^{-M_{\\min}/20}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Relier un quai à 20 m",
+     "texte": [
+      "Prenez 5 GHz, une puissance de 17 dBm, des pertes fixes de 12 dB, un gain de 3 dBi et une sensibilité de −72 dBm. L’objectif est une marge de 8 dB.",
+      "La liaison est possible dans le modèle, mais il manque 0,44 dB. La perte admissible vaut 72 dB. La portée pour 8 dB de marge est d’environ 19,01 m."
+     ],
+     "formules": [
+      "\\lambda=\\frac{3\\times10^8}{5\\times10^9}=0{,}06\\,\\mathrm{m}",
+      "\\alpha=20\\log_{10}\\left(\\frac{4\\pi\\times20}{0{,}06}\\right)\\approx72{,}44\\,\\mathrm{dB}",
+      "P_R=17-72{,}44-12+3=-64{,}44\\,\\mathrm{dBm}",
+      "M=-64{,}44-(-72)=7{,}56\\,\\mathrm{dB}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Préparer la décision",
+     "texte": [
+      "Conservez les paramètres de référence et modifiez seulement la distance. Pour chaque position, relevez la puissance reçue, le seuil et la marge. Comparez ensuite les bandes en conservant la même distance."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Les pertes fixes simplifient les effets des rayonnages. Les trajets multiples, les variations dues aux déplacements et les interférences nécessitent des mesures sur site."
+     ]
+    }
+   ],
+   "notions": [
+    "N13"
+   ]
+  },
+  {
+   "id": "wifi-5",
+   "mission": "wifi",
+   "mission_nom": "Entrepôt logistique",
+   "theme": "Bilan de liaison Wi-Fi",
+   "titre": "Rédiger un bilan de liaison au BTS",
+   "lien": "/labo/#cours/wifi",
+   "sections": [
+    {
+     "titre": "Construire une ligne de calcul vérifiable",
+     "texte": [
+      "Le terminal est à 25 m de la borne. La puissance de départ vaut 50 mW, la fréquence 2,4 GHz, les autres pertes 15 dB, le gain de réception 2 dBi et la sensibilité −70 dBm. La marge attendue est de 5 dB. Cachez le tableau et essayez de résoudre le problème. Gardez toutes les décimales en mémoire. Seuls les résultats affichés sont arrondis."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Grandeur",
+       "Opération",
+       "Résultat intermédiaire"
+      ],
+      [
+       "Émission",
+       "10 log₁₀(50)",
+       "16,99 dBm"
+      ],
+      [
+       "Longueur d’onde",
+       "c / f",
+       "0,125 m"
+      ],
+      [
+       "Perte de trajet",
+       "20 log₁₀(4πd/λ)",
+       "68,00 dB"
+      ],
+      [
+       "Réception",
+       "Émission − perte − 15 + 2",
+       "−64,02 dBm"
+      ],
+      [
+       "Marge",
+       "Réception − (−70)",
+       "5,98 dB"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Interpréter la réponse",
+     "texte": [
+      "La condition est satisfaite avec environ 0,98 dB de réserve supplémentaire. Si un obstacle ajoute 3 dB, la marge tombe à environ 2,98 dB. La réception peut rester possible tout en étant insuffisante pour satisfaire le cahier des charges."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Justifier une nouvelle position",
+     "texte": [
+      "Avec 3 dB de pertes supplémentaires, la perte maximale en espace libre est de 65,99 dB pour conserver 5 dB de marge. Le calcul de distance donne une valeur voisine de 19,8 m."
+     ],
+     "formules": [
+      "d_{\\max}=\\frac{0{,}125}{4\\pi}\\,10^{65{,}99/20}\\approx19{,}8\\,\\mathrm{m}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "À vous de mener l’essai",
+     "texte": [
+      "Sur le banc, modifiez la distance et relevez la marge au voisinage de cette limite. Si le curseur avance par mètres entiers, choisissez une distance qui garde une réserve suffisante. Expliquez le sens de votre arrondi."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Pour Q42 à Q45, écrivez les conversions, la perte admissible, la longueur d’onde et la portée. Distinguez la portée au seuil de celle qui conserve une marge imposée."
+     ]
+    }
+   ],
+   "notions": [
+    "N13"
+   ]
+  },
+  {
+   "id": "tdr-1",
+   "mission": "tdr",
+   "mission_nom": "Salle serveurs",
+   "theme": "Réflectométrie temporelle",
+   "titre": "Pourquoi le câble renvoie-t-il un écho ?",
+   "lien": "/labo/#cours/tdr",
+   "sections": [
+    {
+     "titre": "Un signal met du temps à se propager",
+     "texte": [
+      "À notre échelle, une lampe semble s’allumer aussitôt qu’on actionne l’interrupteur. À l’échelle de la nanoseconde, une variation électrique met un temps mesurable à parcourir un câble. On peut exploiter ce retard pour localiser un défaut."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Reconnaître le départ et le retour",
+     "texte": [
+      "Le générateur envoie une courte variation de tension appelée impulsion. Une partie de cette perturbation revient si les propriétés électriques changent sur le trajet. Le générateur et l’instrument de mesure sont placés du même côté du câble."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Comprendre le facteur deux",
+     "texte": [
+      "Pour atteindre un défaut à 8 m, l’impulsion parcourt 8 m à l’aller. L’écho parcourt les mêmes 8 m pour revenir. La distance parcourue est de 16 m. La vitesse multipliée par le temps entre le départ et le retour donne le trajet complet."
+     ],
+     "formules": [
+      "L_{\\mathrm{trajet}}=v\\,\\Delta t=2d"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire un oscilloscope",
+     "texte": [
+      "L’axe horizontal indique le temps et l’axe vertical la tension. Le début d’une variation brusque s’appelle un front. Mesurez l’écart horizontal entre le premier front de départ et le premier front de retour. La largeur d’une seule impulsion décrit sa durée d’émission."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Si le défaut s’éloigne, l’écho se décale vers la droite. Si vous changez seulement une coupure en court-circuit au même endroit, l’écho change de signe et reste au même instant."
+     ]
+    }
+   ],
+   "notions": [
+    "N15"
+   ]
+  },
+  {
+   "id": "tdr-2",
+   "mission": "tdr",
+   "mission_nom": "Salle serveurs",
+   "theme": "Réflectométrie temporelle",
+   "titre": "Distinguer résistance et impédance",
+   "lien": "/labo/#cours/tdr",
+   "sections": [
+    {
+     "titre": "Pourquoi parler d’une ligne de transmission ?",
+     "texte": [
+      "Une paire de conducteurs présente une capacité entre fils et une inductance le long des fils. Le champ électrique emmagasine de l’énergie autour des conducteurs chargés. Le champ magnétique en emmagasine autour des conducteurs parcourus par un courant. Ces effets sont répartis le long du câble."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Qu’indique la valeur de 100 Ω ?",
+     "texte": [
+      "Une ligne de 100 Ω parcourue par une onde incidente de 2 V présente, pour cette onde, un courant de 20 mA. Cette valeur décrit le rapport entre tension et courant de l’onde progressive. Un ohmmètre en courant continu mesure une autre propriété."
+     ],
+     "formules": [
+      "Z_0=\\frac{U_i}{I_i}\\qquad I_i=\\frac{2}{100}=0{,}02\\,\\mathrm{A}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi le signe de l’écho change-t-il ?",
+     "texte": [
+      "À une extrémité court-circuitée, la tension totale doit être nulle. La tension réfléchie doit donc compenser la tension incidente. À une extrémité ouverte, c’est le courant total qui doit être nul. Le sens de propagation inverse le signe du courant associé à l’onde réfléchie."
+     ],
+     "formules": [
+      "U_L=U_i+U_r\\qquad I_L=\\frac{U_i-U_r}{Z_0}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Retrouver la formule de réflexion",
+     "texte": [
+      "À l’extrémité, imposez la relation de charge U = ZI pour la charge résistive. Multipliez par Z₀, puis regroupez les termes réfléchis d’un côté et les termes incidents de l’autre.",
+      "En divisant par la tension incidente puis par la somme des impédances, vous retrouvez le coefficient de réflexion. Pour une charge de même impédance que le câble, le numérateur est nul."
+     ],
+     "formules": [
+      "Z_0(U_i+U_r)=Z_L(U_i-U_r)",
+      "(Z_0+Z_L)U_r=(Z_L-Z_0)U_i"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Dans ce modèle, une ligne adaptée transmet l’énergie incidente à la charge. L’absence d’écho observable sur un instrument réel peut aussi provenir d’un mauvais réglage ou de pertes."
+     ]
+    }
+   ],
+   "notions": [
+    "N03",
+    "N15"
+   ]
+  },
+  {
+   "id": "tdr-3",
+   "mission": "tdr",
+   "mission_nom": "Salle serveurs",
+   "theme": "Réflectométrie temporelle",
+   "titre": "Interpréter le signe d’un écho",
+   "lien": "/labo/#cours/tdr",
+   "sections": [
+    {
+     "titre": "Suivre une impulsion sur le câble",
+     "texte": [
+      "Le réflectomètre injecte une brève impulsion. Une variation d’impédance renvoie une partie de l’onde vers le générateur. L’oscilloscope montre le départ et le retour. Le signe de l’écho renseigne sur la nature du défaut et son retard sur sa position."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Définir l’impédance de la ligne",
+     "texte": [
+      "L’impédance caractéristique Z₀, en ohms, relie tension et courant d’une onde progressive. Elle dépend de la géométrie du câble et de son isolant. La charge ZL représente ici la terminaison résistive rencontrée par l’onde.",
+      "Le coefficient de réflexion en tension est le rapport signé de l’amplitude réfléchie à l’amplitude incidente au niveau de la charge. On note ces amplitudes respectivement Ur et Ui. Le banc suppose que le câble est sans pertes."
+     ],
+     "formules": [
+      "\\Gamma=\\frac{U_r}{U_i}=\\frac{Z_L-Z_0}{Z_L+Z_0}"
+     ],
+     "tableaux": [
+      [
+       "Terminaison",
+       "Coefficient",
+       "Écho pour un départ positif"
+      ],
+      [
+       "Court-circuit",
+       "−1",
+       "Négatif, même amplitude absolue"
+      ],
+      [
+       "Charge inférieure à Z₀ et positive",
+       "Entre −1 et 0",
+       "Négatif et plus faible"
+      ],
+      [
+       "Charge adaptée à Z₀",
+       "0",
+       "Aucun écho dans ce modèle"
+      ],
+      [
+       "Charge supérieure à Z₀ et finie",
+       "Entre 0 et 1",
+       "Positif et plus faible"
+      ],
+      [
+       "Circuit ouvert",
+       "+1",
+       "Positif, même amplitude"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Une charge intermédiaire",
+     "texte": [
+      "Une impulsion de 3 V arrive sur une ligne de 100 Ω chargée par 50 Ω. Le calcul confirme une désadaptation partielle."
+     ],
+     "formules": [
+      "\\Gamma=\\frac{50-100}{50+100}=-\\frac{1}{3}\\qquad U_r=-1\\,\\mathrm{V}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Un écho négatif indique une baisse d’impédance. Il suffit à choisir le court-circuit dans le tirage à deux défauts francs du TP. Pour une charge quelconque, examinez aussi son amplitude."
+     ]
+    }
+   ],
+   "notions": [
+    "N15"
+   ]
+  },
+  {
+   "id": "tdr-4",
+   "mission": "tdr",
+   "mission_nom": "Salle serveurs",
+   "theme": "Réflectométrie temporelle",
+   "titre": "Mesurer le trajet aller-retour",
+   "lien": "/labo/#cours/tdr",
+   "sections": [
+    {
+     "titre": "Convertir la base de temps",
+     "texte": [
+      "Repérez le début de l’impulsion incidente et le début de l’écho. Si l’écho est inversé, son premier front descend. Placez les curseurs sur ces deux fronts homologues. Multipliez le nombre de divisions N par la durée d’une division.",
+      "Si le retour sort de l’écran, augmentez le nombre de ns par division. Si les impulsions se recouvrent, réduisez leur largeur. Affinez ensuite la base de temps pour mieux positionner les curseurs."
+     ],
+     "formules": [
+      "\\Delta t=|t_B-t_A|=N\\,t_{\\mathrm{div}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer la vitesse et la distance",
+     "texte": [
+      "Le facteur de vélocité PVF est le rapport entre la vitesse dans le câble et la vitesse de la lumière. Une valeur de 67 % se saisit 0,67. Le signal parcourt la distance au défaut deux fois.",
+      "Avec c = 3 × 10⁸ m/s, un temps exprimé en nanosecondes permet un contrôle rapide du résultat en mètres."
+     ],
+     "formules": [
+      "v=\\mathrm{PVF}\\,c\\qquad 2d=v\\,\\Delta t",
+      "d=\\frac{\\mathrm{PVF}\\,c\\,\\Delta t}{2}",
+      "d_{\\mathrm{m}}=0{,}15\\times\\mathrm{PVF}\\times\\Delta t_{\\mathrm{ns}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Quatre divisions",
+     "texte": [
+      "La base vaut 20 ns par division et le facteur de vélocité vaut 0,67. Les quatre divisions entre les deux fronts donnent un temps de 80 ns."
+     ],
+     "formules": [
+      "v=0{,}67\\times3\\times10^8=201\\times10^6\\,\\mathrm{m/s}",
+      "d=\\frac{201\\times10^6\\times80\\times10^{-9}}{2}=8{,}04\\,\\mathrm{m}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Dans cet exemple, un décalage de 1 ns sur l’écart mesuré déplace le résultat d’environ 10 cm. Relevez les temps, la polarité et le PVF avant de révéler le défaut. La distance suit le chemin du câble."
+     ]
+    }
+   ],
+   "notions": [
+    "N15"
+   ]
+  },
+  {
+   "id": "tdr-5",
+   "mission": "tdr",
+   "mission_nom": "Salle serveurs",
+   "theme": "Réflectométrie temporelle",
+   "titre": "Mener un diagnostic sans connaître la panne",
+   "lien": "/labo/#cours/tdr",
+   "sections": [
+    {
+     "titre": "Préparer le relevé",
+     "texte": [
+      "Vérifiez le point de départ du câble, le facteur de vélocité et la base de temps. Commencez avec une fenêtre assez longue pour voir le retour. Le signe se compare à celui du départ, en prenant comme référence le niveau de repos."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple guidé · Un départ décalé",
+     "texte": [
+      "Le premier front apparaît à 20 ns. L’écho positif commence à 160 ns. La vitesse vaut 180 millions de mètres par seconde. Le départ n’étant pas à zéro, il faut retrancher le temps initial avant tout calcul.",
+      "Si la ligne ne peut présenter qu’une coupure ou un court-circuit, l’écho de même signe conduit à retenir la coupure. Sur une ligne quelconque, il faudrait mesurer aussi le rapport des amplitudes."
+     ],
+     "formules": [
+      "\\Delta t=(160-20)\\times10^{-9}=140\\times10^{-9}\\,\\mathrm{s}",
+      "d=\\frac{180\\times10^6\\times140\\times10^{-9}}{2}=12{,}6\\,\\mathrm{m}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Contrôler le résultat à l’envers",
+     "texte": [
+      "Recalculez la durée attendue à partir de la distance trouvée. Vous devez retrouver 140 ns. En ajoutant le temps du départ, vérifiez que le retour tombe bien à 160 ns."
+     ],
+     "formules": [
+      "\\Delta t=\\frac{2d}{v}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Éviter trois erreurs fréquentes",
+     "texte": [],
+     "formules": [],
+     "tableaux": [
+      [
+       "Observation",
+       "Cause possible",
+       "Vérification"
+      ],
+      [
+       "Distance doublée",
+       "Aller-retour oublié",
+       "Diviser le trajet par deux"
+      ],
+      [
+       "Écho hors écran",
+       "Fenêtre trop courte",
+       "Augmenter les ns par division"
+      ],
+      [
+       "Décalage constant",
+       "Origine incorrecte",
+       "Soustraire le temps de départ"
+      ]
+     ],
+     "reflexion": [
+      "Pour Q46 à Q50, rendez un relevé avec les deux instants, la vitesse, le signe, le calcul et l’unité. Terminez par une phrase qui situe le défaut depuis le point de mesure."
+     ]
+    }
+   ],
+   "notions": [
+    "N15"
+   ]
+  },
+  {
+   "id": "eib-1",
+   "mission": "eib",
+   "mission_nom": "Bâtiment intelligent",
+   "theme": "Décodage EIB / KNX",
+   "titre": "Comment une tension devient-elle un nombre ?",
+   "lien": "/labo/#cours/eib",
+   "sections": [
+    {
+     "titre": "Distinguer le signal et le code",
+     "texte": [
+      "Un fil transporte un signal électrique. Pour que deux appareils se comprennent, ils doivent partager une convention. Cette convention précise comment repérer le début du message, combien de temps dure un symbole et quelle forme de tension représente un 0 ou un 1."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Compter avec seulement deux chiffres",
+     "texte": [
+      "Un bit ne peut prendre que deux valeurs. Un octet regroupe huit bits. En écriture décimale, les positions pèsent 1, 10, 100… En écriture binaire, elles pèsent 1, 2, 4, 8… En allant vers la gauche dans l’écriture habituelle, chaque poids double.",
+      "Le bit de poids faible contribue pour une unité quand il vaut 1. On l’appelle b0. Le plus fort de l’octet, b7, pèse 128. Avec huit positions, on dispose de 256 combinaisons, de 0 à 255."
+     ],
+     "formules": [
+      "2^8=256\\qquad 2^7+2^6+\\cdots+2^0=255"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi changer l’ordre de lecture ?",
+     "texte": [
+      "Un bus série envoie les bits l’un après l’autre. Dans notre caractère, le plus faible poids arrive en premier. La gauche du chronogramme correspond au début dans le temps. La gauche d’un nombre écrit en binaire correspond au poids le plus fort."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Contrôler la transmission",
+     "texte": [
+      "La parité ajoute un bit de contrôle pour rendre pair le nombre total de 1. Par exemple, deux données à 1 imposent une parité de 0. Si un seul bit change pendant le transport, le total devient impair et le récepteur peut signaler une erreur."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Dans la suite reçue 10000000, seul le premier bit transmis vaut 1. Puisqu’il s’agit de b0, la valeur est 1. Écrire directement la suite comme un nombre usuel donnerait à tort 128."
+     ]
+    }
+   ],
+   "notions": [
+    "N11"
+   ]
+  },
+  {
+   "id": "eib-2",
+   "mission": "eib",
+   "mission_nom": "Bâtiment intelligent",
+   "theme": "Décodage EIB / KNX",
+   "titre": "Lire un caractère sur le bus",
+   "lien": "/labo/#cours/eib",
+   "sections": [
+    {
+     "titre": "Séparer le niveau électrique et l’information",
+     "texte": [
+      "Sur le banc EIB / KNX à paire torsadée, la tension de repos est proche de 29 V. Une impulsion négative au début d’une cellule représente 0. Le retour au repos peut comporter un dépassement. Pour un 1, le signal reste au repos. Ce modèle est volontairement simplifié."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Mesurer une durée de bit",
+     "texte": [
+      "La durée d’un bit est la largeur d’une cellule complète. Ne prenez pas la seule durée de l’impulsion négative. Entre deux repères espacés de N cellules, divisez la durée totale par N. Le débit D s’exprime en bit/s si le temps est en secondes."
+     ],
+     "formules": [
+      "T_b=\\frac{\\Delta t}{N}\\qquad D=\\frac{1}{T_b}=\\frac{N}{\\Delta t}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Mesurer sur huit cellules",
+     "texte": [
+      "Une durée de 1 000 µs pour huit cellules permet de réduire l’effet d’une petite erreur de lecture. Comptez bien les intervalles entre les repères."
+     ],
+     "formules": [
+      "T_b=\\frac{1000\\,\\mathrm{\\mu s}}{8}=125\\,\\mathrm{\\mu s}",
+      "D=\\frac{1}{125\\times10^{-6}}=8000\\,\\mathrm{bit/s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Isoler les données",
+     "texte": [
+      "Le caractère simplifié comprend onze cellules. Le bit de départ indique l’origine de la lecture. Les huit bits utiles sont transmis du poids faible au poids fort. Le bit de parité et le bit d’arrêt terminent le caractère."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Champ",
+       "Position sur le tracé",
+       "Rôle"
+      ],
+      [
+       "Départ",
+       "Cellule 1",
+       "Synchroniser la lecture sur un 0"
+      ],
+      [
+       "Données",
+       "Cellules 2 à 9",
+       "Lire b0, b1, …, b7"
+      ],
+      [
+       "Parité",
+       "Cellule 10",
+       "Contrôler le nombre de 1"
+      ],
+      [
+       "Arrêt",
+       "Cellule 11",
+       "Terminer par un 1"
+      ]
+     ],
+     "reflexion": [
+      "Le sixième bit utile b5 se trouve dans la septième cellule si vous comptez le départ. La durée du caractère affiché vaut 11 fois la durée d’un bit, hors intervalles entre caractères."
+     ]
+    }
+   ],
+   "notions": [
+    "N24"
+   ]
+  },
+  {
+   "id": "eib-3",
+   "mission": "eib",
+   "mission_nom": "Bâtiment intelligent",
+   "theme": "Décodage EIB / KNX",
+   "titre": "Passer du binaire à l’hexadécimal",
+   "lien": "/labo/#cours/eib",
+   "sections": [
+    {
+     "titre": "Pourquoi une troisième écriture ?",
+     "texte": [
+      "Écrire huit bits à chaque relevé favorise les inversions. Une écriture hexadécimale rassemble chaque groupe de quatre bits en un seul chiffre. Il faut seize symboles car quatre bits donnent seize combinaisons différentes."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Binaire et chiffre",
+       "Binaire et chiffre",
+       "Binaire et chiffre",
+       "Binaire et chiffre"
+      ],
+      [
+       "0000 = 0",
+       "0100 = 4",
+       "1000 = 8",
+       "1100 = C"
+      ],
+      [
+       "0001 = 1",
+       "0101 = 5",
+       "1001 = 9",
+       "1101 = D"
+      ],
+      [
+       "0010 = 2",
+       "0110 = 6",
+       "1010 = A",
+       "1110 = E"
+      ],
+      [
+       "0011 = 3",
+       "0111 = 7",
+       "1011 = B",
+       "1111 = F"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple guidé · Retrouver la valeur de 0xA6",
+     "texte": [
+      "Le préfixe 0x signale une écriture en base seize. Le chiffre de gauche vaut dix groupes de seize et le chiffre de droite vaut six unités. Remplacez chaque chiffre par son groupe de quatre bits.",
+      "Pour transmettre le poids faible en premier, lisez les huit bits de droite à gauche. On obtient 01100101. Le nombre de 1 reste égal à quatre. La parité paire vaut donc 0."
+     ],
+     "formules": [
+      "10\\times16+6=166\\qquad (1010\\,0110)_2=(166)_{10}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Revenir au binaire depuis le décimal",
+     "texte": [
+      "Vous pouvez aussi retirer successivement les puissances de deux possibles. Pour 166, prenez 128. Il reste 38. Prenez 32, puis 4 puis 2. Les quatre positions correspondantes valent 1. Les autres valent 0."
+     ],
+     "formules": [
+      "166=128+32+4+2=2^7+2^5+2^2+2^1"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "En inversant l’ordre deux fois, on doit retrouver la valeur initiale. Ne permutez pas seulement les deux groupes de quatre bits. Le bit de départ et la parité restent à part."
+     ]
+    }
+   ],
+   "notions": [
+    "N24"
+   ]
+  },
+  {
+   "id": "eib-4",
+   "mission": "eib",
+   "mission_nom": "Bâtiment intelligent",
+   "theme": "Décodage EIB / KNX",
+   "titre": "Reconstituer et vérifier l’octet",
+   "lien": "/labo/#cours/eib",
+   "sections": [
+    {
+     "titre": "Donner un poids à chaque bit",
+     "texte": [
+      "Numérotez les huit données de 0 à 7 selon l’ordre reçu. Chaque bit de valeur 1 ajoute son poids. En lecture usuelle, le poids fort se place à gauche. Inversez uniquement l’ordre des huit données pour écrire le nombre binaire."
+     ],
+     "formules": [
+      "V=\\sum_{i=0}^{7}b_i\\,2^i"
+     ],
+     "tableaux": [
+      [
+       "Indice reçu",
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      [
+       "Poids",
+       "1",
+       "2",
+       "4",
+       "8",
+       "16",
+       "32",
+       "64",
+       "128"
+      ],
+      [
+       "Exemple",
+       "1",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "0"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Du fil à l’hexadécimal",
+     "texte": [
+      "La suite reçue 10101100 devient 0011 0101 dans l’ordre usuel. Chaque groupe de quatre bits utilise les poids 8, 4, 2 et 1. Les chiffres 10 à 15 s’écrivent A à F en hexadécimal.",
+      "La valeur obtenue est 0x35. Pour retrouver un bit à partir d’un entier, effectuez la division entière par son poids et prenez le reste de la division du quotient par deux."
+     ],
+     "formules": [
+      "V=1+4+16+32=53=3\\times16+5",
+      "b_i=\\left\\lfloor\\frac{V}{2^i}\\right\\rfloor\\ \\mathrm{mod}\\ 2"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Vérifier la parité paire",
+     "texte": [
+      "Additionnez les huit bits utiles et prenez le reste modulo deux. Si le nombre de 1 est impair, ajoutez un bit de parité égal à 1. Le total, parité incluse, est ainsi pair.",
+      "Dans l’exemple, les quatre bits à 1 imposent p = 0. Inverser le bit de poids 32 retire 32 à la valeur puisque ce bit valait 1. Le nouvel octet vaut 21 et sa parité recalculée vaut 1."
+     ],
+     "formules": [
+      "p=\\left(\\sum_{i=0}^{7}b_i\\right)\\ \\mathrm{mod}\\ 2"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Le banc recalcule la parité à chaque modification. Sur une liaison réelle, comparez la parité reçue à celle attendue. Une erreur sur deux bits peut passer inaperçue. L’exigence b5 = 1 appartient à l’exercice."
+     ]
+    }
+   ],
+   "notions": [
+    "N24"
+   ]
+  },
+  {
+   "id": "eib-5",
+   "mission": "eib",
+   "mission_nom": "Bâtiment intelligent",
+   "theme": "Décodage EIB / KNX",
+   "titre": "Décoder une capture sans aide",
+   "lien": "/labo/#cours/eib",
+   "sections": [
+    {
+     "titre": "Observer le chronogramme",
+     "texte": [
+      "L’exemple ci-dessous représente un caractère pédagogique complet. Chaque colonne a la même durée. Le trait descendant en début de cellule marque un 0. Une cellule au niveau de repos représente un 1."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Décomposer le caractère",
+     "texte": [
+      "Isolez les cellules de départ, de parité et d’arrêt. Les huit bits utiles dans l’ordre du temps sont 01100101. Numérotez les positions de b0 à b7. Relisez dans l’autre sens pour retrouver 10100110, soit 0xA6."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Contrôler durée et débit",
+     "texte": [
+      "Un intervalle de 625 µs est mesuré sur six cellules. Divisez la durée par six pour obtenir la durée d’un bit. Pour le débit, divisez six par la durée convertie en secondes. Ces deux calculs sont réciproques."
+     ],
+     "formules": [
+      "T_b=\\frac{625}{6}\\,\\mathrm{\\mu s}\\approx104{,}17\\,\\mathrm{\\mu s}",
+      "D=\\frac{6}{625\\times10^{-6}}=9600\\,\\mathrm{bit/s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Formuler une conclusion limitée à la capture",
+     "texte": [
+      "Dans cet exemple, b5 vaut 1 et la parité attendue est 0. La durée et le codage sont cohérents avec les hypothèses du banc. On ne peut pas en déduire que le luminaire reçoit le bon ordre ni que le circuit de puissance fonctionne."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Pour Q51 à Q54, rendez le débit, l’octet dans les deux ordres, la valeur hexadécimale et le contrôle demandé. Sur le banc, générez ensuite un autre octet et recommencez sans regarder le décodeur."
+     ]
+    }
+   ],
+   "notions": [
+    "N24"
+   ]
+  },
+  {
+   "id": "parking-1",
+   "mission": "parking",
+   "mission_nom": "Parking connecté",
+   "theme": "Boucle inductive et oscillateur LC",
+   "titre": "Comment une boucle détecte-t-elle un véhicule ?",
+   "lien": "/labo/#cours/parking",
+   "sections": [
+    {
+     "titre": "Un capteur enterré",
+     "texte": [
+      "Sous la chaussée, un câble fait plusieurs tours dans une saignée rectangulaire. Il forme une bobine posée à plat. Le détecteur placé dans l’armoire n’attend pas qu’on appuie sur un bouton. Il surveille en permanence une grandeur électrique de cette bobine."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Ce que change un véhicule",
+     "texte": [
+      "Le courant alternatif de la boucle crée un champ magnétique. La masse métallique d’un véhicule placée au-dessus est le siège de courants induits. Ces courants s’opposent au champ et réduisent l’inductance L de la boucle de quelques dixièmes de pour cent."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi mesurer une fréquence ?",
+     "texte": [
+      "Une variation de 0,2 % d’une inductance est difficile à mesurer directement. On associe donc la boucle à un condensateur pour former un oscillateur. Sa fréquence dépend de L, et un compteur mesure une fréquence avec une grande précision."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "La boucle est un capteur : elle transforme la présence d’un véhicule, grandeur physique, en variation de fréquence, grandeur électrique facile à traiter par un microcontrôleur."
+     ]
+    }
+   ],
+   "notions": [
+    "N19"
+   ]
+  },
+  {
+   "id": "parking-2",
+   "mission": "parking",
+   "mission_nom": "Parking connecté",
+   "theme": "Boucle inductive et oscillateur LC",
+   "titre": "Calculer l’inductance de la boucle",
+   "lien": "/labo/#cours/parking",
+   "sections": [
+    {
+     "titre": "Le périmètre",
+     "texte": [
+      "La boucle de l’entrée mesure 4,3 m sur 1,5 m. Un tour de câble parcourt donc le périmètre du rectangle."
+     ],
+     "formules": [
+      "P=2(a+b)=2\\times(4{,}3+1{,}5)=11{,}6\\,\\mathrm{m}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "La formule du constructeur",
+     "texte": [
+      "La documentation du détecteur donne une relation empirique. Elle fournit L en microhenrys quand P est en mètres. Avec N spires, l’inductance croît presque comme le carré du nombre de tours."
+     ],
+     "formules": [
+      "L=P\\,(N^2+N)\\quad (\\mu\\mathrm{H})",
+      "L=11{,}6\\times(3^2+3)=139{,}2\\,\\mu\\mathrm{H}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Choisir le nombre de spires",
+     "texte": [
+      "Le détecteur fonctionne pour une inductance comprise entre 80 et 300 µH. Calculez L pour chaque nombre de spires puis gardez les valeurs admises."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Spires N",
+       "N² + N",
+       "Inductance L",
+       "Plage 80–300 µH"
+      ],
+      [
+       "2",
+       "6",
+       "69,6 µH",
+       "Trop faible"
+      ],
+      [
+       "3",
+       "12",
+       "139,2 µH",
+       "Admise"
+      ],
+      [
+       "4",
+       "20",
+       "232 µH",
+       "Admise"
+      ],
+      [
+       "5",
+       "30",
+       "348 µH",
+       "Trop forte"
+      ]
+     ],
+     "reflexion": [
+      "Une formule empirique ne vaut que dans les conditions du constructeur. Notez toujours l’unité attendue : ici P en mètres et L en microhenrys."
+     ]
+    }
+   ],
+   "notions": [
+    "N19"
+   ]
+  },
+  {
+   "id": "parking-3",
+   "mission": "parking",
+   "mission_nom": "Parking connecté",
+   "theme": "Boucle inductive et oscillateur LC",
+   "titre": "Calculer la fréquence de l’oscillateur LC",
+   "lien": "/labo/#cours/parking",
+   "sections": [
+    {
+     "titre": "Un circuit résonant",
+     "texte": [
+      "Une bobine et un condensateur échangent de l’énergie, comme un ressort et une masse. L’énergie passe du champ magnétique de la bobine au champ électrique du condensateur. L’oscillation se fait à la fréquence propre du circuit."
+     ],
+     "formules": [
+      "f_0=\\frac{1}{2\\pi\\sqrt{LC}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Boucle de 3 spires",
+     "texte": [
+      "Avec 3 spires et un condensateur de 100 nF, convertissez d’abord en unités SI : L = 139,2 × 10⁻⁶ H et C = 100 × 10⁻⁹ F."
+     ],
+     "formules": [
+      "f_0=\\frac{1}{2\\pi\\sqrt{139{,}2\\times10^{-6}\\times100\\times10^{-9}}}\\approx42{,}66\\,\\mathrm{kHz}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Mesurer sur l’oscillogramme",
+     "texte": [
+      "Sur l’écran, mesurez la durée de plusieurs périodes puis divisez par leur nombre. Quatre périodes occupent environ 93,8 µs, donc T ≈ 23,4 µs et f = 1/T ≈ 42,7 kHz."
+     ],
+     "formules": [
+      "T=\\frac{1}{f}\\qquad f=\\frac{1}{T}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "La fréquence doit aussi rester dans la plage du détecteur, ici 20 à 100 kHz. Un condensateur plus grand abaisse la fréquence."
+     ]
+    }
+   ],
+   "notions": [
+    "N19"
+   ]
+  },
+  {
+   "id": "parking-4",
+   "mission": "parking",
+   "mission_nom": "Parking connecté",
+   "theme": "Boucle inductive et oscillateur LC",
+   "titre": "Valider la détection d’une moto",
+   "lien": "/labo/#cours/parking",
+   "sections": [
+    {
+     "titre": "De ΔL à Δf",
+     "texte": [
+      "La fréquence varie comme l’inverse de la racine de L. Quand L baisse, f augmente. Pour une petite variation, la variation relative de fréquence vaut environ la moitié de celle de L, au signe près."
+     ],
+     "formules": [
+      "\\frac{\\Delta f}{f_0}\\approx-\\frac{1}{2}\\,\\frac{\\Delta L}{L}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Comparer au seuil",
+     "texte": [
+      "Une moto réduit L de 0,2 %. La fréquence augmente donc d’environ 0,1 %. Le détecteur est réglé pour déclencher à partir de 0,1 %."
+     ],
+     "formules": [
+      "\\frac{f_1}{f_0}=\\frac{1}{\\sqrt{1-0{,}002}}\\approx1{,}001\\,0"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Rédiger la conclusion",
+     "texte": [
+      "La moto est détectée, mais tout juste. Une conclusion de niveau BTS donne la valeur, la compare au seuil et signale la faible marge. On peut proposer un seuil plus sensible, au risque de fausses détections, ou une boucle mieux adaptée aux deux-roues."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Pour les questions Q46 à Q53 du sujet IR 2025, enchaînez périmètre, inductance, période lue, fréquence, puis comparaison aux plages du détecteur."
+     ]
+    }
+   ],
+   "notions": [
+    "N19"
+   ]
+  },
+  {
+   "id": "rs485-1",
+   "mission": "rs485",
+   "mission_nom": "Supervision industrielle",
+   "theme": "Liaison RS485 et réflexions",
+   "titre": "Pourquoi une liaison différentielle ?",
+   "lien": "/labo/#cours/rs485",
+   "sections": [
+    {
+     "titre": "Deux fils au lieu d’un",
+     "texte": [
+      "Une liaison série simple, comme l’UART d’une carte, compare un fil à la masse. Sur 600 m d’atelier, les moteurs et les variateurs induisent des parasites. Avec RS485, l’émetteur pilote deux fils A et B en opposition, et le récepteur ne regarde que leur différence."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le mode commun disparaît",
+     "texte": [
+      "Un parasite proche du câble s’ajoute presque identiquement aux deux fils torsadés. On l’appelle tension de mode commun. Dans la soustraction, il s’élimine."
+     ],
+     "formules": [
+      "v_A=V_c+n+\\frac{v_d}{2}\\qquad v_B=V_c+n-\\frac{v_d}{2}",
+      "v_A-v_B=v_d"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire l’oscilloscope",
+     "texte": [
+      "Sur l’écran, les voies A et B semblent bruitées. La fonction mathématique A − B de l’oscilloscope affiche un signal propre. Sur ce banc, un 1 logique correspond à A − B positif et un 0 logique à A − B négatif. Le récepteur tranche à ± 200 mV."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Vérifiez toujours la convention de la documentation : certains constructeurs inversent le nom des fils A et B. Une inversion de câblage inverse tous les bits."
+     ]
+    }
+   ],
+   "notions": [
+    "N24"
+   ]
+  },
+  {
+   "id": "rs485-2",
+   "mission": "rs485",
+   "mission_nom": "Supervision industrielle",
+   "theme": "Liaison RS485 et réflexions",
+   "titre": "Lire une trame série",
+   "lien": "/labo/#cours/rs485",
+   "sections": [
+    {
+     "titre": "Le format d’une trame",
+     "texte": [
+      "Au repos, la ligne est à 1. Un bit de start à 0 annonce l’octet. Suivent les huit bits de données, poids faible en premier, une parité éventuelle, puis un bit de stop à 1."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Position",
+       "Rôle",
+       "Valeur"
+      ],
+      [
+       "1",
+       "Start",
+       "0"
+      ],
+      [
+       "2 à 9",
+       "Données b0 à b7",
+       "Octet, poids faible en premier"
+      ],
+      [
+       "10 (facultatif)",
+       "Parité paire",
+       "Rend pair le nombre de 1"
+      ],
+      [
+       "Dernier",
+       "Stop",
+       "1"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · La lettre A",
+     "texte": [
+      "La lettre A vaut 65, soit 0100 0001 en binaire. Envoyée poids faible en premier, elle donne 1000 0010. Sans parité, la trame complète compte dix bits : 0 1000 0010 1."
+     ],
+     "formules": [
+      "65=64+1=2^6+2^0"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Maître et esclave",
+     "texte": [
+      "Avec Modbus RTU, l’automate maître interroge chaque esclave à son tour. Tous doivent partager le même débit, le même format de trame et la même parité. Un seul réglage différent suffit à couper le dialogue."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Une erreur de parité n’empêche pas de voir des signaux sur le bus. C’est pourquoi on décode la trame avant d’accuser le câble."
+     ]
+    }
+   ],
+   "notions": [
+    "N24"
+   ]
+  },
+  {
+   "id": "rs485-3",
+   "mission": "rs485",
+   "mission_nom": "Supervision industrielle",
+   "theme": "Liaison RS485 et réflexions",
+   "titre": "Vérifier le débit à ± 5 %",
+   "lien": "/labo/#cours/rs485",
+   "sections": [
+    {
+     "titre": "Mesurer la durée d’un bit",
+     "texte": [
+      "Placez les curseurs sur plusieurs bits identiques consécutifs, puis divisez par leur nombre. Le débit est l’inverse de la durée d’un bit."
+     ],
+     "formules": [
+      "T_b=\\frac{1}{D}\\qquad D=\\frac{1}{T_b}",
+      "T_b=\\frac{1}{9\\,600}\\approx104{,}17\\,\\mu\\mathrm{s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer l’écart relatif",
+     "texte": [
+      "Le récepteur se resynchronise sur chaque bit de start. Il tolère un écart de débit d’environ ± 5 % sur une trame. On compare donc l’écart relatif à cette tolérance."
+     ],
+     "formules": [
+      "\\varepsilon=\\frac{D-D_{nom}}{D_{nom}}",
+      "D=\\frac{1}{100\\times10^{-6}}=10\\,000\\,\\mathrm{bit/s}\\qquad \\varepsilon=\\frac{10\\,000-9\\,600}{9\\,600}\\approx4{,}17\\,\\%"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Conclure sur la configuration",
+     "texte": [
+      "Un écart de 4,17 % reste dans la tolérance : la configuration du débit n’explique pas la panne. Un variateur réglé à 19 200 bit/s donnerait un écart de 100 % et une communication impossible."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : valeur mesurée, calcul, comparaison à ± 5 %, puis conclusion « hypothèse de configuration retenue » ou « écartée »."
+     ]
+    }
+   ],
+   "notions": [
+    "N24"
+   ]
+  },
+  {
+   "id": "rs485-4",
+   "mission": "rs485",
+   "mission_nom": "Supervision industrielle",
+   "theme": "Liaison RS485 et réflexions",
+   "titre": "Localiser un défaut par réflexion",
+   "lien": "/labo/#cours/rs485",
+   "sections": [
+    {
+     "titre": "Le principe de l’écho",
+     "texte": [
+      "Le second test injecte une impulsion brève dans la paire. Une discontinuité d’impédance renvoie une partie de l’onde vers l’émetteur. On mesure le retard entre l’impulsion et son écho."
+     ],
+     "formules": [
+      "d=\\frac{v\\,\\Delta t}{2}",
+      "d=\\frac{2{,}0\\times10^{8}\\times6\\times10^{-6}}{2}=600\\,\\mathrm{m}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "La nature du défaut",
+     "texte": [
+      "Le coefficient de réflexion compare la charge à l’impédance caractéristique du câble, 120 Ω."
+     ],
+     "formules": [
+      "\\Gamma=\\frac{Z_L-Z_0}{Z_L+Z_0}"
+     ],
+     "tableaux": [
+      [
+       "Situation",
+       "Charge ZL",
+       "Coefficient Γ",
+       "Écho observé"
+      ],
+      [
+       "Coupure",
+       "Infinie",
+       "+1",
+       "De même signe"
+      ],
+      [
+       "Court-circuit",
+       "0 Ω",
+       "−1",
+       "Inversé"
+      ],
+      [
+       "Terminaison 120 Ω",
+       "120 Ω",
+       "0",
+       "Aucun"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Valider la réparation",
+     "texte": [
+      "Après remplacement du tronçon, refaites le test 2 : sans défaut ni écho visible, la ligne est adaptée. Refaites ensuite le test 1 puis une interrogation Modbus réelle."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Pour les questions Q54 à Q64 du sujet IR 2025, traitez d’abord le test de configuration, puis la réflectométrie, puis la validation de la réparation."
+     ]
+    }
+   ],
+   "notions": [
+    "N15"
+   ]
+  },
+  {
+   "id": "lora-1",
+   "mission": "lora",
+   "mission_nom": "Capteurs connectés",
+   "theme": "LoRaWAN, bilan de liaison et antenne",
+   "titre": "Un réseau LoRaWAN pour les capteurs",
+   "lien": "/labo/#cours/lora",
+   "sections": [
+    {
+     "titre": "Longue portée, faible débit",
+     "texte": [
+      "Un capteur de niveau envoie quelques octets toutes les dix minutes. Il n’a besoin ni de Wi-Fi ni de 4G, mais d’une liaison qui porte loin et consomme peu pour tenir des années sur pile. C’est le rôle des réseaux LPWAN, comme LoRaWAN, dans la bande libre des 868 MHz."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "L’architecture en étoile",
+     "texte": [
+      "Le capteur émet sans connexion préalable. Toutes les passerelles qui l’entendent relaient la trame au serveur de réseau, qui élimine les doublons et la transmet au serveur d’application. Le lien passerelle-serveur passe par Ethernet ou 4G."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Élément",
+       "Rôle",
+       "Liaison"
+      ],
+      [
+       "Capteur (end device)",
+       "Mesure et émet",
+       "Radio LoRa 868 MHz"
+      ],
+      [
+       "Passerelle (gateway)",
+       "Relaie sans décoder les données",
+       "Radio vers IP"
+      ],
+      [
+       "Serveur de réseau",
+       "Dédoublonne, gère le débit adaptatif",
+       "IP"
+      ],
+      [
+       "Serveur d’application",
+       "Déchiffre et exploite la mesure",
+       "IP"
+      ]
+     ],
+     "reflexion": [
+      "Les données sont chiffrées de bout en bout avec la clé AppSKey. La passerelle ne peut pas lire la mesure."
+     ]
+    }
+   ],
+   "notions": [
+    "N13"
+   ]
+  },
+  {
+   "id": "lora-2",
+   "mission": "lora",
+   "mission_nom": "Capteurs connectés",
+   "theme": "LoRaWAN, bilan de liaison et antenne",
+   "titre": "Établir un bilan de liaison",
+   "lien": "/labo/#cours/lora",
+   "sections": [
+    {
+     "titre": "Additionner en décibels",
+     "texte": [
+      "On exprime les puissances en dBm et les gains ou pertes en dB : le bilan devient une suite d’additions et de soustractions."
+     ],
+     "formules": [
+      "P_{dBm}=10\\log\\frac{P}{1\\,\\mathrm{mW}}\\qquad PIRE=P_E+G_E-L_c",
+      "P_R=PIRE-FSL-L_o+G_R"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Les pertes en espace libre",
+     "texte": [
+      "Avec la fréquence en MHz et la distance en km, la formule pratique s’écrit :"
+     ],
+     "formules": [
+      "FSL=32{,}45+20\\log f_{MHz}+20\\log d_{km}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Réservoir à 5 km",
+     "texte": [
+      "Le capteur émet 14 dBm avec une antenne de 2 dBi et 1 dB de pertes de câble. La passerelle a une antenne de 6 dBi.",
+      "Sans obstacle, la marge vaut −84,2 − (−123) = 38,8 dB à SF7. Avec 20 dB de végétation, elle tombe à 18,8 dB."
+     ],
+     "formules": [
+      "PIRE=14+2-1=15\\,\\mathrm{dBm}",
+      "FSL=32{,}45+20\\log 868+20\\log 5\\approx105{,}2\\,\\mathrm{dB}",
+      "P_R=15-105{,}2+6=-84{,}2\\,\\mathrm{dBm}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    }
+   ],
+   "notions": [
+    "N13"
+   ]
+  },
+  {
+   "id": "lora-3",
+   "mission": "lora",
+   "mission_nom": "Capteurs connectés",
+   "theme": "LoRaWAN, bilan de liaison et antenne",
+   "titre": "Choisir le facteur d’étalement",
+   "lien": "/labo/#cours/lora",
+   "sections": [
+    {
+     "titre": "Le chirp LoRa",
+     "texte": [
+      "Un symbole LoRa est une rampe de fréquence, le chirp, qui balaie toute la bande BW. Le facteur d’étalement SF fixe le nombre de valeurs possibles, 2^SF, et donc la durée du symbole."
+     ],
+     "formules": [
+      "T_s=\\frac{2^{SF}}{BW}\\qquad R_b=SF\\,\\frac{BW}{2^{SF}}\\,\\frac{4}{4+CR}",
+      "T_s=\\frac{2^{7}}{125\\,000}=1{,}024\\,\\mathrm{ms}\\qquad R_b=12\\times\\frac{125\\,000}{4\\,096}\\times\\frac{4}{5}\\approx293\\,\\mathrm{bit/s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Sensibilité ou débit",
+     "texte": [
+      "Chaque SF supplémentaire double la durée du symbole et gagne environ 2,5 à 3 dB de sensibilité. Le serveur de réseau choisit le plus petit SF qui garde une marge suffisante : c’est le débit adaptatif (ADR)."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "SF",
+       "Ts (ms)",
+       "Débit (bit/s)",
+       "Sensibilité (dBm)"
+      ],
+      [
+       "7",
+       "1,024",
+       "5 469",
+       "−123"
+      ],
+      [
+       "9",
+       "4,096",
+       "1 758",
+       "−129"
+      ],
+      [
+       "10",
+       "8,192",
+       "977",
+       "−132"
+      ],
+      [
+       "12",
+       "32,768",
+       "293",
+       "−137"
+      ]
+     ],
+     "reflexion": [
+      "Un SF élevé n’est pas gratuit : la trame occupe la bande plus longtemps, consomme davantage et augmente le risque de collision."
+     ]
+    }
+   ],
+   "notions": [
+    "N16"
+   ]
+  },
+  {
+   "id": "lora-4",
+   "mission": "lora",
+   "mission_nom": "Capteurs connectés",
+   "theme": "LoRaWAN, bilan de liaison et antenne",
+   "titre": "Temps d’émission et antenne",
+   "lien": "/labo/#cours/lora",
+   "sections": [
+    {
+     "titre": "Le rapport cyclique de 1 %",
+     "texte": [
+      "Dans la bande 868 MHz, un émetteur ne doit pas occuper le canal plus de 1 % du temps. Après une trame de durée Ta, il doit donc attendre :",
+      "Une trame de 25 octets dure environ 62 ms à SF7 et 1,48 s à SF12. L’intervalle minimal passe de 6,2 s à près de 2,5 min."
+     ],
+     "formules": [
+      "T_{min}=\\frac{T_a}{0{,}01}=100\\,T_a"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "L’antenne quart d’onde",
+     "texte": [
+      "L’antenne fouet du capteur est un monopôle quart d’onde, posé sur un plan de masse. Sa longueur est fixée par la fréquence."
+     ],
+     "formules": [
+      "\\lambda=\\frac{c}{f}\\qquad \\ell=\\frac{\\lambda}{4}",
+      "\\ell=\\frac{3\\times10^{8}}{4\\times868\\times10^{6}}\\approx8{,}64\\,\\mathrm{cm}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Conclure",
+     "texte": [
+      "Rédigez le bilan dans l’ordre : PIRE, pertes, puissance reçue, comparaison à la sensibilité, marge. Justifiez ensuite le SF retenu et vérifiez que l’intervalle de mesure respecte le rapport cyclique."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Pour les questions Q65 à Q69 du sujet IR 2025 et Q61 à Q80 du sujet ER, ce même raisonnement s’applique aux données de l’énoncé."
+     ]
+    }
+   ],
+   "notions": [
+    "N16",
+    "N17"
+   ]
+  },
+  {
+   "id": "coldroom-1",
+   "mission": "coldroom",
+   "mission_nom": "Chambre froide",
+   "theme": "Chaîne de mesure, CAN et incertitudes",
+   "titre": "De la température au courant",
+   "lien": "/labo/#cours/coldroom",
+   "sections": [
+    {
+     "titre": "La chaîne de mesure",
+     "texte": [
+      "Dans une chambre froide pharmaceutique, la température doit rester entre 2 et 8 °C et chaque mesure peut être auditée. Elle traverse plusieurs maillons : la sonde la transforme en résistance, le transmetteur en courant, le shunt en tension, puis le CAN en nombre."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Maillon",
+       "Entrée",
+       "Sortie"
+      ],
+      [
+       "Sonde PT100",
+       "Température (°C)",
+       "Résistance (Ω)"
+      ],
+      [
+       "Transmetteur",
+       "Résistance (Ω)",
+       "Courant 4–20 mA"
+      ],
+      [
+       "Shunt de l’automate",
+       "Courant (mA)",
+       "Tension (V)"
+      ],
+      [
+       "CAN n bits",
+       "Tension (V)",
+       "Code entier N"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "La sonde PT100",
+     "texte": [
+      "Le platine voit sa résistance augmenter presque linéairement avec la température. La PT100 vaut 100 Ω à 0 °C."
+     ],
+     "formules": [
+      "R=R_0\\,(1+\\alpha T)\\qquad R_0=100\\,\\Omega\\quad\\alpha=3{,}85\\times10^{-3}\\,{}^{\\circ}\\mathrm{C}^{-1}",
+      "R(4\\,{}^{\\circ}\\mathrm{C})=100\\times(1+0{,}00385\\times4)=101{,}54\\,\\Omega"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "La sonde n’est jamais parfaite : en classe B, la tolérance vaut ± (0,3 + 0,005·|T|) °C, soit ± 0,32 °C à 4 °C."
+     ]
+    }
+   ],
+   "notions": [
+    "N12"
+   ]
+  },
+  {
+   "id": "coldroom-2",
+   "mission": "coldroom",
+   "mission_nom": "Chambre froide",
+   "theme": "Chaîne de mesure, CAN et incertitudes",
+   "titre": "La boucle de courant 4–20 mA",
+   "lien": "/labo/#cours/coldroom",
+   "sections": [
+    {
+     "titre": "Pourquoi un courant ?",
+     "texte": [
+      "Sur plusieurs dizaines de mètres en milieu industriel, une tension serait faussée par la résistance des fils et les parasites. Un courant reste le même tout le long de la boucle. Le transmetteur impose donc un courant proportionnel à la température."
+     ],
+     "formules": [
+      "I=4+16\\,\\frac{T-T_{min}}{T_{max}-T_{min}}\\quad(\\mathrm{mA})",
+      "I(4\\,{}^{\\circ}\\mathrm{C})=4+16\\times\\frac{4-(-50)}{50-(-50)}=12{,}64\\,\\mathrm{mA}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le zéro décalé",
+     "texte": [
+      "Le bas de l’échelle vaut 4 mA et non 0 mA. Un courant nul ne peut donc pas être une mesure : il révèle une coupure de fil ou un transmetteur hors tension. Selon la recommandation NAMUR NE 43, tout courant inférieur à 3,6 mA ou supérieur à 21 mA est un défaut."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "L’automate doit traiter ce défaut comme une alarme distincte : afficher −50 °C pour un fil coupé ferait croire à une panne de froid."
+     ]
+    }
+   ],
+   "notions": [
+    "N12"
+   ]
+  },
+  {
+   "id": "coldroom-3",
+   "mission": "coldroom",
+   "mission_nom": "Chambre froide",
+   "theme": "Chaîne de mesure, CAN et incertitudes",
+   "titre": "Convertir en numérique",
+   "lien": "/labo/#cours/coldroom",
+   "sections": [
+    {
+     "titre": "Du courant à la tension",
+     "texte": [
+      "L’entrée de l’automate place un shunt dans la boucle. Avec 250 Ω, la plage 4–20 mA devient 1–5 V."
+     ],
+     "formules": [
+      "U=R_s\\,I\\qquad S=\\frac{R_s\\times16\\,\\mathrm{mA}}{T_{max}-T_{min}}",
+      "U=250\\times12{,}64\\times10^{-3}=3{,}16\\,\\mathrm{V}\\qquad S=\\frac{250\\times0{,}016}{100}=0{,}04\\,\\mathrm{V/{}^{\\circ}C}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le quantum et le code",
+     "texte": [
+      "Un CAN de n bits découpe sa plage de référence en 2ⁿ pas égaux. Le code est la partie entière du rapport U/q."
+     ],
+     "formules": [
+      "q=\\frac{V_{ref}}{2^{n}}\\qquad N=E\\left(\\frac{U}{q}\\right)",
+      "q=\\frac{5}{1\\,024}\\approx4{,}88\\,\\mathrm{mV}\\qquad N=E\\left(\\frac{3{,}16}{0{,}00488}\\right)=647"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Choisir le nombre de bits",
+     "texte": [
+      "La résolution en température vaut q/S, où S est la sensibilité de la chaîne. Avec 10 bits : 4,88 mV/0,04 V/°C ≈ 0,122 °C, au-dessus de l’exigence de 0,1 °C. Avec 12 bits, q ≈ 1,22 mV et la résolution tombe à 0,031 °C : c’est le choix à retenir."
+     ],
+     "formules": [
+      "\\frac{q}{S}=\\frac{5/4\\,096}{0{,}04}\\approx0{,}031\\,{}^{\\circ}\\mathrm{C}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Un shunt de 500 Ω doublerait la sensibilité, mais 20 mA donneraient 10 V : le CAN de référence 5 V saturerait."
+     ]
+    }
+   ],
+   "notions": [
+    "N11"
+   ]
+  },
+  {
+   "id": "coldroom-4",
+   "mission": "coldroom",
+   "mission_nom": "Chambre froide",
+   "theme": "Chaîne de mesure, CAN et incertitudes",
+   "titre": "Échantillonner et exprimer un résultat",
+   "lien": "/labo/#cours/coldroom",
+   "sections": [
+    {
+     "titre": "Le théorème de Shannon",
+     "texte": [
+      "Le CAN mesure à intervalles réguliers Te. Pour reconstituer un signal, la fréquence d’échantillonnage doit dépasser le double de sa plus haute fréquence. Une température de chambre froide varie en quelques minutes : une mesure par seconde suffit largement. Une vibration de compresseur à 50 Hz demanderait plus de 100 mesures par seconde."
+     ],
+     "formules": [
+      "f_e>2\\,f_{max}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Incertitudes de type A et B",
+     "texte": [
+      "Le type A s’évalue par une série de n mesures répétées. Le type B s’évalue à partir des documentations : tolérance de la sonde, quantum du CAN."
+     ],
+     "formules": [
+      "u_A=\\frac{s}{\\sqrt{n}}\\qquad u_{B,sonde}=\\frac{a}{\\sqrt{3}}\\qquad u_{B,CAN}=\\frac{q}{S\\sqrt{12}}",
+      "u_c=\\sqrt{u_A^2+u_{B,sonde}^2+u_{B,CAN}^2}\\qquad U=2\\,u_c",
+      "u_{B,sonde}=\\frac{0{,}32}{\\sqrt{3}}\\approx0{,}18\\,{}^{\\circ}\\mathrm{C}\\qquad U\\approx2\\times0{,}195\\approx0{,}39\\,{}^{\\circ}\\mathrm{C}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Rédiger le résultat",
+     "texte": [
+      "Avec les réglages du banc (10 mesures, bruit de 0,15 °C, CAN 10 bits), on écrit T = 4,00 ± 0,39 °C (k = 2) : la vraie valeur a environ 95 % de chances de se trouver dans cet intervalle. Ici, c’est la sonde qui domine l’incertitude : passer en classe A améliorerait davantage le résultat qu’un CAN 16 bits."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Arrondissez l’incertitude à deux chiffres significatifs au plus, puis la valeur à la même décimale."
+     ]
+    }
+   ],
+   "notions": [
+    "N11",
+    "N23"
+   ]
+  },
+  {
+   "id": "energy-1",
+   "mission": "energy",
+   "mission_nom": "Salle serveurs",
+   "theme": "Puissance, énergie et autonomie",
+   "titre": "Puissance et énergie",
+   "lien": "/labo/#cours/energy",
+   "sections": [
+    {
+     "titre": "Deux grandeurs à ne pas confondre",
+     "texte": [
+      "La puissance, en watts, indique à quel rythme un équipement consomme. L’énergie, en joules ou en kilowattheures, est la quantité consommée pendant une durée. Le fournisseur facture l’énergie."
+     ],
+     "formules": [
+      "P=U\\,I\\qquad E=P\\,t",
+      "E=30\\,\\mathrm{kW}\\times8\\,760\\,\\mathrm{h}=262\\,800\\,\\mathrm{kWh}\\approx262{,}8\\,\\mathrm{MWh}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le coût et la sobriété",
+     "texte": [
+      "À 0,20 €/kWh, ces 262,8 MWh coûtent environ 52 560 € par an. Chaque watt économisé en permanence vaut 8,76 kWh par an, soit environ 1,75 €."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Équipement",
+       "Puissance typique",
+       "Énergie par an"
+      ],
+      [
+       "Serveur rack chargé",
+       "300 à 500 W",
+       "2,6 à 4,4 MWh"
+      ],
+      [
+       "Switch 48 ports PoE",
+       "100 W hors PoE",
+       "0,9 MWh"
+      ],
+      [
+       "Borne Wi-Fi 6",
+       "15 à 25 W",
+       "130 à 220 kWh"
+      ],
+      [
+       "Capteur LoRaWAN",
+       "≈ 0,1 mW en moyenne",
+       "≈ 1 Wh"
+      ]
+     ],
+     "reflexion": [
+      "Une puissance en kW multipliée par une durée en heures donne directement des kWh."
+     ]
+    }
+   ],
+   "notions": [
+    "N14"
+   ]
+  },
+  {
+   "id": "energy-2",
+   "mission": "energy",
+   "mission_nom": "Salle serveurs",
+   "theme": "Puissance, énergie et autonomie",
+   "titre": "Le PUE d’une salle serveurs",
+   "lien": "/labo/#cours/energy",
+   "sections": [
+    {
+     "titre": "Où part l’énergie ?",
+     "texte": [
+      "Les serveurs consomment la puissance informatique PIT et la transforment intégralement en chaleur. L’onduleur qui les alimente a des pertes, et la climatisation consomme pour évacuer toute cette chaleur."
+     ],
+     "formules": [
+      "P_{ond}=\\frac{P_{IT}}{\\eta}\\qquad P_{froid}=\\frac{P_{ond}}{COP}\\qquad PUE=\\frac{P_{totale}}{P_{IT}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Salle de 20 kW",
+     "texte": [
+      "L’onduleur a un rendement de 94 %, le groupe froid un COP de 3, l’éclairage consomme 1 kW.",
+      "La salle respecte l’objectif de 1,5. Avec un COP de 5 (free cooling en hiver), le PUE tomberait à 1,32 et la facture baisserait d’environ 5 000 € par an."
+     ],
+     "formules": [
+      "P_{ond}=\\frac{20}{0{,}94}\\approx21{,}28\\,\\mathrm{kW}\\qquad P_{froid}=\\frac{21{,}28}{3}\\approx7{,}09\\,\\mathrm{kW}",
+      "P_{totale}=21{,}28+7{,}09+1=29{,}37\\,\\mathrm{kW}\\qquad PUE=\\frac{29{,}37}{20}\\approx1{,}47"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Un PUE idéal vaut 1. Il se dégrade quand le froid ou les pertes augmentent, jamais quand on ajoute des serveurs utiles."
+     ]
+    }
+   ],
+   "notions": [
+    "N14"
+   ]
+  },
+  {
+   "id": "energy-3",
+   "mission": "energy",
+   "mission_nom": "Salle serveurs",
+   "theme": "Puissance, énergie et autonomie",
+   "titre": "Le budget d’un switch PoE",
+   "lien": "/labo/#cours/energy",
+   "sections": [
+    {
+     "titre": "L’énergie par le câble réseau",
+     "texte": [
+      "Le Power over Ethernet transporte l’alimentation sur les paires du câble. Le switch réserve une puissance par port selon la classe négociée, dans la limite de son budget total."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Norme",
+       "Classe",
+       "Réservé au switch",
+       "Disponible au terminal"
+      ],
+      [
+       "802.3af (PoE)",
+       "3",
+       "15,4 W",
+       "12,95 W"
+      ],
+      [
+       "802.3at (PoE+)",
+       "4",
+       "30 W",
+       "25,5 W"
+      ],
+      [
+       "802.3bt (PoE++)",
+       "6",
+       "60 W",
+       "51 W"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Les pertes en ligne",
+     "texte": [
+      "Le courant traverse 100 m de câble, dont la résistance de boucle peut atteindre 20 Ω. Une partie de la puissance se perd en chaleur par effet Joule."
+     ],
+     "formules": [
+      "I=\\frac{P}{U}\\qquad P_J=R\\,I^{2}",
+      "I=\\frac{15{,}4}{44}=0{,}35\\,\\mathrm{A}\\qquad P_J=20\\times0{,}35^{2}=2{,}45\\,\\mathrm{W}\\qquad 15{,}4-2{,}45=12{,}95\\,\\mathrm{W}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Vérifier le budget",
+     "texte": [
+      "Douze caméras classe 3 et six bornes classe 4 réservent 12 × 15,4 + 6 × 30 = 364,8 W. Sur un switch de 370 W, il reste 5,2 W : impossible d’ajouter une caméra."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Le budget se calcule avec les puissances réservées au switch, pas avec la consommation réelle des terminaux."
+     ]
+    }
+   ],
+   "notions": [
+    "N14"
+   ]
+  },
+  {
+   "id": "energy-4",
+   "mission": "energy",
+   "mission_nom": "Salle serveurs",
+   "theme": "Puissance, énergie et autonomie",
+   "titre": "L’autonomie d’un capteur sur pile",
+   "lien": "/labo/#cours/energy",
+   "sections": [
+    {
+     "titre": "Le courant moyen",
+     "texte": [
+      "Un capteur LoRaWAN dort presque tout le temps et ne se réveille que pour mesurer et émettre. On pondère chaque courant par sa durée sur une période T."
+     ],
+     "formules": [
+      "I_{moy}=\\frac{I_{tx}\\,t_{tx}+I_{veille}\\,(T-t_{tx})}{T}",
+      "I_{moy}=\\frac{45\\times0{,}062+0{,}020\\times299{,}938}{300}\\approx0{,}0293\\,\\mathrm{mA}=29{,}3\\,\\mu\\mathrm{A}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "La capacité utile",
+     "texte": [
+      "La capacité d’une pile s’exprime en mAh. On n’en garde que 80 % environ pour tenir compte de l’autodécharge et du froid."
+     ],
+     "formules": [
+      "t=\\frac{0{,}8\\,C}{I_{moy}}",
+      "t=\\frac{0{,}8\\times2\\,600}{0{,}0293}\\approx71\\,000\\,\\mathrm{h}\\approx8{,}1\\,\\mathrm{ans}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le prix d’un grand facteur d’étalement",
+     "texte": [
+      "À SF12, la trame dure 1,48 s au lieu de 62 ms. Le courant moyen passe à environ 242 µA et l’autonomie tombe sous un an. Un bon bilan de liaison qui permet un SF faible économise donc aussi les piles."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : courant moyen, capacité utile, autonomie en heures puis en années, comparaison à l’objectif de 5 ans."
+     ]
+    }
+   ],
+   "notions": [
+    "N14"
+   ]
+  },
+  {
+   "id": "fiber-1",
+   "mission": "fiber",
+   "mission_nom": "Liaison inter-bâtiments",
+   "theme": "Fibre optique, bilan et réflectométrie",
+   "titre": "Guider la lumière dans une fibre",
+   "lien": "/labo/#cours/fiber",
+   "sections": [
+    {
+     "titre": "Une liaison insensible aux parasites",
+     "texte": [
+      "Entre deux bâtiments d’usine, un câble cuivre capterait les perturbations des moteurs et créerait des boucles de masse. La fibre transporte de la lumière dans du verre : elle est insensible aux parasites électromagnétiques et porte sur des kilomètres."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "La réfraction et l’angle critique",
+     "texte": [
+      "À l’interface entre deux milieux d’indices n1 et n2, la lumière obéit à la loi de Snell-Descartes. Si n1 > n2 et que l’angle d’incidence dépasse l’angle critique, toute la lumière est réfléchie : c’est la réflexion totale."
+     ],
+     "formules": [
+      "n_1\\sin i_1=n_2\\sin i_2\\qquad \\theta_c=\\arcsin\\frac{n_2}{n_1}",
+      "\\theta_c=\\arcsin\\frac{1{,}46}{1{,}48}\\approx80{,}6^{\\circ}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "L’ouverture numérique",
+     "texte": [
+      "Seuls les rayons qui entrent dans un cône d’acceptance sont guidés. L’ouverture numérique mesure ce cône."
+     ],
+     "formules": [
+      "ON=\\sin\\theta_a=\\sqrt{n_1^{2}-n_2^{2}}",
+      "ON=\\sqrt{1{,}48^{2}-1{,}46^{2}}\\approx0{,}24\\qquad \\theta_a\\approx14^{\\circ}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Une fibre monomode a un cœur de 9 µm et une ouverture faible : elle porte loin, mais le raccordement doit être très précis."
+     ]
+    }
+   ],
+   "notions": [
+    "N18"
+   ]
+  },
+  {
+   "id": "fiber-2",
+   "mission": "fiber",
+   "mission_nom": "Liaison inter-bâtiments",
+   "theme": "Fibre optique, bilan et réflectométrie",
+   "titre": "Établir le bilan optique",
+   "lien": "/labo/#cours/fiber",
+   "sections": [
+    {
+     "titre": "Les pertes s’additionnent",
+     "texte": [
+      "La lumière s’atténue dans le verre, en dB/km, et à chaque connecteur ou soudure."
+     ],
+     "formules": [
+      "A=\\alpha\\,L+n_c\\,a_c+n_s\\,a_s\\qquad P_R=P_E-A"
+     ],
+     "tableaux": [
+      [
+       "Élément",
+       "Perte typique"
+      ],
+      [
+       "Fibre monomode à 1 310 nm",
+       "0,35 dB/km"
+      ],
+      [
+       "Fibre monomode à 1 550 nm",
+       "0,22 dB/km"
+      ],
+      [
+       "Fibre multimode OM3 à 850 nm",
+       "3 dB/km"
+      ],
+      [
+       "Connecteur",
+       "0,5 dB"
+      ],
+      [
+       "Soudure par fusion",
+       "0,1 dB"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Liaison de 10 km",
+     "texte": [
+      "Le SFP émet −5 dBm, sa sensibilité vaut −20 dBm. La liaison compte 10 km de monomode à 1 310 nm, 4 connecteurs et 2 soudures.",
+      "La liaison fonctionne avec 6,3 dB de réserve après la marge de vieillissement de 3 dB."
+     ],
+     "formules": [
+      "A=10\\times0{,}35+4\\times0{,}5+2\\times0{,}1=5{,}7\\,\\mathrm{dB}\\qquad P_R=-5-5{,}7=-10{,}7\\,\\mathrm{dBm}",
+      "\\mathrm{marge}=-10{,}7-(-20)-3=6{,}3\\,\\mathrm{dB}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "La même liaison en multimode OM3 à 850 nm perdrait 30 dB dans la fibre seule : le multimode se réserve aux distances de quelques centaines de mètres."
+     ]
+    }
+   ],
+   "notions": [
+    "N18"
+   ]
+  },
+  {
+   "id": "fiber-3",
+   "mission": "fiber",
+   "mission_nom": "Liaison inter-bâtiments",
+   "theme": "Fibre optique, bilan et réflectométrie",
+   "titre": "Localiser une cassure à l’OTDR",
+   "lien": "/labo/#cours/fiber",
+   "sections": [
+    {
+     "titre": "Le principe du réflectomètre optique",
+     "texte": [
+      "Comme le réflectomètre de la mission câblage, l’OTDR envoie une impulsion lumineuse et mesure ce qui revient. La fibre rétrodiffuse un peu de lumière tout au long de son parcours : la trace descend avec la pente de l’atténuation."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire les événements",
+     "texte": [],
+     "formules": [],
+     "tableaux": [
+      [
+       "Événement",
+       "Aspect sur la trace"
+      ],
+      [
+       "Connecteur",
+       "Pic de réflexion puis petite marche"
+      ],
+      [
+       "Soudure",
+       "Petite marche sans pic"
+      ],
+      [
+       "Cassure franche",
+       "Pic de réflexion puis bruit de fond"
+      ],
+      [
+       "Fin de fibre",
+       "Pic puis bruit de fond"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Calculer la distance",
+     "texte": [
+      "La lumière se propage à c/n dans le cœur et l’impulsion fait un aller-retour."
+     ],
+     "formules": [
+      "d=\\frac{c\\,\\Delta t}{2\\,n}",
+      "d=\\frac{3\\times10^{8}\\times62{,}7\\times10^{-6}}{2\\times1{,}468}\\approx6\\,407\\,\\mathrm{m}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Comparez la distance au plan de pose : une cassure vers 6,4 km sur le tracé des travaux désigne la zone à ouvrir."
+     ]
+    }
+   ],
+   "notions": [
+    "N18"
+   ]
+  },
+  {
+   "id": "fiber-4",
+   "mission": "fiber",
+   "mission_nom": "Liaison inter-bâtiments",
+   "theme": "Fibre optique, bilan et réflectométrie",
+   "titre": "Réparer et valider",
+   "lien": "/labo/#cours/fiber",
+   "sections": [
+    {
+     "titre": "La soudure par fusion",
+     "texte": [
+      "Le technicien dégage la fibre, la clive proprement, puis aligne et fond les deux extrémités à l’arc électrique. Une soudure correcte ajoute environ 0,1 dB."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le contrôle de recette",
+     "texte": [
+      "Après réparation, on refait le bilan et la trace OTDR : la nouvelle soudure doit apparaître comme une petite marche et la marge rester positive."
+     ],
+     "formules": [
+      "A=5{,}7+0{,}1=5{,}8\\,\\mathrm{dB}\\qquad \\mathrm{marge}=6{,}2\\,\\mathrm{dB}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : pertes calculées, puissance reçue, marge, position du défaut, réparation, nouvelle mesure."
+     ]
+    }
+   ],
+   "notions": [
+    "N18"
+   ]
+  },
+  {
+   "id": "cooling-1",
+   "mission": "cooling",
+   "mission_nom": "Baie ventilée",
+   "theme": "MLI, boucle fermée, AOP et alimentation",
+   "titre": "La commande MLI",
+   "lien": "/labo/#cours/cooling",
+   "sections": [
+    {
+     "titre": "Hacher plutôt que dissiper",
+     "texte": [
+      "Pour faire varier la vitesse d’un ventilateur, on pourrait placer une résistance en série, mais elle chaufferait. La modulation de largeur d’impulsion (MLI) applique la pleine tension pendant une fraction α de la période, puis rien."
+     ],
+     "formules": [
+      "U_{moy}=\\alpha\\,U\\qquad \\alpha=\\frac{t_{on}}{T}",
+      "U_{moy}=0{,}6\\times12=7{,}2\\,\\mathrm{V}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Pourquoi 25 kHz ?",
+     "texte": [
+      "À 25 kHz, la période vaut 40 µs. Le moteur, par son inertie, ne suit que la valeur moyenne, et la fréquence est au-dessus de ce que l’oreille entend."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Le transistor de commande est soit bloqué, soit saturé : il dissipe très peu, contrairement à un réglage linéaire."
+     ]
+    }
+   ],
+   "notions": [
+    "N21"
+   ]
+  },
+  {
+   "id": "cooling-2",
+   "mission": "cooling",
+   "mission_nom": "Baie ventilée",
+   "theme": "MLI, boucle fermée, AOP et alimentation",
+   "titre": "La boucle fermée de température",
+   "lien": "/labo/#cours/cooling",
+   "sections": [
+    {
+     "titre": "Mesurer, comparer, corriger",
+     "texte": [
+      "En boucle ouverte, les ventilateurs tourneraient à vitesse fixe quelle que soit la chaleur. En boucle fermée, la carte mesure la température, la compare à la consigne Tc et ajuste α."
+     ],
+     "formules": [
+      "\\alpha=K_p\\,(T-T_c)\\qquad \\alpha_{min}\\leq\\alpha\\leq1"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "L’erreur statique",
+     "texte": [
+      "Avec une correction proportionnelle, il faut un écart T − Tc pour produire une commande. La température se stabilise donc au-dessus de la consigne. Plus Kp est grand, plus l’écart diminue, sans disparaître."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Kp (/°C)",
+       "Température stabilisée (600 W, 25 °C)",
+       "Rapport cyclique"
+      ],
+      [
+       "0",
+       "43,7 °C",
+       "20 %"
+      ],
+      [
+       "0,05",
+       "40,9 °C",
+       "30 %"
+      ],
+      [
+       "0,1",
+       "38,9 °C",
+       "39 %"
+      ],
+      [
+       "0,3",
+       "36,7 °C",
+       "52 %"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Baie de 600 W",
+     "texte": [
+      "L’exploitant exige moins de 40 °C dans la baie, avec une consigne de 35 °C. Avec Kp = 0,05 /°C, la température se stabilise à 40,9 °C : l’écart de 5,9 °C donne α = 0,05 × 5,9 ≈ 0,30. C’est hors tolérance. Avec Kp = 0,1 /°C, on obtient 38,9 °C et α = 0,1 × 3,9 = 0,39 : la baie est conforme."
+     ],
+     "formules": [
+      "\\alpha=0{,}1\\times(38{,}9-35)=0{,}39"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Un gain trop fort rendrait une vraie boucle instable. Une correction intégrale (PI) supprimerait l’erreur statique."
+     ]
+    }
+   ],
+   "notions": [
+    "N22"
+   ]
+  },
+  {
+   "id": "cooling-3",
+   "mission": "cooling",
+   "mission_nom": "Baie ventilée",
+   "theme": "MLI, boucle fermée, AOP et alimentation",
+   "titre": "Conditionner la sonde avec un AOP",
+   "lien": "/labo/#cours/cooling",
+   "sections": [
+    {
+     "titre": "L’amplificateur non inverseur",
+     "texte": [
+      "La sonde délivre 10 mV/°C, soit 0,38 V à 38 °C : c’est peu face aux 5 V du CAN. Un AOP monté en amplificateur non inverseur multiplie cette tension sans charger la sonde."
+     ],
+     "formules": [
+      "G=1+\\frac{R_2}{R_1}\\qquad V_s=G\\,V_e",
+      "G=1+\\frac{47}{10}=5{,}7\\qquad V_s=5{,}7\\times0{,}38\\approx2{,}17\\,\\mathrm{V}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Ne pas saturer",
+     "texte": [
+      "La sortie de l’AOP ne peut pas dépasser son alimentation. Avec G = 15, 38 °C donneraient 5,7 V : la sortie sature à 5 V et le CAN ne voit plus les variations."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Choisissez G pour que la température maximale à mesurer reste sous la pleine échelle du CAN."
+     ]
+    }
+   ],
+   "notions": [
+    "N12",
+    "N20"
+   ]
+  },
+  {
+   "id": "cooling-4",
+   "mission": "cooling",
+   "mission_nom": "Baie ventilée",
+   "theme": "MLI, boucle fermée, AOP et alimentation",
+   "titre": "Alimenter la carte",
+   "lien": "/labo/#cours/cooling",
+   "sections": [
+    {
+     "titre": "Le régulateur linéaire",
+     "texte": [
+      "La carte a besoin de 5 V, la baie fournit 12 V. Un régulateur linéaire abaisse la tension en dissipant la différence."
+     ],
+     "formules": [
+      "P_d=(U_e-U_s)\\,I\\qquad \\eta=\\frac{U_s}{U_e}",
+      "P_d=(12-5)\\times0{,}5=3{,}5\\,\\mathrm{W}\\qquad \\eta=\\frac{5}{12}\\approx42\\,\\%"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Choisir la solution",
+     "texte": [
+      "Sans radiateur, un boîtier TO-220 dissipe environ 2 W. Au-delà, il faut un radiateur ou un convertisseur à découpage (buck), dont le rendement dépasse souvent 85 %."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : courant consommé, puissance dissipée, comparaison à la limite, solution retenue."
+     ]
+    }
+   ],
+   "notions": [
+    "N14",
+    "N21"
+   ]
+  },
+  {
+   "id": "modulation-1",
+   "mission": "modulation",
+   "mission_nom": "Télérelève radio",
+   "theme": "Modulations numériques, débit, bruit et Shannon",
+   "titre": "Moduler une porteuse",
+   "lien": "/labo/#cours/modulation",
+   "sections": [
+    {
+     "titre": "Pourquoi moduler ?",
+     "texte": [
+      "Un signal binaire ne se propage pas tel quel dans l’air. On le confie à une porteuse sinusoïdale de fréquence élevée (ici 450 MHz) dont on fait varier une caractéristique au rythme des bits."
+     ],
+     "formules": [
+      "s(t)=A\\cos(2\\pi f_0 t+\\varphi)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "ASK, FSK et PSK",
+     "texte": [
+      "En ASK, l’amplitude A change : en tout ou rien, la porteuse est présente pour un 1 et absente pour un 0. En FSK, la fréquence passe de f0 − Δf à f0 + Δf : c’est le cas des compteurs d’eau. En PSK, la phase φ change : en BPSK, 0° pour un 1 et 180° pour un 0."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Modulation",
+       "Grandeur modifiée",
+       "Exemple d’usage"
+      ],
+      [
+       "ASK",
+       "Amplitude",
+       "Télécommandes, RFID"
+      ],
+      [
+       "FSK",
+       "Fréquence",
+       "Compteurs radio, bus KNX RF"
+      ],
+      [
+       "PSK",
+       "Phase",
+       "Wi-Fi à bas débit, satellites"
+      ],
+      [
+       "QAM",
+       "Amplitude et phase",
+       "Wi-Fi 6, 4G, 5G, câble"
+      ]
+     ],
+     "reflexion": [
+      "Une modulation de fréquence ou de phase garde une amplitude constante : elle résiste mieux aux variations de niveau que l’ASK."
+     ]
+    }
+   ],
+   "notions": [
+    "N16"
+   ]
+  },
+  {
+   "id": "modulation-2",
+   "mission": "modulation",
+   "mission_nom": "Télérelève radio",
+   "theme": "Modulations numériques, débit, bruit et Shannon",
+   "titre": "Constellations, rapidité et débit",
+   "lien": "/labo/#cours/modulation",
+   "sections": [
+    {
+     "titre": "Le plan I/Q",
+     "texte": [
+      "On écrit la porteuse modulée s(t) = I·cos(2πf0t) − Q·sin(2πf0t). Chaque symbole est un point (I, Q) : sa distance à l’origine est l’amplitude, son angle est la phase. L’ensemble des points forme la constellation."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Bits par symbole",
+     "texte": [
+      "Une modulation à M états transporte n bits par symbole. La rapidité de modulation R, en bauds, compte les symboles par seconde ; le débit binaire D compte les bits."
+     ],
+     "formules": [
+      "n=\\log_2 M\\qquad D=n\\,R",
+      "M=16\\Rightarrow n=4\\qquad D=4\\times20=80\\,\\mathrm{kbit/s}"
+     ],
+     "tableaux": [
+      [
+       "Modulation",
+       "États M",
+       "Bits n",
+       "S/B exigé indicatif"
+      ],
+      [
+       "BPSK",
+       "2",
+       "1",
+       "7 dB"
+      ],
+      [
+       "QPSK",
+       "4",
+       "2",
+       "10 dB"
+      ],
+      [
+       "16-QAM",
+       "16",
+       "4",
+       "17 dB"
+      ],
+      [
+       "64-QAM",
+       "64",
+       "6",
+       "24 dB"
+      ],
+      [
+       "256-QAM",
+       "256",
+       "8",
+       "30 dB"
+      ],
+      [
+       "1024-QAM",
+       "1 024",
+       "10",
+       "36 dB"
+      ]
+     ],
+     "reflexion": [
+      "Doubler le nombre d’états n’ajoute qu’un bit par symbole, mais rapproche les points : il faut environ 6 dB de S/B en plus pour deux bits de plus."
+     ]
+    }
+   ],
+   "notions": [
+    "N16"
+   ]
+  },
+  {
+   "id": "modulation-3",
+   "mission": "modulation",
+   "mission_nom": "Télérelève radio",
+   "theme": "Modulations numériques, débit, bruit et Shannon",
+   "titre": "Bande passante, bruit et Shannon",
+   "lien": "/labo/#cours/modulation",
+   "sections": [
+    {
+     "titre": "La bande occupée",
+     "texte": [
+      "Un modem filtre ses symboles pour limiter son spectre. Avec un filtre de retombée β, la bande occupée vaut environ (1 + β)·R : dans un canal de 25 kHz et avec β = 0,25, la rapidité ne peut pas dépasser 20 kBd."
+     ],
+     "formules": [
+      "B\\approx(1+\\beta)\\,R"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le rapport signal sur bruit",
+     "texte": [
+      "Le S/B compare la puissance du signal à celle du bruit. On l’exprime en décibels. Un S/B de 20 dB signifie un signal 100 fois plus puissant que le bruit."
+     ],
+     "formules": [
+      "\\left(\\frac{S}{B}\\right)_{dB}=10\\log\\frac{S}{B}\\qquad C=B\\log_2\\left(1+\\frac{S}{B}\\right)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Modem de télérelève",
+     "texte": [
+      "Il faut 48 kbit/s dans 25 kHz avec un S/B mesuré de 22 dB. Rmax = 20 kBd. En QPSK, D = 40 kbit/s : insuffisant. En 16-QAM, D = 80 kbit/s et 17 dB suffisent : marge de 5 dB. La 64-QAM exigerait 24 dB. La limite de Shannon vaut 25 × log2(1 + 158) ≈ 183 kbit/s."
+     ],
+     "formules": [
+      "C=25\\times\\log_2(1+158)\\approx183\\,\\mathrm{kbit/s}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Shannon donne une limite qu’aucune modulation ne dépasse. Les systèmes réels s’en approchent avec des codes correcteurs."
+     ]
+    }
+   ],
+   "notions": [
+    "N13",
+    "N16"
+   ]
+  },
+  {
+   "id": "modulation-4",
+   "mission": "modulation",
+   "mission_nom": "Télérelève radio",
+   "theme": "Modulations numériques, débit, bruit et Shannon",
+   "titre": "OFDM et Wi-Fi 6",
+   "lien": "/labo/#cours/modulation",
+   "sections": [
+    {
+     "titre": "Partager le canal en sous-porteuses",
+     "texte": [
+      "L’OFDM répartit les données sur des centaines de sous-porteuses orthogonales, chacune modulée en QAM. Chaque sous-porteuse est lente : les échos d’un entrepôt perturbent moins les symboles, et un intervalle de garde absorbe les retards."
+     ],
+     "formules": [
+      "D=\\frac{N_{sp}\\,n\\,R_c}{T_s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Débit d’un point d’accès Wi-Fi 6",
+     "texte": [
+      "Sur 20 MHz, le Wi-Fi 6 utilise 234 sous-porteuses de données. Un symbole dure 12,8 µs plus 0,8 µs de garde, soit 13,6 µs. Le code correcteur de rendement Rc = 5/6 ajoute 1 bit de contrôle pour 5 bits utiles."
+     ],
+     "formules": [
+      "D=\\frac{234\\times10\\times5/6}{13{,}6\\,\\mathrm{\\mu s}}\\approx143{,}4\\,\\mathrm{Mbit/s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Multiplexage",
+     "texte": [
+      "Le multiplexage fréquentiel (FDM) partage une bande entre plusieurs canaux ; le multiplexage temporel (TDM) partage le temps entre plusieurs utilisateurs. L’OFDM est un FDM aux sous-porteuses serrées sans interférence entre elles."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : modulation retenue, n, R, D, bande occupée, S/B exigé et mesuré, comparaison à Shannon."
+     ]
+    }
+   ],
+   "notions": [
+    "N16"
+   ]
+  },
+  {
+   "id": "antenna-1",
+   "mission": "antenna",
+   "mission_nom": "Passerelle urbaine",
+   "theme": "Antennes directives, propagation urbaine et adaptation 50 Ω",
+   "titre": "Gain et angle d’ouverture d’une antenne",
+   "lien": "/labo/#cours/antenna",
+   "sections": [
+    {
+     "titre": "Concentrer la puissance",
+     "texte": [
+      "Une antenne isotrope rayonnerait également dans toutes les directions. Une antenne réelle concentre la puissance : son gain, en dBi, compare sa puissance rayonnée dans l’axe à celle de l’antenne isotrope."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "L’angle d’ouverture à −3 dB",
+     "texte": [
+      "Sur le diagramme de rayonnement, l’angle d’ouverture est l’angle entre les deux directions où la puissance est divisée par deux, soit −3 dB par rapport au maximum. On le donne dans le plan horizontal (θH) et dans le plan vertical (θV)."
+     ],
+     "formules": [
+      "G\\approx10\\log\\left(\\eta\\,\\frac{41\\,253}{\\theta_H\\,\\theta_V}\\right)\\qquad A(\\varphi)\\approx12\\left(\\frac{\\varphi}{\\theta_H}\\right)^2",
+      "G\\approx10\\log\\left(0{,}7\\times\\frac{41\\,253}{90\\times14}\\right)\\approx13{,}6\\,\\mathrm{dBi}"
+     ],
+     "tableaux": [
+      [
+       "Antenne",
+       "θH × θV",
+       "Gain"
+      ],
+      [
+       "Dipôle λ/2",
+       "360° × 78°",
+       "2,15 dBi"
+      ],
+      [
+       "Colinéaire",
+       "360° × 20°",
+       "6 dBi"
+      ],
+      [
+       "Sectorielle",
+       "90° × 14°",
+       "13,6 dBi"
+      ],
+      [
+       "Panneau",
+       "60° × 12°",
+       "16 dBi"
+      ]
+     ],
+     "reflexion": [
+      "Une antenne directive doit viser la zone à couvrir : à 30° de l’axe d’une sectorielle de 90°, on perd déjà 1,3 dB."
+     ]
+    }
+   ],
+   "notions": [
+    "N17"
+   ]
+  },
+  {
+   "id": "antenna-2",
+   "mission": "antenna",
+   "mission_nom": "Passerelle urbaine",
+   "theme": "Antennes directives, propagation urbaine et adaptation 50 Ω",
+   "titre": "Propagation en milieu urbain",
+   "lien": "/labo/#cours/antenna",
+   "sections": [
+    {
+     "titre": "Au-delà de l’espace libre",
+     "texte": [
+      "En espace libre, l’affaiblissement augmente de 20 dB quand la distance est multipliée par 10. En ville, les bâtiments, les réflexions et la végétation accentuent cette pente : c’est le modèle log-distance, avec un exposant n."
+     ],
+     "formules": [
+      "L(d)=L(d_0)+10\\,n\\log\\frac{d}{d_0}\\qquad L(1\\,\\mathrm{m})=20\\log\\frac{4\\pi}{\\lambda}",
+      "L(1\\,\\mathrm{m})=20\\log\\frac{4\\pi}{0{,}346}\\approx31{,}2\\,\\mathrm{dB}\\ \\text{à}\\ 868\\,\\mathrm{MHz}"
+     ],
+     "tableaux": [
+      [
+       "Environnement",
+       "Exposant n",
+       "Pente par décade"
+      ],
+      [
+       "Espace libre",
+       "2",
+       "20 dB"
+      ],
+      [
+       "Périurbain",
+       "2,7",
+       "27 dB"
+      ],
+      [
+       "Urbain",
+       "3,5",
+       "35 dB"
+      ],
+      [
+       "Urbain dense",
+       "4",
+       "40 dB"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire un modèle de sujet",
+     "texte": [
+      "Un sujet peut écrire l’affaiblissement sous la forme A = 40 log d + k, avec d en km : c’est le même modèle avec n = 4, la constante k regroupant L(d0) et le changement d’unité."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Doubler la distance coûte 6 dB en espace libre, mais 10,5 dB en ville avec n = 3,5."
+     ]
+    }
+   ],
+   "notions": [
+    "N13",
+    "N17"
+   ]
+  },
+  {
+   "id": "antenna-3",
+   "mission": "antenna",
+   "mission_nom": "Passerelle urbaine",
+   "theme": "Antennes directives, propagation urbaine et adaptation 50 Ω",
+   "titre": "Adaptation d’impédance et ROS",
+   "lien": "/labo/#cours/antenna",
+   "sections": [
+    {
+     "titre": "L’onde réfléchie",
+     "texte": [
+      "Le câble et la passerelle ont une impédance de 50 Ω. Si l’antenne présente une autre impédance, une partie de l’onde repart vers l’émetteur. Le coefficient de réflexion Γ mesure cette part."
+     ],
+     "formules": [
+      "\\Gamma=\\left|\\frac{Z_a-Z_0}{Z_a+Z_0}\\right|\\qquad ROS=\\frac{1+\\Gamma}{1-\\Gamma}",
+      "\\Gamma=\\frac{75-50}{75+50}=0{,}2\\qquad ROS=\\frac{1{,}2}{0{,}8}=1{,}5"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Pertes de désadaptation et du câble",
+     "texte": [
+      "La fraction Γ² de la puissance est réfléchie : les pertes de désadaptation valent −10 log(1 − Γ²). Le câble ajoute son affaiblissement linéique multiplié par la longueur : à 868 MHz, 15 m de RG58 perdent 7,5 dB, contre 1,9 dB en LMR-400."
+     ],
+     "formules": [
+      "P_{des}=-10\\log\\left(1-\\Gamma^2\\right)"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Un ROS de 1,5 ne réfléchit que 4 % de la puissance (0,18 dB) : le câble pèse souvent bien plus lourd que la désadaptation."
+     ]
+    }
+   ],
+   "notions": [
+    "N15",
+    "N17"
+   ]
+  },
+  {
+   "id": "antenna-4",
+   "mission": "antenna",
+   "mission_nom": "Passerelle urbaine",
+   "theme": "Antennes directives, propagation urbaine et adaptation 50 Ω",
+   "titre": "Le bilan de liaison complet",
+   "lien": "/labo/#cours/antenna",
+   "sections": [
+    {
+     "titre": "Additionner gains et pertes en dB",
+     "texte": [
+      "La puissance reçue part de la puissance émise, ajoute les gains des antennes et retranche toutes les pertes : propagation, atténuation hors axe, désadaptation et câble. La marge compare le résultat à la sensibilité."
+     ],
+     "formules": [
+      "P_R=P_E+G_E+G_R-A(\\varphi)-P_{des}-P_{c\\hat{a}ble}-L(d)\\qquad M=P_R-S"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Passerelle de l’hôtel de ville",
+     "texte": [
+      "Avec une sectorielle 90° × 14° (13,6 dBi) visant le quartier à 30° près (−1,3 dB), une antenne de 50 Ω et 15 m de LMR-400 (1,9 dB), à 1,5 km en ville (142,4 dB) : PR = 14 + 13,6 − 1,3 − 1,9 − 142,4 ≈ −118 dBm. En SF9 (−129 dBm), la marge vaut 11 dB : c’est conforme."
+     ],
+     "formules": [
+      "M=-118-(-129)=11\\,\\mathrm{dB}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : gain de l’antenne, atténuation hors axe, ROS, pertes du câble, affaiblissement, puissance reçue, marge et décision."
+     ]
+    }
+   ],
+   "notions": [
+    "N13"
+   ]
+  },
+  {
+   "id": "conveyor-1",
+   "mission": "conveyor",
+   "mission_nom": "Convoyeur de tri",
+   "theme": "Moteur à courant continu, hacheur, pont en H, moteur pas à pas et servomoteur",
+   "titre": "Le moteur à courant continu",
+   "lien": "/labo/#cours/conveyor",
+   "sections": [
+    {
+     "titre": "Deux relations à retenir",
+     "texte": [
+      "Le couple du moteur est proportionnel au courant, et la force électromotrice à la vitesse, avec la même constante k. La tension d’alimentation se partage entre E et la chute de tension dans la résistance de l’induit."
+     ],
+     "formules": [
+      "C=k\\,I\\qquad E=k\\,\\Omega\\qquad U=E+R\\,I",
+      "I=\\frac{0{,}246}{0{,}12}\\approx2{,}05\\,\\mathrm{A}\\qquad E=0{,}12\\times320=38{,}4\\,\\mathrm{V}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Bilan de puissance",
+     "texte": [
+      "Le moteur reçoit Pa = U·I, perd R·I² par effet Joule et fournit Pu = C·Ω. Son rendement vaut η = Pu/Pa : il est meilleur à vitesse élevée, quand E pèse plus que R·I."
+     ],
+     "formules": [
+      "P_a=U\\,I\\qquad P_u=C\\,\\Omega\\qquad \\eta=\\frac{P_u}{P_a}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Le courant dépend de la charge, la vitesse dépend de la tension : on règle la vitesse en réglant U."
+     ]
+    }
+   ],
+   "notions": [
+    "N21"
+   ]
+  },
+  {
+   "id": "conveyor-2",
+   "mission": "conveyor",
+   "mission_nom": "Convoyeur de tri",
+   "theme": "Moteur à courant continu, hacheur, pont en H, moteur pas à pas et servomoteur",
+   "titre": "Du moteur au tapis",
+   "lien": "/labo/#cours/conveyor",
+   "sections": [
+    {
+     "titre": "Réducteur et tambour",
+     "texte": [
+      "Le réducteur de rapport N divise la vitesse et multiplie le couple (avec un rendement ηr). Le tambour de rayon r transforme la rotation en translation."
+     ],
+     "formules": [
+      "v=\\frac{\\Omega\\,r}{N}\\qquad C_m=\\frac{F\\,r}{N\\,\\eta_r}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Tapis de 0,8 m/s",
+     "texte": [
+      "La force vaut F = 0,04 × 200 × 9,81 + 10 ≈ 88,5 N, d’où Cm = 88,5 × 0,05/(20 × 0,9) ≈ 0,246 N·m et I ≈ 2,05 A. Pour 0,8 m/s, Ω = 20 × 0,8/0,05 = 320 rad/s, E = 38,4 V et U = 38,4 + 0,8 × 2,05 ≈ 40,0 V. Sous 48 V, α = 40/48 ≈ 0,83."
+     ],
+     "formules": [
+      "\\alpha=\\frac{40{,}0}{48}\\approx0{,}83"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Si la tension nécessaire dépasse celle du bus, la vitesse demandée est inaccessible : il faut changer le réducteur ou le moteur."
+     ]
+    }
+   ],
+   "notions": [
+    "N21"
+   ]
+  },
+  {
+   "id": "conveyor-3",
+   "mission": "conveyor",
+   "mission_nom": "Convoyeur de tri",
+   "theme": "Moteur à courant continu, hacheur, pont en H, moteur pas à pas et servomoteur",
+   "titre": "Hacheur et pont en H",
+   "lien": "/labo/#cours/conveyor",
+   "sections": [
+    {
+     "titre": "Le hacheur série",
+     "texte": [
+      "Le transistor est saturé pendant αT et bloqué pendant (1 − α)T. Le moteur reçoit la tension moyenne α·U. Son inductance lisse le courant, qui oscille autour de sa valeur moyenne."
+     ],
+     "formules": [
+      "U_{moy}=\\alpha\\,U\\qquad \\Delta I=\\frac{\\alpha(1-\\alpha)\\,U}{L\\,f}",
+      "\\Delta I=\\frac{0{,}83\\times0{,}17\\times48}{2\\times10^{-3}\\times20\\,000}\\approx0{,}17\\,\\mathrm{A}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le pont en H",
+     "texte": [
+      "Quatre transistors forment un H autour du moteur. En commandant T1 et T4, le courant traverse le moteur dans un sens ; avec T2 et T3, dans l’autre sens. On ne commande jamais T1 et T2 ensemble : ce serait un court-circuit du bus."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Transistors commandés",
+       "Sens du courant",
+       "Mouvement"
+      ],
+      [
+       "T1 et T4",
+       "Gauche → droite",
+       "Avant"
+      ],
+      [
+       "T2 et T3",
+       "Droite → gauche",
+       "Arrière"
+      ],
+      [
+       "T2 et T4",
+       "Moteur court-circuité",
+       "Freinage"
+      ]
+     ],
+     "reflexion": [
+      "L’ondulation est maximale pour α = 0,5. Augmenter f ou L la réduit."
+     ]
+    }
+   ],
+   "notions": [
+    "N21"
+   ]
+  },
+  {
+   "id": "conveyor-4",
+   "mission": "conveyor",
+   "mission_nom": "Convoyeur de tri",
+   "theme": "Moteur à courant continu, hacheur, pont en H, moteur pas à pas et servomoteur",
+   "titre": "Moteur pas à pas et servomoteur",
+   "lien": "/labo/#cours/conveyor",
+   "sections": [
+    {
+     "titre": "Le moteur pas à pas",
+     "texte": [
+      "À chaque impulsion, le rotor avance d’un pas : 360°/200 = 1,8° pour un moteur de 200 pas. En micropas, le driver divise ce pas par µ. La position est connue en comptant les impulsions, sans capteur."
+     ],
+     "formules": [
+      "\\theta_{pas}=\\frac{360^\\circ}{200\\,\\mu}\\qquad n=\\frac{60\\,f}{200\\,\\mu}\\qquad t=\\frac{N_{pas}}{f}",
+      "t=\\frac{50}{200}=0{,}25\\,\\mathrm{s}\\ \\text{pour}\\ 90^\\circ\\ \\text{en pas entier à}\\ 200\\,\\mathrm{Hz}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le servomoteur",
+     "texte": [
+      "Un servomoteur contient un moteur, un réducteur et un capteur de position. Il se place à l’angle commandé par la largeur d’une impulsion répétée toutes les 20 ms : 1 ms pour 0°, 2 ms pour 180°."
+     ],
+     "formules": [
+      "\\theta=180^\\circ\\times\\frac{t_i-1\\,\\mathrm{ms}}{1\\,\\mathrm{ms}}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : couple, courant, α, ondulation, sens du pont, réglage du pas à pas et du servomoteur."
+     ]
+    }
+   ],
+   "notions": [
+    "N21"
+   ]
+  },
+  {
+   "id": "pid-1",
+   "mission": "pid",
+   "mission_nom": "Four de refusion",
+   "theme": "Régulation PID, réponse indicielle, Bode et marges de stabilité",
+   "titre": "Les actions P, I et D",
+   "lien": "/labo/#cours/pid",
+   "sections": [
+    {
+     "titre": "Le correcteur PID",
+     "texte": [
+      "Le régulateur calcule la puissance de chauffe à partir de l’écart ε = consigne − mesure. L’action proportionnelle réagit à l’écart présent, l’action intégrale à l’écart cumulé, l’action dérivée à la vitesse d’évolution."
+     ],
+     "formules": [
+      "u(t)=K_p\\left(\\varepsilon(t)+\\frac{1}{T_i}\\int\\varepsilon\\,dt+T_d\\frac{d\\varepsilon}{dt}\\right)\\qquad C(p)=K_p\\left(1+\\frac{1}{T_i\\,p}+T_d\\,p\\right)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "L’erreur statique en P seul",
+     "texte": [
+      "Avec une action proportionnelle seule, la boucle ne peut chauffer que s’il reste un écart. Pour un procédé de gain statique K, l’erreur finale après un échelon E vaut :"
+     ],
+     "formules": [
+      "\\varepsilon_\\infty=\\frac{E}{1+K\\,K_p}",
+      "\\varepsilon_\\infty=\\frac{30}{1+2\\times2}=6\\,^\\circ\\mathrm{C}"
+     ],
+     "tableaux": [
+      [
+       "Action",
+       "Effet principal",
+       "Défaut"
+      ],
+      [
+       "P",
+       "Réponse plus rapide quand Kp augmente",
+       "Erreur statique, dépassement"
+      ],
+      [
+       "I",
+       "Annule l’erreur statique",
+       "Ralentit, déstabilise"
+      ],
+      [
+       "D",
+       "Amortit, anticipe",
+       "Amplifie le bruit de mesure"
+      ]
+     ],
+     "reflexion": [
+      "Dans un régulateur industriel, la dérivée est filtrée et appliquée à la mesure, pour éviter un à-coup de puissance au changement de consigne."
+     ]
+    }
+   ],
+   "notions": [
+    "N22"
+   ]
+  },
+  {
+   "id": "pid-2",
+   "mission": "pid",
+   "mission_nom": "Four de refusion",
+   "theme": "Régulation PID, réponse indicielle, Bode et marges de stabilité",
+   "titre": "Lire une réponse indicielle",
+   "lien": "/labo/#cours/pid",
+   "sections": [
+    {
+     "titre": "Les trois critères",
+     "texte": [
+      "On change brusquement la consigne de 150 à 180 °C et on observe la température. Le dépassement compare le pic à la variation demandée. Le temps de réponse à 5 % est l’instant à partir duquel la mesure reste dans ± 5 % de la valeur finale."
+     ],
+     "formules": [
+      "D\\,\\%=\\frac{y_{max}-y_\\infty}{y_\\infty-y_0}\\qquad t_{5\\%}:\\ |y-y_\\infty|\\leq0{,}05\\,|y_\\infty-y_0|",
+      "D\\,\\%=\\frac{189-180}{180-150}=30\\,\\%"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le compromis rapidité-stabilité",
+     "texte": [
+      "Un correcteur énergique monte vite mais dépasse et oscille ; un correcteur mou ne dépasse pas mais met longtemps à atteindre la consigne. Le cahier des charges fixe les limites : ici 5 % de dépassement, 120 s et 0,5 °C d’erreur."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Mesurez toujours sur la même variation de consigne et dans les mêmes conditions : un réglage se compare à un autre, pas dans l’absolu."
+     ]
+    }
+   ],
+   "notions": [
+    "N22"
+   ]
+  },
+  {
+   "id": "pid-3",
+   "mission": "pid",
+   "mission_nom": "Four de refusion",
+   "theme": "Régulation PID, réponse indicielle, Bode et marges de stabilité",
+   "titre": "Fonction de transfert et diagramme de Bode",
+   "lien": "/labo/#cours/pid",
+   "sections": [
+    {
+     "titre": "La boucle ouverte",
+     "texte": [
+      "Le procédé (résistances, air, cartes) se comporte comme trois retards du premier ordre en série. La fonction de transfert en boucle ouverte multiplie le correcteur et le procédé."
+     ],
+     "formules": [
+      "G(p)=\\frac{K}{(1+\\tau p)^3}\\qquad L(p)=C(p)\\,G(p)\\qquad H(p)=\\frac{L(p)}{1+L(p)}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Les marges de stabilité",
+     "texte": [
+      "La boucle fermée devient instable si |L| vaut 1 quand la phase atteint −180°. On mesure la distance à ce point critique sur le Bode de L : la marge de phase à la pulsation ωc où le gain vaut 0 dB, la marge de gain à la pulsation où la phase vaut −180°."
+     ],
+     "formules": [
+      "M_\\varphi=180^\\circ+\\arg L(j\\omega_c)\\qquad M_G=-20\\log|L(j\\omega_{-180^\\circ})|",
+      "M_\\varphi=180^\\circ-130^\\circ=50^\\circ"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Valeurs usuelles : marge de phase d’au moins 45° et marge de gain d’au moins 6 dB. Une marge de phase faible annonce un fort dépassement."
+     ]
+    }
+   ],
+   "notions": [
+    "N09",
+    "N22"
+   ]
+  },
+  {
+   "id": "pid-4",
+   "mission": "pid",
+   "mission_nom": "Four de refusion",
+   "theme": "Régulation PID, réponse indicielle, Bode et marges de stabilité",
+   "titre": "Régler le correcteur",
+   "lien": "/labo/#cours/pid",
+   "sections": [
+    {
+     "titre": "La méthode de Ziegler-Nichols",
+     "texte": [
+      "En P seul, on augmente Kp jusqu’au pompage : c’est le gain critique Ku, avec une période d’oscillation Tu. Pour ce procédé, Ku = 8/K = 4 %/°C et Tu = 2π·τ/√3 ≈ 54,4 s."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Correcteur",
+       "Kp",
+       "Ti",
+       "Td"
+      ],
+      [
+       "P",
+       "0,5 Ku",
+       "—",
+       "—"
+      ],
+      [
+       "PI",
+       "0,45 Ku",
+       "Tu/1,2",
+       "—"
+      ],
+      [
+       "PID",
+       "0,6 Ku",
+       "Tu/2",
+       "Tu/8"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Zone de préchauffage",
+     "texte": [
+      "Ziegler-Nichols donne Kp = 2,4, Ti = 27 s, Td = 6,8 s : la zone répond en 86 s, mais dépasse de 23 % avec une marge de phase de 29°, ce qui est trop pour les composants. En réduisant Kp à 1 et en allongeant Ti à 60 s avec Td = 8 s, on obtient 1 % de dépassement, 47 s de temps de réponse et 71° de marge de phase."
+     ],
+     "formules": [
+      "M_\\varphi\\approx71^\\circ\\geq45^\\circ\\qquad D\\approx1\\,\\%\\leq5\\,\\%"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : réglage retenu, dépassement, temps de réponse, erreur statique, marges de gain et de phase, conclusion."
+     ]
+    }
+   ],
+   "notions": [
+    "N22"
+   ]
+  },
+  {
+   "id": "spectrum-1",
+   "mission": "spectrum",
+   "mission_nom": "Pompe sous surveillance",
+   "theme": "Échantillonnage, repliement, FFT, filtres anti-repliement et RIF",
+   "titre": "Échantillonnage et repliement",
+   "lien": "/labo/#cours/spectrum",
+   "sections": [
+    {
+     "titre": "Le théorème de Shannon",
+     "texte": [
+      "Pour représenter fidèlement un signal, il faut l’échantillonner à une fréquence fe supérieure au double de sa plus haute fréquence. La moitié de fe s’appelle la fréquence de Nyquist."
+     ],
+     "formules": [
+      "f_e>2\\,f_{max}\\qquad f_N=\\frac{f_e}{2}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le repliement de spectre",
+     "texte": [
+      "Une composante de fréquence f supérieure à fe/2 ne disparaît pas : ses échantillons sont identiques à ceux d’une sinusoïde de fréquence plus basse. Elle apparaît dans le spectre à une fausse fréquence."
+     ],
+     "formules": [
+      "f_a=\\left|f-k\\,f_e\\right|\\quad\\text{avec }k\\text{ l’entier le plus proche de }f/f_e",
+      "f_a=\\left|641-1\\,000\\right|=359\\,\\mathrm{Hz}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Après l’échantillonnage, rien ne permet de distinguer une raie repliée d’une vraie raie : on la supprime avant le CAN, par un filtre analogique."
+     ]
+    }
+   ],
+   "notions": [
+    "N11"
+   ]
+  },
+  {
+   "id": "spectrum-2",
+   "mission": "spectrum",
+   "mission_nom": "Pompe sous surveillance",
+   "theme": "Échantillonnage, repliement, FFT, filtres anti-repliement et RIF",
+   "titre": "La FFT et la résolution",
+   "lien": "/labo/#cours/spectrum",
+   "sections": [
+    {
+     "titre": "Du signal au spectre",
+     "texte": [
+      "La FFT (transformée de Fourier rapide) transforme N échantillons en N/2 raies, de 0 à fe/2. Elle exige N puissance de 2 (512, 1 024, 2 048…). L’écart entre deux raies, la résolution, dépend de la durée d’acquisition."
+     ],
+     "formules": [
+      "\\Delta f=\\frac{f_e}{N}=\\frac{1}{T_{acq}}\\qquad T_{acq}=\\frac{N}{f_e}",
+      "\\Delta f=\\frac{2\\,000}{2\\,048}\\approx0{,}98\\,\\mathrm{Hz}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "La fenêtre de pondération",
+     "texte": [
+      "Un signal coupé brutalement au bout de N points étale ses raies : c’est la fuite spectrale. La fenêtre de Hann atténue progressivement le début et la fin de l’acquisition et concentre chaque raie."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "fe",
+       "N",
+       "Δf",
+       "Durée"
+      ],
+      [
+       "1 kHz",
+       "512",
+       "1,95 Hz",
+       "0,51 s"
+      ],
+      [
+       "1 kHz",
+       "1 024",
+       "0,98 Hz",
+       "1,02 s"
+      ],
+      [
+       "2 kHz",
+       "2 048",
+       "0,98 Hz",
+       "1,02 s"
+      ],
+      [
+       "4 kHz",
+       "4 096",
+       "0,98 Hz",
+       "1,02 s"
+      ]
+     ],
+     "reflexion": [
+      "Augmenter fe élargit le spectre ; augmenter N à fe fixée affine la résolution."
+     ]
+    }
+   ],
+   "notions": [
+    "N07"
+   ]
+  },
+  {
+   "id": "spectrum-3",
+   "mission": "spectrum",
+   "mission_nom": "Pompe sous surveillance",
+   "theme": "Échantillonnage, repliement, FFT, filtres anti-repliement et RIF",
+   "titre": "Filtres anti-repliement et RIF",
+   "lien": "/labo/#cours/spectrum",
+   "sections": [
+    {
+     "titre": "Le Butterworth du 2e ordre",
+     "texte": [
+      "Un filtre passe-bas actif de Sallen-Key, avec deux résistances R et deux condensateurs, coupe à fc avec une pente de −40 dB par décade. Avec Q = 0,707, la réponse est la plus plate possible : c’est un Butterworth."
+     ],
+     "formules": [
+      "\\left|H(f)\\right|=\\frac{1}{\\sqrt{\\left(1-x^2\\right)^2+\\left(x/Q\\right)^2}}\\quad x=\\frac{f}{f_c}\\qquad f_c=\\frac{1}{2\\pi R\\sqrt{C_1C_2}}\\quad Q=\\frac{1}{2}\\sqrt{\\frac{C_1}{C_2}}",
+      "x=2:\\ \\left|H\\right|=\\frac{1}{\\sqrt{9+8}}\\approx0{,}243\\Rightarrow-12{,}3\\,\\mathrm{dB}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le filtre RIF à moyenne glissante",
+     "texte": [
+      "Un filtre numérique à réponse impulsionnelle finie calcule chaque sortie à partir des M dernières entrées. La moyenne glissante lisse le signal ; son gain s’annule aux multiples de fe/M."
+     ],
+     "formules": [
+      "y[n]=\\frac{1}{M}\\sum_{k=0}^{M-1}x[n-k]"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Un RIF agit après l’échantillonnage : il ne corrige jamais un repliement."
+     ]
+    }
+   ],
+   "notions": [
+    "N10"
+   ]
+  },
+  {
+   "id": "spectrum-4",
+   "mission": "spectrum",
+   "mission_nom": "Pompe sous surveillance",
+   "theme": "Échantillonnage, repliement, FFT, filtres anti-repliement et RIF",
+   "titre": "Diagnostiquer la pompe",
+   "lien": "/labo/#cours/spectrum",
+   "sections": [
+    {
+     "titre": "Les signatures vibratoires",
+     "texte": [
+      "La rotation de la pompe fixe la fréquence de référence fr. Chaque organe vibre à un multiple : balourd à 1×, désalignement à 2×, passage des 6 aubes à 6×, engrènement des 26 dents à 26×, défaut de bague externe du roulement à 3,58×."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Origine",
+       "Rang",
+       "Fréquence à 1 480 tr/min"
+      ],
+      [
+       "Balourd",
+       "1×",
+       "24,7 Hz"
+      ],
+      [
+       "Désalignement",
+       "2×",
+       "49,3 Hz"
+      ],
+      [
+       "Roulement (bague externe)",
+       "3,58×",
+       "88,3 Hz"
+      ],
+      [
+       "Aubes",
+       "6×",
+       "148 Hz"
+      ],
+      [
+       "Engrènement",
+       "26×",
+       "641 Hz"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Pompe P2",
+     "texte": [
+      "À fe = 1 kHz sans filtre, l’engrènement se replie à 359 Hz : c’est la raie inexpliquée. Avec fe = 2 kHz et N = 2 048, Δf ≈ 0,98 Hz et la raie revient à 641 Hz. La raie de roulement de P2 atteint environ 0,53 mm/s, au-dessus de l’alarme de 0,3 mm/s, alors qu’elle est négligeable sur P1 : il faut planifier le remplacement du roulement."
+     ],
+     "formules": [
+      "f_r=\\frac{1\\,480}{60}\\approx24{,}7\\,\\mathrm{Hz}\\qquad3{,}58\\times24{,}7\\approx88{,}3\\,\\mathrm{Hz}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : fréquences attendues, réglages fe et N, résolution, origine de la raie parasite, filtre retenu, diagnostic."
+     ]
+    }
+   ],
+   "notions": [
+    "N07"
+   ]
+  },
+  {
+   "id": "current-1",
+   "mission": "current",
+   "mission_nom": "Départs électriques",
+   "theme": "Capteur à effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance",
+   "titre": "Puissances en régime sinusoïdal",
+   "lien": "/labo/#cours/current",
+   "sections": [
+    {
+     "titre": "Les trois puissances",
+     "texte": [
+      "En monophasé, la tension u et le courant i sont sinusoïdaux, décalés d’un angle φ. La puissance active P, en watts, est celle qui est réellement consommée. La puissance réactive Q, en var, est échangée sans être consommée. La puissance apparente S, en VA, dimensionne les câbles et les protections."
+     ],
+     "formules": [
+      "P=U\\,I\\cos\\varphi\\qquad Q=U\\,I\\sin\\varphi\\qquad S=U\\,I=\\sqrt{P^2+Q^2}",
+      "I=\\frac{5\\,000}{230\\times0{,}98}\\approx22{,}2\\,\\mathrm{A}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Le facteur de puissance",
+     "texte": [
+      "Le facteur de puissance k = P/S vaut cos φ en sinusoïdal. Une alimentation à découpage sans correction (PFC) descend vers 0,7 à 0,85 ; avec un correcteur actif, elle dépasse 0,95. À puissance égale, le courant appelé diminue quand le facteur de puissance augmente."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Facteur de puissance",
+       "Courant pour 5,5 kW",
+       "Charge d’un disjoncteur 32 A"
+      ],
+      [
+       "0,70",
+       "34,2 A",
+       "107 %"
+      ],
+      [
+       "0,85",
+       "28,1 A",
+       "88 %"
+      ],
+      [
+       "0,98",
+       "24,4 A",
+       "76 %"
+      ]
+     ],
+     "reflexion": [
+      "Un disjoncteur ne doit pas être chargé à plus de 80 % de son calibre en régime permanent."
+     ]
+    }
+   ],
+   "notions": [
+    "N14"
+   ]
+  },
+  {
+   "id": "current-2",
+   "mission": "current",
+   "mission_nom": "Départs électriques",
+   "theme": "Capteur à effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance",
+   "titre": "Le capteur de courant à effet Hall",
+   "lien": "/labo/#cours/current",
+   "sections": [
+    {
+     "titre": "Principe",
+     "texte": [
+      "Un champ magnétique perpendiculaire à une plaquette semi-conductrice parcourue par un courant fait apparaître une tension à ses bornes : c’est l’effet Hall. Le conducteur à mesurer traverse un circuit magnétique qui concentre son champ sur la plaquette. La mesure est isolée du réseau 230 V."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Caractéristique",
+     "texte": [
+      "Le capteur alimenté en 5 V délivre 2,5 V à courant nul, et sa tension varie proportionnellement au courant instantané, positif ou négatif."
+     ],
+     "formules": [
+      "V_h=V_0+s\\,i\\qquad V_0=2{,}5\\,\\mathrm{V}\\quad s=40\\,\\mathrm{mV/A}",
+      "\\hat{I}=24{,}4\\times\\sqrt{2}\\approx34{,}5\\,\\mathrm{A}\\Rightarrow V_h=2{,}5\\pm1{,}38\\,\\mathrm{V}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Cette plage de 1,12 à 3,88 V dépasse les 3,3 V admis par le CAN : il faut un conditionnement."
+     ]
+    }
+   ],
+   "notions": [
+    "N12"
+   ]
+  },
+  {
+   "id": "current-3",
+   "mission": "current",
+   "mission_nom": "Départs électriques",
+   "theme": "Capteur à effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance",
+   "titre": "Conditionner le signal par un AOP",
+   "lien": "/labo/#cours/current",
+   "sections": [
+    {
+     "titre": "Les montages de base",
+     "texte": [
+      "En régime linéaire, l’AOP idéal a des courants d’entrée nuls et une tension différentielle nulle. Sa sortie reste comprise entre ses tensions d’alimentation : au-delà, il sature."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Montage",
+       "Relation",
+       "Usage"
+      ],
+      [
+       "Suiveur",
+       "Vs = Ve",
+       "adapter les impédances"
+      ],
+      [
+       "Non inverseur",
+       "Vs = (1 + R2/R1)·Ve",
+       "amplifier sans inverser"
+      ],
+      [
+       "Inverseur",
+       "Vs = −(R2/R1)·Ve",
+       "amplifier en inversant"
+      ],
+      [
+       "Soustracteur",
+       "Vs = (R2/R1)·(V2 − V1)",
+       "retirer une tension continue"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Recentrer une plage",
+     "texte": [
+      "Le soustracteur retire les 2,5 V du capteur. En reliant sa référence à 1,65 V, il recentre le signal au milieu de la plage 0–3,3 V du CAN."
+     ],
+     "formules": [
+      "V_s=V_{ref}+\\frac{R_2}{R_1}\\left(V_h-2{,}5\\right)",
+      "V_s=1{,}65+0{,}82\\times\\left(\\pm1{,}38\\right)=1{,}65\\pm1{,}13\\,\\mathrm{V}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Pour un faible courant, on utilise aussi un shunt suivi d’un amplificateur d’instrumentation, ou un pont de Wheatstone pour une jauge de contrainte."
+     ]
+    }
+   ],
+   "notions": [
+    "N20"
+   ]
+  },
+  {
+   "id": "current-4",
+   "mission": "current",
+   "mission_nom": "Départs électriques",
+   "theme": "Capteur à effet Hall, montages à AOP, CAN SAR, puissances et facteur de puissance",
+   "titre": "Le CAN à approximations successives",
+   "lien": "/labo/#cours/current",
+   "sections": [
+    {
+     "titre": "Principe",
+     "texte": [
+      "Le CAN SAR contient un convertisseur numérique-analogique et un comparateur. Il teste les bits du poids fort au poids faible : il met le bit à 1, compare la tension d’essai à la tension à convertir et garde le bit si l’entrée est plus grande. Un CAN n bits convertit en n comparaisons."
+     ],
+     "formules": [
+      "q=\\frac{V_{ref}}{2^n}\\qquad N=\\mathrm{E}\\left(\\frac{V_e}{q}\\right)\\qquad \\text{résolution en courant}=\\frac{q}{G\\,s}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Conversion de 2 V sur 12 bits",
+     "texte": [
+      "q = 3,3/4 096 ≈ 0,806 mV. Bit 11 : essai 1,65 V, 2 V est plus grand, on garde 1. Bit 10 : essai 2,475 V, trop grand, on met 0. Bit 9 : essai 2,06 V, 0. Bit 8 : essai 1,856 V, 1. La conversion se poursuit jusqu’au bit 0 et donne le code 2 482, soit 2,000 V."
+     ],
+     "formules": [
+      "N=\\mathrm{E}\\left(\\frac{2}{0{,}000\\,806}\\right)=2\\,482\\qquad\\text{résolution}=\\frac{0{,}806\\,\\mathrm{mV}}{0{,}82\\times40\\,\\mathrm{mV/A}}\\approx0{,}025\\,\\mathrm{A}"
+     ],
+     "tableaux": [],
+     "reflexion": [
+      "Rédigez : courant efficace et crête, puissances, plage du capteur, montage retenu et son gain, plage au CAN, résolution, décision."
+     ]
+    }
+   ],
+   "notions": [
+    "N11"
+   ]
+  },
+  {
+   "id": "campus-1",
+   "mission": "campus",
+   "mission_nom": "Campus connecté",
+   "theme": "Mission de synthèse",
+   "titre": "Quand peut-on déclarer un essai conforme ?",
+   "lien": "/labo/#cours/campus",
+   "sections": [
+    {
+     "titre": "Identifier la décision à prendre",
+     "texte": [
+      "Une recette est une série de contrôles avant la mise en service. Elle compare ce qui est demandé à ce qui a été observé. Chaque exigence décrit une condition à respecter. Le critère d’acceptation indique précisément quand cette condition est satisfaite."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Séparer la grandeur, sa valeur et son unité",
+     "texte": [
+      "Dans « le délai vaut 3,7 ms », la grandeur est le délai, la valeur numérique est 3,7 et l’unité est la milliseconde. Une mesure et sa limite ne peuvent être comparées qu’après conversion dans la même unité."
+     ],
+     "formules": [
+      "0{,}0037\\,\\mathrm{s}=3{,}7\\,\\mathrm{ms}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Lire les limites sur un axe",
+     "texte": [
+      "Pour un délai maximal, plus la valeur est faible, mieux c’est. Pour une marge radio minimale, c’est l’inverse. Placez la valeur sur un axe et identifiez de quel côté de la limite elle doit se trouver."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Consigne",
+       "Test à faire",
+       "À la limite exacte"
+      ],
+      [
+       "Moins de 4 ms",
+       "t < 4 ms",
+       "Refusé"
+      ],
+      [
+       "Au plus 4 ms",
+       "t ≤ 4 ms",
+       "Accepté"
+      ],
+      [
+       "Au moins 8 dB",
+       "M ≥ 8 dB",
+       "Accepté"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Rendre la décision vérifiable",
+     "texte": [
+      "Un avis utile contient la condition d’essai, la valeur obtenue et la règle de comparaison. Si la valeur n’est pas acceptable, indiquez une action puis une mesure qui permettra de vérifier son effet."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Exemple de conclusion. « Pour la configuration A, le délai mesuré est de 3,7 ms. La limite stricte est de 4 ms. L’essai respecte le critère avec 0,3 ms de marge. » Cette conclusion ne vaut que pour la configuration testée."
+     ]
+    }
+   ],
+   "notions": [
+    "N23"
+   ]
+  },
+  {
+   "id": "campus-2",
+   "mission": "campus",
+   "mission_nom": "Campus connecté",
+   "theme": "Mission de synthèse",
+   "titre": "Préparer les cinq contrôles",
+   "lien": "/labo/#cours/campus",
+   "sections": [
+    {
+     "titre": "Traduire la demande en critères de recette",
+     "texte": [
+      "Pour chaque contrôle, écrivez d’abord une question à laquelle une mesure ou un calcul peut répondre. Fixez la condition d’acceptation, l’unité et les réglages à conserver. Utilisez « Référence BTS » sur le banc avant chaque essai de référence."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Laboratoire · Délai de la commande",
+     "texte": [
+      "Convertissez R en ohms et C en farads. Calculez la durée pour parcourir 95 % de la variation, puis exprimez-la en millisecondes. Le délai doit être strictement inférieur à la limite du client."
+     ],
+     "formules": [
+      "t_{95}=-RC\\ln(0{,}05)"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Production · Atténuation du parasite",
+     "texte": [
+      "Vérifiez d’abord la stabilité et le gain continu. Pour les coefficients positifs du TP, testez la fréquence la plus basse de la bande avec la calculatrice en radians. Conservez assez de décimales pour distinguer deux valeurs proches."
+     ],
+     "formules": [
+      "G(f)=\\frac{|a|}{\\sqrt{1+b^2-2b\\cos(2\\pi f/f_e)}}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Entrepôt · Marge au terminal",
+     "texte": [
+      "Déterminez la perte en espace libre à la distance demandée. Soustrayez les pertes, ajoutez le gain et retranchez la sensibilité du terminal. Comparez la marge obtenue en dB à la réserve exigée."
+     ],
+     "formules": [
+      "M=P_E-20\\log_{10}\\left(\\frac{4\\pi df}{c}\\right)-p+G_R-S"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Salle serveurs · Écho sur le câble",
+     "texte": [
+      "Consignez la polarité de l’écho. Mesurez la durée aller-retour en secondes et vérifiez si la distance calculée est compatible avec la position supposée du défaut."
+     ],
+     "formules": [
+      "d=\\frac{\\mathrm{PVF}\\,c\\,|t_B-t_A|}{2}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Bâtiment · Ordre des données",
+     "texte": [
+      "Isolez les huit données après le départ. Retrouvez le bit de poids 32. Contrôlez séparément la durée du bit et la parité. Un seul bit correct ne valide pas toute la commande."
+     ],
+     "formules": [
+      "T_b=\\frac{1}{D}\\qquad b_5=\\left\\lfloor\\frac{V}{32}\\right\\rfloor\\ \\mathrm{mod}\\ 2"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    }
+   ],
+   "notions": [
+    "N23"
+   ]
+  },
+  {
+   "id": "campus-3",
+   "mission": "campus",
+   "mission_nom": "Campus connecté",
+   "theme": "Mission de synthèse",
+   "titre": "Préparer une réponse de niveau BTS",
+   "lien": "/labo/#cours/campus",
+   "sections": [
+    {
+     "titre": "Lire le verbe de la consigne",
+     "texte": [
+      "Le verbe indique le type de preuve attendu. Lire une valeur sur une courbe, la déterminer par calcul et justifier une décision sont trois opérations distinctes. Si la consigne demande une lecture graphique, indiquez vos repères et la précision de la lecture."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Consigne",
+       "Ce qu’il faut écrire"
+      ],
+      [
+       "Relever",
+       "Origine de la mesure, valeur et unité"
+      ],
+      [
+       "Établir",
+       "Loi de départ, substitutions et relation finale"
+      ],
+      [
+       "Calculer",
+       "Formule, conversions, application et unité"
+      ],
+      [
+       "Comparer",
+       "Deux valeurs dans la même unité et sens de l’écart"
+      ],
+      [
+       "Justifier",
+       "Critère, preuve et décision formulée en une phrase"
+      ]
+     ],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple de réponse argumentée",
+     "texte": [
+      "Un terminal exige une marge de 7 dB. La puissance reçue vaut −64 dBm et la sensibilité vaut −70 dBm. Pour calculer la marge, retranchez la sensibilité de la puissance reçue. Le résultat est une différence en dB.",
+      "On obtient 6 dB, soit 1 dB de moins que la marge minimale de 7 dB. Le critère de réserve est donc refusé pour cet emplacement. Une nouvelle position devra être contrôlée avec les mêmes paramètres."
+     ],
+     "formules": [
+      "M=-64-(-70)=6\\,\\mathrm{dB}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Construire son parcours de révision",
+     "texte": [
+      "Après le circuit RC, révisez le filtrage numérique pour Q35 à Q41, la liaison Wi-Fi pour Q42 à Q45, la réflectométrie pour Q46 à Q50 puis le décodage pour Q51 à Q54. La recette du campus réunit ces savoir-faire."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Vérifier son autonomie",
+     "texte": [
+      "Fermez le cours. Reformulez la question, nommez les données, écrivez une relation littérale et prévoyez le sens du résultat. Rouvrez ensuite le banc pour vérifier votre prévision. Si le résultat diffère, identifiez l’étape à reprendre."
+     ],
+     "formules": [],
+     "tableaux": [],
+     "reflexion": [
+      "Une correction utile précise la première erreur de raisonnement. Distinguez un mauvais modèle, une conversion oubliée, un signe inversé, une erreur de calcul et une conclusion insuffisamment justifiée."
+     ]
+    }
+   ],
+   "notions": [
+    "N23"
+   ]
+  },
+  {
+   "id": "campus-4",
+   "mission": "campus",
+   "mission_nom": "Campus connecté",
+   "theme": "Mission de synthèse",
+   "titre": "Rédiger un avis de mise en service",
+   "lien": "/labo/#cours/campus",
+   "sections": [
+    {
+     "titre": "Calculer une marge orientée dans le bon sens",
+     "texte": [
+      "Si x doit rester sous une limite haute L, calculez le budget restant. Si x doit dépasser une limite basse L, calculez l’excédent. Une différence positive est alors favorable dans les deux cas.",
+      "À marge nulle, relisez la consigne. L’égalité est acceptée avec ≤ ou ≥ et refusée avec < ou >. Des marges exprimées en unités différentes ne se compensent pas."
+     ],
+     "formules": [
+      "m_{\\mathrm{haut}}=L-x\\qquad m_{\\mathrm{bas}}=x-L"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Exemple résolu · Examiner une mesure incertaine",
+     "texte": [
+      "Une commande doit répondre en moins de 4,00 ms. Vous relevez 3,96 ms avec une borne d’erreur de 0,08 ms fournie pour cet exemple. La marge calculée sur la valeur centrale est de 0,04 ms.",
+      "L’intervalle franchit la limite. La mesure seule ne permet pas de garantir le délai. Refaites l’essai avec une meilleure résolution. Dans le simulateur, aucune incertitude instrumentale supplémentaire n’est imposée."
+     ],
+     "formules": [
+      "x_{\\min}=3{,}96-0{,}08=3{,}88\\,\\mathrm{ms}",
+      "x_{\\max}=3{,}96+0{,}08=4{,}04\\,\\mathrm{ms}"
+     ],
+     "tableaux": [],
+     "reflexion": []
+    },
+    {
+     "titre": "Séparer le diagnostic et la conformité",
+     "texte": [
+      "Une réponse « oui » à la question « le défaut est-il compatible avec un court-circuit ? » confirme une hypothèse de panne. Le câble reste à contrôler. Pour chaque anomalie, formulez une action et un essai de vérification."
+     ],
+     "formules": [],
+     "tableaux": [
+      [
+       "Partie du rapport",
+       "Ce que le lecteur doit pouvoir vérifier"
+      ],
+      [
+       "Conditions",
+       "Banc, paramètres, hypothèses et unité"
+      ],
+      [
+       "Preuve",
+       "Valeur mesurée, calcul et comparaison avec le critère"
+      ],
+      [
+       "Avis",
+       "Conforme, non conforme ou conclusion à confirmer"
+      ],
+      [
+       "Suite",
+       "Action proposée et critère du nouvel essai"
+      ]
+     ],
+     "reflexion": [
+      "Dans le carnet, rédigez une phrase par contrôle et concluez sur la mise en service. Distinguez les résultats simulés des vérifications qui restent nécessaires sur site."
+     ]
+    }
+   ],
+   "notions": [
+    "N23"
+   ]
+  }
+ ],
+ "parties_sujets": {
+  "rc": [
+   "N02",
+   "N04",
+   "N05",
+   "N06",
+   "N07",
+   "N08",
+   "N09",
+   "N10"
+  ],
+  "filter": [
+   "N08",
+   "N09",
+   "N10",
+   "N11"
+  ],
+  "wifi": [
+   "N01",
+   "N13",
+   "N17"
+  ],
+  "tdr": [
+   "N03",
+   "N15"
+  ],
+  "eib": [
+   "N11",
+   "N24"
+  ],
+  "parking": [
+   "N19"
+  ],
+  "rs485": [
+   "N15",
+   "N24"
+  ],
+  "lora": [
+   "N13",
+   "N16",
+   "N17"
+  ],
+  "coldroom": [
+   "N11",
+   "N12",
+   "N23"
+  ],
+  "energy": [
+   "N14"
+  ],
+  "fiber": [
+   "N18"
+  ],
+  "cooling": [
+   "N12",
+   "N14",
+   "N20",
+   "N21",
+   "N22"
+  ],
+  "modulation": [
+   "N13",
+   "N16"
+  ],
+  "antenna": [
+   "N13",
+   "N15",
+   "N17"
+  ],
+  "conveyor": [
+   "N21"
+  ],
+  "pid": [
+   "N09",
+   "N22"
+  ],
+  "spectrum": [
+   "N07",
+   "N10",
+   "N11"
+  ],
+  "current": [
+   "N11",
+   "N12",
+   "N14",
+   "N20"
+  ],
+  "bridge": [
+   "N02",
+   "N12"
+  ],
+  "flowmeter": [
+   "N12"
+  ],
+  "zfilter": [
+   "N10"
+  ],
+  "ds18b20": [
+   "N24"
+  ],
+  "photon": [
+   "N25"
+  ],
+  "satellite": [
+   "N13"
+  ]
+ }
+}

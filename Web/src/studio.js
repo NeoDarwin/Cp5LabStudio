@@ -18,7 +18,7 @@ const link=(href,label,c='')=>'<a class="'+c+'" href="#'+href+'">'+label+'</a>';
 const count=()=>modules.reduce((n,m)=>n+completed(m),0),total=modules.reduce((n,m)=>n+m.tasks.length,0);
 function header(){
  const select=page==='scene'?'missions':page;
- $("#mast").innerHTML='<div class="wrap head">'+link('missions','<span class="mark">'+icon('pulse',29)+'</span>CP5Lab<span>Studio</span>','logo')+'<nav>'+nav.map(([key,i,title])=>link(key,icon(i)+title,key===select?'on':'')).join('')+'</nav><div class="account">'+icon('cap',20)+' <span id="sync"></span><button aria-label="Aide et sources" id="about">'+icon('help',22)+'</button></div></div>';$('#about').onclick=about
+ $("#mast").innerHTML='<div class="wrap head">'+link('missions','<span class="mark">'+icon('pulse',29)+'</span>CP5Lab<span>Studio</span>','logo')+'<nav>'+(String(location.pathname||'').startsWith('/labo/')?'<a href="/" class="e4">'+icon('book')+'Espace E4</a>':'')+nav.map(([key,i,title])=>link(key,icon(i)+title,key===select?'on':'')).join('')+'</nav><div class="account">'+icon('cap',20)+' <span id="sync"></span><button aria-label="Aide et sources" id="about">'+icon('help',22)+'</button></div></div>';$('#about').onclick=about
 }
 function home(){
  const info={missions:['Missions professionnelles','L’anneau indique la part à acquérir d’après votre dernier QCM. Cliquez sur une scène pour intervenir.'],cours:['Cours de physique appliquée','Retrouvez les notions, les formules et un exemple résolu pour chaque mission.'],tp:['Travaux pratiques','Réglez les instruments, relevez les mesures et justifiez vos choix dans le carnet.']}[page];

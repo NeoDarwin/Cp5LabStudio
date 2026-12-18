@@ -35,6 +35,8 @@ jobs:
           python -B tests/e4_catalogue_check.py
       - name: Dépouillement des annales E4 et statistiques (recalcul)
         run: python -B tests/e4_depouillement_check.py
+      - name: Cours du laboratoire relié aux notions E4
+        run: python -B outils/e4_cours.py --check
       - name: Service E4 (sécurité, données, statistiques, PDF, rechargement)
         run: python -B tests/e4_serveur_check.py
       - name: Assistant E4 (IA locale et en ligne, recherche documentaire, anti-injection, plafonds) avec un faux Ollama et un faux Mistral
