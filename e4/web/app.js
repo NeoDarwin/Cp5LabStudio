@@ -351,10 +351,48 @@
         retour,
         h('div', { class: 'actions' }, bouton, h('a', { class: 'bouton', href: `#exercice/${m.id}/${autre}` }, 'Nouvelles valeurs')),
         aides),
-      h('p', { class: 'note' }, 'Exercice CP5LabStudio (tirage n° ' + graine + '), non issu des annales. Rien n’est enregistré : la réponse reste dans cet onglet.'));
+      h('p', { class: 'note' }, 'Exercice CP5LabStudio (tirage n° ' + graine + '), non issu des annales. Rien n’est enregistré : la réponse reste dans cet onglet.'),
+      assistant(`${m.titre}. ${X.contexte} ${X.question}`, m.notion));
     champ.focus();
   }
 
+
+  // ---------- Assistant (IA locale, facultatif) ----------
+  // Disponible seulement si le profil Compose « local » (Ollama + passerelle) tourne et qu'un modèle a été choisi.
+  // Ne transmet que la demande et l'énoncé affiché : ni nom, ni résultats. Tout le reste de l'espace fonctionne sans lui.
+  let IA = null;
+  const etatIA = () => IA || (IA = fetch('/api/assistant/etat', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ actif: false, raison: 'service injoignable' })));
+  function assistant(contexte, notion) {
+    const zone = h('section', { class: 'panel assistant', 'aria-label': 'Assistant IA locale' }, h('h2', {}, 'Assistant (IA locale)'), h('p', { class: 'note' }, 'Vérification de l’assistant…'));
+    etatIA().then(e => {
+      if (!e.actif) { zone.replaceChildren(h('h2', {}, 'Assistant (IA locale)'), h('p', { class: 'note' }, 'Assistant indisponible : ' + (e.raison || 'non installé') + '. Toutes les autres fonctions restent utilisables sans lui.')); return; }
+      const question = h('textarea', { id: 'ia-question', rows: '3', maxlength: '600', placeholder: contexte ? 'Ex. : je ne sais pas par quelle formule commencer' : 'Ex. : comment calculer une fréquence de coupure ?' });
+      const mode = h('select', { id: 'ia-mode', 'aria-label': 'Type d’aide' }, h('option', { value: 'indice' }, 'Un indice (sans la réponse)'), h('option', { value: 'explication' }, 'Une explication pas à pas'));
+      const sortie = h('div', { role: 'status', 'aria-live': 'polite', class: 'ia-sortie' });
+      const envoyer = h('button', { type: 'button', class: 'primaire', onclick: async () => {
+        if (!question.value.trim() && !contexte) { question.focus(); return; }
+        envoyer.disabled = true; sortie.replaceChildren(h('p', { class: 'note' }, 'Réflexion du modèle local…'));
+        try {
+          const r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: question.value.slice(0, 600), contexte: (contexte || '').slice(0, 1500), mode: mode.value, notion: notion || '' }) });
+          const d = await r.json();
+          const sources = (d.sources || []).map((x, i) => h('li', { class: (d.citees || []).includes(i + 1) ? 'citee' : null }, `[${i + 1}] `, h('a', { href: x.lien }, x.titre)));
+          sortie.replaceChildren(
+            r.ok ? h('p', { class: 'ia-reponse' }, d.reponse) : h('p', { class: 'badge bad' }, d.erreur || ('Erreur ' + r.status)),
+            r.ok ? h('p', { class: 'note' }, `${d.avertissement} Modèle : ${d.modele}, ${fr(d.duree_s)} s.`) : null,
+            sources.length ? h('details', { open: r.ok }, h('summary', {}, 'Documents retrouvés dans les annales et les fiches'), h('ul', { class: 'ia-sources' }, sources)) : null);
+        } catch (err) { sortie.replaceChildren(h('p', { class: 'badge bad' }, 'Assistant injoignable')); }
+        envoyer.disabled = false;
+      } }, 'Demander');
+      zone.replaceChildren(h('h2', {}, 'Assistant (IA locale)'),
+        h('p', { class: 'note' }, `Modèle ${e.modele} exécuté sur ce poste. Il répond à partir des annales et des fiches, qu’il cite ; ses réponses sont à vérifier.`),
+        h('label', { for: 'ia-question' }, 'Votre question'), question,
+        h('div', { class: 'actions' }, mode, envoyer), sortie);
+    });
+    return zone;
+  }
+  function vueAssistant() {
+    remplace(h('h1', {}, 'Assistant'), h('p', { class: 'muted' }, 'Question libre sur la physique de l’épreuve E4. Pour un exercice, l’assistant est aussi proposé sous l’énoncé.'), assistant('', ''));
+  }
 
   // ---------- Positionnement, parcours et bilan (résultats dans l'onglet uniquement) ----------
   // Rien n'est envoyé ni stocké par le navigateur : un rechargement efface la séance. L'élève exporte son bilan
@@ -539,7 +577,7 @@
     const [vue, ...args] = (location.hash.replace(/^#/, '') || 'tableau').split('/');
     for (const a of document.querySelectorAll('nav a')) { if (a.dataset.vue === vue || (a.dataset.vue === 'notions' && /^(notion|exercice)$/.test(vue))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
     tip.hidden = true;
-    ({ tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur, positionnement: vuePositionnement, parcours: vueParcours, bilan: vueBilan, notions: vueNotions, notion: vueNotion, exercice: vueExercice }[vue] || vueTableau)(args);
+    ({ tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur, positionnement: vuePositionnement, parcours: vueParcours, bilan: vueBilan, notions: vueNotions, notion: vueNotion, exercice: vueExercice, assistant: vueAssistant }[vue] || vueTableau)(args);
   }
   addEventListener('hashchange', () => { render(); main.focus({ preventScroll: true }); scrollTo(0, 0); });
   fetch('/api/donnees.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {

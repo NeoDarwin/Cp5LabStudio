@@ -1,14 +1,18 @@
 # Lancement : docker compose up -d   (image chargée au préalable : docker pull neodarwin/cp5labstudio:X.Y)
 #   cp5 : laboratoire de révision, http://localhost:8086 (serveur statique sans API)
-#   e4  : espace de préparation à l'épreuve E4, http://localhost:8087 (lecture seule, aucun LLM, aucune sortie Internet)
+#   e4  : espace de préparation à l'épreuve E4, http://localhost:8087 (lecture seule, aucune sortie Internet)
+# Profil « local » (facultatif) : docker compose --profile local up -d   (ou Lancer-E4-IA.cmd)
+#   ollama : modèles de langue exécutés sur la carte graphique du poste ; modèles dans le volume ollama-modeles, jamais dans l'image
+#   llm    : passerelle de l'assistant (recherche dans les annales + citations), sur un réseau interne sans accès Internet
+#   Modèle choisi après le banc d'essai (outils/e4_banc_llm.py) : ligne CP5_LLM_MODELE=... dans le fichier .env du dossier.
 # Les annales officielles sont lues dans le volume cp5-ressources (Importer-Annales.cmd), en lecture seule.
 # Le classement des questions est relu dans resources/ du dossier : un arbitrage de l'enseignant
 # (outils/e4_depouillement.py arbitrer) est pris en compte sans reconstruire l'image.
 services:
   cp5:
-    image: neodarwin/cp5labstudio:5.2
+    image: neodarwin/cp5labstudio:5.3
     pull_policy: never
-    container_name: cp5lab52
+    container_name: cp5lab53
     ports:
       - "127.0.0.1:8086:8080"
     read_only: true
@@ -17,9 +21,9 @@ services:
       - no-new-privileges:true
     restart: "no"
   e4:
-    image: neodarwin/cp5labstudio:5.2
+    image: neodarwin/cp5labstudio:5.3
     pull_policy: never
-    container_name: e4lab52
+    container_name: e4lab53
     entrypoint: ["python3", "-BS", "/app/e4/serveur.py"]
     ports:
       - "127.0.0.1:8087:8080"
@@ -28,11 +32,64 @@ services:
       - ./resources/metadata:/app/resources/metadata:ro
       - ./resources/referentiel:/app/resources/referentiel:ro
       - ./resources/exercices:/app/resources/exercices:ro
+    environment:
+      E4_LLM_URL: http://llm:8080
+    networks: [defaut, ia]
     read_only: true
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
     restart: "no"
+  ollama:
+    profiles: [local]
+    image: ollama/ollama:0.40.24
+    container_name: e4ollama
+    volumes:
+      - ollama-modeles:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 10m
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    # Réseau « modeles » : sortie Internet pour télécharger les modèles depuis la bibliothèque Ollama ; aucun port publié.
+    networks: [ia, modeles]
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: "no"
+  llm:
+    profiles: [local]
+    image: neodarwin/cp5labstudio:5.3
+    pull_policy: never
+    container_name: e4llm53
+    entrypoint: ["python3", "-BS", "/app/llm/passerelle.py"]
+    environment:
+      LLM_FOURNISSEUR: ollama
+      OLLAMA_URL: http://ollama:11434
+      LLM_MODELE: ${CP5_LLM_MODELE:-}
+    volumes:
+      - ./resources/metadata:/app/resources/metadata:ro
+      - ./resources/referentiel:/app/resources/referentiel:ro
+    networks: [ia]
+    depends_on: [ollama]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+networks:
+  defaut: {}
+  ia:
+    internal: true
+  modeles: {}
 volumes:
   cp5-ressources:
     name: cp5-ressources
+  ollama-modeles:
+    name: ollama-modeles

@@ -176,3 +176,10 @@ ol.parcours li { display: flex; gap: 12px; align-items: center; padding: 6px 0; 
   .barres .barre { background: CanvasText; }
   .barres .barre.s2 { background: Highlight; }
 }
+
+/* Assistant (IA locale, facultatif) */
+.assistant textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: inherit; }
+.assistant select { font: inherit; padding: .35rem; }
+.ia-reponse { white-space: pre-wrap; line-height: 1.5; }
+.ia-sources li.citee { font-weight: 600; }
+@media print { .assistant { display: none; } }

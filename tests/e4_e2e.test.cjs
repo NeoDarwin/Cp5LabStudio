@@ -124,6 +124,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await page.waitForFunction(()=>/Import impossible/.test(document.querySelector('[role=status]').textContent));ok(true,'Fichier étranger refusé');
   ok(await page.evaluate(()=>localStorage.length+sessionStorage.length)===0&&(await page.context().cookies()).length===0,'Aucun stockage navigateur');
 
+  // Assistant IA : facultatif ; sans profil « local », il se déclare indisponible sans gêner le reste.
+  await page.goto(BASE+'#assistant');await page.waitForFunction(()=>/Assistant indisponible/.test(document.querySelector('.assistant').textContent));
+  ok((await page.locator('.assistant').innerText()).includes('non installé'),'Assistant absent signalé');
+  await page.goto(BASE+'#notions');await page.waitForSelector('svg.graphe');await page.goto(BASE+'#exercice/'+(await page.evaluate(()=>fetch('/api/donnees.json').then(r=>r.json()).then(d=>d.exercices.modeles[0].id)))+'/7');
+  await page.waitForFunction(()=>/Assistant indisponible/.test((document.querySelector('.assistant')||{}).textContent||''));ok(true,'Assistant sous l’exercice');
+
   // Thème sombre et largeur mobile : aucune erreur, pas de débordement horizontal du tableau de bord.
   await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:390,height:800});
   await page.goto(BASE+'#tableau');await page.waitForSelector('.tuiles');

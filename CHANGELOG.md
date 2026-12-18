@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.3.0 — Espace E4 · Phase 6 : assistant IA locale (Ollama) avec citations
+
+- Profil Compose `local`, facultatif (`Lancer-E4-IA.cmd` ou `docker compose --profile local up -d`) : service `ollama` (image `ollama/ollama:0.40.24` épinglée, carte graphique NVIDIA, modèles dans le volume `ollama-modeles`, jamais dans l’image, aucun port publié) et service `llm`, passerelle de l’assistant (`llm/passerelle.py`, bibliothèque standard) sur un réseau interne sans accès Internet. Sans ce profil, l’espace E4 fonctionne à l’identique et l’assistant se déclare indisponible.
+- Recherche documentaire déterministe (BM25) dans 706 documents : 680 questions d’annales (sujet, session, page, notions, formules) et 26 fiches de notions. Les sources sont calculées par la passerelle et affichées avec un lien vers la question ou la fiche ; le modèle les cite par leur numéro.
+- Protection : les documents sont transmis comme données entre balises, avec la consigne de n’y suivre aucune instruction, de ne rien inventer et de citer ; demande bornée (600 + 1 500 caractères), champs filtrés (aucun nom ni résultat transmis), caractères de contrôle retirés, une génération à la fois, 20 demandes par minute, aucune journalisation du contenu. Le service `e4` n’accepte qu’un seul POST (`/api/assistant`, JSON ≤ 4 Ko, même origine) et le relaie à la passerelle.
+- Interface : onglet « Assistant » et panneau sous chaque exercice, en mode « indice » (sans la réponse) ou « explication », avec la mention « à vérifier », le modèle et la durée.
+- Banc d’essai `outils/e4_banc_llm.py`, à lancer sur le poste : part du modèle en mémoire graphique (`/api/ps`), débit en jetons par seconde et six demandes de contrôle (calculs connus, indice sans réponse, citations, injection de consigne, réponse en français). Il propose un modèle sans l’imposer ; le choix se reporte dans `.env` (`CP5_LLM_MODELE`).
+- Tests : `tests/e4_llm_check.py` (35 contrôles avec un faux Ollama), test en navigateur porté à 57 contrôles, passerelle et banc vérifiés dans l’image en CI.
+
 ## 5.2.0 — Espace E4 · Phase 5 : positionnement, parcours et bilan
 
 - Positionnement sans IA : rapide (13 notions les plus fréquentes dans les annales de l’option A) ou complet (26 notions), une question de niveau 1 par notion avec de nouvelles valeurs à chaque passage, bouton « Je ne sais pas ». Les résultats et les réponses attendues s’affichent à la fin.

@@ -23,15 +23,16 @@ def names(v):
     tag = f'{major}.{minor}'
     return {'version': v, 'tag_git': f'v{v}', 'image': f'neodarwin/cp5labstudio:{tag}',
             'tag_docker': tag, 'conteneur': f'cp5lab{major}{minor}', 'tar': f'cp5labstudio-{tag}-amd64.tar',
-            'health': f'CP5-{tag}', 'conteneur_e4': f'e4lab{major}{minor}'}
+            'health': f'CP5-{tag}', 'conteneur_e4': f'e4lab{major}{minor}', 'conteneur_llm': f'e4llm{major}{minor}'}
 
 # (fichier, motif, gabarit[, nombre]) : chaque motif doit être présent une fois (ou « nombre » fois).
 RULES = [
     ('package.json', r'"version": "[^"]+"', '"version": "{version}"'),
     ('Web/index.html', r'<title>CP5LabStudio [0-9.]+ ', '<title>CP5LabStudio {tag_docker} '),
-    ('compose.yaml', r'image: neodarwin/cp5labstudio:[0-9.]+', 'image: {image}', 2),
+    ('compose.yaml', r'image: neodarwin/cp5labstudio:[0-9.]+', 'image: {image}', 3),
     ('compose.yaml', r'container_name: cp5lab[0-9]+', 'container_name: {conteneur}'),
     ('compose.yaml', r'container_name: e4lab[0-9]+', 'container_name: {conteneur_e4}'),
+    ('compose.yaml', r'container_name: e4llm[0-9]+', 'container_name: {conteneur_llm}'),
     ('README.md', r'^# CP5LabStudio [0-9.]+ ', '# CP5LabStudio {tag_docker} '),
 ]
 

@@ -37,6 +37,8 @@ jobs:
         run: python -B tests/e4_depouillement_check.py
       - name: Service E4 (sécurité, données, statistiques, PDF, rechargement)
         run: python -B tests/e4_serveur_check.py
+      - name: Assistant E4 (passerelle LLM, recherche documentaire, anti-injection) avec un faux Ollama
+        run: python -B tests/e4_llm_check.py
       - name: Moteur pédagogique E4 (exercices, unités, validation) et oracle SymPy
         run: |
           node tests/e4_moteur.test.cjs
@@ -138,5 +140,14 @@ jobs:
           curl -fsS http://127.0.0.1:8087/api/donnees.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["questions"])==680 and d["annales_importees"]==0, d["annales_importees"]'
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8087/api/donnees.json)" = "405"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: exemple.fr' http://127.0.0.1:8087/)" = "403"
+          curl -fsS http://127.0.0.1:8087/api/assistant/etat | python3 -c 'import json,sys; assert json.load(sys.stdin)["actif"] is False'
           docker compose config -q
+          docker compose --profile local config -q
+          docker compose --profile local config | grep -q 'image: ollama/ollama:'
           docker rm -f e4ci
+          docker run -d --name llmci --read-only --cap-drop=ALL --security-opt=no-new-privileges --entrypoint python3 cp5labstudio:ci -BS /app/llm/passerelle.py
+          for i in $(seq 1 20); do docker exec llmci python3 -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8080/etat').read().decode())" && break; sleep 1; done
+          docker exec llmci python3 -c "import json,urllib.request as u; e=json.load(u.urlopen('http://127.0.0.1:8080/etat')); assert e['actif'] is False and 'banc' in e['raison'], e"
+          docker exec llmci python3 -BS /app/outils/e4_banc_llm.py > banc.txt || true
+          grep -q 'Ollama ne répond pas' banc.txt
+          docker rm -f llmci

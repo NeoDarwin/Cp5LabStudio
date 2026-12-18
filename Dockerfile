@@ -19,6 +19,10 @@ COPY resources/metadata/annales.json resources/metadata/questions.json resources
 COPY resources/referentiel/ ./resources/referentiel/
 COPY resources/exercices/modeles.json ./resources/exercices/
 ENV E4_BIND=0.0.0.0 E4_PORT=8080 E4_DATA=/data
+# Passerelle de l'assistant (service llm du profil Compose « local ») et banc d'essai des modèles ; aucun modèle dans l'image
+COPY llm/ ./llm/
+COPY outils/e4_banc_llm.py ./outils/
+ENV LLM_BIND=0.0.0.0 LLM_PORT=8080
 USER 10001:10001
 EXPOSE 8080
 HEALTHCHECK --interval=30s --start-period=5s --timeout=4s CMD ["python3","-BS","-c","import http.client as h;c=h.HTTPConnection('127.0.0.1',8080,timeout=2);c.request('GET','/health');assert c.getresponse().status==200"]

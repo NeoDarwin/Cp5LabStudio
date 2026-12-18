@@ -6,6 +6,9 @@
 !e4/
 !e4/**
 !outils/e4_stats.py
+!outils/e4_banc_llm.py
+!llm/
+!llm/**
 !resources/metadata/annales.json
 !resources/metadata/questions.json
 !resources/metadata/reponses-corrigees.json

@@ -6,12 +6,16 @@ Variables :
   E4_DATA      dossier des annales importées (volume cp5-ressources, monté en lecture seule) ; défaut resources/
   E4_RES       dossier resources/ (metadata, referentiel) ; défaut : celui du dépôt ou de l'image
 
+  E4_LLM_URL   passerelle de l'assistant (profil Compose « local » : http://llm:8090) ; vide = assistant absent
+
 Aucun compte, aucune écriture, aucune donnée d'élève : GET et HEAD seulement, 405 sinon, 403 hors localhost.
+Seule exception : POST /api/assistant, relayé tel quel (JSON ≤ 4 Ko, même origine) à la passerelle LLM locale si
+elle est configurée ; l'espace E4 fonctionne entièrement sans elle.
 Les statistiques sont recalculées à partir de questions.json (outils/e4_stats.py) et rechargées dès que ce
 fichier change : les arbitrages de l'enseignant sont pris en compte sans reconstruire l'image.
 Un PDF n'est servi que s'il figure au catalogue (annales.json) pour ce sujet ; aucun autre chemin n'est accepté.
 """
-import importlib.util, json, os, re, signal, sys, threading
+import importlib.util, json, os, re, signal, sys, threading, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote
@@ -28,6 +32,18 @@ STATIC = {'/' + p.name: p for p in WEB.iterdir() if p.is_file() and p.suffix in 
 STATIC['/'] = STATIC['/index.html']
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; "
        "frame-src 'self'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
+
+LLM = os.getenv('E4_LLM_URL', '').rstrip('/')
+MAX_ASSISTANT = 4096
+
+def passerelle(chemin, corps=None, delai=6):
+    """Relaie vers la passerelle LLM ; renvoie (statut, octets JSON). Jamais d'appel direct au modèle ni à Internet."""
+    if not LLM: return 503, json.dumps({'actif': False, 'erreur': 'assistant non installé : profil Compose « local » non lancé', 'raison': 'assistant non installé (profil Compose « local » non lancé)'}, ensure_ascii=False).encode()
+    req = urllib.request.Request(LLM + chemin, data=corps, method='POST' if corps is not None else 'GET', headers={'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=delai) as r: return r.status, r.read(65536)
+    except urllib.error.HTTPError as e: return e.code, e.read(65536)
+    except Exception: return 503, json.dumps({'actif': False, 'erreur': 'passerelle LLM injoignable', 'raison': 'passerelle LLM injoignable (profil « local » arrêté ?)'}, ensure_ascii=False).encode()
 
 spec = importlib.util.spec_from_file_location('e4_stats', APP / 'outils' / 'e4_stats.py')
 stats = importlib.util.module_from_spec(spec); spec.loader.exec_module(stats)
@@ -105,6 +121,9 @@ class E4(BaseHTTPRequestHandler):
         path = self.path.split('#', 1)[0]
         if '?' in path: return self.respond(404)
         if path == '/health': return self.respond(200, ('E4-' + TAG).encode())
+        if path == '/api/assistant/etat':
+            st, b = passerelle('/etat')
+            return self.respond(200 if st in (200, 503) else 502, b, 'application/json; charset=utf-8')
         if path == '/api/donnees.json':
             try: return self.respond(200, DONNEES.get(), 'application/json; charset=utf-8')
             except Exception as e: return self.respond(500, f'Données E4 illisibles : {type(e).__name__}'.encode())
@@ -119,8 +138,24 @@ class E4(BaseHTTPRequestHandler):
         if not f: return self.respond(404)
         self.respond(200, f.read_bytes(), MIME[f.suffix])
     do_HEAD = do_GET
+    def do_POST(self):
+        if self.path != '/api/assistant': return self.respond(405)
+        h = self.headers
+        if not re.fullmatch(r'(localhost|127\.0\.0\.1)(:[0-9]{1,5})?', h.get('Host', '').lower()): return self.respond(403)
+        origine = h.get('Origin')
+        if origine is not None and not re.fullmatch(r'http://(localhost|127\.0\.0\.1)(:[0-9]{1,5})?', origine.lower()): return self.respond(403)
+        if h.get('Sec-Fetch-Site', 'same-origin') not in ('same-origin', 'none'): return self.respond(403)
+        if not h.get('Content-Type', '').startswith('application/json'): return self.respond(415)
+        try: n = int(h.get('Content-Length') or 0)
+        except ValueError: n = -1
+        if n <= 0 or n > MAX_ASSISTANT: return self.respond(413)
+        corps = self.rfile.read(n)
+        try: json.loads(corps)
+        except Exception: return self.respond(400, b'{"erreur":"JSON invalide"}', 'application/json; charset=utf-8')
+        st, b = passerelle('/assistant', corps, delai=180)
+        self.respond(st if st in (200, 400, 413, 429, 502, 503) else 502, b, 'application/json; charset=utf-8')
     def denied(self): self.respond(405)
-    do_POST = do_PUT = do_PATCH = do_DELETE = do_OPTIONS = denied
+    do_PUT = do_PATCH = do_DELETE = do_OPTIONS = denied
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
