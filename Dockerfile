@@ -23,6 +23,8 @@ ENV E4_BIND=0.0.0.0 E4_PORT=8080 E4_DATA=/data
 COPY llm/ ./llm/
 COPY outils/e4_banc_llm.py ./outils/
 ENV LLM_BIND=0.0.0.0 LLM_PORT=8080
+# Compteurs agrégés de l'IA en ligne (volume llm-compteurs) : dossier créé ici pour que le volume hérite du propriétaire
+RUN mkdir -p /compteurs && chown 10001:10001 /compteurs
 USER 10001:10001
 EXPOSE 8080
 HEALTHCHECK --interval=30s --start-period=5s --timeout=4s CMD ["python3","-BS","-c","import http.client as h;c=h.HTTPConnection('127.0.0.1',8080,timeout=2);c.request('GET','/health');assert c.getresponse().status==200"]

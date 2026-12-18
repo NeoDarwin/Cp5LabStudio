@@ -2,6 +2,16 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.4.0 — Espace E4 · Phase 7 : IA en ligne Mistral (facultative)
+
+- IA en ligne Mistral par le point d’accès UE (`api.eu.mistral.ai`, modèle `mistral-small-latest` par défaut), désactivée par défaut. Trois verrous : autorisation de l’enseignant (fichier `compose.cloud.yaml`, `Lancer-E4-Cloud.cmd`), clé API en secret Docker (`secrets/mistral_cle.txt`, non versionné, jamais renvoyée ni journalisée), choix de l’élève question par question (case décochée par défaut et après chaque envoi).
+- Aucune bascule automatique du local vers l’en-ligne. Repli de l’en-ligne vers l’IA locale (signalé) en cas de panne ou de plafond atteint, sinon message d’indisponibilité. La passerelle n’accepte que les adresses `api.eu.mistral.ai` et `api.mistral.ai` ; seule elle sort sur Internet (réseau `sortie`, uniquement avec `compose.cloud.yaml`).
+- Mêmes données et mêmes protections qu’en local : question, énoncé affiché et extraits d’annales, jamais de nom ni de résultat ; extraits transmis comme données.
+- Plafonds en jetons (par réponse, par jour, par mois) vérifiés avant l’appel ; compteurs agrégés sans identifiant ni contenu (volume `llm-compteurs`) ; journal d’audit des 200 derniers appels (horodatage, point d’accès, modèle, jetons, identifiant de requête) ; coût estimé à partir des tarifs saisis par l’enseignant (sinon « tarifs non renseignés »). Page « Consommation » (`#consommation`).
+- Documentation : `docs/e4/IA-EN-LIGNE.md` et note de protection des données `docs/e4/NOTE-RGPD-IA-EN-LIGNE.md` (inférence UE, rétention zéro, refus de l’entraînement, points à vérifier).
+- Correctif 5.3 : l’assistant n’affiche plus « null » sous une réponse.
+- Tests : `tests/e4_llm_check.py` porté à 67 contrôles (faux Mistral : aucune requête sans autorisation, clé jamais exposée, plafonds, compteurs persistants, coûts, repli, adresses refusées) ; test en navigateur porté à 65 contrôles (IA locale par défaut, case en ligne, consommation).
+
 ## 5.3.0 — Espace E4 · Phase 6 : assistant IA locale (Ollama) avec citations
 
 - Profil Compose `local`, facultatif (`Lancer-E4-IA.cmd` ou `docker compose --profile local up -d`) : service `ollama` (image `ollama/ollama:0.40.24` épinglée, carte graphique NVIDIA, modèles dans le volume `ollama-modeles`, jamais dans l’image, aucun port publié) et service `llm`, passerelle de l’assistant (`llm/passerelle.py`, bibliothèque standard) sur un réseau interne sans accès Internet. Sans ce profil, l’espace E4 fonctionne à l’identique et l’assistant se déclare indisponible.

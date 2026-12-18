@@ -183,3 +183,8 @@ ol.parcours li { display: flex; gap: 12px; align-items: center; padding: 6px 0; 
 .ia-reponse { white-space: pre-wrap; line-height: 1.5; }
 .ia-sources li.citee { font-weight: 600; }
 @media print { .assistant { display: none; } }
+.ia-choix { display: flex; gap: 6px; align-items: flex-start; margin: 8px 0; }
+.ia-choix input { margin-top: 3px; }
+table.donnees { margin: 8px 0; display: block; overflow-x: auto; }
+table.donnees td { font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }

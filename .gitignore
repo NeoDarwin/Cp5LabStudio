@@ -32,3 +32,6 @@ Edition/*.svg
 !/resources/corrections/README.md
 *.part
 *.dl
+
+# Clé API de l’IA en ligne (secret Docker, jamais versionnée)
+secrets/

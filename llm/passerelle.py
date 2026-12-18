@@ -1,4 +1,4 @@
-"""Passerelle LLM de l'espace E4 (profil Compose « local ») : assistant pédagogique avec recherche documentaire (RAG) et citations.
+"""Passerelle LLM de l'espace E4 (profils Compose « local » et « cloud ») : assistant pédagogique avec recherche documentaire (RAG) et citations.
 
   python -B llm/passerelle.py        écoute sur LLM_BIND:LLM_PORT (127.0.0.1:8090 par défaut ; 0.0.0.0:8080 dans le conteneur, réseau interne seulement)
 
@@ -8,6 +8,17 @@ Variables :
   LLM_MODELE        modèle Ollama retenu après le banc d'essai (outils/e4_banc_llm.py) ; vide = assistant indisponible
   E4_RES            dossier resources/ (questions, notions, exercices) servant de corpus documentaire
 
+IA en ligne (Mistral, phase 7), active seulement avec compose.cloud.yaml :
+  LLM_CLOUD_AUTORISE    « oui » : autorisation de l'enseignant (défaut « non » : aucune requête ne sort)
+  MISTRAL_URL           https://api.eu.mistral.ai (point d'accès UE : inférence traitée dans l'UE/AELE)
+  MISTRAL_MODELE        mistral-small-latest par défaut
+  MISTRAL_CLE_FICHIER   /run/secrets/mistral_cle (secret Docker) ; la clé n'est jamais renvoyée ni journalisée
+  LLM_PLAFOND_SORTIE / LLM_PLAFOND_JOUR / LLM_PLAFOND_MOIS   jetons par réponse, par jour, par mois
+  LLM_TARIF_ENTREE / LLM_TARIF_SORTIE   euros par million de jetons, saisis par l'enseignant (sinon coût non calculé)
+  LLM_COMPTEURS         fichier des compteurs agrégés (aucun identifiant d'élève, aucun contenu)
+L'IA en ligne n'est utilisée que si l'élève la choisit pour sa question ; jamais de bascule automatique du local
+vers l'en-ligne. En cas de panne ou de plafond atteint, l'en-ligne se replie sur le local s'il est actif.
+
 Principes :
 - seule la passerelle parle au modèle ; le service e4 lui transmet la demande, jamais de donnée nominative ;
 - le corpus (sujets dépouillés, fiches de notions) est une DONNÉE : il est placé entre balises dans le message et le modèle
@@ -15,7 +26,7 @@ Principes :
 - les citations sont calculées par la passerelle à partir des documents réellement retrouvés, pas écrites par le modèle ;
 - aucune journalisation du contenu des demandes ; limites de taille, de débit et de durée.
 """
-import json, math, os, re, signal, sys, threading, time, unicodedata, urllib.error, urllib.request
+import datetime, json, math, os, re, signal, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,6 +37,20 @@ FOURNISSEUR = os.getenv('LLM_FOURNISSEUR', 'ollama')
 OLLAMA = os.getenv('OLLAMA_URL', 'http://ollama:11434').rstrip('/')
 MODELE = os.getenv('LLM_MODELE', '').strip()
 MAX_REQ = 4096
+def _env_num(k, d, t=int):
+    v = os.getenv(k, '').strip().replace(',', '.')
+    try: return t(v) if v else d
+    except ValueError: return d
+CLOUD_AUTORISE = os.getenv('LLM_CLOUD_AUTORISE', 'non').strip().lower() in ('oui', '1', 'true', 'yes')
+MISTRAL_URL = os.getenv('MISTRAL_URL', 'https://api.eu.mistral.ai').rstrip('/')
+MISTRAL_MODELE = os.getenv('MISTRAL_MODELE', '').strip() or 'mistral-small-latest'
+CLE_FICHIER = Path(os.getenv('MISTRAL_CLE_FICHIER', '/run/secrets/mistral_cle'))
+PLAFOND_SORTIE = _env_num('LLM_PLAFOND_SORTIE', 500)
+PLAFOND_JOUR = _env_num('LLM_PLAFOND_JOUR', 200_000)
+PLAFOND_MOIS = _env_num('LLM_PLAFOND_MOIS', 3_000_000)
+TARIF_ENTREE = _env_num('LLM_TARIF_ENTREE', None, float)
+TARIF_SORTIE = _env_num('LLM_TARIF_SORTIE', None, float)
+COMPTEURS = Path(os.getenv('LLM_COMPTEURS', '/compteurs/consommation.json'))
 DELAI = float(os.getenv('LLM_DELAI', '120'))
 
 # ---------- Recherche documentaire (BM25, déterministe, sans dépendance) ----------
@@ -89,11 +114,12 @@ def composer(demande, docs):
 
 def nettoyer(demande):
     out = {}
-    for k, n in (('message', 600), ('contexte', 1500), ('mode', 20), ('notion', 4)):
+    for k, n in (('message', 600), ('contexte', 1500), ('mode', 20), ('notion', 4), ('fournisseur', 10)):
         v = demande.get(k, '')
         if not isinstance(v, str): raise ValueError(f'champ {k} invalide')
         out[k] = ''.join(c for c in v if c == '\n' or c >= ' ')[:n].strip()
     if out['mode'] not in ('', 'indice', 'explication'): raise ValueError('mode inconnu')
+    if out['fournisseur'] not in ('', 'local', 'mistral'): raise ValueError('fournisseur inconnu')
     if out['notion'] and not re.fullmatch(r'N\d\d', out['notion']): raise ValueError('notion invalide')
     if not out['message'] and not out['contexte']: raise ValueError('demande vide')
     return out
@@ -103,13 +129,105 @@ def ollama(chemin, corps=None, delai=DELAI):
                                  headers={'Content-Type': 'application/json'}, method='POST' if corps is not None else 'GET')
     with urllib.request.urlopen(req, timeout=delai) as r: return json.loads(r.read())
 
-def etat():
-    if FOURNISSEUR == 'aucun': return {'actif': False, 'raison': 'assistant désactivé (LLM_FOURNISSEUR=aucun)'}
-    if not MODELE: return {'actif': False, 'raison': 'aucun modèle choisi : lancer le banc d’essai puis renseigner CP5_LLM_MODELE'}
+def etat_local():
+    if FOURNISSEUR == 'aucun': return {'actif': False, 'raison': 'IA locale désactivée (LLM_FOURNISSEUR=aucun)'}
+    if not MODELE: return {'actif': False, 'raison': 'aucun modèle local choisi : lancer le banc d’essai puis renseigner CP5_LLM_MODELE'}
     try: tags = [m['name'] for m in ollama('/api/tags', delai=5).get('models', [])]
     except Exception: return {'actif': False, 'raison': 'Ollama ne répond pas'}
     if MODELE not in tags and MODELE + ':latest' not in tags: return {'actif': False, 'raison': f'modèle {MODELE} non installé dans Ollama'}
     return {'actif': True, 'fournisseur': 'ollama (local)', 'modele': MODELE}
+
+# ---------- IA en ligne : Mistral ----------
+def url_sure(u):
+    p = urllib.parse.urlsplit(u)
+    return (p.scheme == 'https' and p.hostname in ('api.eu.mistral.ai', 'api.mistral.ai')) or (p.scheme == 'http' and p.hostname == '127.0.0.1')
+
+def cle():
+    try: b = CLE_FICHIER.read_bytes()[:1024]
+    except OSError: return None
+    k = (b.decode('utf-16', 'replace') if b[:2] in (b'\xff\xfe', b'\xfe\xff') else b.decode('utf-8-sig', 'replace')).strip()   # fichier écrit par PowerShell ou le Bloc-notes
+    return k if re.fullmatch(r'[A-Za-z0-9_\-.]{16,200}', k) else None
+
+def mistral(chemin, corps=None, delai=60):
+    k = cle()
+    req = urllib.request.Request(MISTRAL_URL + chemin, data=json.dumps(corps).encode() if corps is not None else None,
+                                 headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer ' + (k or '')},
+                                 method='POST' if corps is not None else 'GET')
+    with urllib.request.urlopen(req, timeout=delai) as r: return json.loads(r.read())
+
+_CACHE = {'t': 0, 'etat': None}
+def etat_en_ligne(forcer=False):
+    if not CLOUD_AUTORISE: return {'actif': False, 'raison': 'IA en ligne non autorisée par l’enseignant'}
+    if not url_sure(MISTRAL_URL): return {'actif': False, 'raison': 'adresse du fournisseur refusée (MISTRAL_URL)'}
+    if not cle(): return {'actif': False, 'raison': 'clé API Mistral absente (fichier secrets/mistral_cle.txt)'}
+    now = time.monotonic(); e = _CACHE['etat']
+    if e and not forcer and now - _CACHE['t'] < (600 if e['actif'] else 60): return e
+    try:
+        ids = set()
+        for m in mistral('/v1/models', delai=8).get('data', []): ids.add(m.get('id')); ids.update(m.get('aliases') or [])
+        e = {'actif': True, 'fournisseur': 'Mistral (point d’accès UE)' if 'api.eu.' in MISTRAL_URL else 'Mistral', 'modele': MISTRAL_MODELE} \
+            if MISTRAL_MODELE in ids else {'actif': False, 'raison': f'modèle {MISTRAL_MODELE} non proposé par ce point d’accès'}
+    except urllib.error.HTTPError as x: e = {'actif': False, 'raison': 'clé API refusée par Mistral' if x.code in (401, 403) else f'Mistral répond {x.code}'}
+    except Exception: e = {'actif': False, 'raison': 'Mistral injoignable'}
+    _CACHE.update(t=now, etat=e)
+    return e
+
+def etat():
+    l, c = etat_local(), etat_en_ligne()
+    out = {'actif': l['actif'] or c['actif'], 'local': l, 'en_ligne': c}
+    if l['actif']: out.update(fournisseur=l['fournisseur'], modele=l['modele'])
+    elif c['actif']: out.update(fournisseur=c['fournisseur'], modele=c['modele'])
+    else: out['raison'] = l['raison'] + ' ; ' + c['raison']
+    return out
+
+class Compteurs:
+    """Consommation agrégée par jour et par mois, et journal d'audit des appels en ligne (horodatage, modèle, jetons,
+    identifiant de requête du fournisseur). Aucun contenu, aucun identifiant d'élève."""
+    def __init__(self, chemin=COMPTEURS):
+        self.chemin, self.lock, self.persistant = Path(chemin), threading.Lock(), True
+        try: self.d = json.loads(self.chemin.read_text(encoding='utf-8'))
+        except (OSError, ValueError): self.d = {}
+        self.d = {'jours': self.d.get('jours', {}), 'mois': self.d.get('mois', {}), 'journal': self.d.get('journal', [])}
+    @staticmethod
+    def cles():
+        j = datetime.date.today().isoformat(); return j, j[:7]
+    def _vide(self): return {'demandes': 0, 'entree': 0, 'sortie': 0, 'refus_plafond': 0, 'erreurs': 0, 'replis': 0}
+    def lire(self):
+        j, m = self.cles()
+        with self.lock: return dict(self._vide(), **self.d['jours'].get(j, {})), dict(self._vide(), **self.d['mois'].get(m, {}))
+    def ajoute(self, **k):
+        j, m = self.cles()
+        with self.lock:
+            for tab, cle_ in ((self.d['jours'], j), (self.d['mois'], m)):
+                c = tab.setdefault(cle_, self._vide())
+                for x, v in k.items():
+                    if x in c: c[x] += v
+            if k.get('journal'):
+                self.d['journal'] = (self.d['journal'] + [k['journal']])[-200:]
+            for x in sorted(self.d['jours'])[:-62]: del self.d['jours'][x]   # deux mois de jours suffisent
+            self._ecrire()
+    def _ecrire(self):
+        try:
+            self.chemin.parent.mkdir(parents=True, exist_ok=True)
+            tmp = self.chemin.with_suffix('.tmp'); tmp.write_text(json.dumps(self.d, ensure_ascii=False), encoding='utf-8'); os.replace(tmp, self.chemin)
+            self.persistant = True
+        except OSError: self.persistant = False   # compteurs gardés en mémoire seulement
+    def cout(self, c):
+        if TARIF_ENTREE is None or TARIF_SORTIE is None: return None
+        return round(c['entree'] / 1e6 * TARIF_ENTREE + c['sortie'] / 1e6 * TARIF_SORTIE, 4)
+    def resume(self):
+        jour, mois = self.lire()
+        with self.lock: journal = list(self.d['journal'][-50:])
+        return {'en_ligne': etat_en_ligne(), 'point_acces': urllib.parse.urlsplit(MISTRAL_URL).hostname, 'modele': MISTRAL_MODELE,
+                'plafonds': {'sortie_par_reponse': PLAFOND_SORTIE, 'jour': PLAFOND_JOUR, 'mois': PLAFOND_MOIS},
+                'tarifs_eur_par_million': {'entree': TARIF_ENTREE, 'sortie': TARIF_SORTIE},
+                'jour': dict(jour, jetons=jour['entree'] + jour['sortie'], cout_estime_eur=self.cout(jour)),
+                'mois': dict(mois, jetons=mois['entree'] + mois['sortie'], cout_estime_eur=self.cout(mois)),
+                'journal': journal, 'persistant': self.persistant,
+                'note': 'Compteurs agrégés sans identifiant d’élève ni contenu. Coût = estimation à partir des tarifs saisis par l’enseignant.'}
+
+def estimer(messages):
+    return sum(len(m['content']) for m in messages) // 3 + 20   # majorant grossier (≈ 3 caractères par jeton en français)
 
 class Limiteur:
     def __init__(self, n=20, fenetre=60): self.n, self.f, self.t, self.lock = n, fenetre, deque(), threading.Lock()
@@ -121,26 +239,70 @@ class Limiteur:
             self.t.append(now); return True
 
 CORPUS = None
+COMPTE = None
 LIMITE = Limiteur(int(os.getenv('LLM_DEMANDES_PAR_MINUTE', '20')))
-EN_COURS = threading.Semaphore(1)   # une génération à la fois : la carte graphique n'est pas partagée
+EN_COURS = threading.Semaphore(1)   # une génération locale à la fois : la carte graphique n'est pas partagée
+AVERT = {'local': 'Réponse générée par une IA locale : à vérifier. Les sources sont celles retrouvées dans les annales et les fiches.',
+         'mistral': 'Réponse générée par une IA en ligne (Mistral) : à vérifier. Les sources sont celles retrouvées dans les annales et les fiches.'}
+
+def nettoyer_texte(texte):
+    return re.sub(r'<think>.*?</think>', '', texte or '', flags=re.S).strip()   # modèles « à raisonnement » : on ne garde que la réponse
+
+def appel_local(messages):
+    if not EN_COURS.acquire(timeout=30): raise TimeoutError('occupé')
+    try:
+        r = ollama('/api/chat', {'model': MODELE, 'messages': messages, 'stream': False,
+                                 'options': {'temperature': 0.2, 'num_ctx': 4096, 'num_predict': 400}})
+        return nettoyer_texte(r.get('message', {}).get('content', '')), MODELE
+    finally: EN_COURS.release()
+
+class Plafond(Exception): pass
+
+def appel_mistral(messages):
+    jour, mois = COMPTE.lire(); besoin = estimer(messages) + PLAFOND_SORTIE
+    if jour['entree'] + jour['sortie'] + besoin > PLAFOND_JOUR or mois['entree'] + mois['sortie'] + besoin > PLAFOND_MOIS:
+        COMPTE.ajoute(refus_plafond=1); raise Plafond('plafond de consommation atteint')
+    try:
+        r = mistral('/v1/chat/completions', {'model': MISTRAL_MODELE, 'messages': messages, 'temperature': 0.2, 'max_tokens': PLAFOND_SORTIE, 'stream': False})
+    except Exception:
+        COMPTE.ajoute(erreurs=1); raise
+    u = r.get('usage') or {}
+    e, s_ = int(u.get('prompt_tokens') or 0), int(u.get('completion_tokens') or 0)
+    COMPTE.ajoute(demandes=1, entree=e, sortie=s_, journal={'horodatage': datetime.datetime.now().isoformat(timespec='seconds'),
+                  'point_acces': urllib.parse.urlsplit(MISTRAL_URL).hostname, 'modele': str(r.get('model') or MISTRAL_MODELE)[:60],
+                  'id_requete': str(r.get('id') or '')[:80], 'entree': e, 'sortie': s_})
+    texte = ((r.get('choices') or [{}])[0].get('message') or {}).get('content') or ''
+    if isinstance(texte, list): texte = ''.join(x.get('text', '') for x in texte if isinstance(x, dict))
+    return nettoyer_texte(texte), str(r.get('model') or MISTRAL_MODELE)
 
 def repondre(demande):
     d = nettoyer(demande)
     docs = CORPUS.chercher(d['message'] + ' ' + d['contexte'], k=5, notion=d['notion'] or None)
     sources = [{k: x[k] for k in ('type', 'ref', 'titre', 'lien') if k in x} for x in docs]
-    e = etat()
-    if not e['actif']: return 503, {'erreur': e['raison'], 'sources': sources}
-    if not EN_COURS.acquire(timeout=30): return 429, {'erreur': 'assistant occupé, réessayer dans un instant'}
+    messages = composer(d, docs)
+    voulu = 'mistral' if d['fournisseur'] == 'mistral' else 'local'   # l'en-ligne n'est jamais choisi à la place de l'élève
+    repli, t0 = None, time.monotonic()
     try:
-        t0 = time.monotonic()
-        r = ollama('/api/chat', {'model': MODELE, 'messages': composer(d, docs), 'stream': False,
-                                 'options': {'temperature': 0.2, 'num_ctx': 4096, 'num_predict': 400}})
-        texte = r.get('message', {}).get('content', '').strip()
-        texte = re.sub(r'<think>.*?</think>', '', texte, flags=re.S).strip()   # modèles « à raisonnement » : on ne garde que la réponse
-        cites = sorted({int(m) for m in re.findall(r'\[(\d+)\]', texte) if 1 <= int(m) <= len(sources)})
-        return 200, {'reponse': texte, 'sources': sources, 'citees': cites, 'modele': MODELE, 'duree_s': round(time.monotonic() - t0, 1),
-                     'avertissement': 'Réponse générée par une IA locale : à vérifier. Les sources sont celles retrouvées dans les annales et les fiches.'}
-    finally: EN_COURS.release()
+        if voulu == 'mistral':
+            c = etat_en_ligne()
+            if not c['actif']: raise Plafond(c['raison'])
+            texte, modele = appel_mistral(messages); utilise = 'mistral'
+        else:
+            l = etat_local()
+            if not l['actif']: return 503, {'erreur': l['raison'], 'sources': sources}
+            texte, modele = appel_local(messages); utilise = 'local'
+    except (Plafond, urllib.error.URLError, TimeoutError, OSError, ValueError) as x:
+        if voulu == 'local':
+            if isinstance(x, TimeoutError) and str(x) == 'occupé': return 429, {'erreur': 'assistant occupé, réessayer dans un instant'}
+            raise
+        motif = str(x) if isinstance(x, Plafond) else 'Mistral injoignable ou en erreur'
+        if not etat_local()['actif']:
+            return (429 if 'plafond' in motif else 503), {'erreur': f'IA en ligne indisponible ({motif})', 'sources': sources}
+        COMPTE.ajoute(replis=1)
+        texte, modele = appel_local(messages); utilise, repli = 'local', f'IA en ligne indisponible ({motif}) : réponse de l’IA locale.'
+    cites = sorted({int(m) for m in re.findall(r'\[(\d+)\]', texte) if 1 <= int(m) <= len(sources)})
+    return 200, {'reponse': texte, 'sources': sources, 'citees': cites, 'modele': modele, 'fournisseur': utilise, 'repli': repli,
+                 'duree_s': round(time.monotonic() - t0, 1), 'avertissement': AVERT[utilise]}
 
 class Passerelle(BaseHTTPRequestHandler):
     server_version = 'CP5-LLM'; sys_version = ''
@@ -152,6 +314,7 @@ class Passerelle(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ('/sante', '/health'): return self.envoyer(200, {'ok': True})
         if self.path == '/etat': return self.envoyer(200, etat())
+        if self.path == '/consommation': return self.envoyer(200, COMPTE.resume())
         self.envoyer(404, {'erreur': 'inconnu'})
     def do_POST(self):
         if self.path != '/assistant': return self.envoyer(404, {'erreur': 'inconnu'})
@@ -171,11 +334,12 @@ class Serveur(ThreadingHTTPServer):
     def handle_error(self, *a): pass
 
 def main():
-    global CORPUS
-    CORPUS = Corpus()
+    global CORPUS, COMPTE
+    CORPUS, COMPTE = Corpus(), Compteurs()
     srv = Serveur((os.getenv('LLM_BIND', '127.0.0.1'), int(os.getenv('LLM_PORT', '8090'))), Passerelle)
     signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=srv.shutdown, daemon=True).start())
-    print(f'Passerelle LLM CP5 • {len(CORPUS.docs)} documents indexés • fournisseur {FOURNISSEUR} • modèle {MODELE or "(aucun)"}', flush=True)
+    print(f'Passerelle LLM CP5 • {len(CORPUS.docs)} documents indexés • local : {MODELE or "(aucun modèle)"} • '
+          f'en ligne : {"autorisée, " + MISTRAL_MODELE + " via " + urllib.parse.urlsplit(MISTRAL_URL).hostname if CLOUD_AUTORISE else "non autorisée"}', flush=True)
     srv.serve_forever(poll_interval=.2); srv.server_close()
 
 if __name__ == '__main__':

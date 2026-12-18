@@ -10,7 +10,7 @@ Variables :
 
 Aucun compte, aucune écriture, aucune donnée d'élève : GET et HEAD seulement, 405 sinon, 403 hors localhost.
 Seule exception : POST /api/assistant, relayé tel quel (JSON ≤ 4 Ko, même origine) à la passerelle LLM locale si
-elle est configurée ; l'espace E4 fonctionne entièrement sans elle.
+elle est configurée ; l'espace E4 fonctionne entièrement sans elle. Le service e4 ne parle jamais lui-même à un fournisseur en ligne.
 Les statistiques sont recalculées à partir de questions.json (outils/e4_stats.py) et rechargées dès que ce
 fichier change : les arbitrages de l'enseignant sont pris en compte sans reconstruire l'image.
 Un PDF n'est servi que s'il figure au catalogue (annales.json) pour ce sujet ; aucun autre chemin n'est accepté.
@@ -36,7 +36,7 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' 
 LLM = os.getenv('E4_LLM_URL', '').rstrip('/')
 MAX_ASSISTANT = 4096
 
-def passerelle(chemin, corps=None, delai=6):
+def passerelle(chemin, corps=None, delai=12):
     """Relaie vers la passerelle LLM ; renvoie (statut, octets JSON). Jamais d'appel direct au modèle ni à Internet."""
     if not LLM: return 503, json.dumps({'actif': False, 'erreur': 'assistant non installé : profil Compose « local » non lancé', 'raison': 'assistant non installé (profil Compose « local » non lancé)'}, ensure_ascii=False).encode()
     req = urllib.request.Request(LLM + chemin, data=corps, method='POST' if corps is not None else 'GET', headers={'Content-Type': 'application/json'})
@@ -121,8 +121,8 @@ class E4(BaseHTTPRequestHandler):
         path = self.path.split('#', 1)[0]
         if '?' in path: return self.respond(404)
         if path == '/health': return self.respond(200, ('E4-' + TAG).encode())
-        if path == '/api/assistant/etat':
-            st, b = passerelle('/etat')
+        if path in ('/api/assistant/etat', '/api/assistant/consommation'):
+            st, b = passerelle('/etat' if path.endswith('etat') else '/consommation', delai=20)
             return self.respond(200 if st in (200, 503) else 502, b, 'application/json; charset=utf-8')
         if path == '/api/donnees.json':
             try: return self.respond(200, DONNEES.get(), 'application/json; charset=utf-8')

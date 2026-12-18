@@ -1,0 +1,31 @@
+# IA en ligne de l'espace E4 (phase 7) : à ajouter au compose principal, jamais utilisé par défaut.
+#   docker compose -f compose.yaml -f compose.cloud.yaml --profile cloud up -d e4 llm            (sans IA locale)
+#   docker compose -f compose.yaml -f compose.cloud.yaml --profile local up -d e4 ollama llm     (IA locale + en ligne)
+# ou Lancer-E4-Cloud.cmd. Ce fichier est l'autorisation de l'enseignant : sans lui, la passerelle n'a ni clé ni accès Internet.
+# Prérequis : la clé API Mistral dans secrets/mistral_cle.txt (dossier non versionné). Réglages dans .env (voir docs/e4/IA-EN-LIGNE.md).
+services:
+  llm:
+    environment:
+      LLM_CLOUD_AUTORISE: "oui"
+      MISTRAL_URL: https://api.eu.mistral.ai
+      MISTRAL_MODELE: ${CP5_MISTRAL_MODELE:-mistral-small-latest}
+      MISTRAL_CLE_FICHIER: /run/secrets/mistral_cle
+      LLM_PLAFOND_SORTIE: ${CP5_PLAFOND_SORTIE:-500}
+      LLM_PLAFOND_JOUR: ${CP5_PLAFOND_JOUR:-200000}
+      LLM_PLAFOND_MOIS: ${CP5_PLAFOND_MOIS:-3000000}
+      LLM_TARIF_ENTREE: ${CP5_TARIF_ENTREE:-}
+      LLM_TARIF_SORTIE: ${CP5_TARIF_SORTIE:-}
+      LLM_COMPTEURS: /compteurs/consommation.json
+    secrets: [mistral_cle]
+    volumes:
+      - llm-compteurs:/compteurs
+    # Réseau « sortie » : seule la passerelle sort sur Internet ; le code n'accepte que api.eu.mistral.ai ou api.mistral.ai.
+    networks: [ia, sortie]
+secrets:
+  mistral_cle:
+    file: ./secrets/mistral_cle.txt
+networks:
+  sortie: {}
+volumes:
+  llm-compteurs:
+    name: llm-compteurs

@@ -37,7 +37,7 @@ jobs:
         run: python -B tests/e4_depouillement_check.py
       - name: Service E4 (sécurité, données, statistiques, PDF, rechargement)
         run: python -B tests/e4_serveur_check.py
-      - name: Assistant E4 (passerelle LLM, recherche documentaire, anti-injection) avec un faux Ollama
+      - name: Assistant E4 (IA locale et en ligne, recherche documentaire, anti-injection, plafonds) avec un faux Ollama et un faux Mistral
         run: python -B tests/e4_llm_check.py
       - name: Moteur pédagogique E4 (exercices, unités, validation) et oracle SymPy
         run: |
@@ -144,10 +144,13 @@ jobs:
           docker compose config -q
           docker compose --profile local config -q
           docker compose --profile local config | grep -q 'image: ollama/ollama:'
+          ! docker compose --profile local config | grep -q 'LLM_CLOUD_AUTORISE'
+          docker compose -f compose.yaml -f compose.cloud.yaml --profile cloud config | grep -q 'LLM_CLOUD_AUTORISE: "\?oui'
           docker rm -f e4ci
           docker run -d --name llmci --read-only --cap-drop=ALL --security-opt=no-new-privileges --entrypoint python3 cp5labstudio:ci -BS /app/llm/passerelle.py
           for i in $(seq 1 20); do docker exec llmci python3 -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8080/etat').read().decode())" && break; sleep 1; done
-          docker exec llmci python3 -c "import json,urllib.request as u; e=json.load(u.urlopen('http://127.0.0.1:8080/etat')); assert e['actif'] is False and 'banc' in e['raison'], e"
+          docker exec llmci python3 -c "import json,urllib.request as u; e=json.load(u.urlopen('http://127.0.0.1:8080/etat')); assert e['actif'] is False and 'banc' in e['raison'] and 'non autorisée' in e['en_ligne']['raison'], e"
+          docker exec llmci test -d /compteurs -a -O /compteurs
           docker exec llmci python3 -BS /app/outils/e4_banc_llm.py > banc.txt || true
           grep -q 'Ollama ne répond pas' banc.txt
           docker rm -f llmci

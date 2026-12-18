@@ -32,7 +32,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | E4-4 | 5.1.0 | Espace E4 · Phase 4 : fiches des 26 notions, graphe des prérequis, 58 exercices paramétrés sur 3 niveaux, validation déterministe (unités, tolérances, erreurs classiques, équivalence d’expressions recoupée par SymPy), aide en 7 étapes | Livrée |
 | E4-5 | 5.2.0 | Espace E4 · Phase 5 : positionnement (rapide ou complet), parcours personnalisé avec anneaux de maîtrise et ordre des prérequis, bilan imprimable en PDF pour PRONOTE, fichier de reprise avec empreinte | Livrée |
 | E4-6 | 5.3.0 | Espace E4 · Phase 6 : assistant IA locale facultatif (Ollama, profil Compose `local`), recherche dans les annales avec citations, protection contre l’injection de consignes, banc d’essai des modèles sur le poste | Livrée |
-| E4-7 | 5.4.0 | Espace E4 · Phase 7 : LLM cloud (OpenAI, Anthropic), activation, plafonds, compteurs | À faire |
+| E4-7 | 5.4.0 | Espace E4 · Phase 7 : IA en ligne Mistral (point d’accès UE) facultative, autorisation de l’enseignant et choix de l’élève par question, clé en secret Docker, plafonds, compteurs anonymes, coûts estimés, repli sur le local, note RGPD | Livrée |
 | E4-8 | 5.5.0 | Espace E4 · Phase 8 : mode enseignant, sujets blancs, mode examen, exports PDF | À faire |
 | E4-9 | 5.6.0 | Espace E4 · Phase 9 : recette, manuels, documentation, maintenance | À faire |
 

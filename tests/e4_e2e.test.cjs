@@ -130,6 +130,32 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await page.goto(BASE+'#notions');await page.waitForSelector('svg.graphe');await page.goto(BASE+'#exercice/'+(await page.evaluate(()=>fetch('/api/donnees.json').then(r=>r.json()).then(d=>d.exercices.modeles[0].id)))+'/7');
   await page.waitForFunction(()=>/Assistant indisponible/.test((document.querySelector('.assistant')||{}).textContent||''));ok(true,'Assistant sous l’exercice');
 
+  await page.goto(BASE+'#consommation');await page.waitForFunction(()=>/Passerelle IA absente/.test(document.querySelector('main').textContent));ok(true,'Consommation sans passerelle');
+
+  // Assistant actif (faux Ollama et faux Mistral) : IA locale par défaut, IA en ligne cochée question par question.
+  {
+   const P2=PORT+20,PG=PORT+21,PO=PORT+22,PM=PORT+23,B2=`http://localhost:${P2}/`,root=path.join(__dirname,'..');
+   fs.writeFileSync(path.join(data,'cle.txt'),'cleE2E0123456789abcdefXYZ');
+   const fx=spawn('python3',['-B','tests/e4_faux_ia.py',String(PO),String(PM)],{cwd:root,stdio:'ignore'});
+   const gw=spawn('python3',['-B','llm/passerelle.py'],{cwd:root,stdio:'ignore',env:{...process.env,LLM_PORT:String(PG),OLLAMA_URL:`http://127.0.0.1:${PO}`,LLM_MODELE:'modele-local:8b',LLM_CLOUD_AUTORISE:'oui',MISTRAL_URL:`http://127.0.0.1:${PM}`,MISTRAL_CLE_FICHIER:path.join(data,'cle.txt'),LLM_COMPTEURS:path.join(data,'compteurs.json'),LLM_TARIF_ENTREE:'0,1',LLM_TARIF_SORTIE:'0,3'}});
+   const s2=spawn('python3',['-B','e4/serveur.py'],{cwd:root,stdio:'ignore',env:{...process.env,E4_PORT:String(P2),E4_DATA:data,E4_LLM_URL:`http://127.0.0.1:${PG}`}});
+   try{
+    for(let i=0;i<60;i++){try{const r=await fetch(B2+'api/assistant/etat');if(r.ok&&(await r.json()).en_ligne?.actif)break}catch{}await wait(250)}
+    await page.goto(B2+'#assistant');await page.waitForSelector('#ia-en-ligne');
+    ok(!(await page.isChecked('#ia-en-ligne')),'IA en ligne décochée par défaut');
+    await page.fill('#ia-question','fréquence de coupure ?');await page.click('.assistant button.primaire');await page.waitForSelector('.ia-reponse');
+    ok((await page.locator('.ia-reponse').innerText()).startsWith('Réponse locale'),'Sans case cochée : IA locale');
+    await page.check('#ia-en-ligne');await page.click('.assistant button.primaire');await page.waitForFunction(()=>/en ligne/.test(document.querySelector('.ia-reponse')?.textContent||''));
+    ok(!(await page.isChecked('#ia-en-ligne')),'Case décochée après envoi');
+    ok(/Mistral/.test(await page.locator('.ia-sortie').innerText())&&await page.locator('.ia-sources li.citee').count()===1,'Réponse en ligne avec citation');
+    ok(!/\bnull\b|undefined/.test(await page.locator('.assistant').innerText()),'Aucun « null » dans l’assistant');
+    await page.goto(B2+'#consommation');await page.waitForSelector('table.donnees');
+    const t=await page.locator('main').innerText();
+    ok(/req-e2e/.test(t)&&/1\s050/.test(t)&&/estimation/.test(t),'Consommation : jetons, journal et coût estimé');
+    ok(!/cleE2E/.test(t)&&!/fréquence de coupure/.test(t),'Ni clé ni contenu dans la consommation');
+   }finally{fx.kill();gw.kill();s2.kill()}
+  }
+
   // Thème sombre et largeur mobile : aucune erreur, pas de débordement horizontal du tableau de bord.
   await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:390,height:800});
   await page.goto(BASE+'#tableau');await page.waitForSelector('.tuiles');

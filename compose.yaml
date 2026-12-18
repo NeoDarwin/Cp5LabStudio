@@ -5,14 +5,16 @@
 #   ollama : modèles de langue exécutés sur la carte graphique du poste ; modèles dans le volume ollama-modeles, jamais dans l'image
 #   llm    : passerelle de l'assistant (recherche dans les annales + citations), sur un réseau interne sans accès Internet
 #   Modèle choisi après le banc d'essai (outils/e4_banc_llm.py) : ligne CP5_LLM_MODELE=... dans le fichier .env du dossier.
+# IA en ligne (Mistral, facultative) : uniquement avec le fichier compose.cloud.yaml, qui autorise la sortie Internet de la
+#   passerelle et lui donne la clé (secret Docker) : Lancer-E4-Cloud.cmd. Voir docs/e4/IA-EN-LIGNE.md.
 # Les annales officielles sont lues dans le volume cp5-ressources (Importer-Annales.cmd), en lecture seule.
 # Le classement des questions est relu dans resources/ du dossier : un arbitrage de l'enseignant
 # (outils/e4_depouillement.py arbitrer) est pris en compte sans reconstruire l'image.
 services:
   cp5:
-    image: neodarwin/cp5labstudio:5.3
+    image: neodarwin/cp5labstudio:5.4
     pull_policy: never
-    container_name: cp5lab53
+    container_name: cp5lab54
     ports:
       - "127.0.0.1:8086:8080"
     read_only: true
@@ -21,9 +23,9 @@ services:
       - no-new-privileges:true
     restart: "no"
   e4:
-    image: neodarwin/cp5labstudio:5.3
+    image: neodarwin/cp5labstudio:5.4
     pull_policy: never
-    container_name: e4lab53
+    container_name: e4lab54
     entrypoint: ["python3", "-BS", "/app/e4/serveur.py"]
     ports:
       - "127.0.0.1:8087:8080"
@@ -64,10 +66,10 @@ services:
               capabilities: [gpu]
     restart: "no"
   llm:
-    profiles: [local]
-    image: neodarwin/cp5labstudio:5.3
+    profiles: [local, cloud]
+    image: neodarwin/cp5labstudio:5.4
     pull_policy: never
-    container_name: e4llm53
+    container_name: e4llm54
     entrypoint: ["python3", "-BS", "/app/llm/passerelle.py"]
     environment:
       LLM_FOURNISSEUR: ollama
@@ -77,7 +79,10 @@ services:
       - ./resources/metadata:/app/resources/metadata:ro
       - ./resources/referentiel:/app/resources/referentiel:ro
     networks: [ia]
-    depends_on: [ollama]
+    depends_on:
+      ollama:
+        condition: service_started
+        required: false
     read_only: true
     cap_drop: [ALL]
     security_opt:

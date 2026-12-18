@@ -363,35 +363,66 @@
   let IA = null;
   const etatIA = () => IA || (IA = fetch('/api/assistant/etat', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ actif: false, raison: 'service injoignable' })));
   function assistant(contexte, notion) {
-    const zone = h('section', { class: 'panel assistant', 'aria-label': 'Assistant IA locale' }, h('h2', {}, 'Assistant (IA locale)'), h('p', { class: 'note' }, 'Vérification de l’assistant…'));
+    const titre = () => h('h2', {}, 'Assistant IA');
+    const zone = h('section', { class: 'panel assistant', 'aria-label': 'Assistant IA' }, titre(), h('p', { class: 'note' }, 'Vérification de l’assistant…'));
     etatIA().then(e => {
-      if (!e.actif) { zone.replaceChildren(h('h2', {}, 'Assistant (IA locale)'), h('p', { class: 'note' }, 'Assistant indisponible : ' + (e.raison || 'non installé') + '. Toutes les autres fonctions restent utilisables sans lui.')); return; }
+      if (!e.actif) { zone.replaceChildren(titre(), h('p', { class: 'note' }, 'Assistant indisponible : ' + (e.raison || 'non installé') + '. Toutes les autres fonctions restent utilisables sans lui.')); return; }
+      const local = e.local || { actif: true, modele: e.modele }, enLigne = e.en_ligne || { actif: false };
       const question = h('textarea', { id: 'ia-question', rows: '3', maxlength: '600', placeholder: contexte ? 'Ex. : je ne sais pas par quelle formule commencer' : 'Ex. : comment calculer une fréquence de coupure ?' });
       const mode = h('select', { id: 'ia-mode', 'aria-label': 'Type d’aide' }, h('option', { value: 'indice' }, 'Un indice (sans la réponse)'), h('option', { value: 'explication' }, 'Une explication pas à pas'));
+      // IA en ligne : choix explicite de l'élève, question par question, jamais mémorisé ; décoché à chaque affichage.
+      const choixEnLigne = enLigne.actif ? h('input', { type: 'checkbox', id: 'ia-en-ligne' }) : null;
       const sortie = h('div', { role: 'status', 'aria-live': 'polite', class: 'ia-sortie' });
       const envoyer = h('button', { type: 'button', class: 'primaire', onclick: async () => {
         if (!question.value.trim() && !contexte) { question.focus(); return; }
-        envoyer.disabled = true; sortie.replaceChildren(h('p', { class: 'note' }, 'Réflexion du modèle local…'));
+        const versEnLigne = !!(choixEnLigne && choixEnLigne.checked);
+        if (!versEnLigne && !local.actif) { sortie.replaceChildren(h('p', { class: 'badge warn' }, 'IA locale absente : cocher « IA en ligne » pour envoyer cette question à Mistral.')); return; }
+        envoyer.disabled = true; sortie.replaceChildren(h('p', { class: 'note' }, versEnLigne ? 'Envoi à l’IA en ligne…' : 'Réflexion du modèle local…'));
         try {
-          const r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: question.value.slice(0, 600), contexte: (contexte || '').slice(0, 1500), mode: mode.value, notion: notion || '' }) });
+          const r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: question.value.slice(0, 600), contexte: (contexte || '').slice(0, 1500), mode: mode.value, notion: notion || '', fournisseur: versEnLigne ? 'mistral' : 'local' }) });
           const d = await r.json();
           const sources = (d.sources || []).map((x, i) => h('li', { class: (d.citees || []).includes(i + 1) ? 'citee' : null }, `[${i + 1}] `, h('a', { href: x.lien }, x.titre)));
-          sortie.replaceChildren(
+          sortie.replaceChildren(...[
+            r.ok && d.repli ? h('p', { class: 'badge warn' }, d.repli) : null,
             r.ok ? h('p', { class: 'ia-reponse' }, d.reponse) : h('p', { class: 'badge bad' }, d.erreur || ('Erreur ' + r.status)),
-            r.ok ? h('p', { class: 'note' }, `${d.avertissement} Modèle : ${d.modele}, ${fr(d.duree_s)} s.`) : null,
-            sources.length ? h('details', { open: r.ok }, h('summary', {}, 'Documents retrouvés dans les annales et les fiches'), h('ul', { class: 'ia-sources' }, sources)) : null);
+            r.ok ? h('p', { class: 'note' }, `${d.avertissement} Modèle : ${d.modele} (${d.fournisseur === 'mistral' ? 'en ligne' : 'local'}), ${fr(d.duree_s)} s.`) : null,
+            sources.length ? h('details', { open: r.ok }, h('summary', {}, 'Documents retrouvés dans les annales et les fiches'), h('ul', { class: 'ia-sources' }, sources)) : null].filter(Boolean));
         } catch (err) { sortie.replaceChildren(h('p', { class: 'badge bad' }, 'Assistant injoignable')); }
+        if (choixEnLigne) choixEnLigne.checked = false;
         envoyer.disabled = false;
       } }, 'Demander');
-      zone.replaceChildren(h('h2', {}, 'Assistant (IA locale)'),
-        h('p', { class: 'note' }, `Modèle ${e.modele} exécuté sur ce poste. Il répond à partir des annales et des fiches, qu’il cite ; ses réponses sont à vérifier.`),
+      zone.replaceChildren(titre(),
+        h('p', { class: 'note' }, local.actif ? `IA locale : ${local.modele}, exécutée sur ce poste.` : 'IA locale absente sur ce poste.',
+          ' Les réponses s’appuient sur les annales et les fiches, qui sont citées ; elles sont à vérifier.'),
         h('label', { for: 'ia-question' }, 'Votre question'), question,
+        choixEnLigne ? h('p', { class: 'ia-choix' }, choixEnLigne, ' ', h('label', { for: 'ia-en-ligne' }, `Envoyer cette question à l’IA en ligne (${enLigne.fournisseur}, modèle ${enLigne.modele}). Seules la question et l’énoncé affiché partent chez ce fournisseur : ni nom, ni résultat. À cocher à chaque fois.`)) : null,
         h('div', { class: 'actions' }, mode, envoyer), sortie);
     });
     return zone;
   }
   function vueAssistant() {
-    remplace(h('h1', {}, 'Assistant'), h('p', { class: 'muted' }, 'Question libre sur la physique de l’épreuve E4. Pour un exercice, l’assistant est aussi proposé sous l’énoncé.'), assistant('', ''));
+    remplace(h('h1', {}, 'Assistant'), h('p', { class: 'muted' }, 'Question libre sur la physique de l’épreuve E4. Pour un exercice, l’assistant est aussi proposé sous l’énoncé.'), assistant('', ''),
+      h('p', { class: 'note' }, h('a', { href: '#consommation' }, 'Consommation de l’IA en ligne (enseignant)')));
+  }
+  function vueConsommation() {
+    remplace(h('h1', {}, 'Consommation de l’IA en ligne'), h('p', { class: 'note' }, 'Chargement…'));
+    fetch('/api/assistant/consommation', { cache: 'no-store' }).then(r => r.json()).then(c => {
+      if (!c.plafonds) { remplace(h('h1', {}, 'Consommation de l’IA en ligne'), h('p', { class: 'note' }, 'Passerelle IA absente : ' + (c.raison || c.erreur || 'non installée') + '.')); return; }
+      const eur = v => v === null || v === undefined ? 'tarifs non renseignés' : fr(v, 4) + ' € (estimation)';
+      const ligne = (lib, x, plafond) => h('tr', {}, h('th', { scope: 'row' }, lib), h('td', {}, fr(x.demandes, 0)), h('td', {}, fr(x.entree, 0)), h('td', {}, fr(x.sortie, 0)),
+        h('td', {}, `${fr(x.jetons, 0)} / ${fr(plafond, 0)} (${fr(100 * x.jetons / plafond, 1)} %)`), h('td', {}, fr(x.refus_plafond, 0)), h('td', {}, fr(x.replis, 0)), h('td', {}, fr(x.erreurs, 0)), h('td', {}, eur(x.cout_estime_eur)));
+      remplace(h('h1', {}, 'Consommation de l’IA en ligne'),
+        h('section', { class: 'panel' },
+          h('p', {}, c.en_ligne.actif ? `IA en ligne active : ${c.en_ligne.fournisseur}, modèle ${c.en_ligne.modele}, point d’accès ${c.point_acces}.` : 'IA en ligne inactive : ' + c.en_ligne.raison + '.'),
+          h('table', { class: 'donnees' }, h('thead', {}, h('tr', {}, ['Période', 'Demandes', 'Jetons entrée', 'Jetons sortie', 'Jetons / plafond', 'Refus (plafond)', 'Replis sur le local', 'Erreurs', 'Coût'].map(x => h('th', { scope: 'col' }, x)))),
+            h('tbody', {}, ligne('Aujourd’hui', c.jour, c.plafonds.jour), ligne('Ce mois', c.mois, c.plafonds.mois))),
+          h('p', { class: 'note' }, `Plafond par réponse : ${fr(c.plafonds.sortie_par_reponse, 0)} jetons. Tarifs saisis (€ par million de jetons) : entrée ${c.tarifs_eur_par_million.entree ?? '–'}, sortie ${c.tarifs_eur_par_million.sortie ?? '–'}. ${c.note}`),
+          c.persistant ? null : h('p', { class: 'badge warn' }, 'Compteurs non enregistrés sur disque : ils repartent de zéro au redémarrage.')),
+        h('section', { class: 'panel' }, h('h2', {}, 'Journal des derniers appels (sans contenu)'),
+          c.journal.length ? h('table', { class: 'donnees' }, h('thead', {}, h('tr', {}, ['Horodatage', 'Point d’accès', 'Modèle', 'Jetons entrée', 'Jetons sortie', 'Identifiant de requête'].map(x => h('th', { scope: 'col' }, x)))),
+            h('tbody', {}, c.journal.slice().reverse().map(j => h('tr', {}, h('td', {}, j.horodatage), h('td', {}, j.point_acces), h('td', {}, j.modele), h('td', {}, fr(j.entree, 0)), h('td', {}, fr(j.sortie, 0)), h('td', { class: 'mono' }, j.id_requete)))))
+            : h('p', { class: 'note' }, 'Aucun appel en ligne pour l’instant.')));
+    }).catch(() => remplace(h('h1', {}, 'Consommation de l’IA en ligne'), h('p', { class: 'note' }, 'Passerelle IA injoignable.')));
   }
 
   // ---------- Positionnement, parcours et bilan (résultats dans l'onglet uniquement) ----------
@@ -577,7 +608,7 @@
     const [vue, ...args] = (location.hash.replace(/^#/, '') || 'tableau').split('/');
     for (const a of document.querySelectorAll('nav a')) { if (a.dataset.vue === vue || (a.dataset.vue === 'notions' && /^(notion|exercice)$/.test(vue))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
     tip.hidden = true;
-    ({ tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur, positionnement: vuePositionnement, parcours: vueParcours, bilan: vueBilan, notions: vueNotions, notion: vueNotion, exercice: vueExercice, assistant: vueAssistant }[vue] || vueTableau)(args);
+    ({ tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur, positionnement: vuePositionnement, parcours: vueParcours, bilan: vueBilan, notions: vueNotions, notion: vueNotion, exercice: vueExercice, assistant: vueAssistant, consommation: vueConsommation }[vue] || vueTableau)(args);
   }
   addEventListener('hashchange', () => { render(); main.focus({ preventScroll: true }); scrollTo(0, 0); });
   fetch('/api/donnees.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
