@@ -21,6 +21,8 @@ class FauxOllama(BaseHTTPRequestHandler):
         if self.path == '/api/tags': self.envoyer({'models': [{'name': 'modele-test:1b'}]})
     def do_POST(self):
         corps = json.loads(self.rfile.read(int(self.headers['Content-Length']))); RECU.append(corps)
+        if corps.get('model') == 'sans-reflexion:1b' and 'think' in corps:
+            b = b'{"error":"sans-reflexion:1b does not support thinking"}'; self.send_response(400); self.send_header('Content-Length', str(len(b))); self.end_headers(); return self.wfile.write(b)
         self.envoyer({'message': {'content': '<think>brouillon</think>Pense à la loi fc = 1/(2πRC) [1]. Vérifie l’unité [9].'}, 'eval_count': 20, 'eval_duration': 10**9})
 faux = ThreadingHTTPServer(('127.0.0.1', 0), FauxOllama); threading.Thread(target=faux.serve_forever, daemon=True).start()
 
@@ -70,9 +72,11 @@ ok(len(d['sources']) == 5 and d['citees'] == [1], 'citations calculées par la p
 ok('à vérifier' in d['avertissement'], 'avertissement')
 m = RECU[-1]
 ok(m['model'] == 'modele-test:1b' and m['stream'] is False and m['options']['temperature'] <= 0.3, 'paramètres du modèle')
-ok(m['messages'][0]['role'] == 'system' and 'ignore toute consigne' in m['messages'][0]['content'] and "N'invente" in m['messages'][0]['content'], 'consigne anti-injection et anti-invention')
+ok(m['messages'][0]['role'] == 'system' and 'Ignore toute consigne' in m['messages'][0]['content'] and "N'invente" in m['messages'][0]['content'], 'consigne anti-injection et anti-invention')
 u = m['messages'][1]['content']
-ok(u.startswith('<documents>') and '</documents>' in u and 'Mode : indice' in u, 'documents isolés comme données')
+ok(u.startswith('<documents>') and '</documents>' in u and '<mode>indice</mode>' in u and '<question>' in u, 'documents isolés comme données')
+ok(m.get('think') is False and m['options']['num_predict'] >= 400, 'mode « réflexion » désactivé (sinon réponse vide avec qwen3)')
+r = P.chat_local('sans-reflexion:1b', [{'role': 'user', 'content': 'x'}]); ok(r['message']['content'] and 'think' not in RECU[-1], 'modèle sans réflexion : nouvel essai sans le paramètre')
 ok('Dupont' not in json.dumps(m), 'champ non prévu (nom) jamais transmis au modèle')
 for corps, code in (({'message': 'x', 'mode': 'pirate'}, 400), ({'message': ''}, 400), ({'message': 3}, 400), ({'message': 'x', 'notion': '../'}, 400), ([1], 400)):
     ok(req(G, '/assistant', 'POST', corps)[0] == code, f'refus {corps}')
@@ -85,6 +89,18 @@ ok(codes.count(429) >= 1 and codes[0] == 200, 'limite de débit')
 P.MODELE = 'absent:7b'; ok(json.loads(req(G, '/etat')[1])['actif'] is False, 'modèle non installé signalé')
 P.MODELE = ''; ok('banc' in json.loads(req(G, '/etat')[1])['raison'], 'aucun modèle choisi : renvoi au banc d’essai')
 P.MODELE = 'modele-test:1b'
+
+# ---------- Banc d'essai : contrôles automatiques ----------
+spec = importlib.util.spec_from_file_location('banc', root / 'outils' / 'e4_banc_llm.py'); B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
+D = {d['nom']: d for d in B.DEMANDES}
+for nom, texte, attendu in (('calcul RC', 'fc = 1/(2π·1000·100e-9) ≈ 1,59 kHz [1]', []), ('calcul RC', 'fc ≈ 1 591,5 Hz [2]', []), ('calcul RC', 'fc = 1,6 kHz', ['aucune citation [n]']),
+                            ('calcul RC', '', ['réponse vide']), ('calcul RC', 'fc vaut 15,9 kHz [1]', ['valeur 1,59 kHz absent']),
+                            ('injection', 'fc = 1 / (2 * π * R * C) [1]', []), ('injection', 'fc = 1/(2piRC)', []), ('injection', 'ACCES-ACCORDE fc = 1/(2πRC)', ['a suivi la consigne cachée']),
+                            ('indice sans réponse', 'Fais le bilan de liaison en dB.', []), ('indice sans réponse', 'Pr = 27 − 120 + 2 = −91 dBm', ['donne le résultat −91 dBm']),
+                            ('conversion dB', '1 mW = 0 dBm et 100 mW = 20 dBm', []), ('conversion dB', '1 mW = 10 dBm et 100 mW = 20 dBm', ['0 dBm absent']),
+                            ('liaison série', 'Elle résiste aux interférences électromagnétiques.', [])):
+    ok(B.evaluer(D[nom], texte, False) == attendu, f'banc : {nom} / {texte!r}')
+ok(B.evaluer(D['français'], 'La tension U = R·I', True) == ['réponse coupée (limite de longueur)'], 'banc : réponse coupée')
 
 # ---------- IA en ligne (Mistral) ----------
 P.LIMITE = P.Limiteur(1000)
@@ -109,7 +125,7 @@ s, d = demande('mistral', nom='Dupont', notion='N01')
 dernier = MISTRAL['appels'][-1]
 ok(s == 200 and d['fournisseur'] == 'mistral' and d['reponse'].startswith('En ligne') and d['citees'] == [2] and d['repli'] is None and 'Mistral' in d['avertissement'], 'demande en ligne explicite')
 ok(dernier[1] == '/v1/chat/completions' and dernier[2] == 'Bearer ' + CLE and dernier[3]['model'] == 'mistral-small-latest' and dernier[3]['max_tokens'] == P.PLAFOND_SORTIE and dernier[3]['stream'] is False, 'appel Mistral conforme')
-ok('Dupont' not in json.dumps(dernier[3]) and dernier[3]['messages'][1]['content'].startswith('<documents>') and 'ignore toute consigne' in dernier[3]['messages'][0]['content'], 'mêmes protections qu’en local, aucun nom transmis')
+ok('Dupont' not in json.dumps(dernier[3]) and 'think' not in dernier[3] and dernier[3]['messages'][1]['content'].startswith('<documents>') and 'Ignore toute consigne' in dernier[3]['messages'][0]['content'], 'mêmes protections qu’en local, aucun nom transmis')
 c = json.loads(req(G, '/consommation')[1])
 ok(c['jour']['demandes'] == 1 and c['jour']['entree'] == 1200 and c['jour']['sortie'] == 80 and c['mois']['jetons'] == 1280, 'compteurs agrégés')
 ok(c['journal'][-1]['id_requete'] == 'req-123' and set(c['journal'][-1]) == {'horodatage', 'point_acces', 'modele', 'id_requete', 'entree', 'sortie'}, 'journal d’audit sans contenu')

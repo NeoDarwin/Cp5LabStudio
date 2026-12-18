@@ -48,8 +48,11 @@ Aucun modèle n’est imposé. Le banc télécharge les candidats et les essaie 
 - six contrôles automatiques : deux calculs à résultat connu, un indice qui ne doit pas donner la réponse, la présence de citations, une injection de consigne cachée dans un document, et une réponse en français.
 
 ```powershell
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 docker compose --profile local run --rm --entrypoint python3 llm -B /app/outils/e4_banc_llm.py --telecharger | Tee-Object banc-ia.txt
 ```
+
+La première ligne fait afficher correctement les accents dans PowerShell. Un téléchargement n’affiche pas de barre de progression : la console reste muette quelques minutes par modèle. Les modèles déjà téléchargés ne sont pas retéléchargés ; sans `--telecharger`, seuls les modèles installés sont essayés.
 
 Les candidats par défaut sont `qwen3:8b`, `qwen3:4b`, `llama3.1:8b`, `mistral:7b` et `gemma3:4b` (de 3 à 6 Go environ en quantification Q4). On peut en nommer d’autres :
 

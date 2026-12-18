@@ -2,6 +2,13 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.4.1 — Correctifs de l'IA locale après le premier banc d'essai sur le poste
+
+- Réponses vides avec qwen3 : le mode « réflexion » de ces modèles épuisait la limite de longueur avant la réponse. La passerelle et le banc l'envoient désormais désactivé (`think: false`), avec un nouvel essai sans ce paramètre pour les modèles qui le refusent. Limite de réponse portée à 500 jetons.
+- Consigne revue : le modèle doit faire les calculs avec les valeurs de la question (un modèle refusait de calculer), et la demande est structurée en balises (`<documents>`, `<mode>`, `<enonce>`, `<question>`) pour qu'il ne recopie plus les intitulés.
+- Banc d'essai : contrôles moins sommaires (« 2 × π », « 1 591 Hz », interférences électromagnétiques…), motif de chaque échec affiché, réponse coupée signalée, réponses complètes et synthèse imprimées à la fin pour relecture.
+- Tests : `tests/e4_llm_check.py` porté à 83 contrôles (dont 14 sur les contrôles du banc).
+
 ## 5.4.0 — Espace E4 · Phase 7 : IA en ligne Mistral (facultative)
 
 - IA en ligne Mistral par le point d’accès UE (`api.eu.mistral.ai`, modèle `mistral-small-latest` par défaut), désactivée par défaut. Trois verrous : autorisation de l’enseignant (fichier `compose.cloud.yaml`, `Lancer-E4-Cloud.cmd`), clé API en secret Docker (`secrets/mistral_cle.txt`, non versionné, jamais renvoyée ni journalisée), choix de l’élève question par question (case décochée par défaut et après chaque envoi).
