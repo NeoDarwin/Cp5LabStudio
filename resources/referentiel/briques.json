@@ -1,0 +1,1885 @@
+{
+ "schema": "cp5-briques/1",
+ "statut": "à valider",
+ "note": "Briques de cours rédigées par CP5LabStudio pour les 13 notions les plus fréquentes en option informatique et réseaux (SN IR + CIEL A). Contenu à valider par l’enseignant ; sites industriels fictifs ; ce ne sont ni des sujets ni des corrigés officiels.",
+ "briques": [
+  {
+   "notion": "N16",
+   "statut": "à valider",
+   "objectifs": [
+    "Relier rapidité de modulation, valence et débit binaire.",
+    "Reconnaître ASK, FSK, PSK et QAM sur une constellation.",
+    "Estimer la bande occupée par un signal modulé."
+   ],
+   "essentiel": [
+    {
+     "texte": "La modulation imprime l’information sur une porteuse $A\\cos(2\\pi f_0 t+\\varphi)$ : on fait varier l’amplitude (ASK), la fréquence (FSK) ou la phase (PSK) ; la QAM combine amplitude et phase.",
+     "formule": null
+    },
+    {
+     "texte": "Un symbole peut prendre $M$ états (valence) ; il transporte $n=\\log_2 M$ bits.",
+     "formule": "n=\\log_2 M"
+    },
+    {
+     "texte": "Le débit binaire $D$ (bit/s) est le produit du nombre de bits par symbole et de la rapidité de modulation $R$ (bauds).",
+     "formule": "D=R\\,\\log_2 M"
+    },
+    {
+     "texte": "Avec un filtrage en cosinus surélevé de facteur de retombée $\\alpha$, la bande occupée vaut :",
+     "formule": "B=R\\,(1+\\alpha)"
+    },
+    {
+     "texte": "Plus $M$ est grand, plus le débit augmente à bande égale, mais les points de la constellation se rapprochent : il faut un meilleur rapport signal sur bruit.",
+     "formule": null
+    }
+   ],
+   "demonstration": {
+    "titre": "Pourquoi $D=R\\log_2 M$ ?",
+    "etapes": [
+     {
+      "texte": "Avec $n$ bits on forme $2^n$ combinaisons différentes. Pour coder chaque combinaison par un état de la porteuse, il faut $M=2^n$ états.",
+      "formule": "M=2^n"
+     },
+     {
+      "texte": "En prenant le logarithme de base 2 des deux membres :",
+      "formule": "n=\\log_2 M"
+     },
+     {
+      "texte": "L’émetteur envoie $R$ symboles par seconde et chacun porte $n$ bits, d’où le débit :",
+      "formule": "D=n\\,R=R\\,\\log_2 M"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Un exploitant d’eau télérelève ses compteurs par un modem radio UHF. Le modem émet à $R=9\\,600$ bauds en 16-QAM, avec un filtre de facteur de retombée $\\alpha=0{,}35$.",
+    "question": "Calculer le débit binaire et la bande occupée.",
+    "etapes": [
+     {
+      "texte": "Bits par symbole : 16 états.",
+      "formule": "n=\\log_2 16=4\\ \\text{bits}"
+     },
+     {
+      "texte": "Débit binaire :",
+      "formule": "D=9\\,600\\times 4=38\\,400\\ \\text{bit/s}"
+     },
+     {
+      "texte": "Bande occupée :",
+      "formule": "B=9\\,600\\times(1+0{,}35)=12\\,960\\ \\text{Hz}\\approx 13\\ \\text{kHz}"
+     }
+    ],
+    "resultat": "D = 38,4 kbit/s dans une bande d’environ 13 kHz.",
+    "controles": [
+     [
+      "9600*math.log2(16)",
+      38400,
+      1e-09
+     ],
+     [
+      "9600*(1+0.35)",
+      12960,
+      1e-09
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Une modulation 8-PSK transmet combien de bits par symbole ?",
+     "options": [
+      "2",
+      "3",
+      "8"
+     ],
+     "bonne": 1,
+     "explication": "$\\log_2 8=3$."
+    },
+    {
+     "question": "À rapidité égale, on passe de QPSK à 16-QAM. Le débit est :",
+     "options": [
+      "divisé par 2",
+      "inchangé",
+      "multiplié par 2"
+     ],
+     "bonne": 2,
+     "explication": "On passe de 2 à 4 bits par symbole."
+    },
+    {
+     "question": "Une modulation FSK fait varier :",
+     "options": [
+      "l’amplitude de la porteuse",
+      "la fréquence de la porteuse",
+      "la phase de la porteuse"
+     ],
+     "bonne": 1,
+     "explication": "F comme Frequency."
+    },
+    {
+     "question": "Pourquoi ne pas utiliser une 1024-QAM sur une longue liaison radio bruitée ?",
+     "options": [
+      "La bande occupée serait trop grande",
+      "Les points de la constellation sont trop proches et le bruit provoque des erreurs",
+      "Le débit serait plus faible"
+     ],
+     "bonne": 1,
+     "explication": "À puissance égale, l’écart entre points diminue quand $M$ augmente."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Confondre bauds et bit/s.",
+     "conseil": "Le baud compte des symboles par seconde ; le bit/s compte des bits. Ils ne sont égaux que pour $M=2$.",
+     "revoir": null
+    },
+    {
+     "erreur": "Prendre $\\log_{10}$ au lieu de $\\log_2$.",
+     "conseil": "Sur la calculatrice : $\\log_2 M=\\ln M/\\ln 2$.",
+     "revoir": "N01"
+    },
+    {
+     "erreur": "Oublier le facteur $(1+\\alpha)$ dans la bande.",
+     "conseil": "Sans filtrage idéal, la bande dépasse toujours $R$.",
+     "revoir": "N07"
+    }
+   ]
+  },
+  {
+   "notion": "N13",
+   "statut": "à valider",
+   "objectifs": [
+    "Écrire un bilan de liaison en dB et en dBm.",
+    "Calculer l’affaiblissement en espace libre.",
+    "Conclure avec une marge par rapport à la sensibilité du récepteur."
+   ],
+   "essentiel": [
+    {
+     "texte": "Un niveau de puissance en dBm se calcule par rapport à 1 mW.",
+     "formule": "P_{\\text{dBm}}=10\\log\\frac{P}{1\\ \\text{mW}}"
+    },
+    {
+     "texte": "Bilan de liaison : on ajoute les gains et on retranche les pertes, tout en dB.",
+     "formule": "P_r=P_e+G_e+G_r-L_{\\text{câbles}}-A_{EL}"
+    },
+    {
+     "texte": "Affaiblissement en espace libre, avec $d$ en km et $f$ en MHz :",
+     "formule": "A_{EL}=32{,}45+20\\log d+20\\log f"
+    },
+    {
+     "texte": "La liaison fonctionne si la puissance reçue dépasse la sensibilité ; la marge absorbe obstacles, pluie et évanouissements.",
+     "formule": "M=P_r-S"
+    },
+    {
+     "texte": "Doubler la distance ajoute 6 dB d’affaiblissement ; doubler la fréquence aussi.",
+     "formule": null
+    }
+   ],
+   "demonstration": {
+    "titre": "D’où vient la formule de l’espace libre ?",
+    "etapes": [
+     {
+      "texte": "La formule de Friis donne le rapport des puissances entre deux antennes distantes de $d$, avec $\\lambda=c/f$ :",
+      "formule": "\\frac{P_r}{P_e}=G_e\\,G_r\\left(\\frac{\\lambda}{4\\pi d}\\right)^2"
+     },
+     {
+      "texte": "En décibels, le produit devient une somme et le terme en $\\lambda$ devient une perte :",
+      "formule": "A_{EL}=20\\log\\frac{4\\pi d}{\\lambda}=20\\log\\frac{4\\pi d f}{c}"
+     },
+     {
+      "texte": "Avec $d$ en km et $f$ en MHz, les constantes $20\\log(4\\pi\\times10^3\\times10^6/(3\\times10^8))$ valent 32,45 dB :",
+      "formule": "A_{EL}=32{,}45+20\\log d_{\\text{km}}+20\\log f_{\\text{MHz}}"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Un poste de relevage d’eaux usées, à 5 km de la passerelle LoRaWAN de la station, émet à 868 MHz : $P_e=14$ dBm, antenne de 2,15 dBi. La passerelle a une antenne de 6 dBi et 2 dB de pertes de câble. La documentation du module donne une sensibilité de −126 dBm.",
+    "question": "Calculer la puissance reçue et la marge en espace libre.",
+    "etapes": [
+     {
+      "texte": "Affaiblissement en espace libre :",
+      "formule": "A_{EL}=32{,}45+20\\log 5+20\\log 868\\approx 105{,}2\\ \\text{dB}"
+     },
+     {
+      "texte": "Puissance reçue :",
+      "formule": "P_r=14+2{,}15+6-2-105{,}2\\approx -85{,}0\\ \\text{dBm}"
+     },
+     {
+      "texte": "Marge :",
+      "formule": "M=-85{,}0-(-126)\\approx 41\\ \\text{dB}"
+     },
+     {
+      "texte": "La marge est confortable en espace libre ; en ville, les obstacles peuvent en consommer une grande partie.",
+      "formule": null
+     }
+    ],
+    "resultat": "P_r ≈ −85 dBm, marge ≈ 41 dB : liaison assurée en espace libre.",
+    "controles": [
+     [
+      "32.45+20*math.log10(5)+20*math.log10(868)",
+      105.2,
+      0.001
+     ],
+     [
+      "14+2.15+6-2-(32.45+20*math.log10(5)+20*math.log10(868))",
+      -85.0,
+      0.001
+     ],
+     [
+      "14+2.15+6-2-(32.45+20*math.log10(5)+20*math.log10(868))+126",
+      41,
+      0.02
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "0 dBm correspond à :",
+     "options": [
+      "0 W",
+      "1 mW",
+      "1 W"
+     ],
+     "bonne": 1,
+     "explication": "Par définition, le dBm est rapporté à 1 mW."
+    },
+    {
+     "question": "On double la distance d’une liaison radio en espace libre. L’affaiblissement :",
+     "options": [
+      "augmente de 3 dB",
+      "augmente de 6 dB",
+      "double"
+     ],
+     "bonne": 1,
+     "explication": "$20\\log 2\\approx 6$ dB."
+    },
+    {
+     "question": "Dans un bilan de liaison, les pertes de câble :",
+     "options": [
+      "s’ajoutent",
+      "se retranchent",
+      "se multiplient"
+     ],
+     "bonne": 1,
+     "explication": "Tout est en dB : gains ajoutés, pertes retranchées."
+    },
+    {
+     "question": "Une marge négative signifie :",
+     "options": [
+      "que la liaison est surdimensionnée",
+      "que le signal reçu est sous la sensibilité",
+      "que l’antenne est mal adaptée"
+     ],
+     "bonne": 1,
+     "explication": "$M=P_r-S<0$ : le récepteur ne décode pas."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Additionner des watts et des dB.",
+     "conseil": "Convertir toutes les puissances en dBm avant le bilan.",
+     "revoir": "N01"
+    },
+    {
+     "erreur": "Mettre $d$ en mètres dans la formule à 32,45.",
+     "conseil": "La constante 32,45 suppose $d$ en km et $f$ en MHz.",
+     "revoir": null
+    },
+    {
+     "erreur": "Oublier le gain de l’une des antennes.",
+     "conseil": "Le bilan compte l’antenne d’émission et celle de réception.",
+     "revoir": "N17"
+    }
+   ]
+  },
+  {
+   "notion": "N12",
+   "statut": "à valider",
+   "objectifs": [
+    "Exploiter la caractéristique linéaire d’un capteur.",
+    "Convertir une mesure 4–20 mA en grandeur physique.",
+    "Choisir une résistance de mesure."
+   ],
+   "essentiel": [
+    {
+     "texte": "Un capteur transforme une grandeur physique (mesurande) en grandeur électrique. Sa sensibilité est la pente de sa caractéristique.",
+     "formule": "s=\\frac{\\Delta S}{\\Delta m}"
+    },
+    {
+     "texte": "Sonde PT100 : résistance de 100 Ω à 0 °C, linéaire au premier ordre.",
+     "formule": "R(\\theta)=R_0\\,(1+\\alpha\\,\\theta),\\quad \\alpha\\approx 3{,}85\\times10^{-3}\\ ^{\\circ}\\text{C}^{-1}"
+    },
+    {
+     "texte": "Boucle de courant 4–20 mA : 4 mA pour le bas d’échelle, 20 mA pour le haut. Le courant ne dépend pas de la longueur du câble et 0 mA signale une coupure.",
+     "formule": "I=4+16\\,\\frac{m-m_{\\min}}{m_{\\max}-m_{\\min}}\\ \\text{(mA)}"
+    },
+    {
+     "texte": "Une résistance de mesure $R_m$ convertit le courant en tension pour le convertisseur :",
+     "formule": "U=R_m\\,I"
+    }
+   ],
+   "demonstration": {
+    "titre": "Retrouver la loi d’un transmetteur 4–20 mA",
+    "etapes": [
+     {
+      "texte": "La caractéristique est une droite passant par $(m_{\\min};4\\ \\text{mA})$ et $(m_{\\max};20\\ \\text{mA})$. Sa pente vaut :",
+      "formule": "a=\\frac{20-4}{m_{\\max}-m_{\\min}}=\\frac{16}{m_{\\max}-m_{\\min}}"
+     },
+     {
+      "texte": "L’équation de la droite passant par le premier point est donc :",
+      "formule": "I=4+\\frac{16\\,(m-m_{\\min})}{m_{\\max}-m_{\\min}}"
+     },
+     {
+      "texte": "On l’inverse pour retrouver la mesure à partir du courant lu :",
+      "formule": "m=m_{\\min}+(m_{\\max}-m_{\\min})\\,\\frac{I-4}{16}"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Sur la ligne de conditionnement d’une usine laitière, un transmetteur de pression 0–10 bar délivre 4–20 mA. L’automate mesure la tension aux bornes d’une résistance de 250 Ω ; il lit un courant de 12,8 mA.",
+    "question": "Calculer la pression et la tension mesurée.",
+    "etapes": [
+     {
+      "texte": "Pression :",
+      "formule": "p=0+10\\times\\frac{12{,}8-4}{16}=5{,}5\\ \\text{bar}"
+     },
+     {
+      "texte": "Tension aux bornes de la résistance de mesure :",
+      "formule": "U=250\\times12{,}8\\times10^{-3}=3{,}2\\ \\text{V}"
+     },
+     {
+      "texte": "Plage de tension : $250\\times4\\ \\text{mA}=1$ V à $250\\times20\\ \\text{mA}=5$ V, compatible avec une entrée 0–5 V.",
+      "formule": null
+     }
+    ],
+    "resultat": "p = 5,5 bar ; U = 3,2 V (plage 1 à 5 V).",
+    "controles": [
+     [
+      "10*(12.8-4)/16",
+      5.5,
+      1e-09
+     ],
+     [
+      "250*12.8e-3",
+      3.2,
+      1e-09
+     ],
+     [
+      "250*20e-3",
+      5,
+      1e-09
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Un transmetteur 4–20 mA lit 0 mA. Le plus probable :",
+     "options": [
+      "la mesure est au bas d’échelle",
+      "la boucle est coupée",
+      "la mesure est au haut d’échelle"
+     ],
+     "bonne": 1,
+     "explication": "Le bas d’échelle vaut 4 mA : 0 mA signale une coupure."
+    },
+    {
+     "question": "Une PT100 vaut environ :",
+     "options": [
+      "100 Ω à 0 °C",
+      "100 Ω à 100 °C",
+      "1 000 Ω à 0 °C"
+     ],
+     "bonne": 0,
+     "explication": "PT100 : 100 Ω à 0 °C (la PT1000 vaut 1 000 Ω)."
+    },
+    {
+     "question": "La sensibilité d’un capteur est :",
+     "options": [
+      "sa plus petite mesure",
+      "la pente de sa caractéristique",
+      "son erreur maximale"
+     ],
+     "bonne": 1,
+     "explication": "$s=\\Delta S/\\Delta m$."
+    },
+    {
+     "question": "À mi-échelle, un transmetteur 4–20 mA délivre :",
+     "options": [
+      "10 mA",
+      "12 mA",
+      "16 mA"
+     ],
+     "bonne": 1,
+     "explication": "$4+16/2=12$ mA."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Calculer avec 20 mA au lieu de 16 mA d’étendue.",
+     "conseil": "L’étendue du signal est $20-4=16$ mA.",
+     "revoir": null
+    },
+    {
+     "erreur": "Oublier de convertir les mA en A dans $U=R\\,I$.",
+     "conseil": "12,8 mA = 0,0128 A.",
+     "revoir": "N01"
+    },
+    {
+     "erreur": "Croire que le courant baisse avec la longueur du câble.",
+     "conseil": "Dans une boucle série, le courant est le même partout (loi des nœuds).",
+     "revoir": "N02"
+    }
+   ]
+  },
+  {
+   "notion": "N10",
+   "statut": "à valider",
+   "objectifs": [
+    "Calculer la fréquence de coupure d’un filtre RC.",
+    "Calculer le gain d’un filtre à une fréquence donnée.",
+    "Écrire un filtre numérique récursif simple."
+   ],
+   "essentiel": [
+    {
+     "texte": "Filtre passe-bas RC (sortie aux bornes du condensateur) :",
+     "formule": "H(j\\omega)=\\frac{1}{1+j\\,RC\\omega}"
+    },
+    {
+     "texte": "Fréquence de coupure, où le gain vaut $-3$ dB :",
+     "formule": "f_c=\\frac{1}{2\\pi RC}"
+    },
+    {
+     "texte": "Module et gain en dB à la fréquence $f$ :",
+     "formule": "|H|=\\frac{1}{\\sqrt{1+(f/f_c)^2}},\\quad G=20\\log|H|"
+    },
+    {
+     "texte": "Au-delà de $f_c$, le gain d’un premier ordre baisse de 20 dB par décade.",
+     "formule": null
+    },
+    {
+     "texte": "Filtre numérique passe-bas du premier ordre (lissage) : chaque sortie mélange la nouvelle mesure et la sortie précédente.",
+     "formule": "y_n=a\\,y_{n-1}+(1-a)\\,x_n,\\quad 0<a<1"
+    }
+   ],
+   "demonstration": {
+    "titre": "Établir la fonction de transfert du passe-bas RC",
+    "etapes": [
+     {
+      "texte": "En régime sinusoïdal, le condensateur a pour impédance :",
+      "formule": "Z_C=\\frac{1}{jC\\omega}"
+     },
+     {
+      "texte": "R et C forment un diviseur de tension (sortie à vide) :",
+      "formule": "H=\\frac{Z_C}{R+Z_C}=\\frac{1/(jC\\omega)}{R+1/(jC\\omega)}"
+     },
+     {
+      "texte": "On multiplie haut et bas par $jC\\omega$ :",
+      "formule": "H=\\frac{1}{1+jRC\\omega}"
+     },
+     {
+      "texte": "Le module vaut $1/\\sqrt2$, soit $-3$ dB, quand $RC\\omega=1$ :",
+      "formule": "\\omega_c=\\frac{1}{RC}\\ \\Rightarrow\\ f_c=\\frac{1}{2\\pi RC}"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Dans une station de traitement des eaux, le signal d’un capteur de turbidité est perturbé par un variateur qui découpe à 10 kHz. On place un filtre RC avec $R=1{,}5$ kΩ et $C=100$ nF.",
+    "question": "Calculer la fréquence de coupure et l’atténuation du parasite à 10 kHz.",
+    "etapes": [
+     {
+      "texte": "Fréquence de coupure :",
+      "formule": "f_c=\\frac{1}{2\\pi\\times1{,}5\\times10^{3}\\times100\\times10^{-9}}\\approx 1\\,061\\ \\text{Hz}"
+     },
+     {
+      "texte": "Module à 10 kHz :",
+      "formule": "|H|=\\frac{1}{\\sqrt{1+(10\\,000/1\\,061)^2}}\\approx 0{,}106"
+     },
+     {
+      "texte": "Gain :",
+      "formule": "G=20\\log 0{,}106\\approx -19{,}5\\ \\text{dB}"
+     },
+     {
+      "texte": "Le parasite est divisé par environ 9,5 ; la mesure lente (quelques hertz) passe sans atténuation.",
+      "formule": null
+     }
+    ],
+    "resultat": "f_c ≈ 1,06 kHz ; le parasite à 10 kHz est atténué d’environ 19,5 dB.",
+    "controles": [
+     [
+      "1/(2*math.pi*1.5e3*100e-9)",
+      1061,
+      0.001
+     ],
+     [
+      "1/math.sqrt(1+(1e4/1061.03)**2)",
+      0.106,
+      0.01
+     ],
+     [
+      "20*math.log10(1/math.sqrt(1+(1e4/1061.03)**2))",
+      -19.5,
+      0.01
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "À la fréquence de coupure, le gain d’un passe-bas RC vaut :",
+     "options": [
+      "0 dB",
+      "−3 dB",
+      "−20 dB"
+     ],
+     "bonne": 1,
+     "explication": "$|H|=1/\\sqrt2$, soit −3 dB."
+    },
+    {
+     "question": "Une décade au-dessus de $f_c$, le premier ordre atténue d’environ :",
+     "options": [
+      "3 dB",
+      "6 dB",
+      "20 dB"
+     ],
+     "bonne": 2,
+     "explication": "−20 dB par décade."
+    },
+    {
+     "question": "On double C dans un filtre RC. La fréquence de coupure :",
+     "options": [
+      "double",
+      "est divisée par 2",
+      "ne change pas"
+     ],
+     "bonne": 1,
+     "explication": "$f_c$ est inversement proportionnelle à RC."
+    },
+    {
+     "question": "Dans $y_n=0{,}9\\,y_{n-1}+0{,}1\\,x_n$, augmenter le coefficient 0,9 :",
+     "options": [
+      "lisse davantage",
+      "lisse moins",
+      "n’a pas d’effet"
+     ],
+     "bonne": 0,
+     "explication": "La sortie garde plus de mémoire : filtrage plus fort, réponse plus lente."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Utiliser $\\omega$ à la place de $f$ (ou l’inverse).",
+     "conseil": "$\\omega=2\\pi f$ : ne pas oublier le $2\\pi$.",
+     "revoir": "N06"
+    },
+    {
+     "erreur": "Écrire $G=10\\log|H|$.",
+     "conseil": "Pour un rapport de tensions, c’est $20\\log$.",
+     "revoir": "N01"
+    },
+    {
+     "erreur": "Oublier les puissances de 10 (kΩ, nF).",
+     "conseil": "1,5 kΩ = $1{,}5\\times10^3$ Ω ; 100 nF = $100\\times10^{-9}$ F.",
+     "revoir": "N01"
+    }
+   ]
+  },
+  {
+   "notion": "N24",
+   "statut": "à valider",
+   "objectifs": [
+    "Décrire une trame série asynchrone (UART).",
+    "Calculer la durée d’un caractère et d’une trame.",
+    "Justifier l’usage d’une liaison différentielle RS485."
+   ],
+   "essentiel": [
+    {
+     "texte": "Trame asynchrone : un bit de start (0), 7 ou 8 bits de données envoyés poids faible en tête, un bit de parité éventuel, 1 ou 2 bits de stop (1). Repos à l’état 1.",
+     "formule": null
+    },
+    {
+     "texte": "Durée d’un bit pour un débit de $R$ bauds (un bit par symbole) :",
+     "formule": "T_b=\\frac{1}{R}"
+    },
+    {
+     "texte": "Durée d’un caractère de $N$ bits au total (start, données, parité, stop) :",
+     "formule": "T_{\\text{car}}=\\frac{N}{R}"
+    },
+    {
+     "texte": "Parité paire : le nombre total de bits à 1 (données + parité) est pair. Elle détecte une erreur sur un nombre impair de bits.",
+     "formule": null
+    },
+    {
+     "texte": "RS485 : transmission différentielle sur une paire torsadée ($U_A-U_B$), bus multipoint jusqu’à 1 200 m, terminée par 120 Ω aux deux extrémités.",
+     "formule": null
+    }
+   ],
+   "demonstration": {
+    "titre": "Pourquoi la liaison différentielle résiste aux parasites",
+    "etapes": [
+     {
+      "texte": "Un parasite induit à peu près la même tension $e$ sur les deux fils torsadés :",
+      "formule": "U_A'=U_A+e,\\quad U_B'=U_B+e"
+     },
+     {
+      "texte": "Le récepteur ne lit que la différence :",
+      "formule": "U_A'-U_B'=(U_A+e)-(U_B+e)=U_A-U_B"
+     },
+     {
+      "texte": "Le parasite de mode commun disparaît ; c’est pourquoi le RS485 porte loin en milieu industriel.",
+      "formule": null
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Dans un centre de données, la supervision interroge un compteur d’énergie en Modbus RTU sur RS485 à 19 200 bauds, format 8E1 (1 start, 8 données, parité paire, 1 stop). La requête fait 8 octets, la réponse 25 octets.",
+    "question": "Calculer la durée d’un caractère, puis la durée d’émission des deux trames.",
+    "etapes": [
+     {
+      "texte": "Bits par caractère : $1+8+1+1=11$.",
+      "formule": "T_{\\text{car}}=\\frac{11}{19\\,200}\\approx 0{,}573\\ \\text{ms}"
+     },
+     {
+      "texte": "Requête et réponse :",
+      "formule": "T=(8+25)\\times\\frac{11}{19\\,200}\\approx 18{,}9\\ \\text{ms}"
+     },
+     {
+      "texte": "Il faut y ajouter le silence de fin de trame Modbus et le temps de traitement du compteur.",
+      "formule": null
+     }
+    ],
+    "resultat": "Un caractère dure 0,573 ms ; l’échange occupe au moins 18,9 ms.",
+    "controles": [
+     [
+      "11/19200*1e3",
+      0.573,
+      0.001
+     ],
+     [
+      "33*11/19200*1e3",
+      18.9,
+      0.002
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Dans une trame UART, le premier bit de données transmis est :",
+     "options": [
+      "le bit de poids fort",
+      "le bit de poids faible",
+      "le bit de parité"
+     ],
+     "bonne": 1,
+     "explication": "Poids faible en tête."
+    },
+    {
+     "question": "Au repos, une ligne UART est :",
+     "options": [
+      "à l’état 0",
+      "à l’état 1",
+      "en haute impédance"
+     ],
+     "bonne": 1,
+     "explication": "Le start (0) se détecte sur le front descendant depuis le repos à 1."
+    },
+    {
+     "question": "Octet 0x35 = 0011 0101, parité paire. Le bit de parité vaut :",
+     "options": [
+      "0",
+      "1"
+     ],
+     "bonne": 0,
+     "explication": "Quatre bits à 1 : le total est déjà pair."
+    },
+    {
+     "question": "À quoi servent les résistances de 120 Ω aux extrémités d’un bus RS485 ?",
+     "options": [
+      "à limiter le courant",
+      "à adapter la ligne pour éviter les réflexions",
+      "à polariser le bus"
+     ],
+     "bonne": 1,
+     "explication": "Elles valent l’impédance caractéristique de la paire."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Compter 8 bits par caractère.",
+     "conseil": "Ajouter start, parité et stop : souvent 10 ou 11 bits.",
+     "revoir": null
+    },
+    {
+     "erreur": "Lire les bits dans le mauvais ordre.",
+     "conseil": "Le premier bit reçu après le start est le poids faible $b_0$.",
+     "revoir": null
+    },
+    {
+     "erreur": "Oublier les réflexions sur un long bus.",
+     "conseil": "Une ligne non adaptée renvoie des échos.",
+     "revoir": "N15"
+    }
+   ]
+  },
+  {
+   "notion": "N06",
+   "statut": "à valider",
+   "objectifs": [
+    "Lire période, fréquence, amplitude et valeur moyenne sur un chronogramme.",
+    "Calculer valeur moyenne et valeur efficace.",
+    "Exploiter le rapport cyclique d’un signal MLI."
+   ],
+   "essentiel": [
+    {
+     "texte": "Période $T$ (s) et fréquence $f$ (Hz) :",
+     "formule": "f=\\frac{1}{T},\\quad \\omega=2\\pi f"
+    },
+    {
+     "texte": "Sinusoïde d’amplitude $\\hat U$ :",
+     "formule": "u(t)=\\hat U\\sin(\\omega t+\\varphi),\\quad U_{\\text{eff}}=\\frac{\\hat U}{\\sqrt2}"
+    },
+    {
+     "texte": "Valeur moyenne : aire sous la courbe sur une période, divisée par la période.",
+     "formule": "\\langle u\\rangle=\\frac{1}{T}\\int_0^T u(t)\\,dt"
+    },
+    {
+     "texte": "Signal MLI (créneau de 0 à $\\hat U$, à l’état haut pendant $t_{\\text{on}}$) :",
+     "formule": "\\alpha=\\frac{t_{\\text{on}}}{T},\\quad \\langle u\\rangle=\\alpha\\,\\hat U"
+    }
+   ],
+   "demonstration": {
+    "titre": "Valeur moyenne d’un signal MLI",
+    "etapes": [
+     {
+      "texte": "Sur une période, le signal vaut $\\hat U$ pendant $t_{\\text{on}}$ puis 0 :",
+      "formule": "\\int_0^T u\\,dt=\\hat U\\,t_{\\text{on}}+0"
+     },
+     {
+      "texte": "On divise par $T$ :",
+      "formule": "\\langle u\\rangle=\\frac{\\hat U\\,t_{\\text{on}}}{T}=\\alpha\\,\\hat U"
+     },
+     {
+      "texte": "Faire varier $\\alpha$ règle la tension moyenne, donc la vitesse d’un moteur ou d’un ventilateur, sans dissiper d’énergie dans un régulateur linéaire.",
+      "formule": null
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Dans une baie réseau, les ventilateurs 12 V sont commandés en MLI à 25 kHz. La régulation impose un rapport cyclique de 40 %.",
+    "question": "Calculer la période, la durée à l’état haut et la tension moyenne.",
+    "etapes": [
+     {
+      "texte": "Période :",
+      "formule": "T=\\frac{1}{25\\times10^3}=40\\ \\mu\\text{s}"
+     },
+     {
+      "texte": "Durée à l’état haut :",
+      "formule": "t_{\\text{on}}=0{,}40\\times40=16\\ \\mu\\text{s}"
+     },
+     {
+      "texte": "Tension moyenne :",
+      "formule": "\\langle u\\rangle=0{,}40\\times12=4{,}8\\ \\text{V}"
+     }
+    ],
+    "resultat": "T = 40 µs ; t_on = 16 µs ; tension moyenne 4,8 V.",
+    "controles": [
+     [
+      "1/25e3*1e6",
+      40,
+      1e-09
+     ],
+     [
+      "0.4/25e3*1e6",
+      16,
+      1e-09
+     ],
+     [
+      "0.4*12",
+      4.8,
+      1e-09
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Le secteur 230 V est une valeur :",
+     "options": [
+      "crête",
+      "efficace",
+      "moyenne"
+     ],
+     "bonne": 1,
+     "explication": "Amplitude $230\\sqrt2\\approx325$ V."
+    },
+    {
+     "question": "La valeur moyenne d’une sinusoïde centrée sur 0 vaut :",
+     "options": [
+      "0",
+      "$\\hat U/\\sqrt2$",
+      "$\\hat U/2$"
+     ],
+     "bonne": 0,
+     "explication": "Les alternances positive et négative se compensent."
+    },
+    {
+     "question": "Un signal de période 2 ms a pour fréquence :",
+     "options": [
+      "50 Hz",
+      "500 Hz",
+      "2 kHz"
+     ],
+     "bonne": 1,
+     "explication": "$f=1/0{,}002=500$ Hz."
+    },
+    {
+     "question": "Un créneau 0–5 V a une valeur moyenne de 1,25 V. Son rapport cyclique vaut :",
+     "options": [
+      "12,5 %",
+      "25 %",
+      "50 %"
+     ],
+     "bonne": 1,
+     "explication": "$\\alpha=1{,}25/5$."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Confondre amplitude et valeur crête à crête.",
+     "conseil": "L’amplitude se mesure du centre au sommet.",
+     "revoir": null
+    },
+    {
+     "erreur": "Appliquer $\\hat U/\\sqrt2$ à un signal non sinusoïdal.",
+     "conseil": "Le facteur $\\sqrt2$ ne vaut que pour une sinusoïde.",
+     "revoir": null
+    },
+    {
+     "erreur": "Oublier les unités de temps (µs, ms).",
+     "conseil": "$1\\ \\mu\\text{s}=10^{-6}$ s.",
+     "revoir": "N01"
+    }
+   ]
+  },
+  {
+   "notion": "N11",
+   "statut": "à valider",
+   "objectifs": [
+    "Choisir une fréquence d’échantillonnage (Shannon).",
+    "Calculer le quantum d’un convertisseur.",
+    "Calculer le code de sortie d’un CAN."
+   ],
+   "essentiel": [
+    {
+     "texte": "Condition de Shannon : échantillonner au moins deux fois plus vite que la plus haute fréquence du signal, sinon il y a repliement de spectre.",
+     "formule": "f_e>2\\,f_{\\max}"
+    },
+    {
+     "texte": "Un CAN de $n$ bits et de pleine échelle $V_{\\text{ref}}$ découpe la plage en $2^n$ niveaux. Quantum (résolution) :",
+     "formule": "q=\\frac{V_{\\text{ref}}}{2^n}"
+    },
+    {
+     "texte": "Code de sortie (troncature) :",
+     "formule": "N=E\\left(\\frac{U}{q}\\right)"
+    },
+    {
+     "texte": "Erreur de quantification maximale : un quantum par troncature, un demi-quantum par arrondi.",
+     "formule": null
+    },
+    {
+     "texte": "Un filtre anti-repliement (passe-bas) avant le CAN supprime ce qui dépasse $f_e/2$.",
+     "formule": null
+    }
+   ],
+   "demonstration": {
+    "titre": "D’où vient le quantum ?",
+    "etapes": [
+     {
+      "texte": "Avec $n$ bits on écrit $2^n$ codes, de 0 à $2^n-1$.",
+      "formule": "N\\in\\{0,\\dots,2^n-1\\}"
+     },
+     {
+      "texte": "La plage $[0;V_{\\text{ref}}[$ est découpée en $2^n$ intervalles égaux de largeur :",
+      "formule": "q=\\frac{V_{\\text{ref}}}{2^n}"
+     },
+     {
+      "texte": "Une tension $U$ tombe dans l’intervalle numéro $E(U/q)$ : c’est le code. On retrouve une estimation de $U$ par $N\\,q$.",
+      "formule": "U\\approx N\\,q"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "La chambre froide d’un laboratoire pharmaceutique mesure sa température avec une chaîne qui délivre 1,85 V au CAN 12 bits d’un microcontrôleur, de pleine échelle 3,3 V.",
+    "question": "Calculer le quantum et le code délivré.",
+    "etapes": [
+     {
+      "texte": "Quantum :",
+      "formule": "q=\\frac{3{,}3}{2^{12}}=\\frac{3{,}3}{4\\,096}\\approx 0{,}806\\ \\text{mV}"
+     },
+     {
+      "texte": "Code :",
+      "formule": "N=E\\left(\\frac{1{,}85}{0{,}000\\,805\\,66}\\right)=E(2\\,296{,}2)=2\\,296"
+     },
+     {
+      "texte": "Vérification : $2\\,296\\times q\\approx1{,}8498$ V, écart inférieur à un quantum.",
+      "formule": null
+     }
+    ],
+    "resultat": "q ≈ 0,806 mV ; N = 2 296.",
+    "controles": [
+     [
+      "3.3/4096*1e3",
+      0.806,
+      0.001
+     ],
+     [
+      "math.floor(1.85/(3.3/4096))",
+      2296,
+      0
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Un signal contient des fréquences jusqu’à 4 kHz. Fréquence d’échantillonnage minimale :",
+     "options": [
+      "4 kHz",
+      "plus de 8 kHz",
+      "2 kHz"
+     ],
+     "bonne": 1,
+     "explication": "Shannon : $f_e>2f_{\\max}$."
+    },
+    {
+     "question": "Un CAN 10 bits a :",
+     "options": [
+      "10 niveaux",
+      "1 000 niveaux",
+      "1 024 niveaux"
+     ],
+     "bonne": 2,
+     "explication": "$2^{10}=1\\,024$."
+    },
+    {
+     "question": "Ajouter un bit à un CAN :",
+     "options": [
+      "divise le quantum par 2",
+      "double le quantum",
+      "ne change pas le quantum"
+     ],
+     "bonne": 0,
+     "explication": "$q=V_{\\text{ref}}/2^n$."
+    },
+    {
+     "question": "Le repliement de spectre se produit quand :",
+     "options": [
+      "$f_e>2f_{\\max}$",
+      "$f_e<2f_{\\max}$",
+      "le CAN a trop de bits"
+     ],
+     "bonne": 1,
+     "explication": "Les fréquences au-delà de $f_e/2$ réapparaissent plus bas."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Diviser par $2^n-1$ au lieu de $2^n$.",
+     "conseil": "Les deux conventions existent ; suivre celle de la documentation du CAN (ici $2^n$).",
+     "revoir": null
+    },
+    {
+     "erreur": "Arrondir au lieu de tronquer.",
+     "conseil": "Un CAN à approximations successives donne la partie entière.",
+     "revoir": null
+    },
+    {
+     "erreur": "Échantillonner à exactement $2f_{\\max}$.",
+     "conseil": "La limite est stricte et un filtre réel n’est pas idéal : prendre de la marge.",
+     "revoir": "N10"
+    }
+   ]
+  },
+  {
+   "notion": "N07",
+   "statut": "à valider",
+   "objectifs": [
+    "Lire un spectre d’amplitude.",
+    "Connaître les harmoniques d’un signal carré.",
+    "Calculer la résolution d’une FFT."
+   ],
+   "essentiel": [
+    {
+     "texte": "Tout signal périodique de fréquence $f$ est une somme de sinusoïdes de fréquences $f, 2f, 3f\\dots$ (série de Fourier), plus sa valeur moyenne.",
+     "formule": null
+    },
+    {
+     "texte": "Signal carré symétrique d’amplitude $E$ (de $-E$ à $+E$) : seulement des harmoniques impairs.",
+     "formule": "u(t)=\\frac{4E}{\\pi}\\left(\\sin\\omega t+\\frac{\\sin3\\omega t}{3}+\\frac{\\sin5\\omega t}{5}+\\dots\\right)"
+    },
+    {
+     "texte": "Amplitude de l’harmonique de rang $k$ impair :",
+     "formule": "A_k=\\frac{4E}{k\\pi}"
+    },
+    {
+     "texte": "Une FFT sur $N$ échantillons pris à $f_e$ a une résolution fréquentielle :",
+     "formule": "\\Delta f=\\frac{f_e}{N}=\\frac{1}{N\\,T_e}"
+    }
+   ],
+   "demonstration": {
+    "titre": "Pourquoi la résolution vaut $f_e/N$",
+    "etapes": [
+     {
+      "texte": "Les $N$ échantillons couvrent une durée d’observation :",
+      "formule": "T_{\\text{obs}}=N\\,T_e=\\frac{N}{f_e}"
+     },
+     {
+      "texte": "La FFT ne distingue que les fréquences multiples de $1/T_{\\text{obs}}$ (nombre entier de périodes dans la fenêtre).",
+      "formule": "\\Delta f=\\frac{1}{T_{\\text{obs}}}=\\frac{f_e}{N}"
+     },
+     {
+      "texte": "Pour séparer deux raies proches, il faut observer plus longtemps.",
+      "formule": null
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Un technicien de maintenance analyse une horloge carrée ±5 V à 1 kHz qui perturbe une carte d’acquisition. Il relève ensuite le spectre avec une FFT de 1 024 points à $f_e=10$ kHz.",
+    "question": "Calculer l’amplitude du fondamental et des harmoniques 3 et 5, puis la résolution de la FFT.",
+    "etapes": [
+     {
+      "texte": "Fondamental (1 kHz) :",
+      "formule": "A_1=\\frac{4\\times5}{\\pi}\\approx 6{,}37\\ \\text{V}"
+     },
+     {
+      "texte": "Harmoniques 3 (3 kHz) et 5 (5 kHz) :",
+      "formule": "A_3=\\frac{A_1}{3}\\approx 2{,}12\\ \\text{V},\\quad A_5=\\frac{A_1}{5}\\approx 1{,}27\\ \\text{V}"
+     },
+     {
+      "texte": "Résolution :",
+      "formule": "\\Delta f=\\frac{10\\,000}{1\\,024}\\approx 9{,}77\\ \\text{Hz}"
+     }
+    ],
+    "resultat": "A1 ≈ 6,37 V, A3 ≈ 2,12 V, A5 ≈ 1,27 V ; Δf ≈ 9,77 Hz.",
+    "controles": [
+     [
+      "4*5/math.pi",
+      6.37,
+      0.001
+     ],
+     [
+      "4*5/(3*math.pi)",
+      2.12,
+      0.002
+     ],
+     [
+      "4*5/(5*math.pi)",
+      1.27,
+      0.005
+     ],
+     [
+      "10e3/1024",
+      9.77,
+      0.001
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Un carré symétrique à 2 kHz contient une raie à :",
+     "options": [
+      "4 kHz",
+      "6 kHz",
+      "5 kHz"
+     ],
+     "bonne": 1,
+     "explication": "Harmoniques impairs : 2, 6, 10 kHz…"
+    },
+    {
+     "question": "La valeur moyenne d’un signal apparaît dans le spectre :",
+     "options": [
+      "à 0 Hz",
+      "à la fréquence fondamentale",
+      "nulle part"
+     ],
+     "bonne": 0,
+     "explication": "C’est la composante continue."
+    },
+    {
+     "question": "Pour affiner la résolution d’une FFT à $f_e$ fixée :",
+     "options": [
+      "diminuer N",
+      "augmenter N",
+      "augmenter l’amplitude"
+     ],
+     "bonne": 1,
+     "explication": "$\\Delta f=f_e/N$."
+    },
+    {
+     "question": "L’harmonique 3 d’un carré a une amplitude égale à :",
+     "options": [
+      "celle du fondamental",
+      "un tiers du fondamental",
+      "un neuvième du fondamental"
+     ],
+     "bonne": 1,
+     "explication": "$A_k=A_1/k$."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Mettre des harmoniques pairs dans un carré symétrique.",
+     "conseil": "Rapport cyclique 50 % : harmoniques impairs seulement.",
+     "revoir": null
+    },
+    {
+     "erreur": "Confondre $f_e$ et la résolution.",
+     "conseil": "La résolution dépend aussi du nombre de points.",
+     "revoir": "N11"
+    },
+    {
+     "erreur": "Oublier le facteur $4/\\pi$.",
+     "conseil": "Le fondamental d’un carré dépasse l’amplitude du carré (6,37 V pour 5 V).",
+     "revoir": null
+    }
+   ]
+  },
+  {
+   "notion": "N17",
+   "statut": "à valider",
+   "objectifs": [
+    "Calculer une longueur d’onde et la taille d’un dipôle.",
+    "Utiliser dBi, dBd et PIRE.",
+    "Vérifier une puissance rayonnée réglementaire."
+   ],
+   "essentiel": [
+    {
+     "texte": "Longueur d’onde dans l’air :",
+     "formule": "\\lambda=\\frac{c}{f},\\quad c=3\\times10^8\\ \\text{m/s}"
+    },
+    {
+     "texte": "Le dipôle demi-onde mesure environ $\\lambda/2$ et a un gain de 2,15 dBi.",
+     "formule": "G_{\\text{dBi}}=G_{\\text{dBd}}+2{,}15"
+    },
+    {
+     "texte": "Puissance isotrope rayonnée équivalente :",
+     "formule": "\\text{PIRE}=P_e-L_{\\text{câble}}+G_{\\text{dBi}}"
+    },
+    {
+     "texte": "Puissance apparente rayonnée (référence dipôle) :",
+     "formule": "\\text{PAR}=\\text{PIRE}-2{,}15"
+    },
+    {
+     "texte": "Une antenne plus directive concentre l’énergie : plus de gain, angle d’ouverture plus étroit.",
+     "formule": null
+    }
+   ],
+   "demonstration": {
+    "titre": "Pourquoi 2,15 dB entre dBi et dBd",
+    "etapes": [
+     {
+      "texte": "Le gain s’exprime par rapport à une antenne de référence. L’isotrope rayonne pareil dans toutes les directions (référence dBi).",
+      "formule": null
+     },
+     {
+      "texte": "Le dipôle demi-onde concentre l’énergie dans son plan équatorial : il vaut 1,64 fois l’isotrope dans la direction la plus favorable.",
+      "formule": "10\\log1{,}64\\approx2{,}15\\ \\text{dB}"
+     },
+     {
+      "texte": "Un même gain s’écrit donc avec 2,15 dB de plus en dBi qu’en dBd.",
+      "formule": "G_{\\text{dBi}}=G_{\\text{dBd}}+2{,}15"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Un intégrateur installe une passerelle LoRaWAN à 868 MHz sur le toit d’un entrepôt. L’émetteur délivre 14 dBm, le câble perd 1,5 dB et l’antenne colinéaire a un gain de 8 dBi. Dans la sous-bande utilisée, la limite est de 25 mW PAR (14 dBm PAR).",
+    "question": "Calculer la longueur d’onde, la longueur d’un dipôle demi-onde, la PIRE et vérifier la limite.",
+    "etapes": [
+     {
+      "texte": "Longueur d’onde et dipôle :",
+      "formule": "\\lambda=\\frac{3\\times10^8}{868\\times10^6}\\approx0{,}346\\ \\text{m},\\quad \\frac{\\lambda}{2}\\approx17{,}3\\ \\text{cm}"
+     },
+     {
+      "texte": "PIRE :",
+      "formule": "\\text{PIRE}=14-1{,}5+8=20{,}5\\ \\text{dBm}"
+     },
+     {
+      "texte": "Limite exprimée en PIRE :",
+      "formule": "14+2{,}15=16{,}15\\ \\text{dBm}"
+     },
+     {
+      "texte": "20,5 dBm dépasse 16,15 dBm : il faut baisser la puissance d’émission d’au moins 4,35 dB (réglage à 9 dBm par exemple) ou choisir une antenne de moindre gain.",
+      "formule": null
+     }
+    ],
+    "resultat": "λ ≈ 34,6 cm ; dipôle ≈ 17,3 cm ; PIRE = 20,5 dBm, au-dessus de la limite de 16,15 dBm : réglage à revoir.",
+    "controles": [
+     [
+      "3e8/868e6*100",
+      34.6,
+      0.002
+     ],
+     [
+      "3e8/868e6/2*100",
+      17.3,
+      0.002
+     ],
+     [
+      "14-1.5+8",
+      20.5,
+      1e-09
+     ],
+     [
+      "14+2.15",
+      16.15,
+      1e-09
+     ],
+     [
+      "20.5-16.15",
+      4.35,
+      1e-09
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "À 2,4 GHz, la longueur d’onde vaut environ :",
+     "options": [
+      "1,25 cm",
+      "12,5 cm",
+      "1,25 m"
+     ],
+     "bonne": 1,
+     "explication": "$3\\times10^8/2{,}4\\times10^9=0{,}125$ m."
+    },
+    {
+     "question": "Une antenne de 5 dBd a un gain de :",
+     "options": [
+      "2,85 dBi",
+      "5 dBi",
+      "7,15 dBi"
+     ],
+     "bonne": 2,
+     "explication": "On ajoute 2,15 dB."
+    },
+    {
+     "question": "Augmenter le gain d’une antenne directive :",
+     "options": [
+      "élargit le faisceau",
+      "rétrécit le faisceau",
+      "ne change pas le faisceau"
+     ],
+     "bonne": 1,
+     "explication": "L’énergie est concentrée dans un angle plus étroit."
+    },
+    {
+     "question": "Dans la PIRE, les pertes de câble :",
+     "options": [
+      "s’ajoutent",
+      "se retranchent",
+      "ne comptent pas"
+     ],
+     "bonne": 1,
+     "explication": "Elles réduisent la puissance qui arrive à l’antenne."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Confondre dBi et dBd.",
+     "conseil": "Toujours vérifier la référence ; écart de 2,15 dB.",
+     "revoir": null
+    },
+    {
+     "erreur": "Oublier la conversion MHz → Hz dans $\\lambda=c/f$.",
+     "conseil": "868 MHz = $868\\times10^6$ Hz.",
+     "revoir": "N01"
+    },
+    {
+     "erreur": "Comparer une PIRE à une limite exprimée en PAR.",
+     "conseil": "Ramener les deux à la même référence avant de conclure.",
+     "revoir": "N13"
+    }
+   ]
+  },
+  {
+   "notion": "N25",
+   "statut": "à valider",
+   "objectifs": [
+    "Distinguer flux, intensité et éclairement.",
+    "Calculer un éclairement moyen.",
+    "Calculer une efficacité lumineuse et la loi de Wien."
+   ],
+   "essentiel": [
+    {
+     "texte": "Flux lumineux $\\Phi$ (lumen, lm) : quantité de lumière émise par une source.",
+     "formule": null
+    },
+    {
+     "texte": "Éclairement $E$ (lux) : flux reçu par unité de surface.",
+     "formule": "E=\\frac{\\Phi}{S}"
+    },
+    {
+     "texte": "Intensité $I$ (candela, cd) et éclairement à la distance $d$, en incidence normale :",
+     "formule": "E=\\frac{I}{d^2}"
+    },
+    {
+     "texte": "Efficacité lumineuse d’une lampe :",
+     "formule": "\\eta=\\frac{\\Phi}{P}\\ \\ (\\text{lm/W})"
+    },
+    {
+     "texte": "Loi de Wien : longueur d’onde du maximum d’émission d’un corps chaud de température $T$ (K).",
+     "formule": "\\lambda_{\\max}=\\frac{2\\,898}{T}\\ \\ (\\mu\\text{m})"
+    }
+   ],
+   "demonstration": {
+    "titre": "Pourquoi l’éclairement décroît en $1/d^2$",
+    "etapes": [
+     {
+      "texte": "L’intensité est un flux par unité d’angle solide : $\\Phi=I\\,\\Omega$.",
+      "formule": null
+     },
+     {
+      "texte": "Une surface $S$ perpendiculaire aux rayons, à la distance $d$, est vue sous l’angle solide :",
+      "formule": "\\Omega=\\frac{S}{d^2}"
+     },
+     {
+      "texte": "Elle reçoit donc le flux $\\Phi=I\\,S/d^2$, d’où l’éclairement :",
+      "formule": "E=\\frac{\\Phi}{S}=\\frac{I}{d^2}"
+     },
+     {
+      "texte": "Doubler la distance divise l’éclairement par 4.",
+      "formule": null
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Le service maintenance d’une station d’épuration rénove son atelier de 60 m². Le cahier des charges demande 500 lx sur les établis. Le projet prévoit 12 luminaires LED de 4 000 lm et 30 W chacun ; le facteur d’utilisation (pertes par les parois et le vieillissement) est estimé à 0,6.",
+    "question": "Calculer l’éclairement moyen et l’efficacité lumineuse des luminaires.",
+    "etapes": [
+     {
+      "texte": "Flux utile :",
+      "formule": "\\Phi_u=12\\times4\\,000\\times0{,}6=28\\,800\\ \\text{lm}"
+     },
+     {
+      "texte": "Éclairement moyen :",
+      "formule": "E=\\frac{28\\,800}{60}=480\\ \\text{lx}"
+     },
+     {
+      "texte": "Efficacité lumineuse :",
+      "formule": "\\eta=\\frac{4\\,000}{30}\\approx133\\ \\text{lm/W}"
+     },
+     {
+      "texte": "480 lx est un peu sous les 500 lx demandés : il faut un treizième luminaire ou des modèles plus puissants.",
+      "formule": null
+     }
+    ],
+    "resultat": "E ≈ 480 lx (insuffisant pour 500 lx) ; η ≈ 133 lm/W.",
+    "controles": [
+     [
+      "12*4000*0.6/60",
+      480,
+      1e-09
+     ],
+     [
+      "4000/30",
+      133,
+      0.003
+     ],
+     [
+      "13*4000*0.6/60",
+      520,
+      1e-09
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "L’unité de l’éclairement est :",
+     "options": [
+      "le lumen",
+      "le lux",
+      "la candela"
+     ],
+     "bonne": 1,
+     "explication": "1 lx = 1 lm/m²."
+    },
+    {
+     "question": "On éloigne un capteur de lumière de 1 m à 2 m d’une source ponctuelle. L’éclairement :",
+     "options": [
+      "est divisé par 2",
+      "est divisé par 4",
+      "ne change pas"
+     ],
+     "bonne": 1,
+     "explication": "Loi en $1/d^2$."
+    },
+    {
+     "question": "Une lampe de 10 W produit 1 500 lm. Son efficacité :",
+     "options": [
+      "15 lm/W",
+      "150 lm/W",
+      "1 500 lm/W"
+     ],
+     "bonne": 1,
+     "explication": "$1\\,500/10$."
+    },
+    {
+     "question": "Un corps plus chaud émet son maximum à une longueur d’onde :",
+     "options": [
+      "plus grande",
+      "plus petite",
+      "identique"
+     ],
+     "bonne": 1,
+     "explication": "Wien : $\\lambda_{\\max}$ inversement proportionnelle à $T$."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Confondre flux (lm) et éclairement (lx).",
+     "conseil": "Le lux rapporte le flux à une surface.",
+     "revoir": null
+    },
+    {
+     "erreur": "Oublier le facteur d’utilisation.",
+     "conseil": "Tout le flux émis n’arrive pas sur le plan de travail.",
+     "revoir": null
+    },
+    {
+     "erreur": "Mettre $T$ en °C dans la loi de Wien.",
+     "conseil": "$T(\\text{K})=\\theta(^{\\circ}\\text{C})+273$.",
+     "revoir": "N01"
+    }
+   ]
+  },
+  {
+   "notion": "N22",
+   "statut": "à valider",
+   "objectifs": [
+    "Identifier consigne, mesure, erreur et correcteur dans une boucle.",
+    "Calculer l’erreur statique d’une boucle à correcteur proportionnel.",
+    "Expliquer l’effet de l’action intégrale."
+   ],
+   "essentiel": [
+    {
+     "texte": "Boucle fermée : le correcteur agit sur l’erreur $\\varepsilon=\\text{consigne}-\\text{mesure}$.",
+     "formule": null
+    },
+    {
+     "texte": "Système du premier ordre de gain statique $K$ et de constante de temps $\\tau$ :",
+     "formule": "H(p)=\\frac{K}{1+\\tau p}"
+    },
+    {
+     "texte": "Avec un correcteur proportionnel $K_c$ et un retour unitaire, en réponse à un échelon :",
+     "formule": "\\varepsilon_s=\\frac{1}{1+K\\,K_c}\\ \\ (\\text{en fraction de la consigne})"
+    },
+    {
+     "texte": "La boucle fermée est plus rapide que le système seul :",
+     "formule": "\\tau'=\\frac{\\tau}{1+K\\,K_c}"
+    },
+    {
+     "texte": "Une action intégrale annule l’erreur statique ; une action dérivée anticipe et amortit, mais amplifie le bruit.",
+     "formule": null
+    }
+   ],
+   "demonstration": {
+    "titre": "Erreur statique avec un correcteur proportionnel",
+    "etapes": [
+     {
+      "texte": "Fonction de transfert en boucle ouverte : $T(p)=K_cH(p)$. En boucle fermée à retour unitaire :",
+      "formule": "F(p)=\\frac{T(p)}{1+T(p)}=\\frac{KK_c}{1+KK_c+\\tau p}"
+     },
+     {
+      "texte": "En régime permanent ($p\\to0$), la sortie vaut une fraction de la consigne :",
+      "formule": "F(0)=\\frac{KK_c}{1+KK_c}"
+     },
+     {
+      "texte": "L’erreur est le complément :",
+      "formule": "\\varepsilon_s=1-F(0)=\\frac{1}{1+KK_c}"
+     },
+     {
+      "texte": "En mettant $F(p)$ sous forme canonique, on lit la nouvelle constante de temps :",
+      "formule": "F(p)=\\frac{KK_c/(1+KK_c)}{1+\\frac{\\tau}{1+KK_c}p}"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Un four de refusion pour cartes électroniques est régulé à 240 °C par un correcteur proportionnel. Le produit des gains vaut $KK_c=19$ et la constante de temps du four seul est de 120 s.",
+    "question": "Calculer l’erreur statique, la température atteinte et la constante de temps en boucle fermée.",
+    "etapes": [
+     {
+      "texte": "Erreur statique relative :",
+      "formule": "\\varepsilon_s=\\frac{1}{1+19}=0{,}05=5\\ \\%"
+     },
+     {
+      "texte": "Température atteinte :",
+      "formule": "\\theta=240\\times\\frac{19}{20}=228\\ ^{\\circ}\\text{C}"
+     },
+     {
+      "texte": "Constante de temps en boucle fermée :",
+      "formule": "\\tau'=\\frac{120}{20}=6\\ \\text{s}"
+     },
+     {
+      "texte": "12 °C manquent pour une bonne refusion : on ajoute une action intégrale (PI) pour annuler l’erreur.",
+      "formule": null
+     }
+    ],
+    "resultat": "ε = 5 % ; θ = 228 °C ; τ' = 6 s ; un correcteur PI est nécessaire.",
+    "controles": [
+     [
+      "1/(1+19)",
+      0.05,
+      1e-09
+     ],
+     [
+      "240*19/20",
+      228,
+      1e-09
+     ],
+     [
+      "120/20",
+      6,
+      1e-09
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Augmenter le gain d’un correcteur proportionnel :",
+     "options": [
+      "augmente l’erreur statique",
+      "diminue l’erreur statique",
+      "annule l’erreur statique"
+     ],
+     "bonne": 1,
+     "explication": "$\\varepsilon_s=1/(1+KK_c)$ diminue sans s’annuler."
+    },
+    {
+     "question": "L’action qui annule l’erreur statique sur un échelon est :",
+     "options": [
+      "proportionnelle",
+      "intégrale",
+      "dérivée"
+     ],
+     "bonne": 1,
+     "explication": "L’intégrale continue d’agir tant que l’erreur n’est pas nulle."
+    },
+    {
+     "question": "L’erreur se calcule par :",
+     "options": [
+      "mesure − consigne",
+      "consigne − mesure",
+      "consigne × mesure"
+     ],
+     "bonne": 1,
+     "explication": "Convention usuelle."
+    },
+    {
+     "question": "Un gain proportionnel trop fort risque de :",
+     "options": [
+      "ralentir le système",
+      "provoquer des oscillations",
+      "supprimer la mesure"
+     ],
+     "bonne": 1,
+     "explication": "La marge de stabilité diminue."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Croire qu’un correcteur P seul annule l’erreur.",
+     "conseil": "Il la réduit seulement ; il faut une intégrale.",
+     "revoir": null
+    },
+    {
+     "erreur": "Confondre boucle ouverte et boucle fermée.",
+     "conseil": "En boucle fermée, la mesure revient sur le comparateur.",
+     "revoir": "N09"
+    },
+    {
+     "erreur": "Oublier que la boucle fermée change la constante de temps.",
+     "conseil": "$\\tau'=\\tau/(1+KK_c)$.",
+     "revoir": "N05"
+    }
+   ]
+  },
+  {
+   "notion": "N14",
+   "statut": "à valider",
+   "objectifs": [
+    "Calculer puissance et énergie.",
+    "Calculer un courant moyen sur un cycle de fonctionnement.",
+    "Calculer une autonomie sur pile ou batterie."
+   ],
+   "essentiel": [
+    {
+     "texte": "Puissance en continu et énergie consommée pendant $t$ :",
+     "formule": "P=U\\,I,\\quad W=P\\,t"
+    },
+    {
+     "texte": "1 kWh = $3{,}6\\times10^6$ J. Une capacité de batterie s’exprime en ampères-heures (Ah).",
+     "formule": null
+    },
+    {
+     "texte": "Courant moyen d’un équipement qui alterne plusieurs états de durées $t_k$ sur un cycle $T$ :",
+     "formule": "\\bar I=\\frac{\\sum_k I_k\\,t_k}{T}"
+    },
+    {
+     "texte": "Autonomie :",
+     "formule": "t=\\frac{C}{\\bar I}"
+    },
+    {
+     "texte": "Indicateur d’un centre de données :",
+     "formule": "\\text{PUE}=\\frac{P_{\\text{totale}}}{P_{\\text{informatique}}}\\geq1"
+    }
+   ],
+   "demonstration": {
+    "titre": "Le courant moyen pondéré par les durées",
+    "etapes": [
+     {
+      "texte": "Sur un cycle, la charge électrique consommée est la somme des charges de chaque état ($Q=I\\,t$) :",
+      "formule": "Q=\\sum_k I_k\\,t_k"
+     },
+     {
+      "texte": "Le courant constant qui consommerait la même charge sur le cycle est :",
+      "formule": "\\bar I=\\frac{Q}{T}=\\frac{\\sum_k I_k\\,t_k}{T}"
+     },
+     {
+      "texte": "La pile de capacité $C$ (en A·h) tient donc :",
+      "formule": "t=\\frac{C}{\\bar I}"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Un capteur LoRaWAN de niveau de cuve, alimenté par une pile de 2 600 mAh, émet une mesure toutes les 15 min : 40 mA pendant 1,2 s. Le reste du temps, il consomme 5 µA en veille.",
+    "question": "Calculer le courant moyen et l’autonomie.",
+    "etapes": [
+     {
+      "texte": "Courant moyen (la veille est négligeable sur 1,2 s, on la compte sur tout le cycle de 900 s) :",
+      "formule": "\\bar I=5\\times10^{-6}+\\frac{40\\times10^{-3}\\times1{,}2}{900}\\approx58{,}3\\ \\mu\\text{A}"
+     },
+     {
+      "texte": "Autonomie :",
+      "formule": "t=\\frac{2{,}6}{58{,}3\\times10^{-6}}\\approx44\\,600\\ \\text{h}"
+     },
+     {
+      "texte": "Soit environ 5,1 ans, avant prise en compte de l’autodécharge et du froid.",
+      "formule": null
+     }
+    ],
+    "resultat": "Courant moyen ≈ 58,3 µA ; autonomie ≈ 44 600 h, environ 5 ans.",
+    "controles": [
+     [
+      "(5e-6+40e-3*1.2/900)*1e6",
+      58.3,
+      0.001
+     ],
+     [
+      "2.6/(5e-6+40e-3*1.2/900)",
+      44600,
+      0.002
+     ],
+     [
+      "2.6/(5e-6+40e-3*1.2/900)/8760",
+      5.1,
+      0.01
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Un serveur de 400 W tourne 24 h. Énergie consommée :",
+     "options": [
+      "9,6 kWh",
+      "400 kWh",
+      "16,7 kWh"
+     ],
+     "bonne": 0,
+     "explication": "$0{,}4\\times24$."
+    },
+    {
+     "question": "Un PUE de 1,5 signifie :",
+     "options": [
+      "50 % de l’énergie sert à l’informatique",
+      "pour 1 W informatique, 0,5 W va aux auxiliaires",
+      "le centre produit de l’énergie"
+     ],
+     "bonne": 1,
+     "explication": "$P_{\\text{totale}}=1{,}5\\,P_{\\text{info}}$."
+    },
+    {
+     "question": "Émettre deux fois plus souvent, à veille négligeable :",
+     "options": [
+      "double environ l’autonomie",
+      "divise environ l’autonomie par 2",
+      "ne change rien"
+     ],
+     "bonne": 1,
+     "explication": "Le courant moyen double."
+    },
+    {
+     "question": "L’unité de la capacité d’une pile est :",
+     "options": [
+      "le watt",
+      "l’ampère-heure",
+      "le volt"
+     ],
+     "bonne": 1,
+     "explication": "Charge électrique : A·h."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Mélanger mA, µA et A.",
+     "conseil": "Tout convertir en A avant le calcul.",
+     "revoir": "N01"
+    },
+    {
+     "erreur": "Prendre le courant d’émission comme courant moyen.",
+     "conseil": "Pondérer chaque courant par sa durée.",
+     "revoir": null
+    },
+    {
+     "erreur": "Confondre puissance (W) et énergie (Wh).",
+     "conseil": "L’énergie, c’est la puissance multipliée par une durée.",
+     "revoir": null
+    }
+   ]
+  },
+  {
+   "notion": "N02",
+   "statut": "à valider",
+   "objectifs": [
+    "Appliquer la loi des mailles et la loi des nœuds.",
+    "Dimensionner un pont diviseur de tension.",
+    "Vérifier une tension sur l’entrée d’un convertisseur."
+   ],
+   "essentiel": [
+    {
+     "texte": "Loi des nœuds : la somme des courants qui arrivent à un nœud égale la somme de ceux qui en partent.",
+     "formule": "\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}"
+    },
+    {
+     "texte": "Loi des mailles : la somme algébrique des tensions le long d’une maille fermée est nulle.",
+     "formule": "\\sum_{\\text{maille}}\\pm U_k=0"
+    },
+    {
+     "texte": "Loi d’Ohm :",
+     "formule": "U=R\\,I"
+    },
+    {
+     "texte": "Diviseur de tension, sortie à vide :",
+     "formule": "U_s=U_e\\,\\frac{R_2}{R_1+R_2}"
+    },
+    {
+     "texte": "Si une charge est branchée en sortie, elle est en parallèle sur $R_2$ et fait baisser $U_s$ : on choisit $R_2$ petite devant la résistance d’entrée de la charge.",
+     "formule": null
+    }
+   ],
+   "demonstration": {
+    "titre": "Démontrer la formule du diviseur de tension",
+    "etapes": [
+     {
+      "texte": "Sortie à vide : aucun courant ne sort, donc (loi des nœuds) le même courant $I$ traverse $R_1$ et $R_2$.",
+      "formule": null
+     },
+     {
+      "texte": "Loi des mailles et loi d’Ohm sur la maille d’entrée :",
+      "formule": "U_e=R_1I+R_2I\\ \\Rightarrow\\ I=\\frac{U_e}{R_1+R_2}"
+     },
+     {
+      "texte": "Tension de sortie aux bornes de $R_2$ :",
+      "formule": "U_s=R_2\\,I=U_e\\,\\frac{R_2}{R_1+R_2}"
+     }
+    ]
+   },
+   "exemple": {
+    "contexte": "Un capteur d’humidité d’une salle serveurs délivre 0 à 10 V. Il doit être lu par l’entrée d’un microcontrôleur limitée à 3,3 V. Un premier essai avec $R_1=20$ kΩ et $R_2=10$ kΩ est proposé.",
+    "question": "Vérifier le premier montage puis proposer une valeur de $R_1$ qui convient.",
+    "etapes": [
+     {
+      "texte": "Premier montage, pleine échelle :",
+      "formule": "U_s=10\\times\\frac{10}{20+10}\\approx3{,}33\\ \\text{V}>3{,}3\\ \\text{V}"
+     },
+     {
+      "texte": "Il dépasse la limite. Avec $R_1=22$ kΩ (valeur normalisée) :",
+      "formule": "U_s=10\\times\\frac{10}{22+10}=3{,}125\\ \\text{V}"
+     },
+     {
+      "texte": "La marge reste raisonnable et on perd peu de résolution. Résistance vue par le capteur : $32$ kΩ, qui limite le courant à $10/32\\,000\\approx0{,}31$ mA.",
+      "formule": null
+     }
+    ],
+    "resultat": "20 kΩ / 10 kΩ donne 3,33 V (trop) ; 22 kΩ / 10 kΩ donne 3,125 V.",
+    "controles": [
+     [
+      "10*10/30",
+      3.33,
+      0.002
+     ],
+     [
+      "10*10/32",
+      3.125,
+      1e-09
+     ],
+     [
+      "10/32e3*1e3",
+      0.31,
+      0.01
+     ]
+    ]
+   },
+   "qcm": [
+    {
+     "question": "Trois courants arrivent sur un nœud : 2 mA, 3 mA et un courant inconnu qui en sort. Il vaut :",
+     "options": [
+      "1 mA",
+      "5 mA",
+      "6 mA"
+     ],
+     "bonne": 1,
+     "explication": "Loi des nœuds : $2+3$."
+    },
+    {
+     "question": "Dans un diviseur avec $R_1=R_2$, la sortie vaut :",
+     "options": [
+      "$U_e$",
+      "$U_e/2$",
+      "$2U_e$"
+     ],
+     "bonne": 1,
+     "explication": "$R_2/(R_1+R_2)=1/2$."
+    },
+    {
+     "question": "On branche une charge sur la sortie d’un diviseur. La tension de sortie :",
+     "options": [
+      "augmente",
+      "baisse",
+      "ne change pas"
+     ],
+     "bonne": 1,
+     "explication": "La charge en parallèle sur $R_2$ réduit la résistance équivalente."
+    },
+    {
+     "question": "Dans une maille, la somme algébrique des tensions vaut :",
+     "options": [
+      "la tension du générateur",
+      "0",
+      "le courant"
+     ],
+     "bonne": 1,
+     "explication": "Loi des mailles."
+    }
+   ],
+   "remediation": [
+    {
+     "erreur": "Mettre $R_1$ au numérateur.",
+     "conseil": "La sortie est prise aux bornes de $R_2$ : c’est $R_2$ au numérateur.",
+     "revoir": null
+    },
+    {
+     "erreur": "Oublier l’effet de la charge.",
+     "conseil": "Vérifier que la résistance d’entrée de la charge est grande devant $R_2$.",
+     "revoir": "N03"
+    },
+    {
+     "erreur": "Se tromper de signe dans la loi des mailles.",
+     "conseil": "Choisir un sens de parcours et compter + les flèches dans ce sens.",
+     "revoir": null
+    }
+   ]
+  }
+ ]
+}

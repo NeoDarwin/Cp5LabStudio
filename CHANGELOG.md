@@ -2,6 +2,15 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.6.0 — Cours complets des 13 notions de l'option IR
+
+- **Briques de cours** pour les 13 notions les plus fréquentes dans les annales SN IR + CIEL A : N16 modulations, N13 bilans de liaison, N12 capteurs, N10 filtrage, N24 liaisons séries, N06 signaux périodiques, N11 échantillonnage et CAN, N07 spectre, N17 antennes, N25 photométrie, N22 asservissement, N14 puissance et autonomie, N02 Kirchhoff et diviseurs. Chaque brique contient les objectifs, une fiche « L'essentiel » imprimable, une démonstration, un exemple résolu dans un contexte professionnel (étapes dévoilées une à une), un QCM de 4 questions corrigé avec explications, et les erreurs fréquentes avec renvois vers les notions à revoir.
+- Contenu rédigé par CP5LabStudio, marqué **« à valider »** par l'enseignant ; sites industriels fictifs ; ni sujet ni corrigé officiel. Source unique : `outils/e4_briques.py` → `resources/referentiel/briques.json`. Les 39 valeurs numériques des exemples sont recalculées par `--check` (CI) : une valeur fausse bloque la publication.
+- **Formules mathématiques** affichées par KaTeX 0.19.1 (licence MIT), servi par l'espace E4 sans Internet (`e4/web/vendor/katex`, polices woff2). Le rendu passe par le DOM, sans assouplir la politique de sécurité (pas de `unsafe-inline`). Les 260 formules du cours du laboratoire sont aussi affichées par KaTeX. 301 formules des briques et les 260 du cours sont vérifiées en CI.
+- Score du QCM gardé dans la séance, dans le fichier de reprise, dans la progression gardée (si l'option est cochée) et dans une colonne « QCM de cours » du bilan.
+- **Assistant IA** : 52 nouveaux documents (essentiel, démonstration, exemple, remédiation de chaque brique), cités avec un lien vers la fiche de la notion.
+- Tests : service E4 35 contrôles, assistant 91, navigateur réel E4 83 (formules KaTeX sans violation de CSP, exemple pas à pas, QCM), `tests/e4_briques.test.cjs`.
+
 ## 5.5.0 — Plateforme de révision E4 à une seule adresse
 
 - **Une seule adresse** ([localhost:8087](http://localhost:8087/)) : le service e4 sert aussi le laboratoire sous `/labo/` (missions, cours, TP, générateur de sujets), avec la même politique de sécurité que le service cp5, qui reste inchangé sur 8086. Dans le laboratoire, un lien « Espace E4 » ramène à la plateforme, et un lien direct (cours, sujet) s'ouvre sans repasser par le diagnostic du laboratoire.

@@ -316,6 +316,25 @@
     }
     return t.replace(/\(([\w.,]+)\)\//g, '$1/');
   }
+  // Formules : KaTeX servi par l'espace E4 (vendor/katex, hors ligne). katex.render construit le DOM et pose les styles
+  // par le CSSOM, compatible avec la CSP sans 'unsafe-inline'. Repli en texte lisible si KaTeX manque ou refuse la formule.
+  function maths(tex, bloc) {
+    const el = h(bloc ? 'div' : 'span', { class: bloc ? 'maths bloc' : 'maths' });
+    try {
+      if (!window.katex) throw new Error('KaTeX absent');
+      window.katex.render(tex, el, { displayMode: !!bloc, throwOnError: true, strict: 'ignore', trust: false, output: 'htmlAndMathml' });
+    } catch (e) { el.replaceChildren(); el.textContent = formule(tex); el.classList.add('formule'); }
+    return el;
+  }
+  // Texte avec formules en ligne entre $…$ (contenu de CP5LabStudio, jamais interprété comme du HTML).
+  const riche = t => String(t || '').split(/\$([^$]+)\$/).map((x, i) => i % 2 ? maths(x, false) : x);
+  let BRIQUES = null, briquesErreur = null;
+  function chargerBriques() {
+    if (BRIQUES || briquesErreur) return Promise.resolve(BRIQUES);
+    return fetch('/api/briques.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(d => (BRIQUES = d)).catch(e => { briquesErreur = e.message; return null; });
+  }
+
   function coursNotion(nid) {
     const zone = h('section', { class: 'panel' }, h('h2', {}, 'Cours du laboratoire'), h('p', { class: 'muted' }, 'Chargement du cours…'));
     chargerCours().then(C => {
@@ -325,12 +344,61 @@
         ch.length ? h('div', {}, ch.map(c => h('details', { class: 'chapitre' },
           h('summary', {}, h('b', {}, c.titre), h('span', { class: 'muted' }, ` · ${c.mission_nom} (${c.theme})`)),
           c.sections.map(sc => h('div', { class: 'section-cours' }, h('h4', {}, sc.titre), sc.texte.map(t => h('p', {}, t)),
-            sc.formules.map(f => h('p', { class: 'formule' }, formule(f))),
+            sc.formules.map(f => maths(f, true)),
             sc.tableaux.length ? h('table', { class: 'donnees' }, h('thead', {}, h('tr', {}, sc.tableaux[0].map(x => h('th', {}, x)))), h('tbody', {}, sc.tableaux.slice(1).map(l => h('tr', {}, l.map(x => h('td', {}, x)))))) : null,
             sc.reflexion.map(t => h('p', { class: 'reflexion' }, 'À vous : ', t)))),
           h('p', {}, h('a', { class: 'bouton', href: c.lien }, `Ouvrir la mission « ${c.mission_nom} » dans le laboratoire`)))))
           : h('p', { class: 'muted' }, 'Le cours du laboratoire ne traite pas encore cette notion. Il sera complété dans une prochaine version.'),
         h('p', { class: 'note' }, 'Cours CP5LabStudio repris du laboratoire. Rattachement des chapitres aux notions : ' + C.statut + ', à valider par l’enseignant.'));
+    });
+    return zone;
+  }
+
+  // ---------- Brique de cours (13 notions IR) : essentiel, démonstration, exemple résolu, QCM, remédiation ----------
+  function briqueNotion(nid) {
+    const zone = h('section', { class: 'panel brique' }, h('h2', {}, 'Cours'), h('p', { class: 'muted' }, 'Chargement…'));
+    chargerBriques().then(Bq => {
+      const b = Bq && Bq.briques.find(x => x.notion === nid);
+      if (!b) { zone.remove(); return; }
+      const ligne = e => h('div', { class: 'ligne-cours' }, h('p', {}, riche(e.texte)), e.formule ? maths(e.formule, true) : null);
+      // Exemple résolu : les étapes se dévoilent une à une.
+      const ex = b.exemple, etapes = h('ol', { class: 'etapes-ex' }), resultat = h('p', { class: 'resultat', hidden: true }, h('b', {}, 'Résultat : '), ex.resultat);
+      let vu = 0;
+      const suite = h('button', { type: 'button', onclick: () => {
+        if (vu < ex.etapes.length) etapes.append(h('li', {}, ligne(ex.etapes[vu++])));
+        if (vu >= ex.etapes.length) { resultat.hidden = false; suite.disabled = true; suite.textContent = 'Solution complète affichée'; }
+        else suite.textContent = `Étape suivante (${vu}/${ex.etapes.length})`;
+      } }, 'Montrer la première étape');
+      // QCM : réponses vérifiées dans la page ; le score est gardé dans la séance (et dans le bilan).
+      const qs = b.qcm.map((q, i) => {
+        const nom = `qcm-${nid}-${i}`, retour = h('p', { class: 'note', 'aria-live': 'polite' });
+        return { q, nom, retour, el: h('fieldset', { class: 'qcm' }, h('legend', {}, `${i + 1}. `, riche(q.question)),
+          q.options.map((o, k) => h('label', {}, h('input', { type: 'radio', name: nom, value: String(k) }), ' ', riche(o))), retour) };
+      });
+      const score = h('p', { role: 'status', class: 'score' });
+      const corriger = () => {
+        let justes = 0;
+        for (const x of qs) {
+          const c = zone.querySelector(`input[name="${x.nom}"]:checked`), juste = c && Number(c.value) === x.q.bonne;
+          if (juste) justes++;
+          x.retour.replaceChildren(h('span', { class: 'badge ' + (juste ? 'ok' : 'bad') }, juste ? 'juste' : c ? 'faux' : 'sans réponse'), ' ', riche(x.q.explication));
+        }
+        S.qcm[nid] = { justes, total: qs.length, le: new Date().toISOString() }; sauver();
+        score.textContent = `${justes} / ${qs.length}` + (justes === qs.length ? ' : notion comprise, passez aux exercices.' : ' : relisez l’essentiel et la remédiation.');
+      };
+      const lien = id => h('a', { href: '#notion/' + id }, `${id} ${lib(id)}`);
+      zone.replaceChildren(...[h('h2', {}, 'Cours'),
+        h('p', { class: 'note' }, 'Contenu CP5LabStudio ', h('span', { class: 'badge warn' }, b.statut), ' par l’enseignant. Sites industriels fictifs ; ni sujet ni corrigé officiel.'),
+        h('h3', {}, 'Objectifs'), h('ul', {}, b.objectifs.map(o => h('li', {}, riche(o)))),
+        h('div', { class: 'fiche' }, h('h3', {}, 'L’essentiel'), b.essentiel.map(ligne),
+          h('div', { class: 'actions ecran' }, h('button', { type: 'button', onclick: () => { document.body.classList.add('impression-fiche'); window.print(); document.body.classList.remove('impression-fiche'); } }, 'Imprimer la fiche'))),
+        h('details', { class: 'chapitre demo' }, h('summary', {}, h('b', {}, 'Démonstration · '), riche(b.demonstration.titre)), b.demonstration.etapes.map(ligne)),
+        h('h3', {}, 'Exemple résolu'), h('p', {}, riche(ex.contexte)), h('p', { class: 'enonce' }, riche(ex.question)), etapes, resultat,
+        h('div', { class: 'actions' }, suite),
+        h('h3', {}, 'Vérifier ma compréhension'), qs.map(x => x.el),
+        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'primaire', onclick: corriger }, 'Corriger le QCM')), score,
+        h('h3', {}, 'Erreurs fréquentes et remédiation'),
+        h('ul', { class: 'remediation' }, b.remediation.map(r => h('li', {}, h('b', {}, riche(r.erreur)), ' ', riche(r.conseil), r.revoir ? [' Revoir : ', lien(r.revoir), '.'] : null)))].flat(Infinity).filter(Boolean));
     });
     return zone;
   }
@@ -346,6 +414,7 @@
     remplace(
       h('div', { class: 'muted' }, h('a', { href: '#notions' }, 'Notions'), ' › ', n.id),
       h('h1', {}, `${n.id} ${n.libelle}`), h('p', { class: 'muted' }, 'Thème du référentiel CIEL : ' + n.theme_ciel),
+      briqueNotion(n.id),
       h('div', { class: 'deux' },
         h('section', { class: 'panel' }, h('h2', {}, 'Méthode'), h('p', {}, n.methode),
           h('h3', {}, 'Erreurs classiques'), h('ul', {}, n.erreurs_classiques.map(e => h('li', {}, e))),
@@ -471,7 +540,7 @@
   // Par défaut rien n'est stocké : un rechargement efface la séance. Si l'élève coche « Garder ma progression sur cet
   // ordinateur », la séance (sans le nom) est gardée dans le stockage local de ce navigateur, jamais envoyée.
   // L'élève exporte son bilan (PDF et fichier réimportable) et le transmet lui-même par PRONOTE.
-  const S = { debut: new Date().toISOString(), nom: '', pos: null, train: [] };
+  const S = { debut: new Date().toISOString(), nom: '', pos: null, train: [], qcm: {} };
   const CLE = 'cp5-e4-progression', memoire = { active: false };
   const stock = () => { try { return window.localStorage; } catch (e) { return null; } };
   function sauver() {
@@ -480,7 +549,7 @@
     try {
       stock().setItem(CLE, JSON.stringify({ format: 'cp5-e4-progression', version: 1, enregistre_le: new Date().toISOString(), debut: S.debut,
         positionnement: P ? { mode: P.mode, fini: true, items: P.items.map(({ notion, modele, graine, reponse, etat }) => ({ notion, modele, graine, reponse, etat })) } : null,
-        entrainement: S.train }));
+        entrainement: S.train, qcm: S.qcm }));
     } catch (e) { /* stockage plein ou refusé : la séance continue dans l'onglet */ }
   }
   // Contrôle commun au fichier de reprise et au stockage local : seules des notions, modèles et états connus sont repris.
@@ -492,6 +561,10 @@
     S.pos = items.length ? { mode: d.positionnement.mode === 'complet' ? 'complet' : 'rapide', fini: true, i: items.length, items: items.map(i => ({ ...i, reponse: String(i.reponse || '').slice(0, 60) })) } : null;
     S.train = train.slice(-500).map(({ notion, modele, graine, etat, aides, reponse }) => ({ notion, modele, graine, etat, aides, reponse: String(reponse || '').slice(0, 60) }));
     if (typeof d.debut === 'string' && !isNaN(Date.parse(d.debut))) S.debut = d.debut;
+    S.qcm = {};
+    if (d.qcm && typeof d.qcm === 'object') for (const [k, v] of Object.entries(d.qcm))
+      if (D.notions.some(n => n.id === k) && v && Number.isInteger(v.justes) && Number.isInteger(v.total) && v.total > 0 && v.total <= 20 && v.justes >= 0 && v.justes <= v.total)
+        S.qcm[k] = { justes: v.justes, total: v.total, le: typeof v.le === 'string' ? v.le.slice(0, 30) : '' };
     return { items: items.length, train: train.length };
   }
   function restaurer() {
@@ -514,7 +587,7 @@
     box.checked = memoire.active;
     const effacer = () => {
       if (stock()) stock().removeItem(CLE);
-      memoire.active = false; S.pos = null; S.train = []; S.nom = ''; S.debut = new Date().toISOString();
+      memoire.active = false; S.pos = null; S.train = []; S.qcm = {}; S.nom = ''; S.debut = new Date().toISOString();
       (apres || render)(); const s2 = document.querySelector('#progression-etat'); if (s2) s2.textContent = 'Progression effacée.';
     };
     st.id = 'progression-etat';
@@ -700,7 +773,7 @@
     const exporter = async () => {
       const corps = { format: 'cp5-e4-bilan', version: 1, application: D.version, exporte_le: new Date().toISOString(), nom: S.nom, debut: S.debut,
         positionnement: P ? { mode: P.mode, fini: P.fini, items: P.items.map(({ notion, modele, graine, reponse, etat }) => ({ notion, modele, graine, reponse, etat })) } : null,
-        entrainement: S.train };
+        entrainement: S.train, qcm: S.qcm };
       const txt = JSON.stringify(corps);
       const fichier = JSON.stringify({ ...corps, empreinte: await empreinte(txt) }, null, 1);
       const a = h('a', { href: URL.createObjectURL(new Blob([fichier], { type: 'application/json' })), download: `bilan-e4-${new Date().toISOString().slice(0, 10)}.json` });
@@ -731,11 +804,12 @@
       h('section', { class: 'panel' }, h('h2', {}, 'Synthèse'),
         h('p', {}, P && P.fini ? `Positionnement ${P.mode} : ${P.items.filter(i => i.etat === 'juste').length} justes, ${P.items.filter(i => i.etat === 'partiel').length} presque justes sur ${P.items.length} notions.` : 'Positionnement non passé.'),
         h('p', {}, `Entraînement : ${S.train.length} exercices tentés, ${reussis} réussis.`),
-        h('table', {}, h('thead', {}, h('tr', {}, ['Notion', 'Maîtrise', 'Positionnement', 'Exercices réussis / tentés'].map(t => h('th', {}, t)))),
-          h('tbody', {}, D.notions.filter(n => m[n.id] !== null).map(n => {
+        h('table', {}, h('thead', {}, h('tr', {}, ['Notion', 'Maîtrise', 'Positionnement', 'Exercices réussis / tentés', 'QCM de cours'].map(t => h('th', {}, t)))),
+          h('tbody', {}, D.notions.filter(n => m[n.id] !== null || S.qcm[n.id]).map(n => {
             const p = P && P.fini && P.items.find(i => i.notion === n.id), t = S.train.filter(x => x.notion === n.id);
-            return h('tr', {}, h('td', {}, `${n.id} ${n.libelle}`), h('td', { class: 'n' }, Math.round(100 * m[n.id]) + ' %'),
-              h('td', {}, p ? ({ juste: 'juste', partiel: 'presque' }[p.etat] || 'à travailler') : '–'), h('td', { class: 'n' }, `${t.filter(x => x.etat === 'juste').length} / ${t.length}`));
+            return h('tr', {}, h('td', {}, `${n.id} ${n.libelle}`), h('td', { class: 'n' }, m[n.id] === null ? '–' : Math.round(100 * m[n.id]) + ' %'),
+              h('td', {}, p ? ({ juste: 'juste', partiel: 'presque' }[p.etat] || 'à travailler') : '–'), h('td', { class: 'n' }, `${t.filter(x => x.etat === 'juste').length} / ${t.length}`),
+              h('td', { class: 'n' }, S.qcm[n.id] ? `${S.qcm[n.id].justes} / ${S.qcm[n.id].total}` : '–'));
           })))),
       h('section', { class: 'panel' }, h('h2', {}, 'Priorités de travail'),
         ordre.length ? h('ol', {}, ordre.map(id => h('li', {}, `${id} ${lib(id)}`))) : h('p', { class: 'muted' }, 'Aucune notion évaluée sous 75 %.')),

@@ -1,17 +1,19 @@
 {
   "name": "cp5labstudio",
-  "version": "5.5.0",
+  "version": "5.6.0",
   "private": true,
   "scripts": {
     "test": "node tests/physics.test.cjs && node tests/lessons.test.cjs && node tests/session.test.cjs && node tests/sujets.test.cjs && node tests/render.test.cjs && node tests/gltf.test.cjs",
     "missions": "python3 -B outils/missions.py",
     "build:3d": "node outils/three/build.mjs",
     "test:e2e": "node tests/e2e.test.cjs",
-    "test:e4": "node tests/e4_e2e.test.cjs"
+    "test:e4": "node tests/e4_e2e.test.cjs",
+    "vendor:katex": "node -e \"const fs=require('fs'),d='e4/web/vendor/katex',k='node_modules/katex/';fs.mkdirSync(d+'/fonts',{recursive:true});for(const f of ['katex.min.js','katex.min.css'])fs.copyFileSync(k+'dist/'+f,d+'/'+f);fs.copyFileSync(k+'LICENSE',d+'/LICENSE.txt');for(const f of fs.readdirSync(k+'dist/fonts'))if(f.endsWith('.woff2'))fs.copyFileSync(k+'dist/fonts/'+f,d+'/fonts/'+f)\""
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",
     "esbuild": "0.28.2",
+    "katex": "0.19.1",
     "playwright": "1.63.0",
     "three": "0.187.0"
   }

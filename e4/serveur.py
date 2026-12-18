@@ -28,8 +28,8 @@ TAG = '.'.join(VERSION.split('.')[:2])
 RES = Path(os.getenv('E4_RES', APP / 'resources'))
 DATA = Path(os.getenv('E4_DATA', RES))
 WEB = BASE / 'web'
-MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml'}
-STATIC = {'/' + p.name: p for p in WEB.iterdir() if p.is_file() and p.suffix in MIME}
+MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2'}
+STATIC = {'/' + p.relative_to(WEB).as_posix(): p for p in WEB.rglob('*') if p.is_file() and p.suffix in MIME and not p.is_symlink()}   # dont vendor/katex (formules hors ligne)
 STATIC['/'] = STATIC['/index.html']
 # Laboratoire (missions, cours, générateur de sujets) servi sous /labo/ : une seule adresse pour l'étudiant.
 # Mêmes fichiers et même politique de sécurité que le service cp5 (server.py), qui reste inchangé sur 8086.
@@ -44,7 +44,7 @@ CSP_LABO = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inl
 CSP_UNITY = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
              "img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
 COURS = RES / 'referentiel' / 'cours-labo.json'
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; "
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; "
        "frame-src 'self'; frame-ancestors 'self'; form-action 'none'; base-uri 'none'")
 
 LLM = os.getenv('E4_LLM_URL', '').rstrip('/')
@@ -143,6 +143,10 @@ class E4(BaseHTTPRequestHandler):
         if path == '/api/donnees.json':
             try: return self.respond(200, DONNEES.get(), 'application/json; charset=utf-8')
             except Exception as e: return self.respond(500, f'Données E4 illisibles : {type(e).__name__}'.encode())
+        if path == '/api/briques.json':
+            f = RES / 'referentiel' / 'briques.json'
+            if not f.is_file(): return self.respond(404, 'Briques de cours absentes'.encode())
+            return self.respond(200, f.read_bytes(), 'application/json; charset=utf-8')
         if path == '/api/cours.json':
             if not COURS.is_file(): return self.respond(404, 'Cours du laboratoire absent'.encode())
             return self.respond(200, COURS.read_bytes(), 'application/json; charset=utf-8')

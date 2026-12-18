@@ -203,3 +203,18 @@ table.donnees td { font-variant-numeric: tabular-nums; }
 .section-cours p { margin: 4px 0; line-height: 1.5; }
 .formule { font-family: ui-monospace, Consolas, monospace; background: var(--grid); padding: 4px 8px; border-radius: 6px; overflow-x: auto; }
 .reflexion { border-left: 3px solid var(--accent); padding-left: 10px; font-style: italic; }
+/* 5.6 : briques de cours */
+.brique h3 { margin: 18px 0 6px; }
+.maths.bloc { margin: 6px 0 10px; overflow-x: auto; overflow-y: hidden; }
+.ligne-cours p { margin: 6px 0 2px; line-height: 1.55; }
+.fiche { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 4px 14px 10px; margin: 10px 0; }
+.etapes-ex { padding-left: 22px; }
+.resultat { padding: 8px 12px; border-left: 3px solid var(--good); background: var(--grid); border-radius: 6px; }
+.qcm { border: 1px solid var(--border); border-radius: 8px; margin: 8px 0; padding: 8px 12px; }
+.qcm legend { font-weight: 600; padding: 0 4px; }
+.qcm label { display: block; margin: 4px 0; cursor: pointer; }
+.score { font-weight: 600; }
+.remediation li { margin: 6px 0; }
+@media print {
+  body.impression-fiche main > *:not(.brique), body.impression-fiche .brique > *:not(.fiche) { display: none !important; }
+}

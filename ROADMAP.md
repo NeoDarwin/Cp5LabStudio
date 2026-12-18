@@ -34,7 +34,7 @@ Le détail pédagogique et la comparaison au référentiel BTS CIEL figurent dan
 | E4-6 | 5.3.0 | Espace E4 · Phase 6 : assistant IA locale facultatif (Ollama, profil Compose `local`), recherche dans les annales avec citations, protection contre l’injection de consignes, banc d’essai des modèles sur le poste | Livrée |
 | E4-7 | 5.4.0 | Espace E4 · Phase 7 : IA en ligne Mistral (point d’accès UE) facultative, autorisation de l’enseignant et choix de l’élève par question, clé en secret Docker, plafonds, compteurs anonymes, coûts estimés, repli sur le local, note RGPD | Livrée |
 | E4-8a | 5.5.0 | Plateforme à une seule adresse : laboratoire sous /labo/, accueil en étapes, cours du laboratoire relié aux notions et indexé pour l'assistant, sujet blanc ciblé, progression gardée sur option | Livrée |
-| E4-8b | 5.6.0 | Briques de cours des 13 notions IR (formules KaTeX hors ligne, démonstration, exemple résolu, QCM, fiche, remédiation) | À faire |
+| E4-8b | 5.6.0 | Briques de cours des 13 notions IR (formules KaTeX hors ligne, démonstration, exemple résolu, QCM, fiche, remédiation) | Livrée |
 | E4-8c | 5.7.0 | Résolution guidée des sujets (échelle d'aide), examen blanc chronométré, assistant contextuel | À faire |
 | E4-8d | 5.8.0 | Briques des 13 autres notions (dont N25, N26), bilan enrichi | À faire |
 | E4-8e | 5.9.0 | Supervision enseignant sans base nominative (import local des bilans), sujets blancs contextualisés, validation des contenus, mode examen | À faire |

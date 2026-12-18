@@ -84,6 +84,19 @@ class Corpus:
                     self.docs.append({'type': 'cours', 'ref': f"{c['id']}.{k + 1}", 'titre': f"Cours {c['mission_nom']} · {c['titre']} · {sct['titre']}",
                                       'lien': c['lien'], 'notion': (c['notions'] or [None])[0], 'notions': c['notions'],
                                       'texte': f"{texte} Notions : {', '.join(self.lib.get(n, n) for n in c['notions'])}."})
+        briques = res / 'referentiel' / 'briques.json'
+        if briques.is_file():   # briques de cours des notions IR : essentiel, démonstration, exemple résolu, remédiation
+            lisible = lambda e: delatex(re.sub(r'\$([^$]+)\$', r'\1', e['texte'])) + (' ' + delatex(e['formule']) if e.get('formule') else '')
+            for b in json.loads(briques.read_text(encoding='utf-8'))['briques']:
+                n, lib = b['notion'], self.lib.get(b['notion'], b['notion'])
+                ex = b['exemple']
+                for cle, titre, texte in (
+                        ('essentiel', 'L’essentiel', ' '.join(lisible(e) for e in b['essentiel'])),
+                        ('demonstration', 'Démonstration', delatex(b['demonstration']['titre'].replace('$', '')) + '. ' + ' '.join(lisible(e) for e in b['demonstration']['etapes'])),
+                        ('exemple', 'Exemple résolu', delatex(ex['contexte'].replace('$', '')) + ' ' + delatex(ex['question'].replace('$', '')) + ' ' + ' '.join(lisible(e) for e in ex['etapes']) + ' Résultat : ' + ex['resultat']),
+                        ('remediation', 'Erreurs fréquentes', ' '.join(delatex((r['erreur'] + ' ' + r['conseil']).replace('$', '')) for r in b['remediation']))):
+                    self.docs.append({'type': 'cours', 'ref': f'{n}-{cle}', 'titre': f'Cours {n} {lib} · {titre}', 'lien': f'#notion/{n}',
+                                      'notion': n, 'notions': [n], 'texte': f'{texte} Notion : {lib}.'})
         self.tf = [Counter(mots(d['titre'] + ' ' + d['texte'])) for d in self.docs]
         self.len = [sum(c.values()) for c in self.tf]
         self.moy = sum(self.len) / len(self.len)
