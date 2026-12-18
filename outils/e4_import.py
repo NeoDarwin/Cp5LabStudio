@@ -61,6 +61,7 @@ def attribution(dest, cat):
             'La page officielle de chaque sujet est indiquée dans resources/metadata/annales.json (champ « page »).\n')
     for zone in ('annales', 'corrections'):
         d = Path(dest) / zone
+        if zone == 'annales': d.mkdir(parents=True, exist_ok=True)
         if d.exists(): (d / 'ATTRIBUTION.md').write_text(text, encoding='utf-8')
 
 def place(src_bytes_path, dst, expected):

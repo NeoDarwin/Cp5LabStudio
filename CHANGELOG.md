@@ -2,6 +2,10 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 4.14.1 — CI : contrôle de l'outil d'import sans réseau
+
+- L'étape de CI ajoutée en 4.13.2 téléchargeait un sujet depuis éduscol : le site ne répond pas toujours aux serveurs de GitHub (délai dépassé), ce qui rendait la CI aléatoire. L'outil d'import est désormais exécuté dans l'image construite, par le même chemin qu'`Importer-Annales.cmd`, sans réseau (`--network none`) : rangement refusé d'un fichier inconnu, vérification du volume et écriture de l'attribution. Le téléchargement réel reste vérifié lors de la construction du catalogue et de la recette sur poste.
+
 ## 4.14.0 — Espace E4 · Phase 2 : dépouillement des annales et statistiques
 
 - Dépouillement question par question des 26 sujets officiels (2016-2026) : 680 questions de physique relevées dans le texte des sujets (`outils/e4_depouillement.py`), avec numéro officiel, partie, fichier, page et énoncé (`resources/metadata/questions.json`). Les sujets 2017 (DOCX, convertis par LibreOffice) et 2016 (ZIP) sont inclus ; pour SN IR 2019, dont les numéros sont imprimés en image, la numérotation Q30 à Q56 vient des éléments de correction. La numérotation de chaque sujet est contrôlée sans trou ni doublon.

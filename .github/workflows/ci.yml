@@ -111,9 +111,12 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8086/api)" = "405"
           test "$(docker inspect -f '{{len .Mounts}} {{.HostConfig.ReadonlyRootfs}}' cp5ci)" = "0 true"
           docker rm -f cp5ci
-      - name: Import des annales avec l'image CP5LabStudio (chemin d'Importer-Annales.cmd)
+      - name: Outil d'import exécuté dans l'image CP5LabStudio (chemin d'Importer-Annales.cmd, sans réseau)
         run: |
-          RUN="docker run --rm --user 0 --entrypoint python3 -v cp5-ressources-ci:/data -v $PWD/outils:/e4/outils:ro -v $PWD/resources/metadata:/e4/resources/metadata:ro cp5labstudio:ci -B /e4/outils/e4_import.py"
-          $RUN telecharger --dest /data --sujets SN-IR-2024-MET --corriges
+          mkdir -p manuel && printf '%%PDF-1.4 inconnu' > manuel/faux.pdf
+          RUN="docker run --rm --network none --user 0 --entrypoint python3 -v cp5-ressources-ci:/data -v $PWD/manuel:/source:ro -v $PWD/outils:/e4/outils:ro -v $PWD/resources/metadata:/e4/resources/metadata:ro cp5labstudio:ci -B /e4/outils/e4_import.py"
+          $RUN importer /source --dest /data | tee imp.txt
+          grep -q '0 fichier(s) rangé(s), 1 fichier(s) ignoré(s)' imp.txt
           $RUN verifier --dest /data | tee verif.txt
-          grep -q '^5/110 pièces PDF présentes et conformes' verif.txt
+          grep -q '^0/110 pièces PDF présentes et conformes' verif.txt
+          docker run --rm --user 0 -v cp5-ressources-ci:/data --entrypoint sh cp5labstudio:ci -c 'test -f /data/annales/ATTRIBUTION.md'
