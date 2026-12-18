@@ -2,6 +2,10 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.6.1 — Consignes aux étudiants
+
+- `docs/e4/CONSIGNES-ETUDIANTS.md` : fiche imprimable pour les étudiants (lancement avec une seule commande `docker run`, adresse localhost:8087, parcours en 7 étapes, cours et QCM, sujet blanc ciblé, progression gardée ou fichier de reprise, envoi du bilan par PRONOTE, règles d'usage de l'assistant IA, dépannage). Lien ajouté dans le README.
+
 ## 5.6.0 — Cours complets des 13 notions de l'option IR
 
 - **Briques de cours** pour les 13 notions les plus fréquentes dans les annales SN IR + CIEL A : N16 modulations, N13 bilans de liaison, N12 capteurs, N10 filtrage, N24 liaisons séries, N06 signaux périodiques, N11 échantillonnage et CAN, N07 spectre, N17 antennes, N25 photométrie, N22 asservissement, N14 puissance et autonomie, N02 Kirchhoff et diviseurs. Chaque brique contient les objectifs, une fiche « L'essentiel » imprimable, une démonstration, un exemple résolu dans un contexte professionnel (étapes dévoilées une à une), un QCM de 4 questions corrigé avec explications, et les erreurs fréquentes avec renvois vers les notions à revoir.
