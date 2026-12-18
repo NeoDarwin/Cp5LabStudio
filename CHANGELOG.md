@@ -2,6 +2,14 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.1.0 — Espace E4 · Phase 4 : notions, exercices et aide en 7 étapes
+
+- Page « Notions » : graphe des prérequis des 26 notions (colonnes par profondeur, liens surlignés au survol) et liste. Fiche par notion : méthode, erreurs classiques, prérequis et notions dépendantes, présence dans les annales du corpus choisi, lien vers les questions d’annales.
+- 58 modèles d’exercices (`resources/exercices/modeles.json`, généré par `outils/e4_exercices_source.py`), au moins un par notion et jusqu’à trois niveaux (acquisition, application guidée, résolution autonome) pour les notions les plus fréquentes en option IR. Chacun est situé dans un contexte professionnel (parking, chambre froide, station de pompage, salle serveurs, télérelève, convoyeur…) ; les valeurs sont tirées par une graine reproductible. Ces exercices sont signalés comme non issus des annales.
+- Moteur déterministe sans LLM (`e4/web/moteur.js`), exécuté dans l’onglet : analyseur d’expressions sans évaluation de code, unités et préfixes SI (conversion, unité manquante ou incohérente, dB et dBm distincts), tolérance relative, erreurs classiques reconnues avec un message ciblé (facteur 1000, oubli de 2π, 10·log au lieu de 20·log…), équivalence d’expressions littérales.
+- Aide en 7 étapes, dévoilées une à une : données, notion et loi, méthode, relation littérale, application numérique, vérification, solution rédigée. Rien n’est enregistré.
+- Tests : 14 092 contrôles du moteur (60 tirages par modèle, solution acceptée, erreurs classiques distinctes, textes complets) ; valeurs et équivalences recoupées avec SymPy en CI (724 comparaisons) ; parcours en navigateur étendu (29 contrôles).
+
 ## 5.0.1 — Correctif de construction de l’image
 
 - L’image 5.0.0 n’a pas pu être construite : `.dockerignore` excluait les fichiers du service E4 (`e4/`, `outils/e4_stats.py`, `resources/`). Ils sont désormais inclus ; la 5.0.1 remplace la 5.0.0, qui n’a pas été publiée.

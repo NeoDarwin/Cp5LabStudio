@@ -17,6 +17,7 @@ COPY e4/ ./e4/
 COPY outils/e4_stats.py ./outils/
 COPY resources/metadata/annales.json resources/metadata/questions.json resources/metadata/reponses-corrigees.json ./resources/metadata/
 COPY resources/referentiel/ ./resources/referentiel/
+COPY resources/exercices/modeles.json ./resources/exercices/
 ENV E4_BIND=0.0.0.0 E4_PORT=8080 E4_DATA=/data
 USER 10001:10001
 EXPOSE 8080

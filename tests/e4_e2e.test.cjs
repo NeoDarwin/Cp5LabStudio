@@ -73,6 +73,23 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await page.goto(BASE+'#lecteur/SN-IR-2024-MET/17194-24sn4snir1-correction.pdf/1');
   ok((await page.locator('main').innerText()).includes('pas encore importé'),'Corrigé absent signalé');
 
+  // Notions : graphe des prérequis, fiche, exercice avec validation et aide en 7 étapes.
+  await page.goto(BASE+'#notions');await page.waitForSelector('svg.graphe');
+  ok(await page.locator('svg.graphe .noeud').count()===26,'26 notions dans le graphe');
+  ok(await page.locator('svg.graphe .arete').count()===D.notions.reduce((a,x)=>a+x.prerequis.length,0),'Une arête par prérequis');
+  await page.locator('svg.graphe .noeud[data-id="N13"]').click();await page.waitForSelector('.exos');
+  ok(await page.locator('.exos li').count()===D.exercices.modeles.filter(m=>m.notion==='N13').length,'Exercices de la notion');
+  await page.locator('.exos a').first().click();await page.waitForSelector('#reponse');
+  const m=D.exercices.modeles.find(x=>x.notion==='N13'&&x.niveau===1);
+  const X=await page.evaluate(([m])=>window.Moteur.instancier(m,1),[m]);
+  await page.fill('#reponse',X.solution);await page.locator('button',{hasText:'Valider'}).click();
+  ok((await page.locator('[role="status"]').innerText()).includes('Juste'),'Bonne réponse reconnue');
+  await page.fill('#reponse','1');await page.keyboard.press('Enter');
+  ok((await page.locator('[role="status"]').innerText()).includes('À revoir'),'Mauvaise réponse signalée');
+  for(let k=0;k<7;k++)await page.locator('button',{hasText:/^Aide/}).click();
+  ok(await page.locator('.aides li').count()===7&&await page.locator('button',{hasText:/^Aide/}).isDisabled(),'Aide en 7 étapes');
+  ok((await page.locator('.aides li').last().innerText()).includes(X.solution.split(' ')[0]),'Dernière étape : solution');
+
   // Thème sombre et largeur mobile : aucune erreur, pas de débordement horizontal du tableau de bord.
   await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:390,height:800});
   await page.goto(BASE+'#tableau');await page.waitForSelector('.tuiles');

@@ -1,0 +1,2983 @@
+{
+ "schema": 1,
+ "statut": "Exercices CP5LabStudio (non issus des annales), contextualisés en environnement professionnel ; valeurs tirées par graine reproductible.",
+ "etapes": [
+  "Identifier les données et la grandeur cherchée",
+  "Repérer la notion et la loi utiles",
+  "Choisir la méthode",
+  "Écrire la relation littérale",
+  "Remplacer par les valeurs (avec les unités SI)",
+  "Calculer et vérifier l’unité et l’ordre de grandeur",
+  "Solution rédigée"
+ ],
+ "modeles": [
+  {
+   "id": "N01-gain-db",
+   "notion": "N01",
+   "niveau": 1,
+   "titre": "Gain d’un amplificateur de ligne en décibels",
+   "contexte": "Un amplificateur de ligne relaie le signal d’une caméra de vidéosurveillance sur un parking. Il reçoit {P1} et délivre {P2}.",
+   "donnees": {
+    "P1": {
+     "min": 0.0005,
+     "max": 0.005,
+     "pas": 0.0005,
+     "unite": "W"
+    },
+    "P2": {
+     "min": 0.02,
+     "max": 0.2,
+     "pas": 0.01,
+     "unite": "W"
+    }
+   },
+   "calculs": {
+    "G": "10*log(P2/P1)"
+   },
+   "unites": {},
+   "question": "Calculer le gain en puissance G de l’amplificateur, en dB.",
+   "reponse": {
+    "grandeur": "G",
+    "unite": "dB",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "20*log(P2/P1)",
+     "message": "Le facteur 20 s’applique à un rapport de tensions ; pour des puissances, utilisez 10·log."
+    },
+    {
+     "expression": "P2/P1",
+     "message": "Vous avez donné le rapport sans le convertir en dB."
+    }
+   ],
+   "etapes": [
+    "Données : P1 = {P1} en entrée, P2 = {P2} en sortie. On cherche le gain G en dB.",
+    "Notion : décibels. Un rapport de puissances s’exprime en dB par 10·log.",
+    "Former le rapport P2/P1 (sans unité), puis prendre 10 fois son logarithme décimal.",
+    "G = 10·log(P2 / P1)",
+    "G = 10·log({P2} / {P1})",
+    "Le rapport vaut {P2:brut}/{P1:brut} ; G est positif car la sortie est plus forte que l’entrée.",
+    "G = {G}."
+   ]
+  },
+  {
+   "id": "N01-dbm-mw",
+   "notion": "N01",
+   "niveau": 2,
+   "titre": "Puissance d’émission exprimée en dBm",
+   "contexte": "Un module LoRa d’une station météo agricole émet {PdBm} selon sa fiche technique. Le réglementaire limite la puissance à 25 mW.",
+   "donnees": {
+    "PdBm": {
+     "min": 5,
+     "max": 20,
+     "pas": 1,
+     "unite": "dBm"
+    }
+   },
+   "calculs": {
+    "P": "10^(PdBm/10)*1e-3"
+   },
+   "unites": {},
+   "question": "Convertir la puissance d’émission en watts (résultat en mW conseillé).",
+   "reponse": {
+    "grandeur": "P",
+    "unite": "W",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "10^(PdBm/20)*1e-3",
+     "message": "Pour une puissance, divisez par 10 (et non 20) dans l’exposant."
+    },
+    {
+     "expression": "10^(PdBm/10)",
+     "message": "Le résultat est en mW : pensez à l’unité."
+    }
+   ],
+   "etapes": [
+    "Donnée : P = {PdBm}. On cherche P en watts.",
+    "Notion : décibels. Le dBm est un niveau rapporté à 1 mW.",
+    "Inverser la définition P(dBm) = 10·log(P / 1 mW).",
+    "P = 1 mW × 10^(P(dBm)/10)",
+    "P = 1 mW × 10^({PdBm:brut}/10)",
+    "Repère : 0 dBm = 1 mW, +10 dBm = 10 mW, +3 dB ≈ double.",
+    "P = {P}, à comparer aux 25 mW autorisés."
+   ]
+  },
+  {
+   "id": "N02-diviseur",
+   "notion": "N02",
+   "niveau": 1,
+   "titre": "Pont diviseur de conditionnement d’une sonde",
+   "contexte": "Dans une chambre froide de pharmacie, une thermistance R2 = {R2} est montée en pont diviseur avec R1 = {R1}, alimenté sous E = {E}.",
+   "donnees": {
+    "R1": {
+     "min": 1000.0,
+     "max": 10000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "R2": {
+     "min": 2000.0,
+     "max": 20000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "E": {
+     "choix": [
+      3.3,
+      5
+     ],
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "V": "E*R2/(R1+R2)"
+   },
+   "unites": {},
+   "question": "Calculer la tension V aux bornes de R2 transmise au convertisseur.",
+   "reponse": {
+    "grandeur": "V",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "E*R1/(R1+R2)",
+     "message": "Vous avez pris la tension aux bornes de R1 : la sortie est prise aux bornes de R2."
+    },
+    {
+     "expression": "E*R2/R1",
+     "message": "Le dénominateur est la somme R1 + R2."
+    }
+   ],
+   "etapes": [
+    "Données : E = {E}, R1 = {R1}, R2 = {R2}. On cherche V aux bornes de R2.",
+    "Notion : lois de Kirchhoff, pont diviseur (même courant dans R1 et R2).",
+    "Appliquer la formule du diviseur de tension (sortie à vide).",
+    "V = E · R2 / (R1 + R2)",
+    "V = {E} × {R2} / ({R1} + {R2})",
+    "V doit être comprise entre 0 et E.",
+    "V = {V}."
+   ]
+  },
+  {
+   "id": "N03-shunt",
+   "notion": "N03",
+   "niveau": 1,
+   "titre": "Puissance dissipée dans un shunt de mesure",
+   "contexte": "Un shunt R = {R} mesure le courant d’un départ électrique de baie serveur. Le courant nominal vaut I = {I}.",
+   "donnees": {
+    "R": {
+     "min": 0.001,
+     "max": 0.01,
+     "pas": 0.001,
+     "unite": "Ω"
+    },
+    "I": {
+     "min": 5,
+     "max": 32,
+     "pas": 1,
+     "unite": "A"
+    }
+   },
+   "calculs": {
+    "P": "R*I^2"
+   },
+   "unites": {},
+   "question": "Calculer la puissance P dissipée dans le shunt.",
+   "reponse": {
+    "grandeur": "P",
+    "unite": "W",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "R*I",
+     "message": "R·I est une tension, pas une puissance : P = R·I²."
+    }
+   ],
+   "etapes": [
+    "Données : R = {R}, I = {I}. On cherche P.",
+    "Notion : loi d’Ohm et effet Joule.",
+    "Exprimer la puissance d’un dipôle résistif en fonction du courant.",
+    "P = R · I²",
+    "P = {R} × ({I})²",
+    "Ordre de grandeur : quelques centaines de mW à quelques W pour un shunt.",
+    "P = {P}."
+   ]
+  },
+  {
+   "id": "N04-tau",
+   "notion": "N04",
+   "niveau": 1,
+   "titre": "Constante de temps d’un filtre anti-rebond",
+   "contexte": "Un bouton d’arrêt d’urgence d’un convoyeur est filtré par un circuit RC : R = {R}, C = {C}.",
+   "donnees": {
+    "R": {
+     "min": 1000.0,
+     "max": 100000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "C": {
+     "min": 1e-08,
+     "max": 1e-06,
+     "pas": 1e-08,
+     "unite": "F"
+    }
+   },
+   "calculs": {
+    "tau": "R*C"
+   },
+   "unites": {},
+   "question": "Calculer la constante de temps τ du circuit.",
+   "reponse": {
+    "grandeur": "tau",
+    "unite": "s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "1/(R*C)",
+     "message": "L’inverse de RC est une pulsation, pas une durée."
+    }
+   ],
+   "etapes": [
+    "Données : R = {R}, C = {C}. On cherche τ.",
+    "Notion : régime transitoire d’un circuit RC.",
+    "La constante de temps d’un RC série est le produit R·C.",
+    "τ = R · C",
+    "τ = {R} × {C}",
+    "Vérifier : Ω × F = s.",
+    "τ = {tau}."
+   ]
+  },
+  {
+   "id": "N04-charge",
+   "notion": "N04",
+   "niveau": 2,
+   "titre": "Durée de charge d’un condensateur de supervision",
+   "contexte": "Le condensateur d’un module de supervision se charge sous E = {E} à travers R = {R}, C = {C}. Le microcontrôleur démarre quand uC atteint {p} % de E.",
+   "donnees": {
+    "E": {
+     "choix": [
+      3.3,
+      5,
+      12
+     ],
+     "unite": "V"
+    },
+    "R": {
+     "min": 10000.0,
+     "max": 100000.0,
+     "pas": 10000.0,
+     "unite": "Ω"
+    },
+    "C": {
+     "min": 1e-06,
+     "max": 1e-05,
+     "pas": 1e-06,
+     "unite": "F"
+    },
+    "p": {
+     "choix": [
+      50,
+      63,
+      90,
+      95
+     ]
+    }
+   },
+   "calculs": {
+    "tau": "R*C",
+    "t": "-R*C*ln(1-p/100)"
+   },
+   "unites": {
+    "tau": "s"
+   },
+   "question": "Calculer la durée t nécessaire pour atteindre ce seuil (condensateur initialement déchargé).",
+   "reponse": {
+    "grandeur": "t",
+    "unite": "s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "R*C*p/100",
+     "message": "La charge n’est pas linéaire : utilisez l’exponentielle."
+    }
+   ],
+   "etapes": [
+    "Données : E = {E}, R = {R}, C = {C}, seuil {p:brut} % de E. On cherche t.",
+    "Notion : charge d’un condensateur, uC(t) = E(1 − e^(−t/τ)).",
+    "Calculer τ, puis isoler t dans uC(t) = (p/100)·E.",
+    "t = −τ · ln(1 − p/100), avec τ = R·C",
+    "τ = {tau} ; t = −{tau} × ln(1 − {p:brut}/100)",
+    "Repères : 63 % à τ, 95 % à 3τ.",
+    "t = {t}."
+   ]
+  },
+  {
+   "id": "N05-reponse",
+   "notion": "N05",
+   "niveau": 2,
+   "titre": "Réponse d’un capteur thermique du premier ordre",
+   "contexte": "La sonde d’un four de refusion suit l’équation τ·dθ/dt + θ = θf, avec τ = {tau}. Elle est plongée à t = 0 dans une zone à θf = {Tf} depuis 20 °C.",
+   "donnees": {
+    "tau": {
+     "min": 2,
+     "max": 20,
+     "pas": 1,
+     "unite": "s"
+    },
+    "Tf": {
+     "min": 150,
+     "max": 260,
+     "pas": 10,
+     "unite": "°C"
+    },
+    "t": {
+     "min": 2,
+     "max": 40,
+     "pas": 1,
+     "unite": "s"
+    }
+   },
+   "calculs": {
+    "T": "20+(Tf-20)*(1-exp(-t/tau))"
+   },
+   "unites": {
+    "T": "°C"
+   },
+   "question": "Calculer la température indiquée θ à l’instant t = {t}.",
+   "reponse": {
+    "grandeur": "T",
+    "unite": "°C",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "20+(Tf-20)*exp(-t/tau)",
+     "message": "Vous avez écrit la décroissance de l’écart : la sonde se réchauffe, θ = 20 + (θf − 20)(1 − e^(−t/τ))."
+    }
+   ],
+   "etapes": [
+    "Données : τ = {tau}, θ(0) = 20 °C, θf = {Tf}, t = {t}.",
+    "Notion : équation différentielle du premier ordre à second membre constant.",
+    "Solution : θ(t) = θf + (θ(0) − θf)·e^(−t/τ).",
+    "θ(t) = 20 + (θf − 20)(1 − e^(−t/τ))",
+    "θ = 20 + ({Tf:brut} − 20)(1 − e^(−{t:brut}/{tau:brut}))",
+    "θ est comprise entre 20 °C et θf.",
+    "θ = {T}."
+   ]
+  },
+  {
+   "id": "N06-frequence",
+   "notion": "N06",
+   "niveau": 1,
+   "titre": "Fréquence d’un signal relevé à l’oscilloscope",
+   "contexte": "Sur la ligne d’horloge d’un automate, l’oscilloscope affiche {n} périodes sur {d} divisions, avec un calibre de {b} par division.",
+   "donnees": {
+    "n": {
+     "choix": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "d": {
+     "choix": [
+      8,
+      10
+     ]
+    },
+    "b": {
+     "choix": [
+      1e-05,
+      2e-05,
+      5e-05,
+      0.0001,
+      0.0002
+     ],
+     "unite": "s"
+    }
+   },
+   "calculs": {
+    "T": "d*b/n",
+    "f": "n/(d*b)"
+   },
+   "unites": {
+    "T": "s"
+   },
+   "question": "Calculer la fréquence f du signal.",
+   "reponse": {
+    "grandeur": "f",
+    "unite": "Hz",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "1/(d*b)",
+     "message": "Divisez la durée totale par le nombre de périodes pour obtenir T."
+    }
+   ],
+   "etapes": [
+    "Données : {n:brut} périodes sur {d:brut} divisions à {b}/div. On cherche f.",
+    "Notion : signaux périodiques, période et fréquence.",
+    "Mesurer la période T à partir des divisions, puis f = 1/T.",
+    "T = d · b / n ; f = 1 / T",
+    "T = {d:brut} × {b} / {n:brut} = {T}",
+    "f en Hz si T en s.",
+    "f = {f}."
+   ]
+  },
+  {
+   "id": "N06-efficace",
+   "notion": "N06",
+   "niveau": 1,
+   "titre": "Valeur efficace d’une tension sinusoïdale",
+   "contexte": "Un capteur de vibration d’une pompe délivre une tension sinusoïdale d’amplitude Umax = {U}.",
+   "donnees": {
+    "U": {
+     "min": 0.5,
+     "max": 12,
+     "pas": 0.5,
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "Ueff": "U/sqrt(2)"
+   },
+   "unites": {},
+   "question": "Calculer sa valeur efficace Ueff.",
+   "reponse": {
+    "grandeur": "Ueff",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "U/2",
+     "message": "Umax/2 n’est pas la valeur efficace : divisez par √2."
+    },
+    {
+     "expression": "2*U/pi",
+     "message": "2Umax/π est la valeur moyenne d’un sinus redressé, pas la valeur efficace."
+    }
+   ],
+   "etapes": [
+    "Donnée : Umax = {U}. On cherche Ueff.",
+    "Notion : valeurs caractéristiques d’un signal sinusoïdal.",
+    "Pour un sinus pur, Ueff = Umax / √2.",
+    "Ueff = Umax / √2",
+    "Ueff = {U} / 1,414",
+    "Ueff ≈ 0,707 × Umax.",
+    "Ueff = {Ueff}."
+   ]
+  },
+  {
+   "id": "N06-mli",
+   "notion": "N06",
+   "niveau": 2,
+   "titre": "Valeur moyenne d’un signal MLI de ventilation",
+   "contexte": "Le ventilateur d’une baie réseau est piloté en MLI d’amplitude {E} et de fréquence {f}. L’état haut dure {th}.",
+   "donnees": {
+    "E": {
+     "choix": [
+      5,
+      12,
+      24
+     ],
+     "unite": "V"
+    },
+    "f": {
+     "choix": [
+      1000.0,
+      2000.0,
+      5000.0,
+      25000.0
+     ],
+     "unite": "Hz"
+    },
+    "r": {
+     "min": 0.2,
+     "max": 0.8,
+     "pas": 0.05,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "th": "r/f",
+    "alpha": "r",
+    "Umoy": "r*E"
+   },
+   "unites": {
+    "th": "s"
+   },
+   "question": "Calculer la valeur moyenne Umoy de la tension appliquée.",
+   "reponse": {
+    "grandeur": "Umoy",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "E/2",
+     "message": "La moyenne dépend du rapport cyclique, pas seulement de E."
+    }
+   ],
+   "etapes": [
+    "Données : E = {E}, f = {f}, durée à l’état haut {th}.",
+    "Notion : rapport cyclique α et valeur moyenne.",
+    "Calculer α = th / T = th · f, puis Umoy = α·E.",
+    "Umoy = α · E, avec α = th · f",
+    "α = {th} × {f} = {alpha:brut}",
+    "Umoy est comprise entre 0 et E.",
+    "Umoy = {Umoy}."
+   ]
+  },
+  {
+   "id": "N07-harmonique",
+   "notion": "N07",
+   "niveau": 1,
+   "titre": "Raies du spectre d’un signal carré",
+   "contexte": "Le signal d’horloge carré d’un bus de terrain a une fréquence f0 = {f0}. Le technicien cherche à identifier la raie qui perturbe une liaison radio.",
+   "donnees": {
+    "f0": {
+     "min": 10000.0,
+     "max": 500000.0,
+     "pas": 10000.0,
+     "unite": "Hz"
+    },
+    "n": {
+     "choix": [
+      3,
+      5,
+      7
+     ]
+    }
+   },
+   "calculs": {
+    "fn": "n*f0"
+   },
+   "unites": {},
+   "question": "Calculer la fréquence de l’harmonique de rang {n:brut}.",
+   "reponse": {
+    "grandeur": "fn",
+    "unite": "Hz",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "f0/n",
+     "message": "Les harmoniques sont des multiples de f0, pas des sous-multiples."
+    }
+   ],
+   "etapes": [
+    "Données : f0 = {f0}, rang n = {n:brut}.",
+    "Notion : spectre d’un signal périodique (série de Fourier).",
+    "Les harmoniques sont aux multiples entiers de f0 ; un carré symétrique ne contient que les rangs impairs.",
+    "fn = n · f0",
+    "f{n:brut} = {n:brut} × {f0}",
+    "fn > f0.",
+    "fn = {fn}."
+   ]
+  },
+  {
+   "id": "N07-amplitude",
+   "notion": "N07",
+   "niveau": 2,
+   "titre": "Amplitude d’une harmonique de signal carré",
+   "contexte": "Un signal carré ±{A} commande un actionneur de ligne d’embouteillage. On veut l’amplitude de sa raie de rang {n:brut} pour évaluer le rayonnement.",
+   "donnees": {
+    "A": {
+     "min": 1,
+     "max": 12,
+     "pas": 1,
+     "unite": "V"
+    },
+    "n": {
+     "choix": [
+      1,
+      3,
+      5,
+      7
+     ]
+    }
+   },
+   "calculs": {
+    "An": "4*A/(n*pi)"
+   },
+   "unites": {},
+   "question": "Calculer l’amplitude An de l’harmonique de rang {n:brut}.",
+   "reponse": {
+    "grandeur": "An",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "2*A/(n*pi)",
+     "message": "Le coefficient est 4A/(nπ) pour un carré ±A."
+    }
+   ],
+   "etapes": [
+    "Données : carré d’amplitude A = {A}, rang n = {n:brut}.",
+    "Notion : décomposition en série de Fourier du signal carré.",
+    "Utiliser l’amplitude des raies impaires du carré symétrique.",
+    "An = 4A / (nπ)",
+    "A{n:brut} = 4 × {A} / ({n:brut} × π)",
+    "Les amplitudes décroissent en 1/n.",
+    "An = {An}."
+   ]
+  },
+  {
+   "id": "N08-valeur-finale",
+   "notion": "N08",
+   "niveau": 2,
+   "titre": "Valeur finale d’une fonction de transfert",
+   "contexte": "Un capteur de pression de réseau d’eau est modélisé par H(p) = K / (1 + τp), avec K = {K} et τ = {tau}. Il reçoit un échelon de {E}.",
+   "donnees": {
+    "K": {
+     "min": 0.5,
+     "max": 5,
+     "pas": 0.5,
+     "unite": ""
+    },
+    "tau": {
+     "min": 0.1,
+     "max": 2,
+     "pas": 0.1,
+     "unite": "s"
+    },
+    "E": {
+     "min": 1,
+     "max": 10,
+     "pas": 1,
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "S": "K*E"
+   },
+   "unites": {},
+   "question": "Calculer la valeur finale de la sortie s(∞).",
+   "reponse": {
+    "grandeur": "S",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "E/K",
+     "message": "La sortie finale vaut K·E : on multiplie par le gain statique."
+    }
+   ],
+   "etapes": [
+    "Données : K = {K:brut}, τ = {tau}, échelon E = {E}.",
+    "Notion : transformée de Laplace, théorème de la valeur finale.",
+    "s(∞) = lim p→0 de p·H(p)·E/p.",
+    "s(∞) = H(0) · E = K · E",
+    "s(∞) = {K:brut} × {E}",
+    "τ n’intervient pas sur la valeur finale.",
+    "s(∞) = {S}."
+   ]
+  },
+  {
+   "id": "N09-fc",
+   "notion": "N09",
+   "niveau": 1,
+   "titre": "Fréquence de coupure d’un filtre RC anti-repliement",
+   "contexte": "Avant le convertisseur d’une centrale de mesure, un filtre passe-bas RC utilise R = {R} et C = {C}.",
+   "donnees": {
+    "R": {
+     "min": 1000.0,
+     "max": 47000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "C": {
+     "min": 1e-09,
+     "max": 1e-07,
+     "pas": 1e-09,
+     "unite": "F"
+    }
+   },
+   "calculs": {
+    "fc": "1/(2*pi*R*C)"
+   },
+   "unites": {},
+   "question": "Calculer la fréquence de coupure fc à −3 dB.",
+   "reponse": {
+    "grandeur": "fc",
+    "unite": "Hz",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "1/(R*C)",
+     "message": "1/(RC) est la pulsation ωc en rad/s ; divisez par 2π."
+    }
+   ],
+   "etapes": [
+    "Données : R = {R}, C = {C}. On cherche fc.",
+    "Notion : fonction de transfert du premier ordre, diagramme de Bode.",
+    "fc correspond à la pulsation ωc = 1/(RC).",
+    "fc = 1 / (2π R C)",
+    "fc = 1 / (2π × {R} × {C})",
+    "Unité : 1/(Ω·F) = 1/s = Hz.",
+    "fc = {fc}."
+   ]
+  },
+  {
+   "id": "N09-gain",
+   "notion": "N09",
+   "niveau": 2,
+   "titre": "Atténuation d’un filtre du premier ordre",
+   "contexte": "Un filtre passe-bas du premier ordre de fréquence de coupure fc = {fc} protège l’entrée d’un enregistreur. Un parasite à f = {f} est présent.",
+   "donnees": {
+    "fc": {
+     "min": 100,
+     "max": 2000,
+     "pas": 100,
+     "unite": "Hz"
+    },
+    "f": {
+     "min": 5000.0,
+     "max": 50000.0,
+     "pas": 5000.0,
+     "unite": "Hz"
+    }
+   },
+   "calculs": {
+    "G": "-10*log(1+(f/fc)^2)"
+   },
+   "unites": {},
+   "question": "Calculer le gain G du filtre à la fréquence du parasite, en dB.",
+   "reponse": {
+    "grandeur": "G",
+    "unite": "dB",
+    "tolerance": 0.03,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "-20*log(f/fc)+3",
+     "message": "Approximation asymptotique mal appliquée : calculez le module exact."
+    }
+   ],
+   "etapes": [
+    "Données : fc = {fc}, f = {f}.",
+    "Notion : diagramme de Bode d’un passe-bas du premier ordre.",
+    "Module : |H| = 1/√(1 + (f/fc)²), puis G = 20·log|H|.",
+    "G = −10 · log(1 + (f/fc)²)",
+    "G = −10 log(1 + ({f:brut}/{fc:brut})²)",
+    "Au-delà de fc, la pente est de −20 dB par décade.",
+    "G = {G}."
+   ]
+  },
+  {
+   "id": "N10-moyenne",
+   "notion": "N10",
+   "niveau": 1,
+   "titre": "Filtre numérique moyenneur",
+   "contexte": "Le débitmètre d’une station de pompage fournit les échantillons x(n−2) = {a}, x(n−1) = {b}, x(n) = {c2} (L/min). Le logiciel les filtre par y(n) = [x(n) + x(n−1) + x(n−2)] / 3.",
+   "donnees": {
+    "a": {
+     "min": 10,
+     "max": 30,
+     "pas": 1,
+     "unite": ""
+    },
+    "b": {
+     "min": 10,
+     "max": 30,
+     "pas": 1,
+     "unite": ""
+    },
+    "c2": {
+     "min": 10,
+     "max": 30,
+     "pas": 1,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "y": "(a+b+c2)/3"
+   },
+   "unites": {},
+   "question": "Calculer la sortie y(n) du filtre (en L/min, valeur seule).",
+   "reponse": {
+    "grandeur": "y",
+    "unite": "sans",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "a+b+c2",
+     "message": "N’oubliez pas la division par 3."
+    }
+   ],
+   "etapes": [
+    "Données : trois derniers échantillons {a:brut}, {b:brut}, {c2:brut}.",
+    "Notion : filtre numérique non récursif (moyenne glissante).",
+    "Appliquer l’équation de récurrence telle quelle.",
+    "y(n) = [x(n) + x(n−1) + x(n−2)] / 3",
+    "y(n) = ({c2:brut} + {b:brut} + {a:brut}) / 3",
+    "La sortie est comprise entre le minimum et le maximum des entrées.",
+    "y(n) = {y} L/min."
+   ]
+  },
+  {
+   "id": "N10-recurrent",
+   "notion": "N10",
+   "niveau": 2,
+   "titre": "Filtre récursif de lissage de température",
+   "contexte": "Une sonde d’entrepôt frigorifique est filtrée par y(n) = a·x(n) + (1 − a)·y(n−1), avec a = {a}. Partant de y = 0, l’entrée passe brusquement à 1 (échelon unité).",
+   "donnees": {
+    "a": {
+     "choix": [
+      0.1,
+      0.2,
+      0.25,
+      0.5
+     ]
+    },
+    "n": {
+     "choix": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "calculs": {
+    "y": "1-(1-a)^(n+1)"
+   },
+   "unites": {},
+   "question": "Calculer la sortie y({n:brut}), l’échelon étant appliqué à partir de n = 0.",
+   "reponse": {
+    "grandeur": "y",
+    "unite": "sans",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "1-(1-a)^n",
+     "message": "Comptez bien : y(0) = a, donc l’exposant vaut n + 1."
+    }
+   ],
+   "etapes": [
+    "Données : a = {a:brut}, x(n) = 1 pour n ≥ 0, y(−1) = 0.",
+    "Notion : filtre numérique récursif (premier ordre).",
+    "Calculer y(0), y(1), … de proche en proche, ou utiliser la forme fermée.",
+    "y(n) = 1 − (1 − a)^(n+1)",
+    "y({n:brut}) = 1 − (1 − {a:brut})^({n:brut}+1)",
+    "La sortie croît vers 1 sans le dépasser.",
+    "y({n:brut}) = {y}."
+   ]
+  },
+  {
+   "id": "N10-coefficient",
+   "notion": "N10",
+   "niveau": 3,
+   "titre": "Réglage du coefficient d’un filtre numérique",
+   "contexte": "Un capteur de niveau d’une cuve est échantillonné à Te = {Te}. On veut un filtre récursif y(n) = a·x(n) + (1 − a)·y(n−1) équivalent à un filtre analogique de constante de temps τ = {tau}.",
+   "donnees": {
+    "Te": {
+     "choix": [
+      0.05,
+      0.1,
+      0.2
+     ],
+     "unite": "s"
+    },
+    "tau": {
+     "min": 0.5,
+     "max": 2,
+     "pas": 0.25,
+     "unite": "s"
+    }
+   },
+   "calculs": {
+    "a": "Te/(tau+Te)"
+   },
+   "unites": {},
+   "question": "Calculer le coefficient a (sans unité).",
+   "reponse": {
+    "grandeur": "a",
+    "unite": "sans",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "Te/tau",
+     "message": "Approximation Te/τ valable seulement si Te ≪ τ ; la discrétisation donne Te/(τ + Te)."
+    }
+   ],
+   "etapes": [
+    "Données : Te = {Te}, τ = {tau}.",
+    "Notion : discrétisation d’un filtre du premier ordre (équation de récurrence).",
+    "Écrire τ·dy/dt + y = x avec dy/dt ≈ [y(n) − y(n−1)]/Te, puis isoler y(n).",
+    "a = Te / (τ + Te)",
+    "a = {Te} / ({tau} + {Te})",
+    "a est petit quand τ ≫ Te (filtrage fort).",
+    "a = {a}."
+   ]
+  },
+  {
+   "id": "N11-quantum",
+   "notion": "N11",
+   "niveau": 1,
+   "titre": "Résolution d’un convertisseur analogique-numérique",
+   "contexte": "Le CAN d’une passerelle IoT de supervision d’eau a une plage de {Vref} et {N} bits.",
+   "donnees": {
+    "Vref": {
+     "choix": [
+      1.1,
+      2.5,
+      3.3,
+      5
+     ],
+     "unite": "V"
+    },
+    "N": {
+     "choix": [
+      8,
+      10,
+      12,
+      16
+     ]
+    }
+   },
+   "calculs": {
+    "q": "Vref/2^N"
+   },
+   "unites": {},
+   "question": "Calculer le quantum q du convertisseur.",
+   "reponse": {
+    "grandeur": "q",
+    "unite": "V",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "Vref/N",
+     "message": "Le nombre de niveaux est 2^N, pas N."
+    }
+   ],
+   "etapes": [
+    "Données : pleine échelle {Vref}, N = {N:brut} bits.",
+    "Notion : quantification, résolution d’un CAN.",
+    "Le CAN découpe la pleine échelle en 2^N niveaux.",
+    "q = Vref / 2^N",
+    "q = {Vref} / 2^{N:brut}",
+    "q diminue quand N augmente (certains constructeurs utilisent Vref/(2^N − 1), écart négligeable).",
+    "q = {q}."
+   ]
+  },
+  {
+   "id": "N11-code",
+   "notion": "N11",
+   "niveau": 2,
+   "titre": "Code de sortie d’un CAN",
+   "contexte": "Une sonde de pression délivre {Ve} au CAN {N:brut} bits (plage 0 à {Vref}) d’un automate de station de relevage.",
+   "donnees": {
+    "Ve": {
+     "min": 0.2,
+     "max": 3.0,
+     "pas": 0.1,
+     "unite": "V"
+    },
+    "N": {
+     "choix": [
+      10,
+      12
+     ]
+    },
+    "Vref": {
+     "choix": [
+      3.3
+     ],
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "q": "Vref/2^N",
+    "code": "floor(Ve/(Vref/2^N))"
+   },
+   "unites": {
+    "q": "V"
+   },
+   "question": "Calculer le code décimal délivré (troncature).",
+   "reponse": {
+    "grandeur": "code",
+    "unite": "sans",
+    "tolerance": 0.001,
+    "cs": 5
+   },
+   "erreurs": [],
+   "etapes": [
+    "Données : Ve = {Ve}, N = {N:brut}, plage {Vref}.",
+    "Notion : conversion analogique-numérique.",
+    "Calculer le quantum, puis le nombre entier de quanta contenus dans Ve.",
+    "code = partie entière de Ve / q, avec q = Vref/2^N",
+    "q = {q} ; code = ⌊{Ve} / {q}⌋",
+    "Le code est compris entre 0 et 2^N − 1.",
+    "code = {code:brut}."
+   ]
+  },
+  {
+   "id": "N11-debit",
+   "notion": "N11",
+   "niveau": 3,
+   "titre": "Débit produit par l’échantillonnage d’un capteur vibratoire",
+   "contexte": "Un accéléromètre de maintenance prédictive mesure des vibrations jusqu’à fmax = {fmax}. Le signal est échantillonné à 2,5 fois la fréquence minimale de Shannon et codé sur {N:brut} bits.",
+   "donnees": {
+    "fmax": {
+     "min": 1000.0,
+     "max": 20000.0,
+     "pas": 1000.0,
+     "unite": "Hz"
+    },
+    "N": {
+     "choix": [
+      12,
+      16,
+      24
+     ]
+    }
+   },
+   "calculs": {
+    "fe": "2.5*2*fmax",
+    "D": "2.5*2*fmax*N"
+   },
+   "unites": {
+    "fe": "Hz"
+   },
+   "question": "Calculer le débit binaire D produit (une seule voie).",
+   "reponse": {
+    "grandeur": "D",
+    "unite": "bit/s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "2*fmax*N",
+     "message": "Appliquez la marge de 2,5 demandée."
+    },
+    {
+     "expression": "2.5*fmax*N",
+     "message": "La fréquence minimale de Shannon est 2·fmax."
+    }
+   ],
+   "etapes": [
+    "Données : fmax = {fmax}, marge 2,5, N = {N:brut} bits.",
+    "Notion : échantillonnage (critère de Shannon) et débit.",
+    "fe,min = 2·fmax ; fe = 2,5 × fe,min ; D = fe × N.",
+    "D = 2,5 × 2 · fmax · N",
+    "fe = {fe} ; D = {fe} × {N:brut}",
+    "Unité : échantillons/s × bits = bit/s.",
+    "D = {D}."
+   ]
+  },
+  {
+   "id": "N12-4-20",
+   "notion": "N12",
+   "niveau": 1,
+   "titre": "Boucle de courant 4–20 mA",
+   "contexte": "Un transmetteur de niveau de cuve d’eau potable (0 à {H} m) délivre un courant 4–20 mA. Le niveau vaut {h} m.",
+   "donnees": {
+    "H": {
+     "choix": [
+      2,
+      4,
+      5,
+      10
+     ]
+    },
+    "h": {
+     "min": 0.2,
+     "max": 2,
+     "pas": 0.1,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "I": "(4+16*h/H)*1e-3"
+   },
+   "unites": {},
+   "question": "Calculer le courant I dans la boucle.",
+   "reponse": {
+    "grandeur": "I",
+    "unite": "A",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "20e-3*h/H",
+     "message": "Le zéro est décalé : 0 m correspond à 4 mA."
+    }
+   ],
+   "etapes": [
+    "Données : étendue 0 à {H:brut} m, niveau {h:brut} m.",
+    "Notion : conditionnement, boucle de courant 4–20 mA (relation affine).",
+    "I = 4 mA au minimum, 20 mA au maximum, linéaire entre les deux.",
+    "I = 4 mA + 16 mA × h / H",
+    "I = 4 + 16 × {h:brut}/{H:brut} (mA)",
+    "I est comprise entre 4 et 20 mA.",
+    "I = {I}."
+   ]
+  },
+  {
+   "id": "N12-pt100",
+   "notion": "N12",
+   "niveau": 2,
+   "titre": "Température mesurée par une sonde PT100",
+   "contexte": "Une sonde PT100 (R0 = 100 Ω, α = 3,85 × 10⁻³ °C⁻¹) d’une chambre froide présente une résistance R = {R}.",
+   "donnees": {
+    "R": {
+     "min": 90,
+     "max": 110,
+     "pas": 0.5,
+     "unite": "Ω"
+    }
+   },
+   "calculs": {
+    "T": "(R/100-1)/3.85e-3"
+   },
+   "unites": {
+    "T": "°C"
+   },
+   "question": "Calculer la température θ.",
+   "reponse": {
+    "grandeur": "T",
+    "unite": "°C",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "(R-100)/3.85e-3",
+     "message": "Divisez R − R0 par R0 avant de diviser par α."
+    }
+   ],
+   "etapes": [
+    "Donnée : R = {R}, avec R = R0(1 + αθ).",
+    "Notion : capteur résistif, sensibilité.",
+    "Isoler θ dans la relation linéaire.",
+    "θ = (R/R0 − 1) / α",
+    "θ = ({R:brut}/100 − 1) / 3,85×10⁻³",
+    "R < 100 Ω donne une température négative.",
+    "θ = {T}."
+   ]
+  },
+  {
+   "id": "N12-sensibilite",
+   "notion": "N12",
+   "niveau": 1,
+   "titre": "Sensibilité d’un capteur de température",
+   "contexte": "Un capteur LM35 d’un local technique fournit 10 mV/°C. Le CAN lit une tension de {U}.",
+   "donnees": {
+    "U": {
+     "min": 0.1,
+     "max": 0.45,
+     "pas": 0.01,
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "T": "U/0.01"
+   },
+   "unites": {
+    "T": "°C"
+   },
+   "question": "Calculer la température θ du local.",
+   "reponse": {
+    "grandeur": "T",
+    "unite": "°C",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "U*0.01",
+     "message": "Divisez par la sensibilité au lieu de multiplier."
+    }
+   ],
+   "etapes": [
+    "Données : sensibilité s = 10 mV/°C, U = {U}.",
+    "Notion : sensibilité d’un capteur linéaire.",
+    "U = s·θ, donc θ = U/s.",
+    "θ = U / s",
+    "θ = {U} / 0,010 V/°C",
+    "Ordre de grandeur : 10 à 45 °C.",
+    "θ = {T}."
+   ]
+  },
+  {
+   "id": "N13-fspl",
+   "notion": "N13",
+   "niveau": 1,
+   "titre": "Atténuation en espace libre d’une liaison LoRa",
+   "contexte": "Un capteur de place de parking LoRa émet à f = {f} vers une passerelle située à d = {d}.",
+   "donnees": {
+    "f": {
+     "choix": [
+      433000000.0,
+      868000000.0,
+      915000000.0
+     ],
+     "unite": "Hz"
+    },
+    "d": {
+     "min": 200,
+     "max": 5000,
+     "pas": 100,
+     "unite": "m"
+    }
+   },
+   "calculs": {
+    "lam": "c/f",
+    "A": "20*log(4*pi*d/(c/f))"
+   },
+   "unites": {
+    "lam": "m"
+   },
+   "question": "Calculer l’atténuation en espace libre A, en dB.",
+   "reponse": {
+    "grandeur": "A",
+    "unite": "dB",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "10*log(4*pi*d/(c/f))",
+     "message": "L’atténuation en espace libre est en 20·log (rapport de distances au carré)."
+    }
+   ],
+   "etapes": [
+    "Données : f = {f}, d = {d}.",
+    "Notion : propagation, atténuation en espace libre (formule de Friis).",
+    "Calculer λ = c/f, puis A = 20·log(4πd/λ).",
+    "A = 20 · log(4π d / λ)",
+    "λ = {lam} ; A = 20 log(4π × {d} / {lam})",
+    "Ordre de grandeur : 80 à 110 dB pour quelques km en UHF.",
+    "A = {A}."
+   ]
+  },
+  {
+   "id": "N13-bilan",
+   "notion": "N13",
+   "niveau": 2,
+   "titre": "Bilan de liaison d’une télérelève radio",
+   "contexte": "Un compteur d’eau émet {Pe} avec une antenne de gain {Ge}. La passerelle a une antenne de {Gr}. L’atténuation totale du trajet vaut {A}.",
+   "donnees": {
+    "Pe": {
+     "min": 0,
+     "max": 20,
+     "pas": 1,
+     "unite": "dBm"
+    },
+    "Ge": {
+     "min": 0,
+     "max": 3,
+     "pas": 1,
+     "unite": "dBi"
+    },
+    "Gr": {
+     "min": 2,
+     "max": 9,
+     "pas": 1,
+     "unite": "dBi"
+    },
+    "A": {
+     "min": 90,
+     "max": 130,
+     "pas": 1,
+     "unite": "dB"
+    }
+   },
+   "calculs": {
+    "Pr": "Pe+Ge+Gr-A"
+   },
+   "unites": {},
+   "question": "Calculer la puissance reçue Pr, en dBm.",
+   "reponse": {
+    "grandeur": "Pr",
+    "unite": "dBm",
+    "tolerance": 0.005,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "Pe-Ge-Gr-A",
+     "message": "Les gains d’antenne s’ajoutent au bilan."
+    },
+    {
+     "expression": "Pe+Ge+Gr+A",
+     "message": "L’atténuation se retranche."
+    }
+   ],
+   "etapes": [
+    "Données : Pe = {Pe}, Ge = {Ge}, Gr = {Gr}, A = {A}.",
+    "Notion : bilan de liaison en décibels.",
+    "En dB, les gains s’ajoutent et les pertes se retranchent.",
+    "Pr = Pe + Ge + Gr − A",
+    "Pr = {Pe:brut} + {Ge:brut} + {Gr:brut} − {A:brut}",
+    "Pr est très négative (puissance très faible).",
+    "Pr = {Pr}."
+   ]
+  },
+  {
+   "id": "N13-portee",
+   "notion": "N13",
+   "niveau": 3,
+   "titre": "Portée maximale d’un capteur connecté",
+   "contexte": "Un capteur agricole émet Pe = {Pe} à f = {f} avec des antennes de {G} chacune. La passerelle a une sensibilité de {S} et on garde une marge de {Mg}.",
+   "donnees": {
+    "Pe": {
+     "min": 10,
+     "max": 20,
+     "pas": 1,
+     "unite": "dBm"
+    },
+    "f": {
+     "choix": [
+      868000000.0
+     ],
+     "unite": "Hz"
+    },
+    "G": {
+     "min": 0,
+     "max": 5,
+     "pas": 1,
+     "unite": "dBi"
+    },
+    "S": {
+     "min": -140,
+     "max": -120,
+     "pas": 1,
+     "unite": "dBm"
+    },
+    "Mg": {
+     "min": 10,
+     "max": 20,
+     "pas": 2,
+     "unite": "dB"
+    }
+   },
+   "calculs": {
+    "Amax": "Pe+2*G-S-Mg",
+    "lam": "c/f",
+    "d": "(c/f)/(4*pi)*10^((Pe+2*G-S-Mg)/20)"
+   },
+   "unites": {
+    "Amax": "dB",
+    "lam": "m"
+   },
+   "question": "Calculer la portée maximale d en espace libre.",
+   "reponse": {
+    "grandeur": "d",
+    "unite": "m",
+    "tolerance": 0.03,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "(c/f)/(4*pi)*10^((Pe+2*G-S-Mg)/10)",
+     "message": "Inverser 20·log : divisez l’exposant par 20."
+    }
+   ],
+   "etapes": [
+    "Données : Pe = {Pe}, G = {G} (deux antennes), S = {S}, marge {Mg}, f = {f}.",
+    "Notion : bilan de liaison et atténuation en espace libre.",
+    "Atténuation admissible Amax = Pe + 2G − S − marge, puis inverser A = 20·log(4πd/λ).",
+    "d = λ/(4π) · 10^(Amax/20)",
+    "Amax = {Amax} ; λ = {lam} ; d = {lam}/(4π) × 10^({Amax:brut}/20)",
+    "Résultat de plusieurs km à plusieurs centaines de km en espace libre : le terrain réel réduit fortement la portée.",
+    "d = {d}."
+   ]
+  },
+  {
+   "id": "N13-propagation",
+   "notion": "N13",
+   "niveau": 1,
+   "titre": "Temps de propagation d’un signal GNSS",
+   "contexte": "Un satellite de géolocalisation d’un traceur de flotte est à d = {d} du récepteur.",
+   "donnees": {
+    "d": {
+     "min": 20000000.0,
+     "max": 26000000.0,
+     "pas": 100000.0,
+     "unite": "m"
+    }
+   },
+   "calculs": {
+    "t": "d/c"
+   },
+   "unites": {},
+   "question": "Calculer le temps de propagation t du signal.",
+   "reponse": {
+    "grandeur": "t",
+    "unite": "s",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "d/340",
+     "message": "Une onde radio se propage à la vitesse de la lumière, pas du son."
+    }
+   ],
+   "etapes": [
+    "Donnée : d = {d}, célérité c = 3×10⁸ m/s.",
+    "Notion : propagation d’une onde électromagnétique.",
+    "t = d / c.",
+    "t = d / c",
+    "t = {d} / 3×10⁸",
+    "Ordre de grandeur : quelques dizaines de ms.",
+    "t = {t}."
+   ]
+  },
+  {
+   "id": "N14-energie",
+   "notion": "N14",
+   "niveau": 1,
+   "titre": "Énergie consommée par un commutateur",
+   "contexte": "Un commutateur PoE d’un bâtiment tertiaire consomme P = {P} en continu.",
+   "donnees": {
+    "P": {
+     "min": 50,
+     "max": 500,
+     "pas": 10,
+     "unite": "W"
+    },
+    "j": {
+     "choix": [
+      30,
+      365
+     ]
+    }
+   },
+   "calculs": {
+    "E": "P*j*24*3600"
+   },
+   "unites": {
+    "E": "Wh"
+   },
+   "question": "Calculer l’énergie consommée sur {j:brut} jours, en kWh.",
+   "reponse": {
+    "grandeur": "E",
+    "unite": "Wh",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "P*j",
+     "message": "Convertissez la durée en heures (24 h par jour)."
+    }
+   ],
+   "etapes": [
+    "Données : P = {P}, durée {j:brut} jours.",
+    "Notion : puissance et énergie.",
+    "E = P·t ; en Wh, exprimer t en heures.",
+    "E = P · t",
+    "E = {P} × {j:brut} × 24 h",
+    "1 kWh = 3,6 MJ.",
+    "E = {E}."
+   ]
+  },
+  {
+   "id": "N14-autonomie",
+   "notion": "N14",
+   "niveau": 2,
+   "titre": "Autonomie d’un onduleur de salle serveur",
+   "contexte": "Un onduleur dispose d’une batterie {U} de {Q} A·h. La charge informatique vaut {P} ; le rendement de l’onduleur est {eta:brut}.",
+   "donnees": {
+    "U": {
+     "choix": [
+      24,
+      48
+     ],
+     "unite": "V"
+    },
+    "Q": {
+     "min": 20,
+     "max": 100,
+     "pas": 10,
+     "unite": ""
+    },
+    "P": {
+     "min": 200,
+     "max": 1500,
+     "pas": 100,
+     "unite": "W"
+    },
+    "eta": {
+     "choix": [
+      0.85,
+      0.9,
+      0.95
+     ]
+    }
+   },
+   "calculs": {
+    "t": "U*Q*3600*eta/P"
+   },
+   "unites": {},
+   "question": "Calculer l’autonomie t de l’onduleur.",
+   "reponse": {
+    "grandeur": "t",
+    "unite": "s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "U*Q*3600/P",
+     "message": "Tenez compte du rendement de l’onduleur."
+    }
+   ],
+   "etapes": [
+    "Données : U = {U}, Q = {Q:brut} A·h, P = {P}, η = {eta:brut}.",
+    "Notion : énergie stockée, rendement, autonomie.",
+    "Énergie disponible E = U·Q·η, puis t = E / P.",
+    "t = U · Q · η / P",
+    "t = {U:brut} × {Q:brut} × {eta:brut} / {P:brut} (en heures)",
+    "Convertir en minutes pour l’interpréter.",
+    "t = {t}."
+   ]
+  },
+  {
+   "id": "N14-rendement",
+   "notion": "N14",
+   "niveau": 1,
+   "titre": "Rendement d’un convertisseur DC/DC",
+   "contexte": "Un convertisseur alimente un routeur industriel : il absorbe {Pa} et délivre {Pu}.",
+   "donnees": {
+    "Pa": {
+     "min": 20,
+     "max": 40,
+     "pas": 1,
+     "unite": "W"
+    },
+    "Pu": {
+     "min": 15,
+     "max": 19,
+     "pas": 1,
+     "unite": "W"
+    }
+   },
+   "calculs": {
+    "eta": "100*Pu/Pa"
+   },
+   "unites": {
+    "eta": "%"
+   },
+   "question": "Calculer le rendement η, en %.",
+   "reponse": {
+    "grandeur": "eta",
+    "unite": "%",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "100*Pa/Pu",
+     "message": "Le rendement est inférieur à 1 : utile sur absorbée."
+    }
+   ],
+   "etapes": [
+    "Données : Pa = {Pa}, Pu = {Pu}.",
+    "Notion : rendement énergétique.",
+    "η = puissance utile / puissance absorbée.",
+    "η = Pu / Pa",
+    "η = {Pu:brut} / {Pa:brut}",
+    "η < 100 %.",
+    "η = {eta}."
+   ]
+  },
+  {
+   "id": "N15-tdr",
+   "notion": "N15",
+   "niveau": 1,
+   "titre": "Localisation d’un défaut par réflectométrie",
+   "contexte": "Sur un câble RS485 d’atelier, le réflectomètre mesure un écho à Δt = {dt} après l’impulsion. Le coefficient de vitesse vaut {k}.",
+   "donnees": {
+    "dt": {
+     "min": 1e-07,
+     "max": 2e-06,
+     "pas": 5e-08,
+     "unite": "s"
+    },
+    "k": {
+     "choix": [
+      0.66,
+      0.7,
+      0.8
+     ]
+    }
+   },
+   "calculs": {
+    "d": "k*c*dt/2"
+   },
+   "unites": {},
+   "question": "Calculer la distance d du défaut.",
+   "reponse": {
+    "grandeur": "d",
+    "unite": "m",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "k*c*dt",
+     "message": "L’écho parcourt deux fois la distance : divisez par 2."
+    }
+   ],
+   "etapes": [
+    "Données : Δt = {dt}, v = {k:brut}·c.",
+    "Notion : lignes de transmission, réflectométrie (TDR).",
+    "L’impulsion fait l’aller et le retour : d = v·Δt / 2.",
+    "d = k · c · Δt / 2",
+    "d = {k:brut} × 3×10⁸ × {dt} / 2",
+    "Ordre de grandeur : quelques dizaines à centaines de mètres.",
+    "d = {d}."
+   ]
+  },
+  {
+   "id": "N15-reflexion",
+   "notion": "N15",
+   "niveau": 2,
+   "titre": "Coefficient de réflexion en bout de ligne",
+   "contexte": "Un bus RS485 d’impédance caractéristique Zc = {Zc} est terminé par une résistance RL = {RL}.",
+   "donnees": {
+    "Zc": {
+     "choix": [
+      100,
+      120
+     ],
+     "unite": "Ω"
+    },
+    "RL": {
+     "min": 50,
+     "max": 300,
+     "pas": 10,
+     "unite": "Ω"
+    }
+   },
+   "calculs": {
+    "rho": "(RL-Zc)/(RL+Zc)"
+   },
+   "unites": {},
+   "question": "Calculer le coefficient de réflexion ρ en bout de ligne.",
+   "reponse": {
+    "grandeur": "rho",
+    "unite": "sans",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "(Zc-RL)/(RL+Zc)",
+     "message": "Attention au signe : (RL − Zc) au numérateur."
+    }
+   ],
+   "etapes": [
+    "Données : Zc = {Zc}, RL = {RL}.",
+    "Notion : réflexion sur une ligne, adaptation d’impédance.",
+    "ρ = (RL − Zc) / (RL + Zc) ; ρ = 0 si la ligne est adaptée.",
+    "ρ = (RL − Zc) / (RL + Zc)",
+    "ρ = ({RL:brut} − {Zc:brut}) / ({RL:brut} + {Zc:brut})",
+    "−1 ≤ ρ ≤ 1 ; négatif si RL < Zc.",
+    "ρ = {rho}."
+   ]
+  },
+  {
+   "id": "N16-debit",
+   "notion": "N16",
+   "niveau": 1,
+   "titre": "Débit d’une modulation numérique",
+   "contexte": "Une liaison de télémétrie d’éolienne utilise une modulation à {Mv:brut} états à la rapidité R = {R}.",
+   "donnees": {
+    "Mv": {
+     "choix": [
+      4,
+      8,
+      16,
+      64
+     ]
+    },
+    "R": {
+     "min": 1000.0,
+     "max": 100000.0,
+     "pas": 1000.0,
+     "unite": "Bd"
+    }
+   },
+   "calculs": {
+    "D": "R*log2(Mv)"
+   },
+   "unites": {},
+   "question": "Calculer le débit binaire D.",
+   "reponse": {
+    "grandeur": "D",
+    "unite": "bit/s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "R*Mv",
+     "message": "Un symbole à M états porte log2(M) bits, pas M bits."
+    },
+    {
+     "expression": "R",
+     "message": "Le débit n’est égal à la rapidité que pour M = 2."
+    }
+   ],
+   "etapes": [
+    "Données : M = {Mv:brut} états, R = {R}.",
+    "Notion : modulations numériques, rapidité et débit.",
+    "Chaque symbole transporte n = log2(M) bits.",
+    "D = R · log2(M)",
+    "D = {R} × log2({Mv:brut})",
+    "D ≥ R dès que M ≥ 2.",
+    "D = {D}."
+   ]
+  },
+  {
+   "id": "N16-trame",
+   "notion": "N16",
+   "niveau": 2,
+   "titre": "Durée d’émission d’une trame LoRa",
+   "contexte": "Un capteur de niveau de cuve envoie une trame de {n:brut} octets au débit utile D = {D}.",
+   "donnees": {
+    "n": {
+     "min": 10,
+     "max": 60,
+     "pas": 1,
+     "unite": ""
+    },
+    "D": {
+     "choix": [
+      250,
+      440,
+      980,
+      1760,
+      3125,
+      5470
+     ],
+     "unite": "bit/s"
+    }
+   },
+   "calculs": {
+    "t": "8*n/D"
+   },
+   "unites": {},
+   "question": "Calculer la durée d’émission t de la trame.",
+   "reponse": {
+    "grandeur": "t",
+    "unite": "s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "n/D",
+     "message": "Un octet compte 8 bits."
+    }
+   ],
+   "etapes": [
+    "Données : {n:brut} octets, D = {D}.",
+    "Notion : débit binaire, durée d’un bit Tb = 1/D.",
+    "Convertir en bits puis diviser par le débit.",
+    "t = 8 · n / D",
+    "t = 8 × {n:brut} / {D:brut}",
+    "Ordre de grandeur : de quelques dizaines de ms à plus d’une seconde selon le débit.",
+    "t = {t}."
+   ]
+  },
+  {
+   "id": "N16-efficacite",
+   "notion": "N16",
+   "niveau": 3,
+   "titre": "Efficacité spectrale d’une liaison 4G",
+   "contexte": "Une cellule 4G d’un site industriel utilise une modulation {Mv:brut}-QAM sur une bande B = {B}, avec un débit utile égal à 75 % du débit brut. On considère une rapidité égale à la largeur de bande.",
+   "donnees": {
+    "Mv": {
+     "choix": [
+      4,
+      16,
+      64,
+      256
+     ]
+    },
+    "B": {
+     "choix": [
+      5000000.0,
+      10000000.0,
+      20000000.0
+     ],
+     "unite": "Hz"
+    }
+   },
+   "calculs": {
+    "Dbrut": "B*log2(Mv)",
+    "eta": "0.75*log2(Mv)"
+   },
+   "unites": {
+    "Dbrut": "bit/s"
+   },
+   "question": "Calculer l’efficacité spectrale utile η (en bit/s/Hz, valeur seule).",
+   "reponse": {
+    "grandeur": "eta",
+    "unite": "sans",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "log2(Mv)",
+     "message": "Appliquez le rendement de codage de 75 %."
+    }
+   ],
+   "etapes": [
+    "Données : M = {Mv:brut}, B = {B}, rendement de codage 75 %.",
+    "Notion : efficacité spectrale η = D / B.",
+    "Débit brut = R · log2(M), avec R = B ; débit utile = 0,75 × débit brut.",
+    "η = 0,75 · log2(M)",
+    "Dbrut = {Dbrut} ; η = 0,75 × {Dbrut} / {B}",
+    "η augmente avec le nombre d’états.",
+    "η = {eta} bit/s/Hz."
+   ]
+  },
+  {
+   "id": "N17-quart",
+   "notion": "N17",
+   "niveau": 1,
+   "titre": "Longueur d’une antenne quart d’onde",
+   "contexte": "Un module radio d’alarme technique fonctionne à f = {f}. On veut une antenne fouet quart d’onde.",
+   "donnees": {
+    "f": {
+     "choix": [
+      169000000.0,
+      433000000.0,
+      868000000.0,
+      2400000000.0
+     ],
+     "unite": "Hz"
+    }
+   },
+   "calculs": {
+    "lam": "c/f",
+    "L": "c/f/4"
+   },
+   "unites": {
+    "lam": "m"
+   },
+   "question": "Calculer la longueur L de l’antenne.",
+   "reponse": {
+    "grandeur": "L",
+    "unite": "m",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "c/f/2",
+     "message": "λ/2 correspond au dipôle demi-onde, pas au quart d’onde."
+    },
+    {
+     "expression": "c/f",
+     "message": "Vous avez donné λ ; divisez par 4."
+    }
+   ],
+   "etapes": [
+    "Donnée : f = {f}.",
+    "Notion : antennes, longueur d’onde.",
+    "λ = c / f, puis L = λ / 4.",
+    "L = c / (4f)",
+    "λ = {lam} ; L = {lam} / 4",
+    "Ordre de grandeur : quelques cm à quelques dizaines de cm.",
+    "L = {L}."
+   ]
+  },
+  {
+   "id": "N17-pire",
+   "notion": "N17",
+   "niveau": 2,
+   "titre": "Puissance isotrope rayonnée équivalente",
+   "contexte": "Un point d’accès Wi-Fi extérieur d’une plateforme logistique émet {Pe} dans un câble de {Lc} de pertes, vers une antenne de {G}. La réglementation limite la PIRE à 20 dBm.",
+   "donnees": {
+    "Pe": {
+     "min": 10,
+     "max": 20,
+     "pas": 1,
+     "unite": "dBm"
+    },
+    "Lc": {
+     "min": 1,
+     "max": 4,
+     "pas": 0.5,
+     "unite": "dB"
+    },
+    "G": {
+     "min": 2,
+     "max": 12,
+     "pas": 1,
+     "unite": "dBi"
+    }
+   },
+   "calculs": {
+    "P": "Pe-Lc+G"
+   },
+   "unites": {},
+   "question": "Calculer la PIRE.",
+   "reponse": {
+    "grandeur": "P",
+    "unite": "dBm",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "Pe+Lc+G",
+     "message": "Les pertes du câble se retranchent."
+    }
+   ],
+   "etapes": [
+    "Données : Pe = {Pe}, pertes câble {Lc}, gain {G}.",
+    "Notion : gain d’antenne et PIRE.",
+    "En dB : PIRE = Pe − pertes + gain.",
+    "PIRE = Pe − Lc + G",
+    "PIRE = {Pe:brut} − {Lc:brut} + {G:brut}",
+    "Comparer à la limite de 20 dBm.",
+    "PIRE = {P}."
+   ]
+  },
+  {
+   "id": "N18-bilan",
+   "notion": "N18",
+   "niveau": 1,
+   "titre": "Bilan d’une liaison par fibre optique",
+   "contexte": "Une fibre monomode relie deux bâtiments d’un campus : L = {L} km, atténuation {a} dB/km, {n:brut} connecteurs de 0,5 dB. L’émetteur injecte {Pe}.",
+   "donnees": {
+    "L": {
+     "min": 0.5,
+     "max": 10,
+     "pas": 0.5,
+     "unite": ""
+    },
+    "a": {
+     "choix": [
+      0.25,
+      0.35,
+      0.4
+     ]
+    },
+    "n": {
+     "choix": [
+      2,
+      4
+     ]
+    },
+    "Pe": {
+     "min": -5,
+     "max": 0,
+     "pas": 1,
+     "unite": "dBm"
+    }
+   },
+   "calculs": {
+    "Pr": "Pe-a*L-0.5*n"
+   },
+   "unites": {},
+   "question": "Calculer la puissance reçue Pr.",
+   "reponse": {
+    "grandeur": "Pr",
+    "unite": "dBm",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "Pe-a*L",
+     "message": "N’oubliez pas les pertes des connecteurs."
+    }
+   ],
+   "etapes": [
+    "Données : L = {L:brut} km, α = {a:brut} dB/km, {n:brut} connecteurs, Pe = {Pe}.",
+    "Notion : fibre optique, bilan de puissance.",
+    "Pertes totales = α·L + pertes des connecteurs.",
+    "Pr = Pe − α·L − n × 0,5 dB",
+    "Pr = {Pe:brut} − {a:brut} × {L:brut} − {n:brut} × 0,5",
+    "Comparer à la sensibilité du récepteur.",
+    "Pr = {Pr}."
+   ]
+  },
+  {
+   "id": "N18-ouverture",
+   "notion": "N18",
+   "niveau": 2,
+   "titre": "Ouverture numérique d’une fibre",
+   "contexte": "Une fibre multimode d’usine a un cœur d’indice n1 = {n1} et une gaine d’indice n2 = {n2}.",
+   "donnees": {
+    "n1": {
+     "choix": [
+      1.48,
+      1.49,
+      1.5
+     ]
+    },
+    "n2": {
+     "choix": [
+      1.46,
+      1.465,
+      1.47
+     ]
+    }
+   },
+   "calculs": {
+    "ON": "sqrt(n1^2-n2^2)"
+   },
+   "unites": {},
+   "question": "Calculer l’ouverture numérique ON.",
+   "reponse": {
+    "grandeur": "ON",
+    "unite": "sans",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "n1-n2",
+     "message": "Différence des carrés, puis racine."
+    }
+   ],
+   "etapes": [
+    "Données : n1 = {n1:brut}, n2 = {n2:brut}.",
+    "Notion : guidage par réflexion totale.",
+    "ON = sin θmax = √(n1² − n2²).",
+    "ON = √(n1² − n2²)",
+    "ON = √({n1:brut}² − {n2:brut}²)",
+    "ON < 1.",
+    "ON = {ON}."
+   ]
+  },
+  {
+   "id": "N19-f0",
+   "notion": "N19",
+   "niveau": 1,
+   "titre": "Fréquence de résonance d’une boucle de détection",
+   "contexte": "La boucle inductive d’un parking a une inductance L = {L} et est accordée par C = {C}.",
+   "donnees": {
+    "L": {
+     "min": 0.0001,
+     "max": 0.0003,
+     "pas": 1e-05,
+     "unite": "H"
+    },
+    "C": {
+     "min": 1e-08,
+     "max": 1e-07,
+     "pas": 5e-09,
+     "unite": "F"
+    }
+   },
+   "calculs": {
+    "f0": "1/(2*pi*sqrt(L*C))"
+   },
+   "unites": {},
+   "question": "Calculer la fréquence de résonance f0.",
+   "reponse": {
+    "grandeur": "f0",
+    "unite": "Hz",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "1/sqrt(L*C)",
+     "message": "1/√(LC) est la pulsation ω0 ; divisez par 2π."
+    }
+   ],
+   "etapes": [
+    "Données : L = {L}, C = {C}.",
+    "Notion : circuit LC, résonance.",
+    "Formule de Thomson.",
+    "f0 = 1 / (2π √(LC))",
+    "f0 = 1 / (2π √({L} × {C}))",
+    "Ordre de grandeur : quelques dizaines de kHz.",
+    "f0 = {f0}."
+   ]
+  },
+  {
+   "id": "N19-inductance",
+   "notion": "N19",
+   "niveau": 2,
+   "titre": "Inductance d’une boucle à partir de sa résonance",
+   "contexte": "Un détecteur de véhicule mesure une résonance à f0 = {f0} avec C = {C}.",
+   "donnees": {
+    "f0": {
+     "min": 20000.0,
+     "max": 120000.0,
+     "pas": 5000.0,
+     "unite": "Hz"
+    },
+    "C": {
+     "min": 1e-08,
+     "max": 1e-07,
+     "pas": 1e-08,
+     "unite": "F"
+    }
+   },
+   "calculs": {
+    "L": "1/(4*pi^2*f0^2*C)"
+   },
+   "unites": {},
+   "question": "Calculer l’inductance L de la boucle.",
+   "reponse": {
+    "grandeur": "L",
+    "unite": "H",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "1/(2*pi*f0*C)",
+     "message": "Élevez au carré : L = 1/(4π²f0²C)."
+    }
+   ],
+   "etapes": [
+    "Données : f0 = {f0}, C = {C}.",
+    "Notion : résonance LC.",
+    "Isoler L dans f0 = 1/(2π√(LC)).",
+    "L = 1 / (4π² f0² C)",
+    "L = 1 / (4π² × ({f0})² × {C})",
+    "Ordre de grandeur : 50 à 500 µH.",
+    "L = {L}."
+   ]
+  },
+  {
+   "id": "N20-non-inverseur",
+   "notion": "N20",
+   "niveau": 1,
+   "titre": "Amplification d’un signal de capteur",
+   "contexte": "Le signal d’une cellule de charge de pesage industriel est amplifié par un montage non inverseur : R1 = {R1}, R2 = {R2}, Ve = {Ve}.",
+   "donnees": {
+    "R1": {
+     "min": 2000.0,
+     "max": 10000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "R2": {
+     "min": 10000.0,
+     "max": 47000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "Ve": {
+     "min": 0.01,
+     "max": 0.2,
+     "pas": 0.01,
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "Vs": "(1+R2/R1)*Ve"
+   },
+   "unites": {},
+   "question": "Calculer la tension de sortie Vs (AOP idéal, non saturé).",
+   "reponse": {
+    "grandeur": "Vs",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "R2/R1*Ve",
+     "message": "R2/R1 est le gain de l’inverseur ; le non-inverseur vaut 1 + R2/R1."
+    }
+   ],
+   "etapes": [
+    "Données : R1 = {R1}, R2 = {R2}, Ve = {Ve}.",
+    "Notion : amplificateur opérationnel en régime linéaire.",
+    "Montage non inverseur : A = 1 + R2/R1.",
+    "Vs = (1 + R2/R1) · Ve",
+    "Vs = (1 + {R2:brut}/{R1:brut}) × {Ve}",
+    "Vérifier que Vs reste sous la tension d’alimentation.",
+    "Vs = {Vs}."
+   ]
+  },
+  {
+   "id": "N20-inverseur",
+   "notion": "N20",
+   "niveau": 2,
+   "titre": "Montage inverseur de conditionnement",
+   "contexte": "Un montage inverseur adapte le signal d’un capteur de courant : R1 = {R1}, R2 = {R2}, Ve = {Ve}.",
+   "donnees": {
+    "R1": {
+     "min": 1000.0,
+     "max": 10000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "R2": {
+     "min": 2000.0,
+     "max": 47000.0,
+     "pas": 1000.0,
+     "unite": "Ω"
+    },
+    "Ve": {
+     "min": 0.1,
+     "max": 1,
+     "pas": 0.1,
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "Vs": "-R2/R1*Ve"
+   },
+   "unites": {},
+   "question": "Calculer Vs (AOP idéal, non saturé).",
+   "reponse": {
+    "grandeur": "Vs",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "R2/R1*Ve",
+     "message": "Le montage inverseur change le signe."
+    }
+   ],
+   "etapes": [
+    "Données : R1 = {R1}, R2 = {R2}, Ve = {Ve}.",
+    "Notion : AOP, montage inverseur.",
+    "Vs = −(R2/R1)·Ve.",
+    "Vs = −R2/R1 · Ve",
+    "Vs = −{R2:brut}/{R1:brut} × {Ve}",
+    "Le signe est négatif.",
+    "Vs = {Vs}."
+   ]
+  },
+  {
+   "id": "N21-hacheur",
+   "notion": "N21",
+   "niveau": 1,
+   "titre": "Tension moyenne d’un hacheur de moteur",
+   "contexte": "Un hacheur série alimente le moteur d’un convoyeur sous E = {E} avec un rapport cyclique α = {a:brut}.",
+   "donnees": {
+    "E": {
+     "choix": [
+      24,
+      48
+     ],
+     "unite": "V"
+    },
+    "a": {
+     "min": 0.2,
+     "max": 0.9,
+     "pas": 0.05,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "U": "a*E"
+   },
+   "unites": {},
+   "question": "Calculer la tension moyenne Umoy aux bornes du moteur.",
+   "reponse": {
+    "grandeur": "U",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "E/a",
+     "message": "Multipliez par α."
+    }
+   ],
+   "etapes": [
+    "Données : E = {E}, α = {a:brut}.",
+    "Notion : électronique de puissance, hacheur série.",
+    "Umoy = α·E.",
+    "Umoy = α · E",
+    "Umoy = {a:brut} × {E}",
+    "0 ≤ Umoy ≤ E.",
+    "Umoy = {U}."
+   ]
+  },
+  {
+   "id": "N21-courant",
+   "notion": "N21",
+   "niveau": 2,
+   "titre": "Courant absorbé par un moteur de ventilation",
+   "contexte": "Un moteur de centrale de traitement d’air fournit Pu = {Pu} sous U = {U} avec un rendement η = {eta:brut}.",
+   "donnees": {
+    "Pu": {
+     "min": 100,
+     "max": 1500,
+     "pas": 50,
+     "unite": "W"
+    },
+    "U": {
+     "choix": [
+      24,
+      48,
+      230
+     ],
+     "unite": "V"
+    },
+    "eta": {
+     "choix": [
+      0.7,
+      0.8,
+      0.85,
+      0.9
+     ]
+    }
+   },
+   "calculs": {
+    "I": "Pu/(eta*U)"
+   },
+   "unites": {},
+   "question": "Calculer le courant absorbé I (moteur à courant continu).",
+   "reponse": {
+    "grandeur": "I",
+    "unite": "A",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "Pu/U",
+     "message": "Tenez compte du rendement : le moteur absorbe plus qu’il ne fournit."
+    }
+   ],
+   "etapes": [
+    "Données : Pu = {Pu}, U = {U}, η = {eta:brut}.",
+    "Notion : puissance, rendement d’un actionneur.",
+    "Pa = Pu/η, puis I = Pa/U.",
+    "I = Pu / (η · U)",
+    "I = {Pu:brut} / ({eta:brut} × {U:brut})",
+    "I augmente quand η diminue.",
+    "I = {I}."
+   ]
+  },
+  {
+   "id": "N22-erreur",
+   "notion": "N22",
+   "niveau": 1,
+   "titre": "Erreur statique d’une régulation proportionnelle",
+   "contexte": "La régulation de température d’une étuve est un système du premier ordre corrigé par un correcteur proportionnel ; le gain de boucle vaut K = {K}. La consigne est un échelon de {E}.",
+   "donnees": {
+    "K": {
+     "min": 2,
+     "max": 50,
+     "pas": 1,
+     "unite": ""
+    },
+    "E": {
+     "min": 20,
+     "max": 100,
+     "pas": 5,
+     "unite": "°C"
+    }
+   },
+   "calculs": {
+    "eps": "E/(1+K)"
+   },
+   "unites": {
+    "eps": "°C"
+   },
+   "question": "Calculer l’erreur statique ε.",
+   "reponse": {
+    "grandeur": "eps",
+    "unite": "°C",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "E/K",
+     "message": "La formule est E/(1 + K)."
+    }
+   ],
+   "etapes": [
+    "Données : K = {K:brut}, consigne {E}.",
+    "Notion : asservissement, précision.",
+    "Pour un système sans intégrateur en boucle fermée à retour unitaire : ε = E/(1 + K).",
+    "ε = E / (1 + K)",
+    "ε = {E:brut} / (1 + {K:brut})",
+    "ε diminue quand K augmente ; un intégrateur l’annule.",
+    "ε = {eps}."
+   ]
+  },
+  {
+   "id": "N22-tr5",
+   "notion": "N22",
+   "niveau": 2,
+   "titre": "Temps de réponse d’un système du premier ordre",
+   "contexte": "La vitesse d’un tapis de tri répond comme un premier ordre de constante de temps τ = {tau}.",
+   "donnees": {
+    "tau": {
+     "min": 0.1,
+     "max": 5,
+     "pas": 0.1,
+     "unite": "s"
+    }
+   },
+   "calculs": {
+    "tr": "3*tau"
+   },
+   "unites": {},
+   "question": "Calculer le temps de réponse à 5 %.",
+   "reponse": {
+    "grandeur": "tr",
+    "unite": "s",
+    "tolerance": 0.03,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "tau",
+     "message": "τ correspond à 63 %, pas à 95 %."
+    },
+    {
+     "expression": "5*tau",
+     "message": "5τ correspond à 99 %."
+    }
+   ],
+   "etapes": [
+    "Donnée : τ = {tau}.",
+    "Notion : performances d’un asservissement (rapidité).",
+    "Premier ordre : tr5% ≈ 3τ.",
+    "tr = 3 · τ",
+    "tr = 3 × {tau}",
+    "À 3τ, la sortie atteint 95 %.",
+    "tr = {tr}."
+   ]
+  },
+  {
+   "id": "N23-incertitude",
+   "notion": "N23",
+   "niveau": 2,
+   "titre": "Incertitude sur une résistance mesurée",
+   "contexte": "Pour contrôler un câble de terre, on mesure U = {U} (incertitude {uU}) et I = {I} (incertitude {uI}), puis R = U/I.",
+   "donnees": {
+    "U": {
+     "min": 1,
+     "max": 10,
+     "pas": 0.5,
+     "unite": "V"
+    },
+    "uU": {
+     "choix": [
+      0.01,
+      0.02,
+      0.05
+     ],
+     "unite": "V"
+    },
+    "I": {
+     "min": 0.5,
+     "max": 5,
+     "pas": 0.5,
+     "unite": "A"
+    },
+    "uI": {
+     "choix": [
+      0.01,
+      0.02
+     ],
+     "unite": "A"
+    }
+   },
+   "calculs": {
+    "R": "U/I",
+    "uR": "U/I*sqrt((uU/U)^2+(uI/I)^2)"
+   },
+   "unites": {
+    "R": "Ω"
+   },
+   "question": "Calculer l’incertitude-type u(R).",
+   "reponse": {
+    "grandeur": "uR",
+    "unite": "Ω",
+    "tolerance": 0.03,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "U/I*(uU/U+uI/I)",
+     "message": "Somme linéaire : majorant ; l’incertitude-type utilise la somme quadratique."
+    }
+   ],
+   "etapes": [
+    "Données : U = {U} ± {uU}, I = {I} ± {uI}.",
+    "Notion : incertitudes, propagation pour un quotient.",
+    "Pour R = U/I, les incertitudes relatives s’ajoutent quadratiquement.",
+    "u(R) = R · √((u(U)/U)² + (u(I)/I)²)",
+    "R = {R} ; u(R) = {R} × √(({uU:brut}/{U:brut})² + ({uI:brut}/{I:brut})²)",
+    "u(R) est petite devant R.",
+    "u(R) = {uR}."
+   ]
+  },
+  {
+   "id": "N23-resolution",
+   "notion": "N23",
+   "niveau": 1,
+   "titre": "Incertitude due à la résolution d’un afficheur",
+   "contexte": "Un multimètre de maintenance affiche une tension avec une résolution de {q}.",
+   "donnees": {
+    "q": {
+     "choix": [
+      0.001,
+      0.01,
+      0.1
+     ],
+     "unite": "V"
+    }
+   },
+   "calculs": {
+    "u": "q/sqrt(12)"
+   },
+   "unites": {},
+   "question": "Calculer l’incertitude-type u due à la seule résolution (loi uniforme).",
+   "reponse": {
+    "grandeur": "u",
+    "unite": "V",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "q/2",
+     "message": "q/2 est la demi-étendue ; l’incertitude-type vaut q/√12."
+    }
+   ],
+   "etapes": [
+    "Donnée : résolution q = {q}.",
+    "Notion : incertitude de type B.",
+    "Loi uniforme de largeur q : u = q/√12.",
+    "u = q / √12",
+    "u = {q} / 3,46",
+    "u ≈ 0,29 q.",
+    "u = {u}."
+   ]
+  },
+  {
+   "id": "N24-uart",
+   "notion": "N24",
+   "niveau": 1,
+   "titre": "Durée d’un caractère sur une liaison série",
+   "contexte": "Un automate dialogue en Modbus RTU à {R} : 1 bit de start, 8 bits de données, {p:brut} bit de parité et 1 bit de stop.",
+   "donnees": {
+    "R": {
+     "choix": [
+      9600,
+      19200,
+      38400,
+      115200
+     ],
+     "unite": "Bd"
+    },
+    "p": {
+     "choix": [
+      0,
+      1
+     ]
+    }
+   },
+   "calculs": {
+    "t": "(10+p)/R"
+   },
+   "unites": {},
+   "question": "Calculer la durée t de transmission d’un caractère.",
+   "reponse": {
+    "grandeur": "t",
+    "unite": "s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "8/R",
+     "message": "Comptez aussi les bits de start, de parité et de stop."
+    }
+   ],
+   "etapes": [
+    "Données : R = {R}, trame de {p:brut} + 10 bits.",
+    "Notion : liaison série asynchrone, trame.",
+    "Compter tous les bits de la trame, puis Tb = 1/R.",
+    "t = n / R",
+    "t = ({p:brut} + 10) / {R:brut}",
+    "Ordre de grandeur : de 0,1 ms à 1 ms.",
+    "t = {t}."
+   ]
+  },
+  {
+   "id": "N24-silence",
+   "notion": "N24",
+   "niveau": 2,
+   "titre": "Silence entre trames Modbus RTU",
+   "contexte": "En Modbus RTU à {R} (11 bits par caractère), deux trames doivent être séparées d’au moins 3,5 caractères.",
+   "donnees": {
+    "R": {
+     "choix": [
+      9600,
+      19200
+     ],
+     "unite": "Bd"
+    }
+   },
+   "calculs": {
+    "t": "3.5*11/R"
+   },
+   "unites": {},
+   "question": "Calculer la durée minimale du silence.",
+   "reponse": {
+    "grandeur": "t",
+    "unite": "s",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "3.5/R",
+     "message": "Multipliez par le nombre de bits par caractère."
+    }
+   ],
+   "etapes": [
+    "Donnée : R = {R}, 11 bits par caractère.",
+    "Notion : trame et protocole Modbus RTU.",
+    "Durée d’un caractère × 3,5.",
+    "t = 3,5 × 11 / R",
+    "t = 3,5 × 11 / {R:brut}",
+    "Quelques ms à 9600 Bd.",
+    "t = {t}."
+   ]
+  },
+  {
+   "id": "N24-messages",
+   "notion": "N24",
+   "niveau": 3,
+   "titre": "Nombre de requêtes par seconde sur un bus",
+   "contexte": "Un superviseur interroge des esclaves Modbus RTU à {R}. Chaque échange comprend une requête de {n1:brut} octets, une réponse de {n2:brut} octets, deux silences de 3,5 caractères et 5 ms de traitement de l’esclave (11 bits par caractère).",
+   "donnees": {
+    "R": {
+     "choix": [
+      9600,
+      19200,
+      38400
+     ],
+     "unite": "Bd"
+    },
+    "n1": {
+     "choix": [
+      8
+     ]
+    },
+    "n2": {
+     "min": 7,
+     "max": 45,
+     "pas": 2,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "te": "(n1+n2+7)*11/R+0.005",
+    "N": "1/((n1+n2+7)*11/R+0.005)"
+   },
+   "unites": {
+    "te": "s"
+   },
+   "question": "Calculer le nombre maximal N d’échanges par seconde (valeur non arrondie).",
+   "reponse": {
+    "grandeur": "N",
+    "unite": "sans",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "R/((n1+n2)*11)",
+     "message": "Ajoutez les silences et le temps de traitement de l’esclave."
+    }
+   ],
+   "etapes": [
+    "Données : R = {R}, {n1:brut} + {n2:brut} octets, 2 × 3,5 caractères de silence, 5 ms de traitement.",
+    "Notion : débit d’un bus de terrain, trames.",
+    "Durée d’un échange = (octets + silences en caractères) × 11 / R + 5 ms, puis N = 1 / durée.",
+    "N = 1 / [(n1 + n2 + 7) × 11 / R + 0,005]",
+    "Durée d’un échange = {te}",
+    "N est de l’ordre de quelques dizaines par seconde.",
+    "N = {N}."
+   ]
+  },
+  {
+   "id": "N25-photon",
+   "notion": "N25",
+   "niveau": 1,
+   "titre": "Énergie d’un photon de LED",
+   "contexte": "Une LED d’éclairage d’entrepôt émet à λ = {lam}.",
+   "donnees": {
+    "lam": {
+     "min": 4.5e-07,
+     "max": 6.5e-07,
+     "pas": 1e-08,
+     "unite": "m"
+    }
+   },
+   "calculs": {
+    "E": "h*c/lam/q"
+   },
+   "unites": {
+    "E": "eV"
+   },
+   "question": "Calculer l’énergie d’un photon, en eV.",
+   "reponse": {
+    "grandeur": "E",
+    "unite": "eV",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "h*c/lam",
+     "message": "Résultat en joules : convertissez en eV."
+    }
+   ],
+   "etapes": [
+    "Donnée : λ = {lam} ; h = 6,63×10⁻³⁴ J·s ; 1 eV = 1,6×10⁻¹⁹ J.",
+    "Notion : énergie d’un photon.",
+    "E = hc/λ en J, puis conversion en eV.",
+    "E = h · c / λ",
+    "E = 6,63×10⁻³⁴ × 3×10⁸ / {lam}",
+    "Ordre de grandeur : 2 à 3 eV dans le visible.",
+    "E = {E}."
+   ]
+  },
+  {
+   "id": "N25-eclairement",
+   "notion": "N25",
+   "niveau": 2,
+   "titre": "Éclairement d’un poste de contrôle qualité",
+   "contexte": "Une source quasi ponctuelle d’intensité I = {I} cd éclaire un poste de contrôle visuel situé à d = {d} m sous la source (incidence normale).",
+   "donnees": {
+    "I": {
+     "min": 100,
+     "max": 2000,
+     "pas": 50,
+     "unite": ""
+    },
+    "d": {
+     "min": 0.5,
+     "max": 3,
+     "pas": 0.25,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "E": "I/d^2"
+   },
+   "unites": {
+    "E": "lx"
+   },
+   "question": "Calculer l’éclairement E du poste.",
+   "reponse": {
+    "grandeur": "E",
+    "unite": "lx",
+    "tolerance": 0.01,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "I/d",
+     "message": "L’éclairement décroît en 1/d²."
+    }
+   ],
+   "etapes": [
+    "Données : I = {I:brut} cd, d = {d:brut} m.",
+    "Notion : photométrie, loi en 1/d².",
+    "E = I / d² en incidence normale.",
+    "E = I / d²",
+    "E = {I:brut} / {d:brut}²",
+    "Un poste de contrôle visuel demande plusieurs centaines de lux.",
+    "E = {E}."
+   ]
+  },
+  {
+   "id": "N25-wien",
+   "notion": "N25",
+   "niveau": 2,
+   "titre": "Longueur d’onde d’émission d’un four (loi de Wien)",
+   "contexte": "Une caméra thermique surveille un four industriel à θ = {T} °C.",
+   "donnees": {
+    "T": {
+     "min": 200,
+     "max": 1200,
+     "pas": 50,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "lmax": "2.898e-3/(T+273.15)"
+   },
+   "unites": {},
+   "question": "Calculer la longueur d’onde λmax du maximum d’émission.",
+   "reponse": {
+    "grandeur": "lmax",
+    "unite": "m",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "2.898e-3/T",
+     "message": "La température doit être exprimée en kelvins."
+    }
+   ],
+   "etapes": [
+    "Donnée : θ = {T:brut} °C.",
+    "Notion : rayonnement thermique, loi de Wien.",
+    "λmax · T = 2,898×10⁻³ m·K, avec T en kelvins.",
+    "λmax = 2,898×10⁻³ / T",
+    "T = {T:brut} + 273 K ; λmax = 2,898×10⁻³ / T",
+    "Infrarouge : quelques µm.",
+    "λmax = {lmax}."
+   ]
+  },
+  {
+   "id": "N26-ultrason",
+   "notion": "N26",
+   "niveau": 1,
+   "titre": "Mesure de distance par ultrasons",
+   "contexte": "Un capteur à ultrasons mesure le niveau dans un silo : l’écho revient après Δt = {dt}. Le son se propage à 340 m/s.",
+   "donnees": {
+    "dt": {
+     "min": 0.001,
+     "max": 0.03,
+     "pas": 0.0005,
+     "unite": "s"
+    }
+   },
+   "calculs": {
+    "d": "340*dt/2"
+   },
+   "unites": {},
+   "question": "Calculer la distance d entre le capteur et la surface.",
+   "reponse": {
+    "grandeur": "d",
+    "unite": "m",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "340*dt",
+     "message": "L’écho fait l’aller et le retour : divisez par 2."
+    },
+    {
+     "expression": "c*dt/2",
+     "message": "C’est une onde sonore, pas électromagnétique."
+    }
+   ],
+   "etapes": [
+    "Donnée : Δt = {dt}, v = 340 m/s.",
+    "Notion : ondes acoustiques, temps de vol.",
+    "Aller-retour : d = v·Δt/2.",
+    "d = v · Δt / 2",
+    "d = 340 × {dt} / 2",
+    "Quelques cm à quelques m.",
+    "d = {d}."
+   ]
+  },
+  {
+   "id": "N26-chaleur",
+   "notion": "N26",
+   "niveau": 2,
+   "titre": "Énergie de chauffage d’un réservoir",
+   "contexte": "Un ballon d’eau d’une salle de pause d’usine contient {m} kg d’eau chauffée de {T1} °C à {T2} °C (c = 4185 J·kg⁻¹·K⁻¹).",
+   "donnees": {
+    "m": {
+     "min": 50,
+     "max": 300,
+     "pas": 10,
+     "unite": ""
+    },
+    "T1": {
+     "min": 10,
+     "max": 20,
+     "pas": 1,
+     "unite": ""
+    },
+    "T2": {
+     "min": 50,
+     "max": 65,
+     "pas": 1,
+     "unite": ""
+    }
+   },
+   "calculs": {
+    "Q": "m*4185*(T2-T1)"
+   },
+   "unites": {},
+   "question": "Calculer l’énergie thermique Q nécessaire.",
+   "reponse": {
+    "grandeur": "Q",
+    "unite": "J",
+    "tolerance": 0.02,
+    "cs": 3
+   },
+   "erreurs": [
+    {
+     "expression": "m*4185*T2",
+     "message": "Utilisez l’écart de température."
+    }
+   ],
+   "etapes": [
+    "Données : m = {m:brut} kg, θ de {T1:brut} à {T2:brut} °C.",
+    "Notion : énergie thermique, capacité thermique massique.",
+    "Q = m·c·Δθ.",
+    "Q = m · c · (θ2 − θ1)",
+    "Q = {m:brut} × 4185 × ({T2:brut} − {T1:brut})",
+    "En kWh : diviser par 3,6×10⁶.",
+    "Q = {Q}."
+   ]
+  }
+ ]
+}

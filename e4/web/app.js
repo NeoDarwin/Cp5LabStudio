@@ -250,13 +250,116 @@
     zone.append(h('iframe', { src: p.url + '#page=' + page, title: `${sid}, ${p.libelle}, page ${page}` }));
   }
 
+
+  // ---------- Notions et graphe des prérequis ----------
+  function niveaux() {
+    const by = Object.fromEntries(D.notions.map(n => [n.id, n])), memo = {};
+    const prof = id => memo[id] ?? (memo[id] = Math.max(-1, ...by[id].prerequis.map(prof)) + 1);
+    D.notions.forEach(n => prof(n.id));
+    return memo;
+  }
+  function vueNotions() {
+    const niv = niveaux(), cols = Math.max(...Object.values(niv)) + 1, NS = 'http://www.w3.org/2000/svg';
+    const parCol = Array.from({ length: cols }, (_, k) => D.notions.filter(n => niv[n.id] === k));
+    const W = 190, H = 34, GX = 60, GY = 12, haut = Math.max(...parCol.map(c => c.length)) * (H + GY) + 20;
+    const pos = {};
+    parCol.forEach((c, k) => c.forEach((n, i) => { pos[n.id] = { x: 10 + k * (W + GX), y: 10 + i * (H + GY) }; }));
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${cols * (W + GX)} ${haut}`); svg.setAttribute('class', 'graphe'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Graphe des prérequis entre les 26 notions ; la liste ci-dessous donne les mêmes liens.');
+    const el = (t, a) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+    for (const n of D.notions) for (const p of n.prerequis) {
+      const a = pos[p], b = pos[n.id], x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2;
+      svg.append(el('path', { d: `M${x1},${y1} C${x1 + GX / 2},${y1} ${x2 - GX / 2},${y2} ${x2},${y2}`, class: 'arete', 'data-de': p, 'data-vers': n.id }));
+    }
+    const exo = new Set(D.exercices.modeles.map(m => m.notion));
+    for (const n of D.notions) {
+      const g = el('g', { class: 'noeud', tabindex: '0', 'data-id': n.id, transform: `translate(${pos[n.id].x},${pos[n.id].y})` });
+      g.append(el('rect', { width: W, height: H, rx: 6 }));
+      const t = el('text', { x: 8, y: 21 }); t.textContent = `${n.id} ${n.libelle.length > 26 ? n.libelle.slice(0, 25) + '…' : n.libelle}`; g.append(t);
+      const aller = () => { location.hash = '#notion/' + n.id; };
+      g.addEventListener('click', aller); g.addEventListener('keydown', e => { if (e.key === 'Enter') aller(); });
+      const surligne = on => svg.querySelectorAll(`.arete[data-de="${n.id}"], .arete[data-vers="${n.id}"]`).forEach(a => a.classList.toggle('actif', on));
+      g.addEventListener('mouseenter', () => surligne(true)); g.addEventListener('mouseleave', () => surligne(false));
+      bulle(g, () => [`${n.id} ${n.libelle}`, 'Prérequis : ' + (n.prerequis.map(p => p + ' ' + lib(p)).join(' ; ') || 'aucun'), exo.has(n.id) ? 'Exercices disponibles' : '']);
+      svg.append(g);
+    }
+    main.replaceChildren(h('h1', {}, 'Notions et prérequis'),
+      h('section', { class: 'panel' }, h('p', { class: 'note' }, 'De gauche à droite : chaque notion s’appuie sur celles des colonnes précédentes. Survoler une notion pour voir ses liens, cliquer pour ouvrir sa fiche.'),
+        h('div', { class: 'defile' }, svg)),
+      h('section', { class: 'panel' }, h('h2', {}, 'Liste des notions'),
+        h('table', {}, h('thead', {}, h('tr', {}, ['Notion', 'Thème CIEL', 'Prérequis', 'Exercices'].map(t => h('th', {}, t)))),
+          h('tbody', {}, D.notions.map(n => h('tr', {}, h('td', {}, h('a', { href: '#notion/' + n.id }, `${n.id} ${n.libelle}`)), h('td', {}, n.theme_ciel),
+            h('td', {}, n.prerequis.join(', ') || '–'), h('td', { class: 'n' }, String(D.exercices.modeles.filter(m => m.notion === n.id).length))))))));
+  }
+
+  function vueNotion(args) {
+    const n = D.notions.find(x => x.id === dec(args[0]));
+    if (!n) return vueNotions();
+    const suite = D.notions.filter(x => x.prerequis.includes(n.id));
+    const c = D.corpus[etat.corpus], r = c.notions.find(x => x.notion === n.id) || {};
+    const exos = D.exercices.modeles.filter(m => m.notion === n.id).sort((a, b) => a.niveau - b.niveau);
+    const lien = id => h('a', { href: '#notion/' + id }, `${id} ${lib(id)}`);
+    const NIV = { 1: 'Niveau 1 · acquisition', 2: 'Niveau 2 · application guidée', 3: 'Niveau 3 · résolution autonome' };
+    main.replaceChildren(
+      h('div', { class: 'muted' }, h('a', { href: '#notions' }, 'Notions'), ' › ', n.id),
+      h('h1', {}, `${n.id} ${n.libelle}`), h('p', { class: 'muted' }, 'Thème du référentiel CIEL : ' + n.theme_ciel),
+      h('div', { class: 'deux' },
+        h('section', { class: 'panel' }, h('h2', {}, 'Méthode'), h('p', {}, n.methode),
+          h('h3', {}, 'Erreurs classiques'), h('ul', {}, n.erreurs_classiques.map(e => h('li', {}, e))),
+          h('h3', {}, 'Prérequis'), n.prerequis.length ? h('ul', {}, n.prerequis.map(p => h('li', {}, lien(p)))) : h('p', { class: 'muted' }, 'Aucun.'),
+          h('h3', {}, 'Notions qui s’appuient sur celle-ci'), suite.length ? h('ul', {}, suite.map(x => h('li', {}, lien(x.id)))) : h('p', { class: 'muted' }, 'Aucune.')),
+        h('section', { class: 'panel' }, h('h2', {}, 'S’entraîner'),
+          exos.length ? h('ul', { class: 'exos' }, exos.map(m => h('li', {}, h('a', { href: `#exercice/${m.id}/1` }, m.titre), ' ', h('span', { class: 'badge' }, NIV[m.niveau]))))
+            : h('p', { class: 'muted' }, 'Pas encore d’exercice pour cette notion.'),
+          h('p', { class: 'note' }, 'Exercices CP5LabStudio contextualisés, non issus des annales ; les valeurs changent à chaque tirage.'),
+          h('h3', {}, 'Dans les annales'),
+          h('p', {}, `${c.corpus} : notion principale dans ${r.sujets_notion_principale ?? 0} sujets sur ${c.sujets_depouilles} (${r.questions_notion_principale ?? 0} questions). `,
+            h('a', { href: `#questions/*/${n.id}` }, 'Voir les questions d’annales')))));
+  }
+
+  // ---------- Exercice avec aide en 7 étapes ----------
+  function vueExercice(args) {
+    const m = D.exercices.modeles.find(x => x.id === dec(args[0]));
+    if (!m) return vueNotions();
+    const graine = parseInt(args[1], 10) || 1, X = window.Moteur.instancier(m, graine), noms = D.exercices.etapes;
+    let ouvert = 0;
+    const retour = h('div', { role: 'status', 'aria-live': 'polite' }), aides = h('ol', { class: 'aides' });
+    const champ = h('input', { type: 'text', id: 'reponse', autocomplete: 'off', spellcheck: 'false', placeholder: m.reponse.unite && m.reponse.unite !== 'sans' ? `ex. 12,5 k${m.reponse.unite}` : 'ex. 0,25', 'aria-describedby': 'aide-saisie' });
+    const valider = () => {
+      const r = window.Moteur.valider(champ.value, X.attendu);
+      retour.replaceChildren(h('p', { class: 'badge ' + { juste: 'ok', partiel: 'warn', faux: 'bad', illisible: 'bad' }[r.etat] }, { juste: 'Juste', partiel: 'Presque', faux: 'À revoir', illisible: 'Illisible' }[r.etat]), ' ', r.message);
+    };
+    const etape = () => {
+      if (ouvert >= 7) return;
+      aides.append(h('li', {}, h('strong', {}, noms[ouvert] + ' : '), X.etapes[ouvert])); ouvert++;
+      bouton.textContent = ouvert < 7 ? `Aide : étape ${ouvert + 1} sur 7` : 'Aide complète affichée';
+      bouton.disabled = ouvert >= 7;
+    };
+    const bouton = h('button', { type: 'button', onclick: etape }, 'Aide : étape 1 sur 7');
+    champ.addEventListener('keydown', e => { if (e.key === 'Enter') valider(); });
+    const autre = Math.floor(Math.random() * 1e6) + 2;
+    main.replaceChildren(
+      h('div', { class: 'muted' }, h('a', { href: '#notions' }, 'Notions'), ' › ', h('a', { href: '#notion/' + m.notion }, `${m.notion} ${lib(m.notion)}`), ' › niveau ' + m.niveau),
+      h('h1', {}, m.titre),
+      h('section', { class: 'panel' },
+        h('p', {}, X.contexte), h('p', { class: 'enonce' }, X.question),
+        h('div', { class: 'filtres' }, h('label', { for: 'reponse' }, 'Votre réponse', champ), h('button', { type: 'button', class: 'primaire', onclick: valider }, 'Valider')),
+        h('p', { class: 'note', id: 'aide-saisie' }, 'Écrire la valeur suivie de son unité (préfixes acceptés : k, M, m, µ, n…). Un calcul comme 2*pi*50 est accepté ; la virgule ou le point conviennent.'),
+        retour,
+        h('div', { class: 'actions' }, bouton, h('a', { class: 'bouton', href: `#exercice/${m.id}/${autre}` }, 'Nouvelles valeurs')),
+        aides),
+      h('p', { class: 'note' }, 'Exercice CP5LabStudio (tirage n° ' + graine + '), non issu des annales. Rien n’est enregistré : la réponse reste dans cet onglet.'));
+    champ.focus();
+  }
+
   // ---------- Routage ----------
   function render() {
     if (!D) return;
     const [vue, ...args] = (location.hash.replace(/^#/, '') || 'tableau').split('/');
-    for (const a of document.querySelectorAll('nav a')) { if (a.dataset.vue === vue) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    for (const a of document.querySelectorAll('nav a')) { if (a.dataset.vue === vue || (a.dataset.vue === 'notions' && /^(notion|exercice)$/.test(vue))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
     tip.hidden = true;
-    ({ tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur }[vue] || vueTableau)(args);
+    ({ tableau: vueTableau, matrice: vueMatrice, questions: vueQuestions, annales: vueAnnales, lecteur: vueLecteur, notions: vueNotions, notion: vueNotion, exercice: vueExercice }[vue] || vueTableau)(args);
   }
   addEventListener('hashchange', () => { render(); main.focus({ preventScroll: true }); scrollTo(0, 0); });
   fetch('/api/donnees.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {

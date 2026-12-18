@@ -47,7 +47,7 @@ class Donnees:
     def __init__(self): self.lock, self.sig, self.payload, self.docs = threading.Lock(), None, b'', {}
     def sources(self):
         return [RES / 'metadata' / f for f in ('annales.json', 'questions.json', 'reponses-corrigees.json')] + \
-               [RES / 'referentiel' / f for f in ('notions.json', 'notions-fines.json')]
+               [RES / 'referentiel' / f for f in ('notions.json', 'notions-fines.json')] + [RES / 'exercices' / 'modeles.json']
     def get(self):
         sig = tuple((p.stat().st_mtime_ns, p.stat().st_size) if p.exists() else None for p in self.sources())
         with self.lock:
@@ -79,6 +79,7 @@ class Donnees:
                'classement': qd.get('classement'), 'notions': notions, 'notions_fines': fines['notions_fines'],
                'sujets': sujets, 'questions': [{k: q.get(k) for k in keep} for q in qd['questions']],
                'reponses': {'statut': reps.get('statut'), 'valeurs': {r['id']: {'reponse': r['reponse'], 'remarque': r['remarque']} for r in reps['reponses']}},
+               'exercices': json.loads((RES / 'exercices' / 'modeles.json').read_text(encoding='utf-8')) if (RES / 'exercices' / 'modeles.json').exists() else {'modeles': []},
                'annales_importees': sum(1 for p in docs.values() if p.is_file()), 'annales_catalogue': len(docs)}
         self.payload = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
         self.docs = docs

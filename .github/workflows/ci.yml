@@ -37,6 +37,11 @@ jobs:
         run: python -B tests/e4_depouillement_check.py
       - name: Service E4 (sécurité, données, statistiques, PDF, rechargement)
         run: python -B tests/e4_serveur_check.py
+      - name: Moteur pédagogique E4 (exercices, unités, validation) et oracle SymPy
+        run: |
+          node tests/e4_moteur.test.cjs
+          python -m pip install --quiet sympy
+          python -B tests/e4_sympy_check.py
       - name: Dépendances de test
         run: npm ci
       - name: Physique, cours, session, rendu
