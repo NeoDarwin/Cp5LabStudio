@@ -63,14 +63,14 @@ Par défaut, rien n'est conservé : fermer ou recharger la page efface la séanc
 
 Ne modifiez pas le fichier de reprise : la plateforme le détecte et l'indique sur le bilan.
 
-## Envoyer son bilan par PRONOTE
+## Remettre son bilan au professeur
 
 Votre professeur suit votre travail à partir des bilans que vous lui envoyez. Aucune donnée ne lui parvient autrement.
 
 1. Ouvrez le menu **Bilan** et tapez votre nom dans le champ prévu (il ne sert qu'à l'impression et au fichier exporté).
 2. Cliquez sur « Imprimer ou enregistrer en PDF », puis choisissez « Enregistrer au format PDF » comme imprimante.
 3. Cliquez sur « Exporter le fichier de reprise (.json) ».
-4. Déposez les deux fichiers dans PRONOTE, à l'endroit et à la date indiqués par votre professeur (travail à rendre ou messagerie).
+4. Remettez les deux fichiers à votre professeur, de la façon et à la date qu'il vous indique.
 
 Le bilan indique votre maîtrise par notion, vos résultats au positionnement, aux exercices et aux QCM, ainsi que vos priorités de travail.
 

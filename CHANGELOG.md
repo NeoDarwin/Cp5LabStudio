@@ -2,9 +2,13 @@
 
 Chaque version X.Y.Z correspond au tag Git vX.Y.Z et à l'image Docker `neodarwin/cp5labstudio:X.Y`.
 
+## 5.6.2 — Consignes aux étudiants sans PRONOTE
+
+- `docs/e4/CONSIGNES-ETUDIANTS.md` : le bilan (PDF et fichier de reprise) est remis au professeur selon ses consignes, sans référence à PRONOTE.
+
 ## 5.6.1 — Consignes aux étudiants
 
-- `docs/e4/CONSIGNES-ETUDIANTS.md` : fiche imprimable pour les étudiants (lancement avec une seule commande `docker run`, adresse localhost:8087, parcours en 7 étapes, cours et QCM, sujet blanc ciblé, progression gardée ou fichier de reprise, envoi du bilan par PRONOTE, règles d'usage de l'assistant IA, dépannage). Lien ajouté dans le README.
+- `docs/e4/CONSIGNES-ETUDIANTS.md` : fiche imprimable pour les étudiants (lancement avec une seule commande `docker run`, adresse localhost:8087, parcours en 7 étapes, cours et QCM, sujet blanc ciblé, progression gardée ou fichier de reprise, remise du bilan au professeur, règles d'usage de l'assistant IA, dépannage). Lien ajouté dans le README.
 
 ## 5.6.0 — Cours complets des 13 notions de l'option IR
 
